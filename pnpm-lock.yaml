@@ -197,9 +197,6 @@ importers:
       '@mdx-js/react':
         specifier: ^3.0.0
         version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
-      always:
-        specifier: ^2.2.0
-        version: 2.2.0
       clsx:
         specifier: ^2.0.0
         version: 2.1.1
@@ -2295,11 +2292,6 @@ packages:
   algoliasearch@5.65.0:
     resolution: {integrity: sha512-W6pp+0u2lJ6/4XeGGmtjLgHBxd+pKEGW0IcAyhBlk42y+nZLdsPM0w80R83zt6FZCdPLIjdTVxBn24E727wM+Q==}
     engines: {node: '>= 14.0.0'}
-
-  always@2.2.0:
-    resolution: {integrity: sha512-/chnqoBJXp7ZDo8ma1wUA2skRKfIuJ5KwdNdWtNGkpwB9lmVgRxes/uQRVjAFvaQzLW8wOkCOxIDZfB0m8yIjw==}
-    engines: {node: '>= 0.8.0'}
-    hasBin: true
 
   ansi-align@3.0.1:
     resolution: {integrity: sha512-IOfwwBF5iczOjp/WeY4YxyjqAFMQoZufdQWDd19SEExbVLNXqvpzSJ/M7Za4/sCPmQ0+GRquoA7bGcINcxew6w==}
@@ -8952,8 +8944,6 @@ snapshots:
       '@algolia/requester-browser-xhr': 5.65.0
       '@algolia/requester-fetch': 5.65.0
       '@algolia/requester-node-http': 5.65.0
-
-  always@2.2.0: {}
 
   ansi-align@3.0.1:
     dependencies:
