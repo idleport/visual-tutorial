@@ -1,0 +1,155 @@
+---
+title: Matplotlib 高频操作速查
+sidebar_label: 07 · 高频操作速查
+slug: /pydata/matplotlib-cheatsheet
+description: Matplotlib 最常用的操作一页速查：折线、柱状、散点、子图、标题图例、保存图片。先会画，再调细节。
+sidebar_position: 7
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import ChartLab from '@site/src/components/ChartLab';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="12 分钟" level="即查即用" prereq="会 Python 列表" tools="图表预览实验台" />
+
+<p className="lesson-lead">
+  这一讲把 Matplotlib <strong>最常用的画法全放在前面</strong>：折线、柱状、散点、子图、加标题图例、存图片。
+  先照着抄就能出图，细节留到下一讲。
+</p>
+
+## 先装好、先认门
+
+```bash
+pip install matplotlib
+```
+
+```python
+import matplotlib.pyplot as plt
+```
+
+<Callout variant="define" title="Matplotlib 是什么">
+  Matplotlib 是 Python 最经典的绘图库，几乎能画任何静态、动态、交互式图表。
+  核心思想特别简单：**准备 x、y 数据，选一个画图函数，展示或保存**。
+</Callout>
+
+## 一、三种最常见图
+
+```python
+x = [1, 2, 3, 4, 5]
+y = [3, 6, 4, 8, 5]
+
+plt.plot(x, y)          # 折线图
+plt.bar(x, y)           # 柱状图
+plt.scatter(x, y)       # 散点图
+plt.show()              # 显示
+```
+
+## 二、先玩实验台：参数实时预览
+
+下面的实验台可以改数据、换图表类型、调颜色和网格，图会实时更新，下面还给出对应代码。先把手感建立起来。
+
+<ChartLab />
+
+<Callout variant="try" title="动手任务（约 2 分钟）">
+  1. 选「柱状 bar」，把第 4 个点拖到 10，看柱子怎么变。
+  2. 选「折线 plot」，关掉「数据点」，对比加点和不加点的效果。
+  3. 把颜色换成琥珀，看看生成的代码里 `color` 怎么变。
+</Callout>
+
+## 三、让图更清楚：标题、标签、图例、网格
+
+```python
+plt.plot(x, y, label='销量')
+plt.title('每周销量趋势')      # 标题
+plt.xlabel('第几周')           # x 轴标签
+plt.ylabel('销量')             # y 轴标签
+plt.legend()                   # 图例（显示 label）
+plt.grid(True, alpha=0.3)      # 网格线，半透明
+plt.show()
+```
+
+## 四、多条线放一起
+
+```python
+plt.plot(x, y1, label='A', marker='o')
+plt.plot(x, y2, label='B', linestyle='--')
+plt.legend()
+```
+
+连续调用两次 `plot`，两条线画在同一张图上；用 `label` + `legend()` 区分。
+
+## 五、子图：一张画布放多张图
+
+```python
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))  # 1 行 2 列
+axes[0].plot(x, y)
+axes[0].set_title('折线')
+axes[1].bar(x, y)
+axes[1].set_title('柱状')
+plt.tight_layout()      # 自动调整间距，防重叠
+plt.show()
+```
+
+<Callout variant="insight" title="两种接口别混用">
+  `plt.plot(...)` 是"状态式"接口，简单直接；`axes[0].plot(...)` 是"面向对象"接口，画子图时更清晰。
+  入门先用 `plt.xxx`，画多子图时切到 `axes[i].xxx`。别在同一张图里混着用，容易乱。
+</Callout>
+
+## 六、保存图片
+
+```python
+plt.savefig('chart.png', dpi=150, bbox_inches='tight')
+```
+
+要在 `plt.show()` **之前**保存，否则可能存到空白图。`dpi` 控制清晰度，论文常用 300。
+
+## 一张表带走
+
+| 想做的事 | 代码 |
+| --- | --- |
+| 折线 / 柱状 / 散点 | `plot` / `bar` / `scatter` |
+| 标题 / 轴标签 | `title` / `xlabel` / `ylabel` |
+| 图例 | `label=...` + `legend()` |
+| 网格 | `grid(True)` |
+| 多张图 | `plt.subplots(...)` |
+| 保存 | `savefig('x.png')` |
+
+<Quiz
+  questions={[
+    {
+      q: '画柱状图用哪个函数？',
+      options: ['plt.plot', 'plt.bar', 'plt.scatter', 'plt.line'],
+      answer: 1,
+      explain: 'plt.bar 画柱状图，plt.plot 画折线，plt.scatter 画散点。',
+    },
+    {
+      q: '想给多条线加区分说明，正确组合是？',
+      options: ['title + show', 'label + legend', 'grid + xlabel', 'savefig + dpi'],
+      answer: 1,
+      explain: '给每条线设 label，再调用 plt.legend() 显示图例。',
+    },
+    {
+      q: '保存图片的正确时机和写法是？',
+      options: ['show 之后 savefig', 'show 之前 savefig("x.png")', '只需 plt.show', '用 plt.write'],
+      answer: 1,
+      explain: '应在 show 之前调用 savefig，否则可能保存成空白图。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 画图三步：准备数据 → 选画图函数 → `show()` 或 `savefig()`。
+- 折线 `plot`、柱状 `bar`、散点 `scatter` 是最常用的三种。
+- `title/xlabel/ylabel/legend/grid` 让图更清楚。
+- 多子图用 `plt.subplots`，保存用 `savefig`（在 show 之前）。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pydata/matplotlib-concepts">
+    <span className="pd-next-kicker">下一讲 · 08</span>
+    <span className="pd-next-title">Matplotlib 核心概念：Figure、Axes 与样式</span>
+    <span className="pd-next-desc">搞懂画布与坐标系，调样式、中文字体和布局就不再靠猜。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

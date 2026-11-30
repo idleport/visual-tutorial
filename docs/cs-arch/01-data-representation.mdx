@@ -1,0 +1,127 @@
+---
+title: 数据怎么表示：二进制与补码
+sidebar_label: 01 · 数据表示
+slug: /csarch/data-representation
+description: 用二进制实验台理解位、字节、无符号数与补码，搞清负数在机器里怎样表示、怎样做减法。
+sidebar_position: 2
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import BinaryLab from '@site/src/components/BinaryLab';
+
+<LessonMeta time="16 分钟" level="基础 + 动手" prereq="会十进制加减" tools="滑块 + 点位" />
+
+<p className="lesson-lead">
+  计算机里只有高低电平，也就是 <strong>0 和 1</strong>。正整数好办，负数怎么办？
+  这一讲用实验台把"补码"这件事玩明白——它是计算机做减法的秘密。
+</p>
+
+## 位、字节与进制
+
+- **位（bit）**：一个 0 或 1，是最小的信息单位；
+- **字节（Byte）**：8 个位，能表示 $2^8=256$ 种状态；
+- 8 位二进制可以表示 $0$ 到 $255$（无符号），或者 $-128$ 到 $127$（有符号）。
+
+<Callout variant="insight" title="为什么用二进制？">
+  电子元件最容易稳定地区分两种状态：通电/断电、高电平/低电平。用两种状态表示信息最可靠、抗干扰。
+  十进制要区分十种电压，工程上难得多。
+</Callout>
+
+## 先玩实验台：把十进制变成 8 位
+
+下面的实验台可以拖动十进制数，也可以直接点某一位翻转它。注意最高位（符号位）和负数的补码变化。
+
+<BinaryLab />
+
+<Callout variant="try" title="动手任务（约 3 分钟）">
+  1. 把滑块拖到 5，看 8 位补码是什么；再拖到 -5，对比有什么不同。
+  2. 点开"取反加一"步骤，跟着走一遍 -5 的补码是怎么来的。
+  3. 拖到 -128 和 127——这是 8 位补码能表示的最小和最大数。
+  4. 任意点一个位翻转它，观察十进制值怎么跳变。
+</Callout>
+
+## 补码：负数的表示法
+
+正数的补码就是它的普通二进制：
+
+$$
++5 \rightarrow 00000101
+$$
+
+负数用"**取反加一**"得到：写出正数 $\to$ 每位取反 $\to$ 末位加 1。
+
+$$
+-5:\quad 00000101 \xrightarrow{\text{取反}} 11111010 \xrightarrow{+1} 11111011
+$$
+
+最高位是 **符号位**：$1$ 表示负数，$0$ 表示非负数。
+
+<Callout variant="define" title="补码的妙处">
+  用补码，$a-b$ 可以改成 $a+(\text{-}b\text{ 的补码})$，**减法变成加法**。
+  于是 CPU 只要造一套加法电路就够了，不必单独造减法器——这是硬件设计上的巨大简化。
+</Callout>
+
+<Fold summary="为什么 -128 能表示，+128 却不行？">
+  8 位一共 256 个编码。补码把 0 到 127 给正数（128 个），把 128 到 255 的编码解释为 -128 到 -1（128 个）。
+  其中 10000000 被规定为 -128，它没有对应的正数形式——这就是范围"不对称"的来由：负数比正数多一个。
+</Fold>
+
+## 从二进制到十六进制
+
+二进制写长了眼花，程序员常用**十六进制**（16 进制，一位表示 4 个二进制位）：
+
+$$
+11111011_2 = \mathrm{FB}_{16}
+$$
+
+<Callout variant="insight" title="为什么要学十六进制？">
+  内存地址、颜色值、机器码几乎都用十六进制写。因为 4 位二进制正好对应 1 位十六进制，转换极其方便——
+  看到 `0xFF` 你立刻知道是 8 个 1。
+</Callout>
+
+## 本讲小结
+
+- 计算机用二进制：位是最小的单位，8 位是一个字节。
+- 8 位无符号数 0~255；有符号补码 -128~127。
+- 负数用补码表示：取反加一；最高位是符号位。
+- 补码让减法变加法，简化了硬件。
+
+<Quiz
+  questions={[
+    {
+      q: '8 位补码能表示的整数范围是？',
+      options: ['0 到 255', '-127 到 127', '-128 到 127', '-128 到 128'],
+      answer: 2,
+      explain: '8 位补码用最高位作符号位，范围是 -128 到 127，共 256 个数。',
+    },
+    {
+      q: '求 -5 的 8 位补码，正确的步骤是？',
+      options: [
+        '直接写 5 的二进制',
+        '5 的二进制取反',
+        '5 的二进制取反后末位加 1',
+        '5 的二进制加 1',
+      ],
+      answer: 2,
+      explain: '负数补码 = 对应正数的二进制按位取反，再末位加 1。',
+    },
+    {
+      q: '用补码的主要好处是？',
+      options: ['写起来更短', '减法可以用加法电路实现', '能表示更大的数', '不需要符号位'],
+      answer: 1,
+      explain: '补码让 a-b 变成 a+(-b 的补码)，CPU 只需一套加法电路。',
+    },
+  ]}
+/>
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/csarch/memory-hierarchy">
+    <span className="pd-next-kicker">下一讲 · 02</span>
+    <span className="pd-next-title">存储层次：为什么要有缓存</span>
+    <span className="pd-next-desc">寄存器、缓存、内存、硬盘——用缓存实验台看懂命中率。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

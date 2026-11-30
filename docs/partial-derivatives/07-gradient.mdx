@@ -1,0 +1,200 @@
+---
+title: 梯度：把两个偏导装进一个箭头
+sidebar_label: 07 · 梯度与方向导数
+slug: /gradient
+description: 方向导数、梯度、最速上升方向与等高线的关系；用「梯度罗盘」亲手转方向、走山路。
+sidebar_position: 8
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Quiz from '@site/src/components/Quiz';
+import GradientLab from '@site/src/components/GradientLab';
+
+<LessonMeta time="20 分钟" level="几何 + 应用" prereq="偏导、点积、单位向量" tools="点击 + 滑块" />
+
+<p className="lesson-lead">
+  偏导回答的是“沿着坐标轴走，坡度多大”。可现实里的山路不止两个方向。
+  会不会有这么一支箭头，<strong>指向最陡的上坡</strong>，而它的<strong>长度</strong>正好等于那个最陡的坡度？
+  有，叫梯度。它把 $f_x$ 和 $f_y$ 装在一起，却生出了新的几何意义。
+</p>
+
+## 方向导数：先给“任意方向”一个定义
+
+在点 $P_0=(x_0,y_0)$，取一个**单位**向量
+
+$$
+\mathbf u=(\cos\theta,\ \sin\theta),\qquad \|\mathbf u\|=1,
+$$
+
+它指向你要走的方向。沿这个方向走 $t$ 步（$t>0$），到达
+
+$$
+(x_0+t\cos\theta,\ y_0+t\sin\theta).
+$$
+
+如果极限
+
+$$
+D_{\mathbf u}f(x_0,y_0)
+=\lim_{t\to0^+}
+\frac{f(x_0+t\cos\theta,\ y_0+t\sin\theta)-f(x_0,y_0)}{t}
+$$
+
+存在，就叫它 $f$ 在 $P_0$ 处**沿 $\mathbf u$ 的方向导数**。
+
+若 $f$ 在 $P_0$ 可微，由链式法则（令 $g(t)=f(x_0+t\cos\theta,y_0+t\sin\theta)$）：
+
+$$
+D_{\mathbf u}f=g'(0)
+=f_x(x_0,y_0)\cos\theta+f_y(x_0,y_0)\sin\theta.
+$$
+
+用向量写就是
+
+$$
+\boxed{\;D_{\mathbf u}f=\nabla f\cdot\mathbf u\;}
+\qquad
+\nabla f=(f_x,\ f_y).
+$$
+
+$\nabla f$ 读作“**f 的梯度**”（gradient），$\nabla$ 叫 nabla / 倒三角。**方向导数是梯度与单位方向向量的点积。**
+
+:::caution[两个前提]
+1. $\mathbf u$ **必须是单位向量**。如果题目给 $(3,4)$，要先除以 $5$，否则算出来的是“每走 $5$ 个单位”的变化率。
+2. 公式 $D_{\mathbf u}f=\nabla f\cdot\mathbf u$ 要求 $f$ 在点处**可微**。仅偏导存在时，这个点积可能不等于方向导数。
+:::
+
+## 梯度罗盘
+
+下面这个实验台里，曲面是 $f(x,y)=4-x^2-2y^2$（一个椭圆形的山丘）。点 P 可以点、可以拖，$\mathbf u$ 的方向可以用滑块转，也可以按「对齐梯度」。
+
+<GradientLab />
+
+玩的时候盯着四个量：
+
+- **梯度箭头**（深青）：从 P 指向最陡上坡；
+- **方向向量**（琥珀）：你选的方向；
+- **$D_{\mathbf u}f$**：沿你选的方向的瞬时坡度；
+- **等高线**：高度相同的线，像地图上的等高线。
+
+你会看到：不管 P 在哪，**梯度箭头总是垂直于经过 P 的那条等高线**；而 $D_{\mathbf u}f$ 在梯度方向取最大值，在垂直方向变成 0。
+
+## 为什么梯度指向最陡方向？
+
+由点积公式，
+
+$$
+D_{\mathbf u}f=\nabla f\cdot\mathbf u
+=\|\nabla f\|\,\|\mathbf u\|\cos\varphi
+=\|\nabla f\|\cos\varphi,
+$$
+
+其中 $\varphi$ 是梯度与 $\mathbf u$ 的夹角。因为 $\|\mathbf u\|=1$，所以方向导数只取决于 $\cos\varphi$：
+
+| 夹角 $\varphi$ | $\cos\varphi$ | $D_{\mathbf u}f$ | 含义 |
+| --- | --- | --- | --- |
+| $0$ | $1$ | $\|\nabla f\|$ | 与梯度同向，上升最快 |
+| $60^\circ$ | $1/2$ | $\|\nabla f\|/2$ | 上升速度减半 |
+| $90^\circ$ | $0$ | $0$ | 沿等高线，瞬时高度不变 |
+| $120^\circ$ | $-1/2$ | $-\|\nabla f\|/2$ | 开始下降 |
+| $180^\circ$ | $-1$ | $-\|\nabla f\|$ | 与梯度反向，下降最快 |
+
+所以：
+
+- **梯度的方向** = 函数值上升最快的方向；
+- **梯度的模** = 那个最快方向上的变化率；
+- **与梯度垂直的方向** = 等高线的切线方向，瞬时变化率为 0；
+- **负梯度方向** = 下降最快方向（梯度下降法就靠它）。
+
+:::note[“最陡”是局部的]
+梯度给的是**当前点**的最速上升方向，不是从山脚到山顶的全局最短路线。你沿梯度走一小步，梯度就变了，下一步要重新算。梯度上升/下降法之所以要“一步一步走”，正是因为方向是局部更新的。实验室里的「走 5 步」就是把这个过程放慢给你看。
+:::
+
+## 等高线与法向量
+
+设等值线（等高线）为
+
+$$
+f(x,y)=C.
+$$
+
+在这条线上取一条参数曲线 $(x(t),y(t))$，满足 $f(x(t),y(t))=C$。两边对 $t$ 求导：
+
+$$
+f_x\,x'(t)+f_y\,y'(t)=0
+\quad\Longleftrightarrow\quad
+\nabla f\cdot (x',y')=0.
+$$
+
+$(x',y')$ 是等高线的切方向，所以 $\nabla f$ **垂直于等高线**。这就是地图上“梯度指向最陡上坡”的几何原因：等高线是“平”的方向，垂直方向就是“最陡”的方向。
+
+:::info[推广到三元]
+曲面 $F(x,y,z)=0$ 在点 $P_0$ 处的法向量是
+
+$$
+\nabla F(P_0)=(F_x,F_y,F_z)\big|_{P_0}.
+$$
+
+于是切平面方程是
+
+$$
+F_x(P_0)(x-x_0)+F_y(P_0)(y-y_0)+F_z(P_0)(z-z_0)=0.
+$$
+
+第 08 讲会用它求 $z=f(x,y)$ 的切平面与法线。
+:::
+
+## 算一个例子
+
+设 $f(x,y)=x^2+2y^2$，点 $P=(1,1)$。
+
+$$
+\nabla f=(2x,\ 4y)\big|_{(1,1)}=(2,\ 4).
+$$
+
+- 最陡上升方向：$\dfrac{(2,4)}{\sqrt{20}}=\dfrac{(1,2)}{\sqrt5}$；
+- 最陡上升的变化率：$\|\nabla f\|=\sqrt{20}=2\sqrt5$；
+- 沿 $\mathbf u=(1,0)$ 的方向导数：$D_{\mathbf u}f=2$；
+- 沿 $\mathbf u=(0,1)$：$D_{\mathbf u}f=4$；
+- 沿 $\mathbf u=\frac{1}{\sqrt2}(1,-1)$：$D_{\mathbf u}f=\frac{2-4}{\sqrt2}=-\sqrt2$（下降）；
+- 沿等高线方向 $\frac{1}{\sqrt5}(-2,1)$（与梯度垂直）：$D_{\mathbf u}f=0$。
+
+<Quiz
+  questions={[
+    {
+      q: '设 f(x,y)=x²+2y²，∇f(1,1) 等于？',
+      options: ['(1, 2)', '(2, 4)', '(2, 2)', '(4, 2)'],
+      answer: 1,
+      explain: 'f_x=2x，在 x=1 处为 2；f_y=4y，在 y=1 处为 4。所以 ∇f=(2,4)。',
+    },
+    {
+      q: '方向导数 D_u f 在哪个方向取最大值？',
+      options: ['与 ∇f 垂直的单位方向', '与 ∇f 反向的单位方向', '与 ∇f 同向的单位方向', '任意单位方向都一样'],
+      answer: 2,
+      explain: 'D_u f=∇f·u=||∇f||cosφ，cosφ 在 φ=0（同向）时最大，最大值为 ||∇f||。',
+    },
+    {
+      q: '若 ∇f(P)=(3,4)，则沿单位向量 u=(−1,0) 的方向导数是？',
+      options: ['3', '4', '−3', '−4'],
+      answer: 2,
+      explain: 'D_u f=∇f·u=3×(−1)+4×0=−3。负号表示沿该方向函数值下降。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 方向导数：$D_{\mathbf u}f=\nabla f\cdot\mathbf u$，$\mathbf u$ 必须是单位向量（可微时）。
+- 梯度：$\nabla f=(f_x,f_y)$，是一个**向量**；偏导是两个**数**。
+- 梯度方向 = 最速上升方向；梯度模 = 最大方向导数；垂直方向 = 0。
+- 梯度垂直于等高线，是等高线的法向量。
+- 三元情形：$\nabla F$ 是曲面 $F=0$ 的法向量。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/applications">
+    <span className="pd-next-kicker">下一讲 · 08</span>
+    <span className="pd-next-title">用起来：切平面、误差与极值</span>
+    <span className="pd-next-desc">把偏导装进三个真实问题：近似、误差、优化。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

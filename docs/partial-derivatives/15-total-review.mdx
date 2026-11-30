@@ -1,0 +1,158 @@
+---
+title: 全微分易错点与综合自测
+sidebar_label: 04 · 易错点 & 自测
+slug: /total-review
+description: 全微分一章最常见的易错点、纸笔速查表，以及一套带解析的综合自测。
+sidebar_position: 16
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Quiz from '@site/src/components/Quiz';
+import Checklist from '@site/src/components/Checklist';
+
+<LessonMeta time="20 分钟" level="复习 + 自测" prereq="全章" tools="纸笔 + 输入" />
+
+<p className="lesson-lead">
+  这一讲不引入新概念，只做两件事：把最容易错的地方逐一拆掉，再用一套综合题检查你是不是真的会了。
+  建议先合上教材做题，再回来对解析。
+</p>
+
+## 高频易错点
+
+### 坑 1：把 dz 当成 Δz 的精确值
+
+$dz$ 只是**线性主部**，真实增量是 $\Delta z=dz+o(\rho)$。只有当函数是平面（线性函数）时，两者才严格相等。
+曲面越弯、步长越大，差别越明显。
+
+### 坑 2：丢掉偏导的代入点
+
+求"在点 $(x_0,y_0)$ 处的全微分"时，系数 $f_x,f_y$ 要**先求表达式、再代入点的值**，写成具体数字。
+比如 $z=x^2y$ 在 $(1,2)$ 处是 $dz=4\,dx+dy$，不是 $dz=2xy\,dx+x^2\,dy$（后者是任意点的全微分）。
+
+### 坑 3：把 dx、dy 当成 0
+
+$dx,dy$ 是自变量的**微小增量**，不是 0。它们可以取任意小的数，但求导过程中不视为零，否则 $dz$ 就恒为 0 了。
+
+### 坑 4：误差传播忘了取绝对值
+
+估计误差上界时用 $|f_x||\Delta x|+|f_y||\Delta y|$。因为误差可能朝正方向也可能朝负方向，各项要加绝对值，
+否则正负抵消会低估最坏情况。
+
+### 坑 5：混淆可微与偏导存在
+
+偏导存在只是可微的必要条件。可微还要求 $\Delta z-dz=o(\rho)$ 对**所有方向**成立。
+只沿坐标轴检查是不够的——偏导存在却不连续的函数，往往不可微。
+
+### 坑 6：形式不变性用到二阶
+
+一阶微分形式不变性成立；二阶微分 $d^2z$ 在变量替换后形式会变。不要写出"对任何阶都成立"的结论。
+
+## 纸笔速查表
+
+| 要算的东西 | 公式 / 动作 | 最容易错 |
+| --- | --- | --- |
+| 全微分 | $dz=f_x\,dx+f_y\,dy$ | 忘记代入点的值 |
+| 线性近似 | $f(x_0+\Delta x,y_0+\Delta y)\approx f_0+f_x\Delta x+f_y\Delta y$ | 基点选得太远 |
+| 误差上界 | $\lvert\Delta z\rvert\le\lvert f_x\rvert\lvert\Delta x\rvert+\lvert f_y\rvert\lvert\Delta y\rvert$ | 忘了绝对值 |
+| 乘积相对误差 | $\dfrac{dz}{z}=\dfrac{dx}{x}+\dfrac{dy}{y}$ | 当成绝对误差相加 |
+| 一般相对误差 | $\dfrac{dz}{z}=d(\ln\lvert z\rvert)$ | 忘记取对数 |
+| 可微判据 | $\Delta z-dz=o(\rho)$，对任意方向成立 | 只查两条坐标轴 |
+
+## 综合自测
+
+八道题覆盖定义、计算、近似、误差与可微。每题选完立刻看解析，做错就回到对应小节。
+
+<Quiz
+  questions={[
+    {
+      q: '设 z = x²y，则 dz 等于？',
+      options: ['2xy dx + x² dy', '2x dx + y dy', 'x² dx + 2xy dy', '2xy + x²'],
+      answer: 0,
+      explain: 'fₓ = 2xy，f_y = x²，所以 dz = 2xy dx + x² dy。',
+    },
+    {
+      q: 'z = x²y 在点 (1,2) 处的全微分是？',
+      options: ['2 dx + dy', '4 dx + dy', '4 dx + 4 dy', '2 dx + 4 dy'],
+      answer: 1,
+      explain: 'fₓ = 2xy = 4，f_y = x² = 1，代入点得 dz = 4 dx + dy。',
+    },
+    {
+      q: '关于 dz 与 Δz 的关系，正确的是？',
+      options: [
+        'dz = Δz 恒成立',
+        'dz 是 Δz 的线性主部，Δz − dz = o(ρ)',
+        'dz 总比 Δz 大',
+        'dz 与偏导无关',
+      ],
+      answer: 1,
+      explain: 'dz 是线性主部，真实增量 Δz = dz + o(ρ)，误差是比 ρ 更高阶的小量。',
+    },
+    {
+      q: '设 z = x/y，当 y 增大时（x 不变），z 的误差对谁更敏感？',
+      options: ['对 x 更敏感', '对 y 更敏感', '两者一样', '无法判断'],
+      answer: 1,
+      explain: '|f_y| = x/y²，随 y 减小而急剧增大；分母 y 的灵敏度通常更大，测量时要格外小心。',
+    },
+    {
+      q: '长 5、宽 3 的矩形，长宽各有 ±0.01 的误差，面积误差限约为？',
+      options: ['0.02', '0.05', '0.08', '0.15'],
+      answer: 2,
+      explain: '|ΔA| ≈ |A_x||Δx| + |A_y||Δy| = 3×0.01 + 5×0.01 = 0.08。',
+    },
+    {
+      q: '一阶微分形式不变性成立的范围是？',
+      options: ['任意阶都成立', '只在一阶成立', '只在二阶成立', '从来不成立'],
+      answer: 1,
+      explain: 'dz = f_u du + f_v dv 对自变量与中间变量形式一致，但二阶微分不具备此性质。',
+    },
+    {
+      q: '函数可微的充分条件中，正确的是？',
+      options: [
+        '偏导存在即可微',
+        '偏导存在且连续（在邻域内存在、在该点连续）则可微',
+        '函数连续即可微',
+        '偏导为 0 即可微',
+      ],
+      answer: 1,
+      explain: '偏导在邻域内存在且在点处连续，是可微的充分条件。仅偏导存在或函数连续都不充分。',
+    },
+    {
+      q: '用线性近似估算 √32.08，最合适的基点是？',
+      options: ['(1, 1)', '(4, 4)', '(5, 5)', '(0, 0)'],
+      answer: 1,
+      explain: '取 f = √(x²+y²)，基点 (4,4) 处 f = √32 好算，且离 32.08 很近，增量小、近似准。',
+    },
+  ]}
+/>
+
+## 交卷前，再做一次检查
+
+<Checklist
+  storageKey="td-final"
+  items={[
+    '我能写出全微分的定义，并解释 dz 是 Δz 的线性主部。',
+    '我会求一个二元函数的全微分，并在指定点代入系数。',
+    '我理解 o(ρ) 要对所有趋近方向成立。',
+    '我会用全微分做近似计算，并知道怎样选基点。',
+    '我会用偏导当灵敏度估计误差传播，不忘取绝对值。',
+    '我知道一阶微分形式不变性，也知道它不适用于二阶。',
+    '我能说清可微与偏导存在的区别。',
+    '我做过综合自测，错题都回过对应小节。',
+  ]}
+/>
+
+:::tip[如果你还卡着]
+- 定义不清 → 回 <Link to="/docs/total-def">01 · 定义与线性主部</Link>
+- 计算总错 → 回 <Link to="/docs/total-computation">02 · 计算与形式不变性</Link>
+- 近似与误差混乱 → 回 <Link to="/docs/total-approx">03 · 近似与误差传播</Link>
+- 偏导基础不牢 → 回 <Link to="/docs/computation">偏导数 · 计算法则</Link>
+:::
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/">
+    <span className="pd-next-kicker">回到起点</span>
+    <span className="pd-next-title">课程导览</span>
+    <span className="pd-next-desc">用两份学习清单检查一遍，把"切片拼成平面"讲给另一个人听。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

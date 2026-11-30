@@ -1,0 +1,67 @@
+.code {
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 10px;
+  background: var(--dsh-surface-2);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  line-height: 1.9;
+  color: var(--dsh-ink-soft);
+  overflow-x: auto;
+}
+.code code {
+  background: transparent;
+  padding: 0;
+}
+.codeActive {
+  color: var(--dsh-brand);
+  font-weight: 700;
+}
+
+.stage {
+  margin-top: 0.9rem;
+  padding: 0.5rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface-2);
+  overflow-x: auto;
+}
+.svg {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.cellOn {
+  fill: color-mix(in srgb, var(--dsh-brand) 22%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.6;
+}
+.cellOff {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1;
+}
+.numOn {
+  fill: var(--dsh-brand);
+  font-size: 13px;
+  font-weight: 800;
+  font-family: var(--ifm-font-family-monospace);
+}
+.numOff {
+  fill: var(--dsh-muted);
+  font-size: 13px;
+  font-family: var(--ifm-font-family-monospace);
+}
+.axis {
+  fill: var(--dsh-muted);
+  font-size: 11px;
+  font-family: var(--ifm-font-family-monospace);
+  font-weight: 700;
+}
+
+.valueInk { color: var(--dsh-ink); }
+.valueBrand { color: var(--dsh-brand); }
+.valueTeal { color: var(--dsh-teal); }
+.valueSmall { font-size: 0.82rem; }

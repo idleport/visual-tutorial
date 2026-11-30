@@ -1,0 +1,159 @@
+---
+title: Pandas 高频操作速查
+sidebar_label: 04 · 高频操作速查
+slug: /pydata/pandas-cheatsheet
+description: Pandas 最常用的操作一页速查：读数据、看数据、选行列、筛选、分组、缺失值。先会用，再理解。
+sidebar_position: 4
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import DataFrameLab from '@site/src/components/DataFrameLab';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="12 分钟" level="即查即用" prereq="会 Python 字典" tools="筛选实验台" />
+
+<p className="lesson-lead">
+  这一讲把 Pandas <strong>最常用的操作全放在前面</strong>：怎么读表、怎么看、怎么选行列、怎么筛选分组。
+  先照着抄就能干活，细节留到下一讲。
+</p>
+
+## 先装好、先认门
+
+```bash
+pip install pandas
+```
+
+```python
+import pandas as pd
+```
+
+<Callout variant="define" title="Pandas 是什么">
+  Pandas 是 Python 处理**表格数据**的主力工具。核心结构叫 `DataFrame`——一张带行号、列名的二维表，
+  可以看成"升级版 Excel"或"能编程的表格"。它底层用 NumPy 存数据，所以又快又好用。
+</Callout>
+
+## 一、读数据与看数据
+
+```python
+df = pd.read_csv('data.csv')     # 读 CSV（最常用）
+df.head()                        # 前 5 行
+df.tail(3)                       # 后 3 行
+df.shape                         # (行数, 列数)
+df.info()                        # 列类型、缺失情况
+df.describe()                    # 每列的统计摘要
+```
+
+## 二、选列与选行
+
+```python
+df['name']                       # 选一列 → Series
+df[['name', 'score']]            # 选多列 → DataFrame
+df.loc[0]                        # 按标签取第 0 行
+df.iloc[0]                       # 按位置取第 0 行
+df.loc[0, 'name']                # 取具体一格
+df.iloc[0:2, 1:3]                # 按位置切片
+```
+
+<Callout variant="pitfall" title="loc 和 iloc 别搞混">
+  `loc` 按**标签**（索引名）取，`iloc` 按**位置**（第几个）取。
+  记忆法：`loc` = label（标签），`iloc` = integer location（整数位置）。
+</Callout>
+
+## 三、筛选（重点，先玩实验台）
+
+下面的实验台是一张联系人表。勾选要显示的列、选筛选条件、调前几行，表格实时变化，代码也同步给出。
+
+<DataFrameLab />
+
+筛选常用写法：
+
+```python
+df[df.score >= 80]                    # 单条件
+df[(df.score >= 80) & (df.age < 25)]  # 多条件「且」
+df[df.city == '北京']                 # 字符串相等
+df[df.score >= 80][['name', 'score']] # 筛选后再选列
+```
+
+## 四、缺失值处理
+
+```python
+df.isna()                  # 哪些格子是空
+df.isna().sum()            # 每列缺几个
+df.dropna()                # 丢掉有空值的行
+df.fillna(0)               # 空值填 0
+df['score'].fillna(df['score'].mean())  # 用均值填
+```
+
+## 五、分组统计（杀手锏）
+
+```python
+df.groupby('city')['score'].mean()    # 按城市分组，算每组平均分
+df.groupby('city').size()             # 每组多少人
+df.groupby('city')['score'].agg(['mean', 'max', 'min'])  # 多种统计
+```
+
+<Callout variant="insight" title="groupby 的心法">
+  "按某列分组，对另一列做统计"。像 Excel 的数据透视表：先按类别拆开，每堆单独算，再拼回来。
+  这是数据分析里用得最多的操作之一。
+</Callout>
+
+## 六、排序与改名
+
+```python
+df.sort_values('score', ascending=False)  # 按分数降序
+df.rename(columns={'score': '成绩'})       # 改列名
+df['score2'] = df['score'] * 2            # 加一列
+```
+
+## 一张表带走
+
+| 想做的事 | 代码 |
+| --- | --- |
+| 读 CSV | `pd.read_csv(...)` |
+| 看前几行 | `head()` / `info()` / `describe()` |
+| 选列 | `df[['a','b']]` |
+| 选行 | `loc`（标签）/ `iloc`（位置） |
+| 筛选 | `df[条件]`，多条件用 `&` |
+| 缺失值 | `isna` / `dropna` / `fillna` |
+| 分组统计 | `groupby(...).mean()` |
+| 排序 | `sort_values(...)` |
+
+<Quiz
+  questions={[
+    {
+      q: 'df.iloc[0] 和 df.loc[0] 的区别是？',
+      options: ['完全一样', 'iloc 按位置，loc 按标签', 'loc 按位置，iloc 按标签', '一个是列一个是行'],
+      answer: 1,
+      explain: 'iloc 按整数位置取，loc 按索引标签取。索引被改过或不是从 0 开始时，两者会不同。',
+    },
+    {
+      q: '按城市分组算平均分，正确写法是？',
+      options: ['df.groupby("city").mean()', 'df.group("city").avg()', 'df.groupby("city")["score"].mean()', 'df.sort("city").mean()'],
+      answer: 2,
+      explain: 'groupby("city") 分组，取 score 列再 mean()，得到每个城市的平均分。',
+    },
+    {
+      q: '多条件筛选时，连接两个条件应该用？',
+      options: ['and', '&', '&&', 'np.and'],
+      answer: 1,
+      explain: 'Pandas/NumPy 里逐元素「且」用 &，「或」用 |，每个条件要加括号。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- DataFrame 是带行列名的二维表，底层是 NumPy。
+- 选列用 `df[...]`，选行分 `loc`（标签）和 `iloc`（位置）。
+- 筛选 `df[条件]`，缺失值 `isna/dropna/fillna`，分组 `groupby`。
+- 记住 `groupby + 统计` 这个万能组合。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pydata/pandas-concepts">
+    <span className="pd-next-kicker">下一讲 · 05</span>
+    <span className="pd-next-title">Pandas 核心概念：Series、索引与对齐</span>
+    <span className="pd-next-desc">为什么 Series 能自动对齐？apply 和向量化怎么选？</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

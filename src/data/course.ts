@@ -1,0 +1,636 @@
+// 教程网站的数据模型：四个模块（高等数学、机器学习、Python 数据科学工具、计算机组成原理）
+// 首页的模块卡、课程卡、实验卡都从这里读取。
+
+export type ModuleKey = 'math' | 'ml' | 'pydata' | 'csarch';
+
+export type Module = {
+  key: ModuleKey;
+  no: string;
+  title: string;
+  subtitle: string;
+  desc: string;
+  href: string;
+  count: number;
+  unit: string;
+  accent: 'indigo' | 'teal' | 'amber' | 'rose';
+  symbol: string;
+  tags: string[];
+};
+
+export const modules: Module[] = [
+  {
+    key: 'math',
+    no: '01',
+    title: '高等数学',
+    subtitle: '多元函数微分学',
+    desc: '用「切片」的直觉理解偏导数与全微分：从一元导数出发，经过定义、几何、计算、可微与梯度，最后落到近似和误差。',
+    href: '/docs/',
+    count: 16,
+    unit: '讲',
+    accent: 'indigo',
+    symbol: '∂',
+    tags: ['偏导数', '全微分', '可微', '梯度'],
+  },
+  {
+    key: 'ml',
+    no: '02',
+    title: '机器学习',
+    subtitle: '从数据里学规律',
+    desc: '从监督学习的基本设定出发，认识损失函数与梯度下降——用高等数学里练过的偏导和梯度，看懂机器怎样「学习」。',
+    href: '/docs/ml/intro',
+    count: 4,
+    unit: '讲',
+    accent: 'teal',
+    symbol: '∇',
+    tags: ['监督学习', '损失函数', '梯度下降'],
+  },
+  {
+    key: 'pydata',
+    no: '03',
+    title: 'Python 数据科学工具',
+    subtitle: 'NumPy · Pandas · Matplotlib',
+    desc: '把常用操作放在最前面：NumPy 算数组、Pandas 处理表格、Matplotlib 画成图。三件套串起来，就是一次完整的数据分析。',
+    href: '/docs/pydata/numpy-cheatsheet',
+    count: 9,
+    unit: '讲',
+    accent: 'amber',
+    symbol: 'py',
+    tags: ['NumPy', 'Pandas', 'Matplotlib'],
+  },
+  {
+    key: 'csarch',
+    no: '04',
+    title: '计算机组成原理',
+    subtitle: '从 0 和 1 到 CPU',
+    desc: '用实验台看懂机器里只有 0 和 1 时怎样表示负数、缓存为什么能让程序变快、一条指令在 CPU 里走过哪几步。',
+    href: '/docs/csarch/intro',
+    count: 4,
+    unit: '讲',
+    accent: 'rose',
+    symbol: 'CPU',
+    tags: ['补码', '缓存', '指令周期'],
+  },
+];
+
+export type Chapter = {
+  no: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  minutes: number;
+  tag: '直觉' | '定义' | '几何' | '计算' | '进阶' | '概念' | '应用' | '自测' | '动手';
+};
+
+// 高等数学模块：偏导数 11 讲 + 全微分 5 讲
+export const chapters: Chapter[] = [
+  {
+    no: '01',
+    title: '切片',
+    subtitle: '把二元函数变回一元函数',
+    href: '/docs/slice',
+    minutes: 15,
+    tag: '直觉',
+  },
+  {
+    no: '02',
+    title: '定义与记号',
+    subtitle: '把「冻结」写成极限',
+    href: '/docs/definition',
+    minutes: 20,
+    tag: '定义',
+  },
+  {
+    no: '03',
+    title: '几何意义',
+    subtitle: '两条切线张成一张平面',
+    href: '/docs/geometry',
+    minutes: 18,
+    tag: '几何',
+  },
+  {
+    no: '04',
+    title: '计算法则',
+    subtitle: '把另一个字母当常数',
+    href: '/docs/computation',
+    minutes: 25,
+    tag: '计算',
+  },
+  {
+    no: '05',
+    title: '高阶偏导',
+    subtitle: '先横后竖，还是先竖后横？',
+    href: '/docs/higher-order',
+    minutes: 18,
+    tag: '进阶',
+  },
+  {
+    no: '06',
+    title: '偏导 ≠ 可微',
+    subtitle: '两条切片看不到整个邻域',
+    href: '/docs/differentiability',
+    minutes: 22,
+    tag: '概念',
+  },
+  {
+    no: '07',
+    title: '梯度',
+    subtitle: '把两个偏导装进一个箭头',
+    href: '/docs/gradient',
+    minutes: 20,
+    tag: '应用',
+  },
+  {
+    no: '08',
+    title: '应用',
+    subtitle: '切平面、误差与极值',
+    href: '/docs/applications',
+    minutes: 22,
+    tag: '应用',
+  },
+  {
+    no: '09',
+    title: '易错点 & 自测',
+    subtitle: '十个坑与一套综合题',
+    href: '/docs/pitfalls',
+    minutes: 25,
+    tag: '自测',
+  },
+  {
+    no: '10',
+    title: 'GeoGebra 工坊',
+    subtitle: '自己切一刀',
+    href: '/docs/lab',
+    minutes: 15,
+    tag: '动手',
+  },
+  {
+    no: '11',
+    title: '全微分导览',
+    subtitle: '把两块切片拼成一张平面',
+    href: '/docs/total-intro',
+    minutes: 8,
+    tag: '直觉',
+  },
+  {
+    no: '12',
+    title: '定义与线性主部',
+    subtitle: 'dz 凭什么代表 Δz',
+    href: '/docs/total-def',
+    minutes: 20,
+    tag: '定义',
+  },
+  {
+    no: '13',
+    title: '计算与形式不变性',
+    subtitle: '怎么写都对的漂亮性质',
+    href: '/docs/total-computation',
+    minutes: 16,
+    tag: '计算',
+  },
+  {
+    no: '14',
+    title: '近似与误差传播',
+    subtitle: '偏导就是误差的灵敏度',
+    href: '/docs/total-approx',
+    minutes: 18,
+    tag: '应用',
+  },
+  {
+    no: '15',
+    title: '易错点 & 自测',
+    subtitle: '把坑排一遍，再做套综合题',
+    href: '/docs/total-review',
+    minutes: 20,
+    tag: '自测',
+  },
+];
+
+// 机器学习模块：4 讲入门
+export type MLLesson = {
+  no: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  minutes: number;
+  tag: '导览' | '概念' | '数学' | '算法';
+};
+
+export const mlLessons: MLLesson[] = [
+  {
+    no: '00',
+    title: '导览',
+    subtitle: '机器学习到底在学什么',
+    href: '/docs/ml/intro',
+    minutes: 10,
+    tag: '导览',
+  },
+  {
+    no: '01',
+    title: '监督学习',
+    subtitle: '从例子里找规律',
+    href: '/docs/ml/supervised',
+    minutes: 18,
+    tag: '概念',
+  },
+  {
+    no: '02',
+    title: '损失函数',
+    subtitle: '怎样算「猜得准」',
+    href: '/docs/ml/loss',
+    minutes: 20,
+    tag: '数学',
+  },
+  {
+    no: '03',
+    title: '梯度下降',
+    subtitle: '沿最陡的方向下山',
+    href: '/docs/ml/gradient-descent',
+    minutes: 22,
+    tag: '算法',
+  },
+];
+
+export type PyDataLesson = {
+  no: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  minutes: number;
+  tag: '速查' | '概念' | '实战';
+};
+
+// Python 数据科学工具：每个库 3 讲（速查 / 概念 / 实战）
+export const pydataLessons: PyDataLesson[] = [
+  {
+    no: '01',
+    title: 'NumPy 速查',
+    subtitle: '建数组、切片、运算、统计、广播',
+    href: '/docs/pydata/numpy-cheatsheet',
+    minutes: 12,
+    tag: '速查',
+  },
+  {
+    no: '02',
+    title: 'NumPy 概念',
+    subtitle: '为什么它这么快',
+    href: '/docs/pydata/numpy-concepts',
+    minutes: 16,
+    tag: '概念',
+  },
+  {
+    no: '03',
+    title: 'NumPy 实战',
+    subtitle: '一次小数据任务',
+    href: '/docs/pydata/numpy-practice',
+    minutes: 14,
+    tag: '实战',
+  },
+  {
+    no: '04',
+    title: 'Pandas 速查',
+    subtitle: '读表、选行列、筛选、分组、缺失值',
+    href: '/docs/pydata/pandas-cheatsheet',
+    minutes: 12,
+    tag: '速查',
+  },
+  {
+    no: '05',
+    title: 'Pandas 概念',
+    subtitle: 'Series、索引与对齐',
+    href: '/docs/pydata/pandas-concepts',
+    minutes: 16,
+    tag: '概念',
+  },
+  {
+    no: '06',
+    title: 'Pandas 实战',
+    subtitle: '一份销售数据清洗',
+    href: '/docs/pydata/pandas-practice',
+    minutes: 15,
+    tag: '实战',
+  },
+  {
+    no: '07',
+    title: 'Matplotlib 速查',
+    subtitle: '折线、柱状、散点、子图、保存',
+    href: '/docs/pydata/matplotlib-cheatsheet',
+    minutes: 12,
+    tag: '速查',
+  },
+  {
+    no: '08',
+    title: 'Matplotlib 概念',
+    subtitle: 'Figure、Axes 与样式',
+    href: '/docs/pydata/matplotlib-concepts',
+    minutes: 15,
+    tag: '概念',
+  },
+  {
+    no: '09',
+    title: 'Matplotlib 实战',
+    subtitle: '给数据画一张图',
+    href: '/docs/pydata/matplotlib-practice',
+    minutes: 14,
+    tag: '实战',
+  },
+];
+
+export type CsArchLesson = {
+  no: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  minutes: number;
+  tag: '导览' | '表示' | '存储' | '执行';
+};
+
+// 计算机组成原理：导览 + 3 讲
+export const csarchLessons: CsArchLesson[] = [
+  {
+    no: '00',
+    title: '导览',
+    subtitle: '一台计算机是怎么工作的',
+    href: '/docs/csarch/intro',
+    minutes: 8,
+    tag: '导览',
+  },
+  {
+    no: '01',
+    title: '数据表示',
+    subtitle: '二进制与补码',
+    href: '/docs/csarch/data-representation',
+    minutes: 16,
+    tag: '表示',
+  },
+  {
+    no: '02',
+    title: '存储层次',
+    subtitle: '为什么要有缓存',
+    href: '/docs/csarch/memory-hierarchy',
+    minutes: 16,
+    tag: '存储',
+  },
+  {
+    no: '03',
+    title: '指令执行',
+    subtitle: '取指、译码、执行',
+    href: '/docs/csarch/instruction-execution',
+    minutes: 15,
+    tag: '执行',
+  },
+];
+
+export type Lab = {
+  name: string;
+  desc: string;
+  href: string;
+  color: 'x' | 'y' | 'teal' | 'amber';
+  symbol: string;
+};
+
+// 交互实验：沿用现有实验列表
+export const labs: Lab[] = [
+  {
+    name: '切片实验台',
+    desc: '拖动 P 点，看两条截面曲线怎样随位置变形；斜率就是两个偏导。',
+    href: '/docs/slice',
+    color: 'x',
+    symbol: '∂',
+  },
+  {
+    name: '差商显微镜',
+    desc: '把 h 从 0.1 拧到 0.0001，亲眼看差商收敛到偏导。',
+    href: '/docs/definition',
+    color: 'teal',
+    symbol: 'h',
+  },
+  {
+    name: '曲面转台',
+    desc: '旋转曲面、显示切平面、只看切片，在三维里理解两条切线。',
+    href: '/docs/geometry',
+    color: 'y',
+    symbol: '3D',
+  },
+  {
+    name: '偏导靶场',
+    desc: '随机生成多项式，输入两个偏导值，立刻判分并给步骤。',
+    href: '/docs/computation',
+    color: 'amber',
+    symbol: 'ƒ',
+  },
+  {
+    name: '混合偏导实验室',
+    desc: '比较 f_xy 与 f_yx；把反例拖回原点，看两个数何时翻脸。',
+    href: '/docs/higher-order',
+    color: 'teal',
+    symbol: '∂²',
+  },
+  {
+    name: '方向转盘',
+    desc: '偏导都为 0，其他方向却不为 0：亲手转出这个反例。',
+    href: '/docs/differentiability',
+    color: 'x',
+    symbol: 'θ',
+  },
+  {
+    name: '梯度罗盘',
+    desc: '点击山坡，选一个方向，看方向导数怎样随角度变化，再沿梯度上山。',
+    href: '/docs/gradient',
+    color: 'y',
+    symbol: '∇',
+  },
+  {
+    name: '面积微分实验室',
+    desc: '长和宽各抖一下，把面积的增量拆成两条边和一个角。',
+    href: '/docs/applications',
+    color: 'amber',
+    symbol: 'Δ',
+  },
+  {
+    name: '线性化实验台',
+    desc: '沿任意方向切一刀，看真实增量、线性主部与误差怎样随步长收缩。',
+    href: '/docs/total-def',
+    color: 'teal',
+    symbol: 'dz',
+  },
+  {
+    name: '误差传播实验台',
+    desc: '拖动测量值与误差限，看偏导怎样把误差放大，谁更值得测准。',
+    href: '/docs/total-approx',
+    color: 'amber',
+    symbol: '|Δ|',
+  },
+  {
+    name: '数组切片实验台',
+    desc: '选行选列，看二维数组怎样被切片，形状与代码实时变化。',
+    href: '/docs/pydata/numpy-cheatsheet',
+    color: 'x',
+    symbol: 'a[:]',
+  },
+  {
+    name: 'DataFrame 筛选实验台',
+    desc: '勾列、选条件、调行数，看表格怎样被筛选，代码同步给出。',
+    href: '/docs/pydata/pandas-cheatsheet',
+    color: 'teal',
+    symbol: 'df',
+  },
+  {
+    name: '图表预览实验台',
+    desc: '改数据、换图表类型、调颜色和网格，图与代码一起实时更新。',
+    href: '/docs/pydata/matplotlib-cheatsheet',
+    color: 'amber',
+    symbol: 'plt',
+  },
+  {
+    name: '二进制与补码实验台',
+    desc: '拖十进制、点每一位，看负数怎样用"取反加一"变成补码。',
+    href: '/docs/csarch/data-representation',
+    color: 'x',
+    symbol: '2⁸',
+  },
+  {
+    name: '缓存命中实验台',
+    desc: '走一遍访问序列，看哪些访问命中缓存、命中率怎样影响速度。',
+    href: '/docs/csarch/memory-hierarchy',
+    color: 'teal',
+    symbol: 'hit',
+  },
+];
+
+// ===== 课程目录（数学 / 计算机 两大类）=====
+// 用于首页「课程目录」板块：列出全部课程、先修要求与上线状态。
+export type CourseStatus = 'available' | 'coming-soon';
+
+export type CatalogCourse = {
+  key: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  prereq: string[];
+  status: CourseStatus;
+  desc: string;
+};
+
+export const courseCatalog: {math: CatalogCourse[]; cs: CatalogCourse[]} = {
+  math: [
+    {
+      key: 'calculus',
+      title: '高等数学',
+      subtitle: '多元函数微分学',
+      href: '/docs/',
+      prereq: ['高中数学'],
+      status: 'available',
+      desc: '偏导数与全微分：用切片的直觉理解变化率、梯度与近似。',
+    },
+    {
+      key: 'linear-algebra',
+      title: '线性代数',
+      subtitle: '向量、矩阵与线性变换',
+      href: '/docs/courses/linear-algebra',
+      prereq: ['高中数学'],
+      status: 'coming-soon',
+      desc: '矩阵运算、行列式、特征值——机器学习与图形的数学地基。',
+    },
+    {
+      key: 'discrete-math',
+      title: '离散数学',
+      subtitle: '集合、逻辑与图论',
+      href: '/docs/courses/discrete-math',
+      prereq: ['高中数学'],
+      status: 'coming-soon',
+      desc: '集合、命题逻辑、关系和图——计算机科学的理论基石。',
+    },
+    {
+      key: 'probability',
+      title: '概率论与数理统计',
+      subtitle: '随机性与数据的规律',
+      href: '/docs/courses/probability',
+      prereq: ['高等数学'],
+      status: 'coming-soon',
+      desc: '随机变量、常见分布、期望方差与统计推断。',
+    },
+  ],
+  cs: [
+    {
+      key: 'csarch',
+      title: '计算机组成原理',
+      subtitle: '从 0 和 1 到 CPU',
+      href: '/docs/csarch/intro',
+      prereq: [],
+      status: 'available',
+      desc: '补码、缓存、指令周期——机器到底怎么运转。',
+    },
+    {
+      key: 'c-language',
+      title: 'C 语言',
+      subtitle: '贴近硬件的编程入门',
+      href: '/docs/courses/c-language',
+      prereq: ['计算机组成原理'],
+      status: 'coming-soon',
+      desc: '变量、指针、内存管理——理解程序与硬件的桥梁。',
+    },
+    {
+      key: 'network',
+      title: '计算机网络',
+      subtitle: '数据怎样在网络上跑',
+      href: '/docs/courses/network',
+      prereq: ['计算机组成原理'],
+      status: 'coming-soon',
+      desc: '分层模型、IP 与 TCP、HTTP、DNS 与路由。',
+    },
+    {
+      key: 'database',
+      title: '数据库',
+      subtitle: '结构化地存取数据',
+      href: '/docs/courses/database',
+      prereq: ['编程基础'],
+      status: 'coming-soon',
+      desc: '关系模型、SQL、索引、事务与设计范式。',
+    },
+    {
+      key: 'python-data',
+      title: 'Python 数据科学工具',
+      subtitle: 'NumPy · Pandas · Matplotlib',
+      href: '/docs/pydata/numpy-cheatsheet',
+      prereq: ['Python 基础'],
+      status: 'available',
+      desc: '数组计算、表格处理与数据可视化三件套。',
+    },
+    {
+      key: 'javascript',
+      title: 'JavaScript',
+      subtitle: '网页的编程语言',
+      href: '/docs/courses/javascript',
+      prereq: ['编程基础'],
+      status: 'coming-soon',
+      desc: '语法、函数、对象与浏览器交互。',
+    },
+    {
+      key: 'react',
+      title: 'React',
+      subtitle: '构建交互式界面',
+      href: '/docs/courses/react',
+      prereq: ['JavaScript'],
+      status: 'coming-soon',
+      desc: '组件、状态与 Hooks，做出可交互的前端应用。',
+    },
+    {
+      key: 'nodejs',
+      title: 'Node.js',
+      subtitle: '用 JavaScript 写后端',
+      href: '/docs/courses/nodejs',
+      prereq: ['JavaScript', '计算机网络'],
+      status: 'coming-soon',
+      desc: '模块、npm、HTTP 服务与异步编程。',
+    },
+    {
+      key: 'ml',
+      title: '机器学习',
+      subtitle: '从数据里学规律',
+      href: '/docs/ml/intro',
+      prereq: ['高等数学', '线性代数', '概率论'],
+      status: 'available',
+      desc: '监督学习、损失函数与梯度下降。',
+    },
+  ],
+};

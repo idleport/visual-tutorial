@@ -1,0 +1,145 @@
+---
+title: 梯度下降：沿最陡的方向下山
+sidebar_label: 03 · 梯度下降
+slug: /ml/gradient-descent
+description: 用梯度的几何意义理解参数更新：沿负梯度方向小步前进，逐步逼近损失最小点；认识学习率。
+sidebar_position: 4
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import GradientDescentLab from '@site/src/components/GradientDescentLab';
+
+<LessonMeta time="22 分钟" level="算法 + 动手" prereq="损失函数、梯度" tools="滑块 + 动画" />
+
+<p className="lesson-lead">
+  损失函数是一座山，参数是我们站的位置，损失值就是海拔。要走到最低点，最自然的策略是：
+  <strong>环顾四周，朝最陡的下坡方向迈一小步，重复</strong>。这就是梯度下降——而你早就在高数模块学过了那个"最陡方向"。
+</p>
+
+## 从梯度说起
+
+在<Link to="/docs/gradient">高数 · 梯度</Link>那一讲，我们得到两个结论：
+
+- $\nabla L$ 指向**函数值上升最快**的方向；
+- $-\nabla L$ 指向**下降最快**的方向，其下降速率是 $\|\nabla L\|$。
+
+所以要降低损失，就沿负梯度走一小步：
+
+$$
+w_{\text{new}}=w-\eta\,\nabla L(w).
+$$
+
+这里 $\eta>0$ 叫**学习率**，控制每步走多远。这就是梯度下降的全部公式。
+
+<Callout variant="define" title="一步一步来">
+  - $w$：当前参数；
+  - $\nabla L(w)$：损失对各个参数的梯度（偏导组成的向量）；
+  - $\eta$：学习率，步长大小；
+  - 更新后重新算梯度，再走下一步，循环直到收敛。
+</Callout>
+
+## 一个二维的例子
+
+设损失函数是一个碗形：
+
+$$
+L(w_1,w_2)=w_1^2+2w_2^2.
+$$
+
+它的梯度是 $\nabla L=(2w_1,\ 4w_2)$。从起点 $w=(3,3)$ 出发，取学习率 $\eta=0.1$：
+
+$$
+\begin{aligned}
+w^{(1)}&=(3,3)-0.1\times(6,12)=(2.4,\ 1.8),\\
+w^{(2)}&=(2.4,1.8)-0.1\times(4.8,7.2)=(1.92,\ 1.08),\\
+&\ \vdots
+\end{aligned}
+$$
+
+参数一步步靠近最低点 $(0,0)$，损失也不断下降。下面的实验台把这个"下山"过程画在损失曲面上。
+
+<GradientDescentLab />
+
+<Callout variant="try" title="动手任务（约 4 分钟）">
+  1. 把学习率调到很小，点「走 20 步」，看小球是不是挪得特别慢。
+  2. 把学习率调大，观察它会不会在山谷两侧来回震荡，甚至越跳越高。
+  3. 换个起点，看不同出发点会不会都收敛到同一个最低点。
+  4. 选「狭长山谷」地形，注意梯度下降为什么走的是"之"字形，而不是直奔谷底。
+</Callout>
+
+## 学习率：走多远才合适
+
+学习率 $\eta$ 是梯度下降最关键的超参数：
+
+| 学习率 | 表现 | 原因 |
+| --- | --- | --- |
+| 太小 | 收敛极慢 | 每步挪一点点，要走很多步 |
+| 合适 | 稳步下降 | 大步但不越过最低点 |
+| 太大 | 震荡甚至发散 | 一步跨过谷底，下一步又弹回来，越跳越远 |
+
+<Callout variant="insight" title="为什么太大就会震荡？">
+  梯度只描述"当前点的瞬时下坡方向"。一步迈得太大，就冲过了低点，到了另一侧上坡；
+  再沿那里的梯度往回走，又冲过头。如此反复。所以步长要小于地形"曲率"允许的范围——
+  这也解释了狭长山谷里为什么容易走"之"字形：陡的那一侧梯度大，步子被迫迈得小。
+</Callout>
+
+<Fold summary="为什么实际应用里常用小批量？">
+  如果训练集很大，每一步都把所有样本的梯度算一遍（批量梯度下降）会很慢。
+  实践中常把数据切成小批（mini-batch），每步只用一小批估计梯度。这样每步更快、带一点噪声，
+  反而有助于跳出局部的平坦区域。但核心公式 $w\leftarrow w-\eta\nabla L$ 不变。
+</Fold>
+
+## 局部最小与全局最小
+
+梯度下降保证"沿下坡走"，但复杂地形的损失面可能有很多低谷。从某个起点出发，它可能落进一个**局部最低点**，
+而不是全局最低点。这是梯度下降的固有局限。
+
+不过在机器学习的很多模型里（尤其是线性模型、以及深度学习中实践证明可行的情形），
+虽然损失面非凸，梯度下降配合合适策略依然能找到足够好的解。这是这门课之外更深入的话题。
+
+<Callout variant="story" title="雾天登山">
+  站在雾里，你只能看到脚下的坡度（局部信息），看不到整座山全貌。沿最陡下坡走，能保证下到"附近的一个谷底"，
+  但不能保证那是全山最低点。梯度下降就是这样一位雾中登山者。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '梯度下降的参数更新公式是？',
+      options: ['w = w + η∇L', 'w = w − η∇L', 'w = η∇L', 'w = ∇L / η'],
+      answer: 1,
+      explain: '沿负梯度方向更新：w_new = w − η∇L(w)，η 是学习率。',
+    },
+    {
+      q: '学习率过大最可能导致？',
+      options: ['收敛极慢', '震荡甚至发散', '完全没有影响', '梯度变成 0'],
+      answer: 1,
+      explain: '步长太大，会冲过最低点到另一侧，来回震荡甚至越跳越远。',
+    },
+    {
+      q: 'L = w₁² + 2w₂² 在 (3, 3) 处的梯度是？',
+      options: ['(3, 3)', '(6, 12)', '(2, 4)', '(0, 0)'],
+      answer: 1,
+      explain: '∂L/∂w₁ = 2w₁ = 6，∂L/∂w₂ = 4w₂ = 12，所以梯度是 (6, 12)。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 梯度下降：沿负梯度方向小步走，$w\leftarrow w-\eta\nabla L(w)$。
+- $\nabla L$ 来自高数模块：偏导组成的向量，指向上升最快方向，其反方向下降最快。
+- 学习率决定步长：太小慢，太大震荡甚至发散。
+- 复杂地形可能困在局部最低点；小批量是实践中的常用加速手段。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/">
+    <span className="pd-next-kicker">回到起点</span>
+    <span className="pd-next-title">课程首页</span>
+    <span className="pd-next-desc">两个模块都学完了核心骨架，回去看看完整的课程地图。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

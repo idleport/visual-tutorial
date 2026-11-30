@@ -1,0 +1,142 @@
+---
+title: 指令怎么执行：取指、译码、执行
+sidebar_label: 03 · 指令执行
+slug: /csarch/instruction-execution
+description: 走一遍指令周期：取指、译码、执行、访存、写回，认识程序计数器、指令寄存器与流水线。
+sidebar_position: 4
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="15 分钟" level="核心机制" prereq="导览 + 数据表示" tools="阅读 + 图示" />
+
+<p className="lesson-lead">
+  程序躺硬盘里时只是一堆文件；运行起来，CPU 一条条取出指令、翻译、执行。
+  这一讲走一遍"指令周期"，你就知道"程序在跑"这句话在硬件层面到底发生了什么。
+</p>
+
+## 指令长什么样
+
+指令（机器码）也是二进制数，通常包含两部分：
+
+$$
+\text{指令}=\underbrace{\text{操作码}}_{\text{做什么}}+\underbrace{\text{操作数}}_{\text{对谁做}}
+$$
+
+比如"把 5 装进 1 号寄存器"这类 ADD、LOAD、STORE 指令，各自有一串二进制编码。
+CPU 只认这些编码，不认高级语言——编译器负责把 C/Python 翻译成指令。
+
+<Callout variant="insight" title="指令集架构 ISA">
+  CPU 能执行的全部指令，叫**指令集**（如 x86、ARM、RISC-V）。它是软硬件之间的契约：
+  软件按这套指令写，硬件按这套指令造。ARM 手机芯片和 x86 电脑芯片用小不同，根源就在这里。
+</Callout>
+
+## 指令周期：五个阶段
+
+一条指令从取到完成，通常经过：
+
+| 阶段 | 做什么 | 用到的部件 |
+| --- | --- | --- |
+| **取指 IF** | 从内存取出下一条指令 | 程序计数器 PC、指令存储器 |
+| **译码 ID** | 看懂这条指令要干什么 | 指令译码器、寄存器堆 |
+| **执行 EX** | 真正计算（加减、比较等） | 算术逻辑单元 ALU |
+| **访存 MEM** | 如果需要，读写内存 | 数据存储器 |
+| **写回 WB** | 把结果写回寄存器 | 寄存器堆 |
+
+<Callout variant="define" title="两个关键寄存器">
+  - **程序计数器 PC**：存着"下一条指令的地址"。每取一条，PC 自动加 1，指向下一条（除非跳转）。
+  - **指令寄存器 IR**：存着"当前正在执行的这条指令"。
+  这两个寄存器是 CPU 能"自动往下跑"的关键。
+</Callout>
+
+## 一个完整流程
+
+假设 PC = 100，内存 100 号地址放着一条加法指令：
+
+1. **取指**：按 PC=100 从内存取出指令，放进 IR；PC 变成 101；
+2. **译码**：译码器读出这是 ADD，操作数是 1 号和 2 号寄存器；
+3. **执行**：ALU 把两个寄存器里的数相加；
+4. **访存**：这条指令不用访问内存，跳过；
+5. **写回**：把相加的结果写回 3 号寄存器。
+
+然后 PC=101，取下一条指令，循环往复——每秒可以重复几十亿次。
+
+<Fold summary="遇到 if / 循环怎么办？">
+  普通指令让 PC 顺序加 1；遇到跳转指令（如 if 判断后跳到别处），就把目标地址写进 PC，
+  下一轮取指就会跳到那里。循环就是跳回去重复执行一段指令。条件跳转让程序有了"分支"能力。
+</Fold>
+
+## 流水线：让 CPU 更快
+
+如果一条指令做完才做下一条，ALU 大部分时间在闲着。**流水线**的想法像工厂装配线：
+
+<Callout variant="story" title="洗衣店类比">
+  洗衣服分四步：洗 → 烘 → 叠 → 收。如果一件全做完再洗下一件，机器大量空闲。
+  流水线让第一件在烘的时候，第二件已经开始洗——四步同时进行，整体吞吐率提高约四倍。
+  CPU 指令流水线也是这个道理。
+</Callout>
+
+<table>
+  <thead>
+    <tr><th>周期</th><th>取指</th><th>译码</th><th>执行</th><th>访存</th><th>写回</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>指令1</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>2</td><td>指令2</td><td>指令1</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>3</td><td>指令3</td><td>指令2</td><td>指令1</td><td>—</td><td>—</td></tr>
+    <tr><td>4</td><td>指令4</td><td>指令3</td><td>指令2</td><td>指令1</td><td>—</td></tr>
+    <tr><td>5</td><td>指令5</td><td>指令4</td><td>指令3</td><td>指令2</td><td>指令1</td></tr>
+  </tbody>
+</table>
+
+<Callout variant="pitfall" title="流水线也有麻烦">
+  如果下一条指令依赖上一条的结果（数据相关），或者遇到跳转（控制相关），流水线就会"断流"——
+  这叫**冒险（hazard）**。CPU 用转发、分支预测等技术缓解。这就是"分支预测失败会拖慢 CPU"的由来。
+</Callout>
+
+## 本讲小结
+
+- 指令 = 操作码 + 操作数，CPU 只认二进制机器码。
+- 指令周期：取指 IF → 译码 ID → 执行 EX → 访存 MEM → 写回 WB。
+- PC 指向下一条指令，IR 存当前指令；跳转通过改 PC 实现。
+- 流水线让多条指令重叠执行，提高吞吐；冒险会让它断流。
+
+<Quiz
+  questions={[
+    {
+      q: '程序计数器 PC 存的是？',
+      options: ['当前指令内容', '下一条指令的地址', '运算结果', '数据'],
+      answer: 1,
+      explain: 'PC 存下一条要取的指令地址，取指后自动加一（或跳转时改写）。',
+    },
+    {
+      q: '指令周期的正确顺序是？',
+      options: [
+        '执行 → 取指 → 译码 → 写回',
+        '取指 → 译码 → 执行 → 访存 → 写回',
+        '译码 → 取指 → 执行 → 写回',
+        '取指 → 执行 → 译码 → 写回',
+      ],
+      answer: 1,
+      explain: '经典五级流水线：取指 IF、译码 ID、执行 EX、访存 MEM、写回 WB。',
+    },
+    {
+      q: '流水线"断流"的原因通常是？',
+      options: ['数据相关或控制相关（冒险）', '指令太长', '内存太大', '缓存命中'],
+      answer: 0,
+      explain: '数据依赖、跳转等会造成冒险，使流水线暂停或清空，降低吞吐。',
+    },
+  ]}
+/>
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/csarch/intro">
+    <span className="pd-next-kicker">回到起点</span>
+    <span className="pd-next-title">计算机组成原理导览</span>
+    <span className="pd-next-desc">用"一台计算机怎么工作"把四讲重新串一遍。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

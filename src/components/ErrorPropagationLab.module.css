@@ -1,0 +1,79 @@
+.valueInk {
+  color: var(--dsh-ink);
+}
+.valueAmber {
+  color: var(--dsh-amber);
+}
+.valueBrand {
+  color: var(--dsh-brand);
+}
+.valueTeal {
+  color: var(--dsh-teal);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface-2);
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.9fr) minmax(0, 2fr) 62px;
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+}
+
+.barLabel {
+  font-size: 0.74rem;
+  color: var(--dsh-ink-soft);
+  white-space: nowrap;
+}
+
+.barTrack {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--dsh-surface);
+  border: 1px solid var(--dsh-line);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.barX {
+  background: var(--dsh-x);
+}
+
+.barY {
+  background: var(--dsh-y);
+}
+
+.barValue {
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsh-ink-soft);
+  text-align: right;
+}
+
+.verdict {
+  border-left: 3px solid var(--dsh-teal);
+}
+
+@media (max-width: 620px) {
+  .barRow {
+    grid-template-columns: 1fr 62px;
+  }
+  .barTrack {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

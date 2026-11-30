@@ -1,0 +1,82 @@
+/* 面积微分实验室：矩形增量分解图的样式 */
+
+.diagram {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--dsh-surface-2);
+  border: 1px solid var(--dsh-line);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svgTitle {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--dsh-ink);
+}
+
+.svgSub {
+  font-size: 11px;
+  fill: var(--dsh-muted);
+}
+
+.svgFoot {
+  font-size: 10.5px;
+  fill: var(--dsh-muted);
+}
+
+.grid {
+  fill: none;
+}
+
+.tick {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: var(--dsh-ink-soft);
+  stroke-width: 1.4;
+}
+
+.baseRect {
+  fill: color-mix(in srgb, var(--dsh-brand) 12%, transparent);
+  stroke: var(--dsh-brand);
+  stroke-width: 1.5;
+}
+
+.stripX {
+  fill: color-mix(in srgb, var(--dsh-x) 28%, transparent);
+  stroke: var(--dsh-x);
+  stroke-width: 1.2;
+}
+
+.stripY {
+  fill: color-mix(in srgb, var(--dsh-y) 26%, transparent);
+  stroke: var(--dsh-y);
+  stroke-width: 1.2;
+}
+
+.corner {
+  fill: color-mix(in srgb, var(--dsh-amber) 45%, transparent);
+  stroke: var(--dsh-amber);
+  stroke-width: 1.4;
+}
+
+.freshOutline {
+  fill: none;
+  stroke: var(--dsh-teal);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 4;
+}
+
+.cornerPoint {
+  fill: var(--dsh-amber);
+  stroke: #ffffff;
+  stroke-width: 1.6;
+}

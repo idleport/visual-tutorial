@@ -1,0 +1,161 @@
+---
+title: Pandas 实战：一份销售数据清洗
+sidebar_label: 06 · 实战
+slug: /pydata/pandas-practice
+description: 用 Pandas 完成一次完整的销售数据分析：读表、清洗、分组统计、出报表。
+sidebar_position: 6
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="15 分钟" level="动手实战" prereq="Pandas 速查 + 概念" tools="代码 + 纸笔" />
+
+<p className="lesson-lead">
+  这一讲把 Pandas 的工具串成一次完整分析：一份小小的销售记录，
+  <strong>读进来、洗干净、分组统计、出一张报表</strong>。这是真实工作里每天都在做的事。
+</p>
+
+## 任务背景
+
+有一份销售记录，字段是：日期、城市、商品、销售额。里面有缺失值和重复行。我们要：
+
+1. 读进来看看长什么样；
+2. 清洗：去掉重复、填掉缺失；
+3. 按城市统计总销售额；
+4. 找出卖得最好的商品。
+
+## 第 1 步：造数据并读表
+
+真实场景用 `pd.read_csv('sales.csv')`。为了能直接跑，这里用字典造一份：
+
+```python
+import pandas as pd
+import numpy as np
+
+df = pd.DataFrame({
+    'city':   ['北京', '上海', '北京', '广州', '上海', '北京', '广州'],
+    'item':   ['键盘', '鼠标', '键盘', '显示器', '鼠标', '键盘', '显示器'],
+    'amount': [299, 99, np.nan, 1299, 99, 299, 1299],  # 有一个缺失
+})
+df = pd.concat([df, df.iloc[[0]]], ignore_index=True)   # 故意加一条重复
+print(df.shape)
+```
+
+## 第 2 步：清洗
+
+```python
+# 看缺失
+print(df.isna().sum())
+
+# 销售额缺失的，用中位数填
+df['amount'] = df['amount'].fillna(df['amount'].median())
+
+# 去掉完全重复的行
+df = df.drop_duplicates().reset_index(drop=True)
+print(df.shape)
+```
+
+<Callout variant="insight" title="清洗两件套">
+  `fillna` 处理缺失、`drop_duplicates` 处理重复，是最常见的两步清洗。
+  `reset_index(drop=True)` 让行号重新从 0 排，避免删行后索引断档。
+</Callout>
+
+## 第 3 步：按城市统计
+
+```python
+city_sales = df.groupby('city')['amount'].agg(['sum', 'count', 'mean'])
+city_sales = city_sales.rename(columns={
+    'sum': '总销售额', 'count': '订单数', 'mean': '客单价'
+})
+print(city_sales)
+```
+
+<Callout variant="define" title="agg 是什么">
+  `agg(['sum','count'])` 一次算多个统计量，结果是张新表，每列一个统计。
+  比分别写两次 groupby 更简洁，这也是数据透视表的 Pandas 写法。
+</Callout>
+
+## 第 4 步：找出卖得最好的商品
+
+```python
+item_sales = df.groupby('item')['amount'].sum().sort_values(ascending=False)
+print(item_sales)
+print('最畅销:', item_sales.idxmax(), '销售额', item_sales.max())
+```
+
+`idxmax()` 返回最大值对应的标签（商品名），`max()` 返回最大值本身。
+
+<Fold summary="为什么 item_sales 是 Series 不是 DataFrame？">
+  因为 `groupby('item')['amount'].sum()` 只取了一列再求和，结果是一维的 Series（索引是商品名，值是销售额）。
+  如果写成 `groupby('item')[['amount']].sum()`，加了一层方括号，结果就是 DataFrame。按需选择即可。
+</Fold>
+
+## 完整代码（可复制）
+
+```python
+import pandas as pd
+import numpy as np
+
+df = pd.DataFrame({
+    'city':   ['北京', '上海', '北京', '广州', '上海', '北京', '广州'],
+    'item':   ['键盘', '鼠标', '键盘', '显示器', '鼠标', '键盘', '显示器'],
+    'amount': [299, 99, np.nan, 1299, 99, 299, 1299],
+})
+df = pd.concat([df, df.iloc[[0]]], ignore_index=True)
+
+df['amount'] = df['amount'].fillna(df['amount'].median())
+df = df.drop_duplicates().reset_index(drop=True)
+
+city = df.groupby('city')['amount'].agg(['sum', 'count', 'mean'])
+print(city)
+
+item = df.groupby('item')['amount'].sum().sort_values(ascending=False)
+print('最畅销:', item.idxmax(), int(item.max()))
+```
+
+<Callout variant="story" title="你已经会做数据分析了">
+  读表 → 清洗 → 分组 → 排序 → 出结论，这五步覆盖了入门数据分析的八成场景。
+  换成真实的大文件，只是把造数据那步换成 `read_csv`，其余代码几乎不变。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '处理重复行用哪个方法？',
+      options: ['fillna()', 'drop_duplicates()', 'isna()', 'groupby()'],
+      answer: 1,
+      explain: 'drop_duplicates() 去掉完全重复的行；fillna 处理缺失值。',
+    },
+    {
+      q: 'groupby("city")["amount"].agg(["sum","count"]) 的结果是？',
+      options: ['一个数字', '一个 Series', '一张表，每列是一种统计', '原表'],
+      answer: 2,
+      explain: 'agg 传多个统计函数时，返回一张新表，每列对应一种统计。',
+    },
+    {
+      q: 'sort_values(ascending=False) 的意思是？',
+      options: ['升序', '降序', '不排序', '按索引排'],
+      answer: 1,
+      explain: 'ascending=False 表示降序（从大到小）；默认 ascending=True 是升序。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 清洗：`isna` 看缺失、`fillna` 填、`drop_duplicates` 去重。
+- 分组：`groupby(列)[列].agg(...)` 出统计表。
+- 排序：`sort_values(ascending=False)` 降序。
+- 套路：读表 → 清洗 → 分组 → 排序 → 结论。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pydata/matplotlib-cheatsheet">
+    <span className="pd-next-kicker">下一讲 · 07</span>
+    <span className="pd-next-title">Matplotlib 高频操作速查</span>
+    <span className="pd-next-desc">折线、柱状、散点、子图——把数据画出来的最快路径。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

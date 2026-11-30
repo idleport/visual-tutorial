@@ -1,0 +1,98 @@
+/* GeoGebra 3D 工坊：状态条 + 白底 applet 容器 */
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--dsh-muted);
+}
+
+.status span {
+  min-width: 0;
+}
+
+.bulb {
+  flex: none;
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 999px;
+  background: var(--dsh-amber);
+  animation: breathe 1.15s ease-in-out infinite;
+}
+
+.ok {
+  color: var(--dsh-teal);
+}
+.ok .bulb {
+  background: var(--dsh-teal);
+  animation: none;
+}
+
+.bad {
+  color: var(--dsh-x);
+}
+.bad .bulb {
+  background: var(--dsh-x);
+  animation: none;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pillRow button:disabled {
+  cursor: progress;
+  opacity: 0.45;
+}
+
+.hostWrap {
+  margin-top: 0.85rem;
+  width: 100%;
+  border: 1px solid var(--dsh-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.host {
+  width: 100%;
+  min-height: 320px;
+}
+
+.noteText {
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+}
+
+.link {
+  color: var(--dsh-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.link:hover {
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+}

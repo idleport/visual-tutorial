@@ -1,0 +1,225 @@
+---
+title: 高阶偏导：切完再切，顺序重要吗？
+sidebar_label: 05 · 高阶偏导
+slug: /higher-order
+description: 二阶偏导、混合偏导与 Clairaut 定理；用数值实验看清 f_xy 与 f_yx 何时相等、何时不相等。
+sidebar_position: 6
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Quiz from '@site/src/components/Quiz';
+import MixedPartialLab from '@site/src/components/MixedPartialLab';
+
+<LessonMeta time="18 分钟" level="进阶" prereq="一阶偏导、求导法则" tools="切换 + 滑块" />
+
+<p className="lesson-lead">
+  偏导一次，得到的是一个函数——它仍然随位置变化。既然它还是一个二元函数，
+  就可以再偏导一次。切完一刀再切一刀，这就是<strong>高阶偏导</strong>。
+  但“先横切再竖切”和“先竖切再横切”，得到的薄片会一样吗？
+</p>
+
+## 四种二阶偏导
+
+设 $z=f(x,y)$ 的一阶偏导 $f_x,f_y$ 都存在。对它们再分别求偏导，得到四个二阶偏导：
+
+$$
+\begin{aligned}
+f_{xx}&=(f_x)_x=\frac{\partial}{\partial x}\left(\frac{\partial f}{\partial x}\right)
+=\frac{\partial^2 f}{\partial x^2},\\
+f_{xy}&=(f_x)_y=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)
+=\frac{\partial^2 f}{\partial y\,\partial x},\\
+f_{yx}&=(f_y)_x=\frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right)
+=\frac{\partial^2 f}{\partial x\,\partial y},\\
+f_{yy}&=(f_y)_y=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial y}\right)
+=\frac{\partial^2 f}{\partial y^2}.
+\end{aligned}
+$$
+
+其中 $f_{xy}$ 与 $f_{yx}$ 叫**混合偏导**。它们的区别只在求导顺序：
+
+- $f_{xy}$：先对 $x$ 偏导，再对 $y$ 偏导；
+- $f_{yx}$：先对 $y$ 偏导，再对 $x$ 偏导。
+
+:::caution[记号有坑]
+不同教材对 $\dfrac{\partial^2 f}{\partial x\,\partial y}$ 的读法可能相反：有的表示“先 $x$ 后 $y$”，有的按算子从右往左读表示“先 $y$ 后 $x$”。
+
+**本课程约定**：$f_{xy}=(f_x)_y$，先 $x$ 后 $y$；Leibniz 记号一律写成 $\dfrac{\partial}{\partial y}\left(\dfrac{\partial f}{\partial x}\right)$，不用简写来赌顺序。考试时若题目用了简写，先看它前面的定义。
+:::
+
+## 算一遍：多项式
+
+设 $f(x,y)=x^3y^2-2x^2y+5y^3$。
+
+先一阶：
+
+$$
+f_x=3x^2y^2-4xy,\qquad
+f_y=2x^3y-2x^2+15y^2.
+$$
+
+再二阶：
+
+$$
+\begin{aligned}
+f_{xx}&=\frac{\partial}{\partial x}(3x^2y^2-4xy)=6xy^2-4y,\\
+f_{xy}&=\frac{\partial}{\partial y}(3x^2y^2-4xy)=6x^2y-4x,\\
+f_{yx}&=\frac{\partial}{\partial x}(2x^3y-2x^2+15y^2)=6x^2y-4x,\\
+f_{yy}&=\frac{\partial}{\partial y}(2x^3y-2x^2+15y^2)=2x^3+30y.
+\end{aligned}
+$$
+
+可以看到 $f_{xy}=f_{yx}$。对多项式来说，这几乎是必然的——只要你把两个顺序都算对，结果就会撞在一起。
+
+<MixedPartialLab />
+
+## 为什么大多数时候相等？
+
+直观上，混合偏导衡量的是“先沿 $x$ 方向变化、再看这个变化沿 $y$ 方向怎么变”。如果把函数在一点附近看成一张光滑的曲面，这两种“先横后竖”和“先竖后横”的观察，本质上都在估计同一个东西：
+
+$$
+\frac{\partial^2 f}{\partial x\,\partial y}
+\approx
+\frac{f(x+h,y+k)-f(x+h,y-k)-f(x-h,y+k)+f(x-h,y-k)}{4hk}.
+$$
+
+右边这个**四点对称差商**对 $(x,y)$ 和 $(y,x)$ 完全对称，交换 $h,k$ 的顺序不改变它。所以只要函数足够光滑、极限存在且连续，两个顺序就必然给出同一个数。
+
+:::info[Clairaut / Schwarz 定理]
+若 $f_{xy}$ 与 $f_{yx}$ 在点 $(x_0,y_0)$ 的某个邻域内都存在，并且在 $(x_0,y_0)$ 处**连续**，则
+
+$$
+f_{xy}(x_0,y_0)=f_{yx}(x_0,y_0).
+$$
+
+注意条件：不是“两个偏导存在”，而是“两个混合偏导存在**且连续**”。
+:::
+
+## 反例：顺序真的会说话
+
+考虑
+
+$$
+f(x,y)=
+\begin{cases}
+\dfrac{xy(x^2-y^2)}{x^2+y^2}, & (x,y)\ne(0,0),\\[6pt]
+0, & (x,y)=(0,0).
+\end{cases}
+$$
+
+这个函数在原点连续（因为 $|xy(x^2-y^2)|\le |xy|(x^2+y^2)$，所以 $|f|\le |xy|\sqrt{x^2+y^2}\to0$），两个一阶偏导也存在且都等于 0。但两个混合偏导在原点**不相等**：
+
+$$
+f_{xy}(0,0)=-1,\qquad f_{yx}(0,0)=1.
+$$
+
+<details className="pd-fold">
+<summary>推导：为什么差一个负号？</summary>
+<div className="pd-fold-body">
+
+先算 $f_x(0,y)$（$y\ne0$）。由定义：
+
+$$
+f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}{h}.
+$$
+
+而 $f(0,y)=0$，$f(h,y)=\dfrac{hy(h^2-y^2)}{h^2+y^2}$，所以
+
+$$
+f_x(0,y)=\lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2}=-y.
+$$
+
+于是
+
+$$
+f_{xy}(0,0)=\frac{\partial}{\partial y}f_x(0,y)\Big|_{y=0}
+=\frac{d}{dy}(-y)\Big|_{0}=-1.
+$$
+
+同理，先对 $y$ 求偏导：
+
+$$
+f_y(x,0)=\lim_{k\to0}\frac{f(x,k)-f(x,0)}{k}=x,
+$$
+
+所以
+
+$$
+f_{yx}(0,0)=\frac{\partial}{\partial x}f_y(x,0)\Big|_{x=0}=1.
+$$
+
+两个混合偏导在原点相差 2。它们当然不可能在原点连续——否则定理会强制它们相等。
+</div>
+</details>
+
+:::note[这个反例在说什么]
+它不是说“微积分自相矛盾”，而是说：**求导顺序能否交换，是一个需要条件保证的性质**，不是无条件的天赋。
+
+在物理和工程里，我们经常默认 $f_{xy}=f_{yx}$，因为大多数模型足够光滑；但一旦遇到分段函数、冲击、界面、非光滑优化，就必须回头检查这个假设。
+:::
+
+## 一个有用的二阶方程
+
+设 $u(x,y)=\ln\sqrt{x^2+y^2}=\dfrac12\ln(x^2+y^2)$（$ (x,y)\ne(0,0) $）。则
+
+$$
+u_x=\frac{x}{x^2+y^2},\qquad
+u_y=\frac{y}{x^2+y^2}.
+$$
+
+再求一次：
+
+$$
+u_{xx}=\frac{(x^2+y^2)-x\cdot2x}{(x^2+y^2)^2}
+=\frac{y^2-x^2}{(x^2+y^2)^2},
+$$
+
+$$
+u_{yy}=\frac{x^2-y^2}{(x^2+y^2)^2}.
+$$
+
+相加：
+
+$$
+u_{xx}+u_{yy}=0.
+$$
+
+这就是二维**拉普拉斯方程**。它是数学物理里最重要的一种二阶偏微分方程，描述稳态温度、静电场、无旋流等。你能用一页纸算出它的一个解，说明高阶偏导不只是符号游戏。
+
+<Quiz
+  questions={[
+    {
+      q: '设 f(x,y)=x²y³。f_xy 等于什么？',
+      options: ['2xy³', '6x²y²', '6xy²', '6x²y'],
+      answer: 2,
+      explain: 'f_x=2xy³；再对 y 求偏导：2x·3y²=6xy²。f_yx 也会得到同一个结果。',
+    },
+    {
+      q: 'Clairaut 定理保证 f_xy=f_yx 的关键条件是？',
+      options: ['f 连续', 'f_x 与 f_y 存在', 'f_xy 与 f_yx 存在且连续', '函数是多项式'],
+      answer: 2,
+      explain: '仅有混合偏导存在不够，反例正是两个都存在但不相等。需要它们在点附近存在，并在该点连续（或至少有一个满足更强的可微性条件）。',
+    },
+    {
+      q: '在反例 f=xy(x²−y²)/(x²+y²)（原点补 0）中，f_xy(0,0) 与 f_yx(0,0) 分别是？',
+      options: ['0 和 0', '1 和 −1', '−1 和 1', '都不存在'],
+      answer: 2,
+      explain: '先对 x 得 f_x(0,y)=−y，再对 y 求导得 −1；先对 y 得 f_y(x,0)=x，再对 x 求导得 1。两个混合偏导都存在，但不相等。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 二阶偏导有四个：$f_{xx},f_{xy},f_{yx},f_{yy}$；混合偏导关心顺序。
+- 光滑情形下 $f_{xy}=f_{yx}$；条件是**混合偏导存在且连续**（Clairaut/Schwarz）。
+- 存在反例：两个混合偏导都存在，却不相等，且在原点不连续。
+- 高阶偏导可以继续求；记号顺序要跟教材约定对齐。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/differentiability">
+    <span className="pd-next-kicker">下一讲 · 06</span>
+    <span className="pd-next-title">偏导存在，为什么还不够？</span>
+    <span className="pd-next-desc">从“两条切片”到“整个邻域”：连续、可微、切平面之间的裂缝。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

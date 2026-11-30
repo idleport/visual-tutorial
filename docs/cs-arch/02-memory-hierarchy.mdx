@@ -1,0 +1,125 @@
+---
+title: 存储层次：为什么要有缓存
+sidebar_label: 02 · 存储层次
+slug: /csarch/memory-hierarchy
+description: 从寄存器、缓存、内存到硬盘，理解存储层次的速度与容量权衡，并用缓存实验台看命中率。
+sidebar_position: 3
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import CacheLab from '@site/src/components/CacheLab';
+
+<LessonMeta time="16 分钟" level="概念 + 动手" prereq="导览" tools="访问序列 + 槽位" />
+
+<p className="lesson-lead">
+  CPU 快如闪电，内存相对迟缓，硬盘更慢。如果 CPU 每次都去内存拿数据，大部分时间都在等。
+  <strong>缓存</strong>就是为解决这个矛盾而生的——它小而快，专门放 CPU 马上要用的东西。
+</p>
+
+## 存储层次：快的东西小，大的东西慢
+
+从 CPU 往外看，存储设备排成一个金字塔：
+
+| 层级 | 速度 | 容量 | 特点 |
+| --- | --- | --- | --- |
+| 寄存器 | 最快（纳秒级） | 几十个 | 就在 CPU 内部，直接参与运算 |
+| 高速缓存 Cache | 很快 | KB ~ MB | CPU 旁边，分 L1/L2/L3 |
+| 主存（内存） | 中等 | GB | 程序运行时放这里 |
+| 辅存（硬盘/固态） | 慢 | TB | 断电不丢，长期保存 |
+
+<Callout variant="insight" title="核心矛盾">
+  越快的存储器越贵、容量越小；越便宜的容量越大、速度越慢。存储层次的思想是：
+  <strong>把最常用的数据放在最快的一层</strong>，让总体速度接近最快层、容量接近最慢层。
+</Callout>
+
+## 局部性原理：缓存为什么有效
+
+缓存之所以有用，是因为程序访问数据有**局部性**：
+
+- **时间局部性**：刚访问过的数据，很可能马上再访问（比如循环里的变量）；
+- **空间局部性**：访问了某个地址，附近的地址很可能接着被访问（比如遍历数组）。
+
+<Callout variant="story" title="类比：书桌 vs 书架">
+  你在书桌前学习（CPU 工作），常用的书摊在桌上（缓存），不太用的放身后书架（内存），
+  更多的在库房（硬盘）。因为最近翻的书大概率还会翻，放桌上最省事。这就是局部性。
+</Callout>
+
+## 先玩实验台：看命中率怎么变
+
+下面的实验台模拟一个最简单的缓存：4 个槽，地址按"地址 ÷ 4 的余数"放入。走一遍访问序列，看每次是命中还是未命中。
+
+<CacheLab />
+
+<Callout variant="try" title="动手任务（约 3 分钟）">
+  1. 点「访问下一个地址」一步步走，注意地址 0 第二次出现时是不是命中了。
+  2. 点「一次跑完」，看命中率是多少。
+  3. 点击序列里的某个数字，跳到那一步，观察缓存槽被替换的过程。
+  4. 想想：如果缓存有 8 个槽，同样的序列命中率会更高还是更低？
+</Callout>
+
+## 命中、缺失与替换
+
+- **命中（hit）**：要的数据已经在缓存里，直接取，很快；
+- **缺失（miss）**：缓存里没有，得从内存搬进来，慢；
+- **替换策略**：缓存满了，该把谁挤走？常见策略有 LRU（最近最少使用）。
+
+<Fold summary="什么是直接映射、全相联、组相联？">
+  这是"地址能放到哪些槽"的三种规则：
+  - **直接映射**：每个地址只能放一个固定槽（本实验台用的就是它），简单但容易冲突；
+  - **全相联**：地址能放任意槽，灵活但查找慢；
+  - **组相联**：折中，地址能放到某一组里的任意槽——真实 CPU 常用这种。
+</Fold>
+
+## 命中率有多重要
+
+假设缓存访问要 1 个周期，内存要 100 个周期：
+
+- 命中率 90%：平均 $0.9\times1 + 0.1\times100 \approx 11$ 个周期；
+- 命中率 99%：平均 $0.99\times1 + 0.01\times100 \approx 2$ 个周期。
+
+<Callout variant="insight" title="1% 的差距，5 倍的速度">
+  命中率从 90% 提到 99%，平均访问时间从 11 降到 2——快了五倍多。
+  这就是为什么程序员写"缓存友好"的代码（比如按顺序遍历数组）能带来巨大性能提升。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '存储层次中，速度最快、容量最小的是？',
+      options: ['硬盘', '内存', '寄存器', '缓存'],
+      answer: 2,
+      explain: '寄存器在 CPU 内部，速度最快但数量极少；往下依次是缓存、内存、硬盘。',
+    },
+    {
+      q: '缓存有效主要依赖什么原理？',
+      options: ['局部性原理', '二进制表示', '补码', '并行计算'],
+      answer: 0,
+      explain: '时间局部性和空间局部性让"把常用数据放快存储"的策略奏效。',
+    },
+    {
+      q: '缓存命中指的是？',
+      options: ['数据不在缓存，要去内存取', '数据已在缓存，直接取用', '缓存满了', '程序结束'],
+      answer: 1,
+      explain: '命中是要的数据已在缓存里，可直接取用；未命中才需要从内存搬运。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 存储层次：寄存器 → 缓存 → 内存 → 硬盘，越快越小、越大越慢。
+- 局部性原理（时间 + 空间）让缓存有效。
+- 命中率每提高一点，平均访问速度可能提升数倍。
+- 直接映射简单、组相联是真实 CPU 的常见选择。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/csarch/instruction-execution">
+    <span className="pd-next-kicker">下一讲 · 03</span>
+    <span className="pd-next-title">指令怎么执行：取指、译码、执行</span>
+    <span className="pd-next-desc">一条指令从内存到 CPU，究竟走过哪几步？</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

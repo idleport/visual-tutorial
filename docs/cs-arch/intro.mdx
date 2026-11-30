@@ -1,0 +1,106 @@
+---
+title: 计算机组成原理导览：一台计算机是怎么工作的
+sidebar_label: 导览 · 一台计算机
+slug: /csarch/intro
+description: 从冯·诺依曼架构出发，认识计算机五大部件，以及数据表示、存储层次、指令执行这三讲的主线。
+sidebar_position: 1
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Checklist from '@site/src/components/Checklist';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="8 分钟" level="零基础可读" prereq="会加减法即可" tools="阅读 + 思考" />
+
+<p className="lesson-lead">
+  你手里的电脑，本质只做一件事：<strong>按指令处理数字</strong>。
+  可"指令"和"数字"在机器里长什么样？它为什么有内存、缓存、硬盘好几层存储？
+  这个模块用四讲，把一台计算机最核心的骨架搭起来。
+</p>
+
+## 先说结论：冯·诺依曼架构
+
+1945 年，冯·诺依曼提出一个设计，至今几乎所有计算机还在用。核心思想两句话：
+
+1. **程序和数据都用二进制表示，存在同一个存储器里**；
+2. **CPU 按地址一条条取指令、执行**。
+
+<Callout variant="define" title="五大部件">
+  - **运算器**：算数、做逻辑判断（加减乘除、与或非）；
+  - **控制器**：指挥各部件，决定下一步做什么；
+  - **存储器**：放程序和数据（内存、硬盘等）；
+  - **输入设备**：键盘、鼠标——把信息送进来；
+  - **输出设备**：显示器、打印机——把结果送出去。
+  运算器 + 控制器，合起来就是 **CPU**。
+</Callout>
+
+> 一句话记住：**CPU 从存储器取指令，解码，执行，周而复始。**
+
+## 一个生活类比
+
+把计算机想象成一个**厨房**：
+
+- **CPU** 是厨师，负责切菜炒菜（计算）；
+- **内存** 是案板，放着当前要用的食材（正在运行的程序和数据）；
+- **硬盘** 是仓库，东西多但拿起来慢（长期存储）；
+- **缓存** 是厨师手边的小碟子，最常用的调料随手就能拿到（速度最快、容量最小）；
+- **输入** 是订单，**输出** 是端出去的菜。
+
+案板比仓库快，但放不下所有东西；小碟子比案板更快，但只能放几样——这就是**存储层次**的道理。
+
+## 这门课怎么讲
+
+| 讲 | 内容 | 你会解决的问题 | 动手实验 |
+| --- | --- | --- | --- |
+| <Link to="/docs/csarch/intro">导览</Link> | 一台计算机怎么工作 | 五大部件各干什么？ | — |
+| <Link to="/docs/csarch/data-representation">01</Link> | 数据怎么表示 | 负数在机器里长什么样？ | 二进制与补码实验台 |
+| <Link to="/docs/csarch/memory-hierarchy">02</Link> | 存储层次 | 为什么要有缓存？ | 缓存命中实验台 |
+| <Link to="/docs/csarch/instruction-execution">03</Link> | 指令怎么执行 | 一条指令从取到算要经过哪几步？ | — |
+
+## 为什么值得学
+
+- **看懂程序的天花板**：为什么有的代码快、有的慢？缓存和指令执行会给你答案。
+- **理解"计算机"而不是"会写代码"**：知道底层怎么回事，排错和优化都有底气。
+- **后续课程的地基**：操作系统、编译原理、体系结构都建立在这些概念上。
+
+<Callout variant="try" title="先玩，再读">
+  第 01 讲有个二进制实验台：拖滑块、点每一位，看十进制怎样变成补码。
+  先建立"机器里只有 0 和 1"的手感，再往下读会顺很多。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '冯·诺依曼架构的核心思想之一是？',
+      options: ['程序和数据分开存放', '程序和数据都用二进制存在同一存储器', '只用硬盘不用内存', '不需要 CPU'],
+      answer: 1,
+      explain: '冯·诺依曼架构把程序和数据都表示成二进制，放在同一个存储器里，CPU 按地址取指令执行。',
+    },
+    {
+      q: '运算器和控制器合起来叫？',
+      options: ['内存', '硬盘', 'CPU', '主板'],
+      answer: 2,
+      explain: '运算器负责计算，控制器负责指挥，二者合起来就是中央处理器 CPU。',
+    },
+  ]}
+/>
+
+<Checklist
+  storageKey="cs-arch-intro"
+  items={[
+    '我能说出冯·诺依曼架构的两条核心思想。',
+    '我知道五大部件是什么，以及 CPU 由哪两部分组成。',
+    '我能用"厨房"类比解释内存、硬盘、缓存的区别。',
+    '我知道这个模块的四讲分别讲什么。',
+  ]}
+/>
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/csarch/data-representation">
+    <span className="pd-next-kicker">下一讲 · 01</span>
+    <span className="pd-next-title">数据怎么表示：二进制与补码</span>
+    <span className="pd-next-desc">机器里只有 0 和 1，负数怎么办？先玩实验台，再讲原理。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

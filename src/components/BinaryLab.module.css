@@ -1,0 +1,130 @@
+.spanAll {
+  grid-column: 1 / -1;
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: var(--dsh-muted);
+  padding: 0 0.1rem;
+}
+
+.hint {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+}
+
+.bits {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.bit {
+  flex: 1 1 0;
+  min-width: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.2rem;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 10px;
+  background: var(--dsh-surface);
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+.bit:hover {
+  border-color: var(--dsh-brand);
+}
+.bitOn {
+  background: var(--dsh-brand-soft);
+  border-color: var(--dsh-brand);
+}
+.bitIndex {
+  font-size: 0.6rem;
+  color: var(--dsh-muted);
+}
+.bitValue {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--dsh-muted);
+}
+.bitOn .bitValue {
+  color: var(--dsh-brand);
+}
+.bitWeight {
+  font-size: 0.56rem;
+  color: var(--dsh-muted);
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.valueInk { color: var(--dsh-ink); }
+.valueBrand { color: var(--dsh-brand); font-family: var(--ifm-font-family-monospace); }
+.valueTeal { color: var(--dsh-teal); font-size: 0.9rem; }
+.valueX { color: var(--dsh-x); font-size: 0.9rem; }
+.valueAmber { color: var(--dsh-amber); font-family: var(--ifm-font-family-monospace); font-size: 0.85rem; }
+
+.steps {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface-2);
+}
+.stepHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  color: var(--dsh-ink);
+  font-size: 0.86rem;
+}
+.steps ol {
+  margin: 0;
+  padding-left: 1.4rem;
+  color: var(--dsh-ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.9;
+}
+.steps code {
+  background: var(--dsh-surface);
+  border: 1px solid var(--dsh-line);
+  border-radius: 5px;
+  padding: 0.05rem 0.3rem;
+  font-family: var(--ifm-font-family-monospace);
+  color: var(--dsh-brand);
+}
+.positiveNote {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--dsh-ink-soft);
+}
+.positiveNote code {
+  font-family: var(--ifm-font-family-monospace);
+  color: var(--dsh-brand);
+}
+.toggle {
+  border: 1px solid var(--dsh-line-strong);
+  background: var(--dsh-surface);
+  color: var(--dsh-muted);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.toggle:hover {
+  border-color: var(--dsh-brand);
+  color: var(--dsh-brand);
+}
+
+@media (max-width: 620px) {
+  .bit {
+    min-width: 44px;
+  }
+}

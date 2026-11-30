@@ -1,0 +1,391 @@
+/* 随堂小测：文档流内的卡片，选项一列，状态不靠颜色单独承担 */
+
+.quiz {
+  margin: 1.4rem 0;
+  border: 1px solid var(--dsh-line);
+  border-radius: 16px;
+  background: var(--dsh-surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, #17172f 4%, transparent);
+  overflow: hidden;
+}
+
+.head {
+  padding: 1rem 1.15rem 0.9rem;
+  border-bottom: 1px solid var(--dsh-line);
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--dsh-brand) 6%, var(--dsh-surface)),
+    var(--dsh-surface) 52%,
+    color-mix(in srgb, var(--dsh-teal) 7%, var(--dsh-surface))
+  );
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  color: var(--dsh-teal);
+}
+
+.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--dsh-ink);
+}
+
+.score {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsh-muted);
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin: 0.24rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.62;
+  color: var(--dsh-muted);
+}
+
+.question {
+  padding: 1.02rem 1.15rem 1.05rem;
+  border-top: 1px solid var(--dsh-line);
+}
+
+.qHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.num {
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
+  padding: 0.02rem 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--dsh-teal) 28%, var(--dsh-line));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--dsh-teal) 4%, var(--dsh-surface));
+  color: var(--dsh-teal);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.qText {
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.68;
+  color: var(--dsh-ink);
+  white-space: pre-wrap;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.35rem;
+  padding: 0.48rem 0.68rem 0.48rem 0.56rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 10px;
+  background: var(--dsh-surface);
+  color: var(--dsh-ink-soft);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.88rem;
+  font-weight: 450;
+  line-height: 1.62;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.option:hover:not(.locked) {
+  border-color: color-mix(in srgb, var(--dsh-brand) 42%, var(--dsh-line));
+  background: var(--dsh-brand-soft);
+  color: var(--dsh-ink);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: 1px;
+}
+
+.locked {
+  cursor: default;
+}
+
+.dim {
+  opacity: 0.72;
+}
+
+.correct {
+  border-color: color-mix(in srgb, var(--dsh-teal) 52%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-teal) 8%, var(--dsh-surface));
+  color: var(--dsh-ink);
+  opacity: 1;
+}
+
+.wrong {
+  border-color: color-mix(in srgb, var(--dsh-x) 58%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-x) 8%, var(--dsh-surface));
+  color: var(--dsh-ink);
+  opacity: 1;
+}
+
+.badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.42rem;
+  height: 1.42rem;
+  margin-top: 0.04rem;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 50%;
+  background: var(--dsh-surface-2);
+  color: var(--dsh-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.correct .badge {
+  border-color: var(--dsh-teal);
+  background: var(--dsh-teal);
+  color: var(--dsh-surface);
+}
+
+.wrong .badge {
+  border-color: var(--dsh-x);
+  background: var(--dsh-x);
+  color: var(--dsh-surface);
+}
+
+.optionText {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.flagOk,
+.flagBad {
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.flagOk {
+  border: 1px solid color-mix(in srgb, var(--dsh-teal) 30%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-teal) 9%, var(--dsh-surface));
+  color: color-mix(in srgb, var(--dsh-teal) 82%, var(--dsh-ink));
+}
+
+.flagBad {
+  border: 1px solid color-mix(in srgb, var(--dsh-x) 30%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-x) 8%, var(--dsh-surface));
+  color: color-mix(in srgb, var(--dsh-x) 82%, var(--dsh-ink));
+}
+
+.explainWrap {
+  margin: 0;
+}
+
+.explain {
+  margin-top: 0.62rem;
+  padding: 0.1rem 0 0.1rem 0.72rem;
+  border-left: 2px solid
+    color-mix(in srgb, var(--dsh-teal) 42%, var(--dsh-line));
+}
+
+.explainLabel {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  color: var(--dsh-teal);
+}
+
+.explainText {
+  margin: 0.18rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.78;
+  color: var(--dsh-ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.qFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.8rem;
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed color-mix(in srgb, var(--dsh-line) 80%, transparent);
+}
+
+.verdictOk,
+.verdictBad {
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: var(--dsh-muted);
+}
+
+.verdictOk {
+  color: color-mix(in srgb, var(--dsh-teal) 78%, var(--dsh-ink));
+}
+
+.redo {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.18rem 0.62rem;
+  border: 1px dashed var(--dsh-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsh-muted);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.redo:hover {
+  border-color: color-mix(in srgb, var(--dsh-brand) 55%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-brand) 6%, transparent);
+  color: var(--dsh-brand);
+}
+
+.redo:focus-visible,
+.allRedo:focus-visible {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: 2px;
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+  padding: 0.8rem 1.15rem;
+  border-top: 1px solid var(--dsh-line);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--dsh-brand) 6%, var(--dsh-surface)),
+    color-mix(in srgb, var(--dsh-teal) 7%, var(--dsh-surface))
+  );
+}
+
+.resultText {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--dsh-ink);
+}
+
+.allRedo {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.32rem 0.82rem;
+  border: 1px solid color-mix(in srgb, var(--dsh-brand) 38%, var(--dsh-line));
+  border-radius: 999px;
+  background: var(--dsh-brand-soft);
+  color: var(--dsh-brand);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: filter 0.15s ease, border-color 0.15s ease;
+}
+
+.allRedo:hover {
+  border-color: color-mix(in srgb, var(--dsh-brand) 58%, var(--dsh-line));
+  filter: brightness(0.98);
+}
+
+@media (max-width: 480px) {
+  .head {
+    padding: 0.9rem 0.85rem 0.82rem;
+  }
+
+  .question {
+    padding: 0.92rem 0.85rem 0.95rem;
+  }
+
+  .score {
+    font-size: 0.7rem;
+  }
+
+  .option {
+    padding: 0.48rem 0.55rem 0.48rem 0.5rem;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+  }
+
+  .flagOk,
+  .flagBad {
+    font-size: 0.66rem;
+    padding: 0.06rem 0.32rem;
+  }
+
+  .result {
+    padding: 0.72rem 0.85rem;
+  }
+}
+
+@media print {
+  .quiz {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .option {
+    background: #fff;
+  }
+}

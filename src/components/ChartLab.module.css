@@ -1,0 +1,146 @@
+.spanAll {
+  grid-column: 1 / -1;
+}
+
+.seg {
+  display: flex;
+  width: 100%;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 999px;
+  background: var(--dsh-surface-2);
+}
+.segBtn {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsh-muted);
+  padding: 0.34rem 0.45rem;
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.segBtn:focus-visible {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: 2px;
+}
+.segActive {
+  background: var(--dsh-brand-soft);
+  border-color: color-mix(in srgb, var(--dsh-brand) 46%, var(--dsh-line));
+  color: var(--dsh-ink);
+  font-weight: 700;
+}
+
+.sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+}
+.sliderRow {
+  display: grid;
+  grid-template-columns: 34px 1fr 26px;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+}
+.sliderRow b {
+  color: var(--dsh-ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chip {
+  border: 1px solid var(--dsh-line-strong);
+  background: var(--dsh-surface);
+  color: var(--dsh-muted);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.chipOn {
+  background: var(--dsh-brand-soft);
+  border-color: var(--dsh-brand);
+  color: var(--dsh-brand);
+  font-weight: 700;
+}
+
+.chartCard {
+  margin-top: 1rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface-2);
+  overflow: hidden;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chartBg {
+  fill: var(--dsh-surface-2);
+}
+.gridLine {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 3;
+}
+.axis {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+.axisText {
+  fill: var(--dsh-muted);
+  font-size: 10px;
+  font-family: var(--ifm-font-family-monospace);
+  font-variant-numeric: tabular-nums;
+}
+.axisTitle {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  font-family: var(--dsh-serif);
+  font-style: italic;
+}
+.line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.codeCard {
+  margin-top: 0.9rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.codeHead {
+  padding: 0.4rem 0.75rem;
+  background: var(--dsh-surface-2);
+  border-bottom: 1px solid var(--dsh-line);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dsh-muted);
+}
+.code {
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--dsh-surface);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.76rem;
+  line-height: 1.7;
+  color: var(--dsh-ink-soft);
+  overflow-x: auto;
+}

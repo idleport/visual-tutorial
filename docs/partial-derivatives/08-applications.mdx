@@ -1,0 +1,231 @@
+---
+title: 用起来：切平面、误差与极值
+sidebar_label: 08 · 应用
+slug: /applications
+description: 偏导数的三个典型落点：曲面的切平面与法线、测量的误差传播、多元函数的极值与拉格朗日乘数法。
+sidebar_position: 9
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Quiz from '@site/src/components/Quiz';
+import AreaDifferentialLab from '@site/src/components/AreaDifferentialLab';
+
+<LessonMeta time="22 分钟" level="应用" prereq="偏导、全微分、梯度" tools="滑块 + 输入" />
+
+<p className="lesson-lead">
+  偏导数不只是“把 $y$ 按住”的计算练习。它至少有三个很实在的落点：
+  给曲面装一张<strong>切平面</strong>，估计测量误差会把结果带偏多少，
+  以及在<strong>多元函数</strong>里找极值。这一讲把三件事各做一遍。
+</p>
+
+## 一、切平面与法线
+
+对 $z=f(x,y)$，在 $P_0(x_0,y_0,z_0)$ 处：
+
+$$
+\boxed{z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)}
+$$
+
+法向量：
+
+$$
+\mathbf n=(-f_x,\ -f_y,\ 1)
+\quad\text{或}\quad
+(f_x,\ f_y,\ -1).
+$$
+
+法线（过 $P_0$ 沿 $\mathbf n$ 方向）：
+
+$$
+\frac{x-x_0}{-f_x}=\frac{y-y_0}{-f_y}=\frac{z-z_0}{1}.
+$$
+
+如果曲面写成隐式 $F(x,y,z)=0$，那么 $\nabla F=(F_x,F_y,F_z)$ 直接就是法向量，切平面是
+
+$$
+F_x(P_0)(x-x_0)+F_y(P_0)(y-y_0)+F_z(P_0)(z-z_0)=0.
+$$
+
+**例**：$z=x^2+y^2$ 在 $(1,1,2)$ 处。
+
+$f_x=2x$、$f_y=2y$，在点处都是 $2$。切平面：
+
+$$
+z-2=2(x-1)+2(y-1)
+\quad\Longleftrightarrow\quad
+2x+2y-z-2=0.
+$$
+
+法向量可取 $(2,2,-1)$（注意：这是 $(-f_x,-f_y,1)$ 的相反数，方向差一个负号，都垂直于平面）。法线：
+
+$$
+\frac{x-1}{2}=\frac{y-1}{2}=\frac{z-2}{-1}.
+$$
+
+## 二、误差传播：偏导的“灵敏度”
+
+测量一个矩形，长 $x$、宽 $y$，面积
+
+$$
+A=xy.
+$$
+
+如果 $x$ 有误差 $\Delta x$，$y$ 有误差 $\Delta y$，面积到底会差多少？精确式是
+
+$$
+\Delta A=(x+\Delta x)(y+\Delta y)-xy
+=y\,\Delta x+x\,\Delta y+\Delta x\,\Delta y.
+$$
+
+当误差很小时，最后那个“角落”$\Delta x\,\Delta y$ 是**二阶小量**，可以扔掉，得到线性近似：
+
+$$
+\boxed{\Delta A\approx dA=A_x\,\Delta x+A_y\,\Delta y=y\,\Delta x+x\,\Delta y.}
+$$
+
+这就是全微分。$A_x=y$ 的意思是“$x$ 每增加 1，面积增加 $y$”；$A_y=x$ 的意思是“$y$ 每增加 1，面积增加 $x$”。
+
+<AreaDifferentialLab />
+
+:::caution[误区：误差可以“忽略”]
+$\Delta x\Delta y$ 是二阶小量，不等于 0。测量精度要求很高时，它可能正是你与被测标准之间的差距。
+
+更危险的是：如果 $\Delta x,\Delta y$ 不是“小”，而是“大”（比如加工尺寸整体偏了 2 mm），线性近似就会明显低估或高估。所以工程上通常同时给出“线性项”和“二阶余项”的界。
+:::
+
+**例**：$x=5\,\text{cm}$、$y=3\,\text{cm}$，各自有 $0.01\,\text{cm}$ 的测量误差。
+
+$$
+A=15,\qquad
+dA=3\times0.01+5\times0.01=0.08\ \text{cm}^2.
+$$
+
+相对误差：
+
+$$
+\frac{dA}{A}=\frac{0.08}{15}\approx0.53\%.
+$$
+
+也就是“长差 $0.2\%$、宽差约 $0.33\%$，面积大约差 $0.53\%$”——误差在乘法里会相加（一阶近似）。
+
+## 三、极值：先找平地，再看山形
+
+### 无条件极值
+
+若 $f$ 在 $P_0$ 处可微且取极值，则
+
+$$
+f_x(P_0)=0,\qquad f_y(P_0)=0.
+$$
+
+这是**必要条件**，不是充分条件。满足它的点叫**驻点**。驻点可能是极大、极小，也可能是鞍点。
+
+判断需要二阶信息。记
+
+$$
+A=f_{xx}(P_0),\quad B=f_{xy}(P_0),\quad C=f_{yy}(P_0),\quad
+\Delta=AC-B^2.
+$$
+
+- $\Delta>0$ 且 $A>0$：极小值；
+- $\Delta>0$ 且 $A<0$：极大值；
+- $\Delta<0$：鞍点（不是极值）；
+- $\Delta=0$：失效，需另想办法。
+
+**例 1**：$f=x^2+y^2-2x-4y$。
+
+$$
+f_x=2x-2=0\Rightarrow x=1,\qquad
+f_y=2y-4=0\Rightarrow y=2.
+$$
+
+驻点 $(1,2)$。$f_{xx}=2$、$f_{xy}=0$、$f_{yy}=2$，$\Delta=4>0$，$A=2>0$，极小值：
+
+$$
+f(1,2)=1+4-2-8=-5.
+$$
+
+配方也能看出：$f=(x-1)^2+(y-2)^2-5$，最小值 $-5$。
+
+**例 2**：$f=x^2-y^2$。
+
+驻点 $(0,0)$。$A=2$、$B=0$、$C=-2$，$\Delta=-4<0$，是鞍点。沿 $x$ 轴上升、沿 $y$ 轴下降，没有极值。
+
+### 条件极值：拉格朗日乘数法
+
+求 $f(x,y)$ 在约束 $g(x,y)=0$ 下的极值。在极值点，$f$ 的等高线与约束曲线**相切**，所以两条法向量平行：
+
+$$
+\nabla f=\lambda\,\nabla g.
+$$
+
+再加上约束本身，得到方程组
+
+$$
+\begin{cases}
+f_x=\lambda g_x,\\
+f_y=\lambda g_y,\\
+g(x,y)=0.
+\end{cases}
+$$
+
+**例**：用长为 $L$ 的篱笆围一个矩形，求最大面积。
+
+约束 $2x+2y=L$，即 $g=x+y-\frac L2=0$；目标 $f=xy$。
+
+$$
+\nabla f=(y,x),\qquad \nabla g=(1,1).
+$$
+
+由 $\nabla f=\lambda\nabla g$ 得 $y=\lambda$、$x=\lambda$，所以 $x=y$。再代入约束：$x=y=L/4$。最大面积
+
+$$
+f_{\max}=\frac{L^2}{16}.
+$$
+
+正方形。这个结论用偏导和梯度解释，比背“均值不等式”更有画面感：在最优处，面积的等高线与篱笆约束线相切，两个法向量同向。
+
+:::note[为什么梯度平行能推出极值]
+沿约束曲线走一小步，位移 $\Delta\mathbf r$ 与 $\nabla g$ 垂直（因为 $g$ 不变）。如果 $\nabla f$ 不平行于 $\nabla g$，那么 $\nabla f$ 在 $\Delta\mathbf r$ 方向就有非零分量，沿约束走就能让 $f$ 增大或减小——说明还没到极值。
+
+只有当 $\nabla f$ 完全垂直于约束的切方向（即平行于 $\nabla g$）时，沿约束的一阶变化才为 0。
+:::
+
+<Quiz
+  questions={[
+    {
+      q: '曲面 z=x²+y² 在点 (1,1,2) 处的法向量，可取哪个？',
+      options: ['(1, 1, 2)', '(2, 2, −1)', '(−2, −2, 2)', '(2x, 2y, 0)'],
+      answer: 1,
+      explain: 'f_x=2，f_y=2，所以法向量 (−f_x,−f_y,1)=(−2,−2,1)，与 (2,2,−1) 平行（差一个负号），都是法向量。',
+    },
+    {
+      q: '矩形长 5、宽 3，若长和宽各有 ±0.01 的误差，按全微分估计面积误差 dA 约为？',
+      options: ['0.01', '0.02', '0.08', '0.15'],
+      answer: 2,
+      explain: 'A=xy，dA=y dx+x dy=3×0.01+5×0.01=0.08。注意两个方向的“灵敏度”不同：长边对面积影响更大。',
+    },
+    {
+      q: '若 f_x(P₀)=f_y(P₀)=0，则 P₀ 一定是极值点。这句话？',
+      options: ['对，因为两个方向都平了', '错，也可能是鞍点，如 f=x²−y²', '错，因为偏导为 0 时函数不存在', '对，但只对多项式成立'],
+      answer: 1,
+      explain: '驻点只是“可能”的极值点。f=x²−y² 在原点两个偏导都为 0，但沿 x 上升、沿 y 下降，是鞍点。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 切平面：$z-z_0=f_x(x-x_0)+f_y(y-y_0)$；隐式曲面用法向量 $\nabla F$。
+- 全微分：$dz=f_x\,dx+f_y\,dy$，是增量的线性主部；误差传播里用“偏导 × 该变量的误差”再加权。
+- 无条件极值：驻点 + 二阶判别（$AC-B^2$）。
+- 条件极值：$\nabla f\parallel\nabla g$，几何上是等高线与约束曲线相切。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pitfalls">
+    <span className="pd-next-kicker">下一讲 · 09</span>
+    <span className="pd-next-title">易错点清单与综合自测</span>
+    <span className="pd-next-desc">把这一章最常见的十个坑一次排完，然后做一套小测。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

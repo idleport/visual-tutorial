@@ -1,0 +1,168 @@
+---
+title: Matplotlib 实战：给数据画一张图
+sidebar_label: 09 · 实战
+slug: /pydata/matplotlib-practice
+description: 用 Matplotlib 把分析结果画成图：折线趋势、柱状对比、多子图组合，并保存成图片。
+sidebar_position: 9
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="14 分钟" level="动手实战" prereq="Matplotlib 速查 + 概念" tools="代码 + 图表" />
+
+<p className="lesson-lead">
+  这一讲把 Matplotlib 和前面两讲的 NumPy、Pandas 串起来：
+  <strong>用数据算出结果，再画成一张能放进报告的图</strong>。这是三件套的收官实战。
+</p>
+
+## 任务背景
+
+沿用销售数据：不同城市、不同商品的销售额。我们要画三张图：
+
+1. 各城市总销售额（柱状图，看对比）；
+2. 一周销量趋势（折线图，看变化）；
+3. 把前两张并排放（子图，做一页报告）。
+
+## 第 1 步：准备数据
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+plt.rcParams['font.sans-serif'] = ['Noto Sans CJK SC']
+plt.rcParams['axes.unicode_minus'] = False
+
+df = pd.DataFrame({
+    'city':   ['北京', '上海', '北京', '广州', '上海', '北京', '广州'],
+    'item':   ['键盘', '鼠标', '键盘', '显示器', '鼠标', '键盘', '显示器'],
+    'amount': [299, 99, 299, 1299, 99, 299, 1299],
+})
+
+city_sum = df.groupby('city')['amount'].sum()
+```
+
+## 第 2 步：柱状图看城市对比
+
+```python
+plt.figure(figsize=(7, 4))
+plt.bar(city_sum.index, city_sum.values, color='#4f46e5')
+plt.title('各城市销售额')
+plt.xlabel('城市')
+plt.ylabel('销售额（元）')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+<Callout variant="insight" title="index 和 values">
+  Pandas 分组结果是 Series：`city_sum.index` 是城市名（当 x），`city_sum.values` 是销售额（当 y）。
+  这个"索引当横坐标、值当纵坐标"的模式，是 Pandas 配 Matplotlib 的常用套路。
+</Callout>
+
+## 第 3 步：折线图看趋势
+
+```python
+days = ['周一', '周二', '周三', '周四', '周五']
+sales = [120, 180, 150, 220, 200]
+
+plt.figure(figsize=(7, 4))
+plt.plot(days, sales, marker='o', linewidth=2, color='#0d9488')
+plt.title('一周销量趋势')
+plt.ylabel('销量')
+plt.fill_between(range(5), sales, alpha=0.12)   # 填充线下区域
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+`fill_between` 给折线下方填充淡色，让趋势更醒目——这是让图"好看"的小技巧。
+
+<Fold summary="fill_between 的三个参数是什么意思？">
+  `fill_between(x, y1, y2, alpha)`：在 x 处，填充 y1 到 y2 之间的区域。这里只给了 y1（sales），y2 默认 0，
+  所以填充的是折线到 0 之间的区域。`alpha=0.12` 让它很淡，不抢主线的戏。
+</Fold>
+
+## 第 4 步：子图并排，做一页报告
+
+```python
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].bar(city_sum.index, city_sum.values, color='#4f46e5')
+axes[0].set_title('各城市销售额')
+axes[0].tick_params(axis='x', rotation=30)
+
+axes[1].plot(days, sales, marker='o', color='#0d9488')
+axes[1].set_title('一周销量趋势')
+axes[1].grid(alpha=0.3)
+
+plt.tight_layout()
+plt.savefig('sales_report.png', dpi=150)
+plt.show()
+```
+
+<Callout variant="pitfall" title="子图里方法名要带 set_">
+  在 `axes[0]` 上设置标题是 `set_title`，不是 `title`；设 x 标签是 `set_xlabel`。
+  这是面向对象接口和 `plt` 接口最容易记混的地方。记住：`ax.set_xxx`。
+</Callout>
+
+## 三件套至此打通
+
+| 库 | 角色 | 一句话 |
+| --- | --- | --- |
+| NumPy | 数值计算 | 快速算数组，向量化代替循环 |
+| Pandas | 表格处理 | 读表、清洗、分组统计 |
+| Matplotlib | 可视化 | 把结果画成图，讲清故事 |
+
+典型流程：**Pandas 读数据 → NumPy 做计算 → Pandas 出结果 → Matplotlib 画成图**。
+
+<Callout variant="story" title="这就是数据分析的完整闭环">
+  从一堆原始数字，到一张能放进汇报的图——中间用的是你这三讲学的所有东西。
+  真实工作里数据量更大、图更花哨，但骨架一模一样。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: 'groupby 结果 city_sum 的 index 和 values 分别是？',
+      options: ['值和城市名', '城市名和销售额', '都是销售额', '都是城市名'],
+      answer: 1,
+      explain: '分组结果是 Series：index 是分组键（城市名），values 是统计值（销售额）。',
+    },
+    {
+      q: '在子图 axes[0] 上设置标题，正确写法是？',
+      options: ['axes[0].title()', 'axes[0].set_title()', 'plt.title()', 'axes[0].label()'],
+      answer: 1,
+      explain: '面向对象接口用 set_title、set_xlabel 等带 set_ 前缀的方法。',
+    },
+    {
+      q: '三件套的典型流程是？',
+      options: [
+        'Matplotlib → NumPy → Pandas',
+        'Pandas 读数据 → NumPy 计算 → Matplotlib 画图',
+        '只用 NumPy',
+        'Pandas 画图 → Matplotlib 算数',
+      ],
+      answer: 1,
+      explain: 'Pandas 读清洗数据，NumPy 做数值计算，Matplotlib 把结果可视化。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- Series 的 `index` 当横坐标、`values` 当纵坐标，是 Pandas 配图的常用模式。
+- 折线加 `fill_between` 更醒目；子图用 `plt.subplots` 并排。
+- 子图方法带 `set_` 前缀；保存用 `savefig`（在 show 之前）。
+- 三件套闭环：读数据 → 计算 → 出结果 → 画成图。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pydata/numpy-cheatsheet">
+    <span className="pd-next-kicker">回到起点</span>
+    <span className="pd-next-title">Python 数据科学工具 · 速查入口</span>
+    <span className="pd-next-desc">忘了哪个操作？从 NumPy 速查表开始，再回到你需要的地方。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

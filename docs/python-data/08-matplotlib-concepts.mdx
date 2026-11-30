@@ -1,0 +1,156 @@
+---
+title: Matplotlib 核心概念：Figure、Axes 与样式
+sidebar_label: 08 · 核心概念
+slug: /pydata/matplotlib-concepts
+description: 讲清 Figure 与 Axes 的关系、两种接口、样式设置、中文字体与布局调整。
+sidebar_position: 8
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="15 分钟" level="理解原理" prereq="Matplotlib 速查" tools="阅读 + 代码" />
+
+<p className="lesson-lead">
+  上一讲你会画了，这一讲回答"为什么这么画"。搞懂 Figure、Axes 和两种接口，
+  再也不用靠试错猜哪句代码该怎么写；顺便解决最头疼的中文字体问题。
+</p>
+
+## Figure 与 Axes：画布和坐标轴
+
+<Callout variant="define" title="两个核心概念">
+  - **Figure**：整张画布，是所有东西的容器，可以想象成一张纸。
+  - **Axes**：画布上的一个绘图区域，包含坐标轴、刻度、曲线。一张 Figure 可以有多个 Axes（子图）。
+  关系：**Figure 是纸，Axes 是纸上画的一个个格子**。
+</Callout>
+
+```python
+fig, ax = plt.subplots()   # 建一张画布，配一个 Axes
+ax.plot([1, 2], [3, 4])    # 在这个 Axes 上画
+```
+
+## 两种接口：pyplot vs 面向对象
+
+```python
+# 方式一：pyplot 状态式（简单）
+plt.plot(x, y)
+plt.title('标题')
+
+# 方式二：面向对象（画复杂图更清晰）
+fig, ax = plt.subplots()
+ax.plot(x, y)
+ax.set_title('标题')
+```
+
+<Callout variant="insight" title="怎么选">
+  单张简单图用 `plt.xxx` 最快；多子图、要精细控制时，用 `ax.xxx`（注意方法名多了 `set_` 前缀，如 `set_title`、`set_xlabel`）。
+  底层上 `plt.plot()` 其实是"在当前 Axes 上调用 plot"，两者画出的东西一样。
+</Callout>
+
+## 样式：线性、颜色、标记
+
+```python
+plt.plot(x, y,
+         color='red',        # 颜色：'r' 'g' 'b' 或十六进制 '#ff0000'
+         linestyle='--',     # 线型：'-' '--' ':' '-.'
+         marker='o',         # 数据点形状：'o' 's' '^' 'D'
+         linewidth=2,        # 线宽
+         markersize=6,       # 点大小
+         alpha=0.8)          # 透明度
+```
+
+也可以用格式串一次写完：`plt.plot(x, y, 'ro--')`（红色、圆点、虚线）。
+
+<Fold summary="颜色、标记、线型有哪些常用取值？">
+  颜色：`r` 红、`g` 绿、`b` 蓝、`k` 黑、`#4f46e5` 十六进制。
+  标记：`o` 圆、`s` 方、`^` 三角、`D` 菱形、`x` 叉。
+  线型：`-` 实线、`--` 虚线、`:` 点线、`-.` 点划线。
+  组合顺序是「颜色+标记+线型」，如 `'bs--'`。
+</Fold>
+
+## 中文字体：最常踩的坑
+
+Matplotlib 默认字体不含中文，直接写中文标题会显示成方块（豆腐块）。解决：
+
+```python
+import matplotlib.pyplot as plt
+plt.rcParams['font.sans-serif'] = ['SimHei', 'Noto Sans CJK SC', 'Arial Unicode MS']
+plt.rcParams['axes.unicode_minus'] = False   # 正常显示负号
+```
+
+<Callout variant="pitfall" title="字体名要对应系统里真有的字体">
+  `SimHei` 是 Windows 常见黑体，Linux 上可能叫 `Noto Sans CJK SC`，macOS 用 `Arial Unicode MS`。
+  先用 `fc-list :lang=zh` 在系统里查有哪些中文字体，再填进去。填错字体名不会报错，只是中文还是方块。
+</Callout>
+
+## 布局与尺寸
+
+```python
+fig, axes = plt.subplots(2, 2, figsize=(10, 8))   # 2×2 子图，尺寸 10×8 英寸
+plt.tight_layout()                                # 自动调整间距
+# 或用约束布局（更现代）
+fig, ax = plt.subplots(layout='constrained')
+```
+
+`figsize` 单位是英寸，`dpi` 决定像素。子图多时加 `tight_layout()` 或 `layout='constrained'` 防止标签重叠。
+
+## 一个完整例子
+
+```python
+import matplotlib.pyplot as plt
+
+plt.rcParams['font.sans-serif'] = ['Noto Sans CJK SC']
+plt.rcParams['axes.unicode_minus'] = False
+
+x = [1, 2, 3, 4, 5]
+plt.plot(x, [3, 6, 4, 8, 5], marker='o', label='销量')
+plt.plot(x, [2, 5, 5, 6, 7], marker='s', linestyle='--', label='成本')
+plt.title('本周销量与成本')
+plt.xlabel('第几周')
+plt.ylabel('金额')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+<Quiz
+  questions={[
+    {
+      q: 'Figure 和 Axes 的关系是？',
+      options: ['完全一样', 'Figure 是画布，Axes 是画布上的绘图区', 'Axes 包含 Figure', '没有关系'],
+      answer: 1,
+      explain: 'Figure 是整张画布，Axes 是其中一个绘图区域（含坐标轴），一张图可有多个 Axes。',
+    },
+    {
+      q: '中文显示成方块，应该怎么办？',
+      options: ['增大 figsize', '设置 font.sans-serif 为中文字体', '改用 scatter', '调 dpi'],
+      answer: 1,
+      explain: '默认字体不含中文字形，需设置 rcParams["font.sans-serif"] 为系统里有的中文字体。',
+    },
+    {
+      q: '面向对象接口里，设置标题的方法是？',
+      options: ['plt.title', 'ax.set_title', 'fig.title', 'ax.title'],
+      answer: 1,
+      explain: '在 Axes 上用 ax.set_title（还有 set_xlabel、set_ylabel 等），带 set_ 前缀。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- Figure 是画布，Axes 是绘图区；一张图可有多个子图。
+- 简单图用 `plt.xxx`，复杂图用 `ax.xxx`（方法名带 `set_`）。
+- 样式用 `color/linestyle/marker/alpha` 或格式串。
+- 中文方块问题：设置 `font.sans-serif` 为系统中文字体。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pydata/matplotlib-practice">
+    <span className="pd-next-kicker">下一讲 · 09</span>
+    <span className="pd-next-title">Matplotlib 实战：给销售数据画一张图</span>
+    <span className="pd-next-desc">把 Pandas 算出的结果，变成一张能直接放进报告的图。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

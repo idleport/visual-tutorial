@@ -1,0 +1,168 @@
+---
+title: NumPy 高频操作速查
+sidebar_label: 01 · 高频操作速查
+slug: /pydata/numpy-cheatsheet
+description: NumPy 最常用的操作一页速查：建数组、变形、切片、运算、统计、广播。先会用，再理解。
+sidebar_position: 1
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import ArrayLab from '@site/src/components/ArrayLab';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="12 分钟" level="即查即用" prereq="会 Python 列表" tools="切片实验台" />
+
+<p className="lesson-lead">
+  这一讲把 NumPy <strong>最常用的操作全放在前面</strong>：怎么建数组、怎么切片、怎么做四则运算和统计。
+  先照着抄就能干活，细节留到下一讲慢慢讲。
+</p>
+
+## 先装好、先认门
+
+```bash
+pip install numpy
+```
+
+```python
+import numpy as np   # 约定俗成，ndarray 的「np」
+```
+
+<Callout variant="define" title="NumPy 是什么">
+  NumPy 是 Python 做数值计算的地基。核心是一个叫 `ndarray`（N 维数组）的东西：
+  它像列表，但元素类型统一、存在连续内存里，所以**算得快、写得短**。
+  Pandas、Matplotlib、机器学习库都建立在它之上。
+</Callout>
+
+## 一、建数组（最常用 6 种）
+
+```python
+np.array([1, 2, 3])          # 从列表建：array([1, 2, 3])
+np.zeros((2, 3))             # 全 0 的 2×3
+np.ones((2, 3))              # 全 1 的 2×3
+np.arange(0, 10, 2)          # 0 到 10 步长 2：array([0, 2, 4, 6, 8])
+np.linspace(0, 1, 5)         # 0 到 1 均匀取 5 个：array([0.  , 0.25, 0.5 , 0.75, 1.  ])
+np.eye(3)                    # 3×3 单位矩阵
+```
+
+## 二、看属性与变形
+
+```python
+a.shape      # 形状，如 (2, 3)
+a.ndim       # 维数，如 2
+a.size       # 元素总数，如 6
+a.dtype      # 元素类型，如 int64
+
+a.reshape(3, 2)   # 变成 3×2（元素个数要相等）
+a.T               # 转置
+a.flatten()       # 拉平成一维
+```
+
+## 三、切片与索引（重点，先玩实验台）
+
+下面的实验台把二维数组画成格子。选行、选列，被选中的格子会高亮，形状和代码同步变化——先看直观，再记规则。
+
+<ArrayLab />
+
+切片口诀（对照实验台里试试）：
+
+```python
+a[1, 2]        # 第 1 行第 2 列（单个元素，从 0 数）
+a[0:2, :]      # 前两行，所有列
+a[:, 1:3]      # 所有行，第 1、2 列
+a[::2, ::2]    # 行、列都隔一个取
+a[-1, :]       # 最后一行
+```
+
+> **左闭右开**：`0:2` 是下标 0 和 1，不含 2。
+
+## 四、数组运算（这才是 NumPy 的杀手锏）
+
+```python
+a + 1          # 每个元素都加 1
+a * 2          # 每个元素都乘 2
+a + b          # 对应元素相加（要求形状一样）
+a * b          # 对应元素相乘（不是矩阵乘法！）
+a @ b          # 矩阵乘法
+np.sqrt(a)     # 每个元素开方
+np.exp(a)      # 每个元素取 e 的幂
+```
+
+<Callout variant="pitfall" title="* 不是矩阵乘法">
+  很多从 MATLAB 转过来的人会踩这个坑：NumPy 里 `a * b` 是**逐元素相乘**，矩阵乘法要用 `a @ b`（或 `np.dot(a, b)`）。
+</Callout>
+
+## 五、统计（一行出结果）
+
+```python
+a.sum()        # 总和
+a.mean()       # 平均值
+a.max(), a.min()
+a.std()        # 标准差
+a.sum(axis=0)  # 按列求和（每列一个结果）
+a.sum(axis=1)  # 按行求和（每行一个结果）
+```
+
+`axis` 怎么记：`axis=0` 是"沿着行的方向压下去"，得到每列的结果；`axis=1` 是"沿着列的方向压过去"，得到每行的结果。
+
+## 六、广播：不同形状也能相加
+
+```python
+a = np.array([[1, 2, 3], [4, 5, 6]])   # 形状 (2, 3)
+b = np.array([10, 20, 30])             # 形状 (3,)
+a + b
+# array([[11, 22, 33],
+#        [14, 25, 36]])
+```
+
+一维的 `b` 被"复制"成两行，再和 `a` 相加。这就是**广播**，下一讲细讲规则。
+
+## 一张表带走
+
+| 想做的事 | 代码 |
+| --- | --- |
+| 建数组 | `np.array(...)` / `np.zeros` / `np.arange` |
+| 改形状 | `reshape` / `T` / `flatten` |
+| 切片 | `a[行, 列]`，`左闭右开` |
+| 逐元素运算 | `a + 1`、`a * b` |
+| 矩阵乘法 | `a @ b` |
+| 统计 | `sum` / `mean` / `max`，配 `axis` |
+| 不同形状相加 | 广播 |
+
+<Quiz
+  questions={[
+    {
+      q: 'np.arange(0, 10, 2) 的结果是？',
+      options: ['[0,2,4,6,8]', '[0,2,4,6,8,10]', '[2,4,6,8]', '[0,1,2]'],
+      answer: 0,
+      explain: 'arange 左闭右开，步长 2，得到 0、2、4、6、8，不含 10。',
+    },
+    {
+      q: '两个形状相同的数组 a、b，想要矩阵乘法应该写？',
+      options: ['a * b', 'a @ b', 'a + b', 'a . b'],
+      answer: 1,
+      explain: 'a * b 是逐元素相乘；矩阵乘法用 a @ b（或 np.dot）。',
+    },
+    {
+      q: '对形状 (2,3) 的数组 a，a.sum(axis=1) 的结果是？',
+      options: ['一个数', '长度为 2 的数组（每行的和）', '长度为 3 的数组（每列的和）', '形状 (2,3) 的数组'],
+      answer: 1,
+      explain: 'axis=1 沿列方向压缩，得到每一行求和，共 2 个数。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- NumPy 的核心是 `ndarray`：类型统一、算得快。
+- 建数组、切片、逐元素运算、统计、广播，是最常用的五类操作。
+- 切片左闭右开；`*` 是逐元素乘，`@` 才是矩阵乘法。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pydata/numpy-concepts">
+    <span className="pd-next-kicker">下一讲 · 02</span>
+    <span className="pd-next-title">NumPy 核心概念：为什么它这么快</span>
+    <span className="pd-next-desc">ndarray、dtype、视图与副本、广播规则——把速查表里的符号讲清楚。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

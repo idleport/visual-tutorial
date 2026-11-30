@@ -1,0 +1,169 @@
+---
+title: 计算与形式不变性
+sidebar_label: 02 · 计算与形式不变性
+slug: /total-computation
+description: 全微分的计算法则：四则运算、复合函数，以及一阶微分形式不变性这个"怎么写都对"的漂亮性质。
+sidebar_position: 14
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="16 分钟" level="计算训练" prereq="偏导计算、链式法则" tools="纸笔" />
+
+<p className="lesson-lead">
+  算全微分一点都不神秘：<strong>先求两个偏导，再分别乘上 $dx$ 和 $dy$</strong>。
+  这一讲把四则运算的规则过一遍，最后认识一个让很多计算"怎么写都对"的漂亮性质——一阶微分形式不变性。
+</p>
+
+## 一条主规则
+
+$$
+dz=f_x\,dx+f_y\,dy.
+$$
+
+所以计算全微分，等于做两件事：求 $f_x$、求 $f_y$，然后拼起来。一元求导的全部工具——幂、指数、对数、三角、乘积、商、链式——在这里照用，只要记住"对谁求导就把另一个字母当常数"。
+
+## 四则运算的规则
+
+由乘积法则和商法则，可以直接写出（设 $u=u(x,y),\ v=v(x,y)$ 都可微）：
+
+$$
+\begin{aligned}
+d(u\pm v)&=du\pm dv,\\
+d(uv)&=v\,du+u\,dv,\\
+d\!\left(\frac uv\right)&=\frac{v\,du-u\,dv}{v^{2}}\quad(v\ne0).
+\end{aligned}
+$$
+
+这些式子和一元的 $d(uv)=v\,du+u\,dv$ 长得一模一样——这正是微分记号好用的地方。
+
+<Callout variant="insight" title="为什么规则长得一样？">
+  因为微分是线性主部，而求导法则本质上是"线性主部怎么组合"。把一元里的 $dx$ 换成两个变量的 $dx,dy$，
+  结构完全不变。所以你不需要重新背一套规则。
+</Callout>
+
+## 例 1：一个多项式
+
+设 $z=x^2y+3y$，求 $dz$。
+
+$$
+f_x=2xy,\qquad f_y=x^2+3,
+$$
+
+所以
+
+$$
+dz=2xy\,dx+(x^2+3)\,dy.
+$$
+
+在点 $(1,2)$ 处代入系数，得 $dz=4\,dx+4\,dy$——和第 01 讲的例题一致。
+
+## 例 2：用规则拆开算
+
+设 $z=\dfrac{x}{y}$，用商的规则求 $dz$（这里 $u=x,\ v=y$）：
+
+$$
+dz=\frac{y\,dx-x\,dy}{y^{2}}=\frac{1}{y}\,dx-\frac{x}{y^{2}}\,dy.
+$$
+
+对照偏导：$f_x=\dfrac1y$、$f_y=-\dfrac{x}{y^2}$，一致。
+
+再设 $z=e^{xy}$，令 $u=xy$，则 $dz=e^{u}\,du$，而 $du=y\,dx+x\,dy$，于是
+
+$$
+dz=e^{xy}(y\,dx+x\,dy)=y e^{xy}\,dx+x e^{xy}\,dy.
+$$
+
+<Fold summary="这时 dz 是对 x,y 求的，还是对 u 求的？">
+  两种说法都对，而且给出同一个结果——这正是下面要讲的"形式不变性"。先把 $dz=e^{u}du$ 看成对 $u$ 求，
+  再把 $du$ 展开成 $x,y$，链式法则自动完成。你可以选择一次性写到 $x,y$，也可以分步写，答案一样。
+</Fold>
+
+## 一阶微分形式不变性
+
+这是全微分最漂亮的性质。设 $z=f(u,v)$，而 $u=u(x,y)$、$v=v(x,y)$ 又是 $x,y$ 的函数。那么无论把 $u,v$ 看作**自变量**还是**中间变量**，下面这个式子的形式都不变：
+
+$$
+dz=f_u\,du+f_v\,dv.
+$$
+
+<Callout variant="define" title="不变性在说什么">
+  当 $u,v$ 是自变量时，$du,dv$ 就是它们的微分；当 $u,v$ 是 $x,y$ 的函数时，$du=u_x dx+u_y dy$、$dv=v_x dx+v_y dy$。
+  把这两个式子代进 $dz=f_u du+f_v dv$，得到
+  $$
+  dz=(f_u u_x+f_v v_x)\,dx+(f_u u_y+f_v v_y)\,dy,
+  $$
+  括号里正是链式法则给出的 $f_x$ 和 $f_y$。**同一个式子，两种身份，结果相同。**
+</Callout>
+
+这个性质有个实用价值：求复合函数的偏导时，你可以先在"中间变量"层面写出 $dz$，再展开，既清楚又不容易漏项。
+
+## 例 3：用不变性求复合偏导
+
+设 $z=u^2+v$，其中 $u=x+y$、$v=xy$，求 $\dfrac{\partial z}{\partial x}$。
+
+先写形式不变的形式：
+
+$$
+dz=2u\,du+dv.
+$$
+
+再展开 $du=dx+dy$、$dv=y\,dx+x\,dy$：
+
+$$
+dz=2u(dx+dy)+(y\,dx+x\,dy)=(2u+y)\,dx+(2u+x)\,dy.
+$$
+
+所以 $\dfrac{\partial z}{\partial x}=2u+y=2(x+y)+y=2x+3y$。直接把 $z=(x+y)^2+xy$ 展开求导，结果相同。
+
+<Callout variant="pitfall" title="不变性只对一阶成立">
+  "形式不变"是**一阶**微分的特权。二阶微分 $d^2z$ 在变量替换后形式会改变（会多出与二阶导有关的项），不能照搬。
+  本课程只用一阶，记住这个边界即可。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '设 z = x/y，则 dz 等于？',
+      options: ['(y dx − x dy)/y²', 'dx/dy', '(x dy − y dx)/y²', 'dx + dy'],
+      answer: 0,
+      explain: '用商的规则：dz = (y dx − x dy)/y² = (1/y)dx − (x/y²)dy。',
+    },
+    {
+      q: '一阶微分形式不变性说的是？',
+      options: [
+        'dz 的值永远不变',
+        'dz = f_u du + f_v dv 中，u、v 是自变量还是中间变量，形式都一样',
+        '二阶微分也满足同样性质',
+        '全微分与偏导无关',
+      ],
+      answer: 1,
+      explain: '无论 u、v 是自变量还是中间变量，一阶微分 dz = f_u du + f_v dv 的形式保持不变。二阶不成立。',
+    },
+    {
+      q: 'z = u² + v，u = x + y，v = xy，则 ∂z/∂x 等于？',
+      options: ['2x + y', '2x + 3y', 'x + 2y', '2u + x'],
+      answer: 1,
+      explain: 'dz = 2u du + dv = 2u(dx+dy) + (y dx + x dy)，∂z/∂x = 2u + y = 2(x+y)+y = 2x+3y。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 计算全微分：求两个偏导，拼成 $dz=f_x dx+f_y dy$。
+- 四则运算规则与一元完全同形：$d(uv)=v\,du+u\,dv$，$d(u/v)=(v\,du-u\,dv)/v^2$。
+- 一阶微分形式不变性：$dz=f_u du+f_v dv$ 对自变量和中间变量形式一致。
+- 不变性只对一阶成立；二级微分不要照搬。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/total-approx">
+    <span className="pd-next-kicker">下一讲 · 03</span>
+    <span className="pd-next-title">近似与误差传播</span>
+    <span className="pd-next-desc">把全微分用起来：算个大概，再估一估误差会放大多少倍。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

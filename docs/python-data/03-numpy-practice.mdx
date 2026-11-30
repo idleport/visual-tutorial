@@ -1,0 +1,176 @@
+---
+title: NumPy 实战：一次小数据任务
+sidebar_label: 03 · 实战
+slug: /pydata/numpy-practice
+description: 用 NumPy 完成一个真实的小任务：生成数据、清洗异常值、分组统计、保存结果。
+sidebar_position: 3
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="14 分钟" level="动手实战" prereq="NumPy 速查 + 概念" tools="代码 + 纸笔" />
+
+<p className="lesson-lead">
+  这一讲把前两讲的工具串起来，完成一个完整的小任务：
+  <strong>有一批学生的两门课成绩，找出异常、算统计量、按是否及格分组</strong>。
+  跟着敲一遍，NumPy 就真正变成你的工具了。
+</p>
+
+## 任务背景
+
+假设有 8 名学生的数学和英语成绩（0–100），其中混进了两个错误数据（-1 和 150）。我们要：
+
+1. 造出这份数据；
+2. 把不合理的值挑出来、替换掉；
+3. 算每科的平均分、最高最低分；
+4. 找出两科都及格（≥60）的学生。
+
+## 第 1 步：造数据
+
+```python
+import numpy as np
+
+scores = np.array([
+    [85, 90],
+    [72, 61],
+    [-1, 88],   # 异常：数学不可能 -1
+    [93, 95],
+    [58, 66],
+    [150, 70],  # 异常：数学不可能 150
+    [60, 59],
+    [77, 82],
+])
+print(scores.shape)   # (8, 2)
+```
+
+第一列是数学，第二列是英语。
+
+## 第 2 步：找出并替换异常值
+
+```python
+# 布尔条件：找出所有不在 0~100 之间的元素
+bad = (scores < 0) | (scores > 100)
+print(bad)
+print(scores[bad])        # [-1 150] —— 两个异常值
+
+# 用 np.where 把异常值换成该科的 median
+for col in range(scores.shape[1]):
+    col_data = scores[:, col]
+    valid = col_data[(col_data >= 0) & (col_data <= 100)]
+    med = np.median(valid)
+    scores[:, col] = np.where(
+        (col_data < 0) | (col_data > 100), med, col_data
+    )
+```
+
+<Callout variant="insight" title="np.where 是什么">
+  `np.where(条件, A, B)` 意思是"条件为真的地方取 A，否则取 B"，相当于向量化的 if-else。
+  这里把异常值换成中位数，其余保持不变。用中位数而不是均值，是因为它更抗异常值影响。
+</Callout>
+
+## 第 3 步：算统计
+
+```python
+math_scores = scores[:, 0]
+eng_scores = scores[:, 1]
+
+print("数学均分:", math_scores.mean())
+print("英语均分:", eng_scores.mean())
+print("数学最高/最低:", math_scores.max(), math_scores.min())
+print("两科整体均分:", scores.mean())          # 全部元素
+print("每科均分:", scores.mean(axis=0))        # 按列
+```
+
+<Callout variant="pitfall" title="axis 又来了">
+  `scores.mean()` 是把 16 个数一起平均；`scores.mean(axis=0)` 是按列平均，得到 2 个数（数学、英语各一个）。
+  想要"每个学生两科的平均分"则是 `scores.mean(axis=1)`，得到 8 个数。
+</Callout>
+
+## 第 4 步：筛选两科都及格
+
+```python
+passed = scores[(scores[:, 0] >= 60) & (scores[:, 1] >= 60)]
+print(passed)
+print("两科都及格人数:", len(passed))
+```
+
+<Callout variant="define" title="为什么用 & 而不是 and">
+  在 NumPy 里对数组做"且"要用 `&`，"或"要用 `|`，而且每个条件都要加括号。
+  因为 `and` / `or` 是 Python 针对单个真假值的，无法逐元素作用于数组。
+</Callout>
+
+<Fold summary="如果只用 where 不用 &，会怎样？">
+  写成 `scores[scores[:,0] >= 60 and scores[:,1] >= 60]` 会报错，Python 不知道怎么把两个布尔数组"与"成一个值。
+  正确写法是 `(cond1) & (cond2)`。这是从纯 Python 转 NumPy 时非常常见的坑。
+</Fold>
+
+## 完整代码（可复制）
+
+```python
+import numpy as np
+
+scores = np.array([
+    [85, 90], [72, 61], [-1, 88], [93, 95],
+    [58, 66], [150, 70], [60, 59], [77, 82],
+])
+
+# 清洗：每科异常值换成该科中位数
+for col in range(scores.shape[1]):
+    d = scores[:, col]
+    valid = d[(d >= 0) & (d <= 100)]
+    scores[:, col] = np.where(
+        (d < 0) | (d > 100), np.median(valid), d
+    )
+
+print("每科均分:", scores.mean(axis=0))
+print("每科最高:", scores.max(axis=0))
+passed = scores[(scores[:, 0] >= 60) & (scores[:, 1] >= 60)]
+print("两科都及格:", len(passed), "人")
+```
+
+<Callout variant="story" title="这就是真实工作的样子">
+  数据清洗 → 统计 → 筛选，三步走。Pandas 和机器学习里，绝大多数工作都是这个套路。
+  你现在用纯 NumPy 手搓一遍，以后用 Pandas 一行搞定时会更清楚那一行背后发生了什么。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: 'scores.mean(axis=0) 得到的是？',
+      options: ['所有元素的总平均', '每一列的平均分', '每一行的平均分', '最高分'],
+      answer: 1,
+      explain: 'axis=0 按列压缩，得到每科（每列）的平均分。',
+    },
+    {
+      q: '对数组做逐元素「且」，正确写法是？',
+      options: ['cond1 and cond2', 'cond1 & cond2', 'cond1 && cond2', 'np.and(cond1, cond2)'],
+      answer: 1,
+      explain: 'NumPy 里逐元素「且」用 &，「或」用 |，每个条件要加括号。',
+    },
+    {
+      q: 'np.where(cond, A, B) 的作用是？',
+      options: ['找下标', '条件为真取 A 否则取 B', '排序', '求和'],
+      answer: 1,
+      explain: 'np.where 是向量化的 if-else：条件为真的位置取 A，否则取 B。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 布尔索引 `arr[条件]` 筛元素；多条件用 `&`、`|` 并加括号。
+- `np.where` 做向量化的条件替换。
+- `axis=0` 按列、`axis=1` 按行统计。
+- 清洗 → 统计 → 筛选，是数据分析的通用套路。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pydata/pandas-cheatsheet">
+    <span className="pd-next-kicker">下一讲 · 04</span>
+    <span className="pd-next-title">Pandas 高频操作速查</span>
+    <span className="pd-next-desc">表格数据怎么处理？从读写、选列、筛选到分组，一页速查。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

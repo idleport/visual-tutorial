@@ -1,0 +1,163 @@
+---
+title: 定义与线性主部：dz 凭什么代表 Δz
+sidebar_label: 01 · 定义与线性主部
+slug: /total-def
+description: 全微分的正式定义：可微、线性主部与 o(ρ)。用线性化实验台看清误差怎样比距离收缩得更快。
+sidebar_position: 13
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import LinearizationLab from '@site/src/components/LinearizationLab';
+
+<LessonMeta time="20 分钟" level="定义 + 直观" prereq="偏导数、极限" tools="滑块 + 剖面图" />
+
+<p className="lesson-lead">
+  这一讲把"切平面近似"写成一句严格的数学话：$\Delta z=dz+o(\rho)$。
+  关键不是记住符号，而是看懂那句"余项比距离更小"——它决定了 $dz$ 凭什么能代表真实的高度变化。
+</p>
+
+## 可微与全微分的定义
+
+设 $z=f(x,y)$ 在点 $(x_0,y_0)$ 附近有定义。给一个增量 $(\Delta x,\Delta y)$，记高度变化
+
+$$
+\Delta z=f(x_0+\Delta x,\ y_0+\Delta y)-f(x_0,\ y_0),\qquad
+\rho=\sqrt{(\Delta x)^2+(\Delta y)^2}.
+$$
+
+如果存在**只依赖于 $(x_0,y_0)$、不依赖增量方向**的两个常数 $A,B$，使得
+
+$$
+\Delta z=A\,\Delta x+B\,\Delta y+o(\rho)\qquad(\rho\to0),
+$$
+
+就称 $f$ 在 $(x_0,y_0)$ 处**可微**，并称 $A\,\Delta x+B\,\Delta y$ 为 $\Delta z$ 的**线性主部**。
+
+<Callout variant="define" title="两个偏导就是那两个常数">
+  可以证明：若可微，则必有 $A=f_x(x_0,y_0)$、$B=f_y(x_0,y_0)$。于是线性主部有了专门的名字——**全微分**：
+  $$
+  dz=f_x\,dx+f_y\,dy.
+  $$
+  这里把 $\Delta x,\Delta y$ 改写成 $dx,dy$，只是记号习惯：它们仍是自变量的微小增量。
+</Callout>
+
+<Callout variant="pitfall" title="o(ρ) 不是随便写的">
+  $o(\rho)$ 表示"比 $\rho$ 更高阶的小量"，即 $\dfrac{o(\rho)}{\rho}\to0$。它必须**对所有趋近方向同时成立**：
+  无论你沿 $x$ 轴、$y$ 轴还是任意斜线靠近，$(\Delta z-dz)/\rho$ 都要趋于 0。只沿两条坐标轴成立是不够的——这正是第 06 讲"偏导存在却不连续"的反例告诉我们的事。
+</Callout>
+
+## 线性化实验台
+
+下面的实验台沿一个方向 $\theta$ 切一刀。剖面图里，**实线**是真实函数 $g(t)$，**虚线**是切线性近似 $L(t)$；
+在 $t=h$ 处，两个点的高度差就是误差 $\Delta z-dz$。把步长 $h$ 一档档缩小，看误差表怎么变化。
+
+<LinearizationLab />
+
+<Callout variant="try" title="动手任务（约 3 分钟）">
+  1. 选「z = x² + y²」，把 P 放在 $(0.8,0.5)$，方向选 $\pi/4$，观察切线怎样贴着曲线。
+  2. 把步长从 0.8 逐档缩到 0.0125，盯住"误差"和"误差 / ρ²"两列：误差快速变小，而误差 / ρ² 大致稳定。
+  3. 换「z = e^(xy)」，重复第 2 步。误差 / ρ² 稳定，说明误差是 $\rho$ 的二阶小量。
+  4. 把方向拨到 $\pi/2$，此时 $dy$ 为 0，全微分只剩 $f_y\,dy$——退回到一元微分的样子。
+</Callout>
+
+## 为什么误差是二阶的？
+
+对二元函数做泰勒展开到一阶：
+
+$$
+f(x_0+\Delta x,\ y_0+\Delta y)
+=f(x_0,y_0)+f_x\Delta x+f_y\Delta y+\tfrac12\bigl(f_{xx}\Delta x^2+2f_{xy}\Delta x\Delta y+f_{yy}\Delta y^2\bigr)+\cdots
+$$
+
+括号里的每一项都含 $\Delta x^2$、$\Delta x\Delta y$ 或 $\Delta y^2$，量级都是 $\rho^2$。于是
+
+$$
+\Delta z-dz=\tfrac12\bigl(f_{xx}\Delta x^2+2f_{xy}\Delta x\Delta y+f_{yy}\Delta y^2\bigr)+\cdots=o(\rho).
+$$
+
+<Fold summary="为什么 rho² 是 o(ρ)？">
+  因为 $\dfrac{\rho^{2}}{\rho}=\rho\to0$。凡是含 $\rho^2$、$\rho^3$ 这类更高次幂的项，除以 $\rho$ 后都趋于 0，统统算作 $o(\rho)$。
+  这也解释了实验台里"误差 / ρ² 保持稳定"：误差的主项正好是 $\rho^2$ 量级。
+</Fold>
+
+## 一个具体例子
+
+**例**：设 $f(x,y)=x^2y+3y$，求在点 $(1,2)$ 处的全微分，并用它近似 $f(1.01,\ 1.98)$。
+
+先算偏导：
+
+$$
+f_x=2xy,\qquad f_y=x^2+3.
+$$
+
+在 $(1,2)$ 处：$f_x=4$，$f_y=4$，所以
+
+$$
+dz=4\,dx+4\,dy.
+$$
+
+取 $\Delta x=0.01$、$\Delta y=-0.02$：
+
+$$
+dz=4\times0.01+4\times(-0.02)=-0.04.
+$$
+
+注意 $f(1,2)=1^2\times2+3\times2=8$，于是近似值
+
+$$
+f(1.01,1.98)\approx f(1,2)+dz=8-0.04=7.96.
+$$
+
+真实值是 $1.01^2\times1.98+3\times1.98\approx7.9598$，误差约 $0.0002$，正是 $\rho^2$ 量级——比 $\rho\approx0.022$ 小得多。
+
+<Callout variant="insight" title="可微 ⇔ 有切平面">
+  一元函数"可导"与"可微"等价。多元函数里，可微是更强的性质：它等价于"曲面在该点存在一张贴合的切平面，且近似误差是 $o(\rho)$"。
+  偏导数存在，只是可微的必要条件，不是充分条件。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '若 f 在 P 处可微，则 dz 中 dx、dy 的系数分别是？',
+      options: ['f_x(P)、f_y(P)', 'f(P)、f(P)', '0、0', 'f_y(P)、f_x(P)'],
+      answer: 0,
+      explain: '可微时线性主部的系数就是两个偏导：dz = fₓ dx + f_y dy。',
+    },
+    {
+      q: '关于 o(ρ)，下面说法正确的是？',
+      options: [
+        'o(ρ) 是一个固定的常数',
+        'o(ρ)/ρ → 0，且对所有趋近方向成立',
+        'o(ρ) 等于 Δz',
+        'o(ρ) 只在沿 x 轴时趋于 0',
+      ],
+      answer: 1,
+      explain: 'o(ρ) 表示比 ρ 更高阶的小量，o(ρ)/ρ→0，并且要对所有趋近方向同时成立。',
+    },
+    {
+      q: 'z = x²y 在 (1,2) 处的全微分是？',
+      options: ['2xy dx + x² dy', '4 dx + dy', '4 dx + 4 dy', '2 dx + 2 dy'],
+      answer: 1,
+      explain: 'fₓ = 2xy = 4，f_y = x² = 1，所以 dz = 4 dx + dy。注意系数要先代入点的值。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 可微：$\Delta z=A\Delta x+B\Delta y+o(\rho)$，且 $A=f_x$、$B=f_y$。
+- 全微分：$dz=f_x\,dx+f_y\,dy$，是 $\Delta z$ 的线性主部。
+- 误差 $\Delta z-dz$ 是 $\rho$ 的二阶小量，随步长缩小得比 $\rho$ 更快。
+- 可微要求切平面在所有方向上贴合；仅偏导存在不够。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/total-computation">
+    <span className="pd-next-kicker">下一讲 · 02</span>
+    <span className="pd-next-title">计算与形式不变性</span>
+    <span className="pd-next-desc">一元求导工具照用，再认识一个"怎么写都对"的漂亮性质。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

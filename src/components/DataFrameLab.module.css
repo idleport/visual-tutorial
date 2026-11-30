@@ -1,0 +1,101 @@
+.spanAll {
+  grid-column: 1 / -1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chip {
+  border: 1px solid var(--dsh-line-strong);
+  background: var(--dsh-surface);
+  color: var(--dsh-muted);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+.chip:hover {
+  border-color: var(--dsh-brand);
+}
+.chipOn {
+  background: var(--dsh-brand-soft);
+  border-color: var(--dsh-brand);
+  color: var(--dsh-brand);
+  font-weight: 700;
+}
+
+.code {
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 10px;
+  background: var(--dsh-surface-2);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  color: var(--dsh-brand);
+  font-weight: 650;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.code code {
+  background: transparent;
+  padding: 0;
+}
+
+.tableWrap {
+  margin-top: 0.9rem;
+  overflow-x: auto;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.table thead th {
+  padding: 0.5rem 0.7rem;
+  background: var(--dsh-surface-2);
+  border-bottom: 1px solid var(--dsh-line);
+  color: var(--dsh-ink);
+  font-weight: 700;
+}
+.table tbody td {
+  padding: 0.46rem 0.7rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--dsh-line) 65%, transparent);
+  color: var(--dsh-ink-soft);
+}
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+  border-bottom: 0;
+}
+.rownum {
+  color: var(--dsh-muted) !important;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: var(--dsh-surface-2);
+  text-align: center;
+}
+.low {
+  color: var(--dsh-x) !important;
+  font-weight: 700;
+}
+.empty {
+  margin: 0;
+  padding: 1.2rem;
+  text-align: center;
+  color: var(--dsh-muted);
+  font-size: 0.85rem;
+}
+
+.valueInk { color: var(--dsh-ink); }
+.valueBrand { color: var(--dsh-brand); }
+.valueTeal { color: var(--dsh-teal); }

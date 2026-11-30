@@ -1,0 +1,256 @@
+/* 教学提示卡：左侧窄栏徽标 + 正文，靛蓝/青绿/沙金/红/灰紫五种语气 */
+
+.callout {
+  --accent: var(--dsh-brand);
+  --rail: 82px;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  margin: 1.15rem 0;
+  border: 1px solid var(--dsh-line);
+  border-radius: 16px;
+  background: var(--dsh-surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, #17172f 5%, transparent);
+  overflow: hidden;
+}
+
+.insight {
+  --accent: var(--dsh-brand);
+}
+
+.define {
+  --accent: var(--dsh-teal);
+}
+
+.try {
+  --accent: var(--dsh-amber);
+}
+
+.pitfall {
+  --accent: color-mix(in srgb, #d33a3a 82%, var(--dsh-ink));
+}
+
+.story {
+  --accent: color-mix(in srgb, #8577ad 84%, var(--dsh-ink));
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding: 0.82rem 0.35rem 0.7rem;
+  border-right: 1px solid color-mix(in srgb, var(--accent) 15%, var(--dsh-line));
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 82%
+    ),
+    color-mix(in srgb, var(--accent) 4%, var(--dsh-surface));
+  color: var(--accent);
+}
+
+.mark {
+  font-family: var(--dsh-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.label {
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-indent: 0.16em;
+  color: color-mix(in srgb, var(--accent) 62%, var(--dsh-muted));
+}
+
+.body {
+  min-width: 0;
+  padding: 0.8rem 1.05rem 0.92rem;
+}
+
+.title {
+  margin: 0 0 0.34rem;
+  font-size: 0.98rem;
+  font-weight: 650;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  color: var(--dsh-ink);
+}
+
+.content {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--dsh-ink-soft);
+  overflow-wrap: break-word;
+}
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.content > :last-child {
+  margin-bottom: 0;
+}
+
+.content p {
+  margin: 0;
+}
+
+.content p + p {
+  margin-top: 0.6rem;
+}
+
+.content ul,
+.content ol {
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.content li {
+  margin: 0;
+}
+
+.content li + li {
+  margin-top: 0.24rem;
+}
+
+.content li > p {
+  margin: 0;
+}
+
+.content strong {
+  color: var(--dsh-ink);
+  font-weight: 650;
+}
+
+.content em {
+  font-style: italic;
+}
+
+.content a {
+  color: var(--dsh-teal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--dsh-teal) 45%, transparent);
+  text-underline-offset: 2px;
+}
+
+.content code {
+  padding: 0.08em 0.34em;
+  border: 1px solid var(--dsh-line);
+  border-radius: 5px;
+  background: var(--dsh-surface-2);
+  color: var(--dsh-ink);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.86em;
+  white-space: break-spaces;
+}
+
+.content pre {
+  margin: 0.55rem 0 0;
+  padding: 0.6rem 0.72rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 9px;
+  background: var(--dsh-surface-2);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.content pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  white-space: pre;
+}
+
+.content :global(.katex-display) {
+  margin: 0.5rem 0;
+  padding: 0.1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.content :global(.katex-display) > :global(.katex) {
+  font-size: 1.02em;
+}
+
+.content blockquote {
+  margin: 0.55rem 0 0;
+  padding-left: 0.72rem;
+  border-left: 2px solid var(--dsh-line-strong);
+  color: var(--dsh-muted);
+}
+
+.content table {
+  margin-top: 0.55rem;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.content th,
+.content td {
+  padding: 0.24rem 0.5rem;
+  border: 1px solid var(--dsh-line);
+}
+
+.content th {
+  background: var(--dsh-surface-2);
+  font-weight: 650;
+  color: var(--dsh-ink);
+}
+
+@media (max-width: 480px) {
+  .callout {
+    --rail: 64px;
+  }
+
+  .rail {
+    gap: 0.4rem;
+    padding: 0.72rem 0.2rem 0.62rem;
+  }
+
+  .mark {
+    font-size: 1.34rem;
+  }
+
+  .label {
+    font-size: 0.57rem;
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+  }
+
+  .body {
+    padding: 0.7rem 0.82rem 0.8rem;
+  }
+
+  .content {
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+}
+
+@media print {
+  .callout {
+    box-shadow: none;
+    break-inside: avoid;
+    border-color: #c8c8d2;
+  }
+
+  .rail {
+    background: none;
+    background-color: #f6f6fa;
+  }
+
+  .content a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}

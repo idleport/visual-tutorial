@@ -1,0 +1,92 @@
+---
+title: 快速开始
+sidebar_position: 1
+---
+import Highlight from "@site/src/components/Highlight"
+export const version='3.0'
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+
+
+# **安装**
+
+运行 `npm install`。
+
+# 三件武器
+## 1、{}是JavaScript表示式
+
+圆周率约 {Math.PI.toFixed(2)}，今年是 {new Date().getFullYear()} 年。
+2 + 2 = **{2 + 2}**
+
+## 2、jsx标签是组件
+
+<Highlight color="steelblue">这句话由 React 组件渲染</Highlight>
+版本是{version}
+
+:::tip[小提示]
+
+告示框里照样能写 **Markdown** 和 `代码`。
+
+:::
+<Tabs>
+  <TabItem value="npm" label="npm" default>
+
+  运行 `npm install`
+
+  </TabItem>
+  <TabItem value="pnpm" label="pnpm">
+
+  运行 `pnpm install`
+
+  </TabItem>
+</Tabs>
+
+## 4、Docusaurus白送的「MDX感」组件
+告示框（三个冒号 + 类型，支持 note / tip / info / warning / danger）：
+:::note[这是一个自定义标题]
+
+支持 **加粗**、`代码`、[链接](#)。
+
+:::
+
+选项卡（这是真·MDX 组件，必须先 import）：
+<Tabs groupId="os">
+  <TabItem value="win" label="Windows">用 Ctrl + C</TabItem>
+  <TabItem value="mac" label="macOS">用 Command + C</TabItem>
+</Tabs>
+代码块增强（写在语言后面的元信息里，零 JS）：
+```jsx title="/src/components/Hello.jsx" showLineNumbers {2,4-5}
+const a = 1;
+const b = 2;   // 高亮第 2、4-5 行
+```
+
+## 5. 组件复用的三个层级
+
+|层级|做法|适合|
+|---|---|---|
+|单文件临时用|直接在 `.mdx` 里 `export const Highlight = ({children}) => <span>{children}</span>`|一次性小组件|
+|跨文件复用|写 `src/components/X.jsx`，用 `@site/src/components/X` 引入|绝大多数场景（官方推荐，逻辑复杂时尤其如此）|
+|全站免 import|包装 `@theme/MDXComponents`，把组件注册进全局作用域|到处都要用的标签|
+
+## 6. 踩坑清单（比语法本身更重要）
+
+MDX 是「超集」，但换掉/收紧了几条老 Markdown 习惯，从 GitHub README 搬内容最容易炸 ：
+
+|老写法|后果|改法|
+|---|---|---|
+|正文里 `用 {name} 占位`|被当 JS 表达式，编译报错|反引号包起来、 `` `\{name\}` `` 、或 `{'{'}name{'}'}`|
+|正文里 `<T>`、`<user>`|被当 JSX 标签|写 `&lt;T&gt;` 或放进代码格式|
+|`<!-- 注释 -->`|MDX 不再官方支持 HTML 注释|写 `{/* 注释 */}`|
+|`## 标题 {#custom-id}`|MDX v3 里非法（v3 默认开了兼容开关才勉强能用）|转义花括号，或别用自定义锚点|
+|四空格缩进代码块|当成普通段落|用围栏 ```|
+|裸 URL `https://x.com`|可能被当标签|写成 `[x](https://x.com)`|
+|`<a>` 里再写 `<a>`、`<p>` 套 `<div>`|生成非法 HTML，构建警告|用 MDX Playground 看编译产物再改|
+|标签没闭合 / 跨段落拆开|吞掉后面整段内容|每个标签闭合，整块留在一个段落里|
+|代码块少一个结尾 ```|报错行号飘到几十行之后|先数围栏数量|
+
+还有两个 v3 特有的：
+
+- `import` / `export` 只能出现在文件顶部，埋在中间会报另一种错；
+- Prettier 目前只完整支持旧的 MDX v1，格式化可能把告示框改坏——在问题区域前加 `{/* prettier-ignore */}`，或把 `*.mdx` 加进 `.prettierignore` 。
+

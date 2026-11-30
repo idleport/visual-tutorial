@@ -1,0 +1,171 @@
+/* 可展开的草稿纸：原生 details/summary，键盘天然可用 */
+
+.fold {
+  margin: 1.15rem 0;
+  border: 1px solid var(--dsh-line);
+  border-left: 3px solid var(--dsh-line-strong);
+  border-radius: 12px;
+  background-color: var(--dsh-surface-2);
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--dsh-line) 52%, transparent) 0,
+      color-mix(in srgb, var(--dsh-line) 52%, transparent) 1px,
+      transparent 1px,
+      transparent 26px
+    )
+  );
+  overflow: hidden;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.answer {
+  border-left-color: var(--dsh-teal);
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--dsh-teal) 6%, transparent),
+      transparent 42%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--dsh-line) 52%, transparent) 0,
+      color-mix(in srgb, var(--dsh-line) 52%, transparent) 1px,
+      transparent 1px,
+      transparent 26px
+    );
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.95rem 0.7rem 0.9rem;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--dsh-ink);
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::marker {
+  content: '';
+}
+
+.summary:hover {
+  color: var(--dsh-brand);
+  background: color-mix(in srgb, var(--dsh-brand) 4%, transparent);
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: -3px;
+  border-radius: 9px;
+}
+
+.summary::after {
+  content: '＋';
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--dsh-muted);
+  transition: transform 0.2s ease, color 0.16s ease;
+}
+
+.answer .summary::after {
+  color: var(--dsh-teal);
+}
+
+.fold[open] .summary::after {
+  transform: rotate(45deg);
+  color: var(--dsh-brand);
+}
+
+.answer[open] .summary::after {
+  color: var(--dsh-teal);
+}
+
+.body {
+  padding: 0.62rem 0.95rem 0.9rem;
+  border-top: 1px dashed var(--dsh-line-strong);
+  font-size: 0.92rem;
+  line-height: 1.78;
+  color: var(--dsh-ink-soft);
+  overflow-wrap: break-word;
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body > :last-child {
+  margin-bottom: 0;
+}
+
+.body p {
+  margin: 0;
+}
+
+.body p + p {
+  margin-top: 0.55rem;
+}
+
+.body ul,
+.body ol {
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.body li + li {
+  margin-top: 0.22rem;
+}
+
+.body strong {
+  color: var(--dsh-ink);
+  font-weight: 650;
+}
+
+.body a {
+  color: var(--dsh-teal);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.body code {
+  padding: 0.08em 0.34em;
+  border: 1px solid var(--dsh-line);
+  border-radius: 5px;
+  background: var(--dsh-surface);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.86em;
+}
+
+.body :global(.katex-display) {
+  margin: 0.55rem 0;
+  padding: 0.1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media print {
+  .fold {
+    break-inside: avoid;
+    background-image: none;
+    background: var(--dsh-surface);
+  }
+
+  .summary {
+    cursor: default;
+  }
+}

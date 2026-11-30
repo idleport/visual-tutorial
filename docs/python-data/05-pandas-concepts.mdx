@@ -1,0 +1,144 @@
+---
+title: Pandas 核心概念：Series、索引与对齐
+sidebar_label: 05 · 核心概念
+slug: /pydata/pandas-concepts
+description: 讲清 Series 与 DataFrame 的关系、索引对齐、视图与副本、apply 与向量化的取舍。
+sidebar_position: 5
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="16 分钟" level="理解原理" prereq="Pandas 速查" tools="阅读 + 代码" />
+
+<p className="lesson-lead">
+  上一讲你会用了，这一讲讲清楚 Pandas 的几个"为什么"：为什么两列相加能自动对齐？
+  为什么改了切片有时原表也变？什么时候该用 `apply`，什么时候该用向量化？
+</p>
+
+## Series 与 DataFrame：列与表
+
+`DataFrame` 是表，`Series` 是表里的一列（或一行）。每一列都是一个 Series，自带索引和名字。
+
+```python
+s = df['score']       # Series，带索引
+type(s)               # pandas.core.series.Series
+s.name                # 'score'
+s.index               # 行索引
+```
+
+<Callout variant="insight" title="一个比喻">
+  DataFrame 像一栋楼，Series 是楼里的一根柱子。你 `df['score']` 就是抽出"成绩"这根柱子。
+  柱子自己带着门牌号（索引），所以单独拿出来也能用。
+</Callout>
+
+## 索引对齐：Pandas 最贴心也最易坑的特性
+
+两个 Series 相加时，Pandas 按**索引**对齐，而不是按位置：
+
+```python
+a = pd.Series([1, 2, 3], index=['x', 'y', 'z'])
+b = pd.Series([10, 20], index=['y', 'z'])
+a + b
+# x     NaN   （b 里没有 x）
+# y    22.0   （2 + 20）
+# z    23.0   （3 + 20）
+```
+
+<Callout variant="define" title="对齐规则">
+  索引相同的相加，只有一边有的位置结果是 `NaN`（缺失）。这很贴心——不会把"北京的成绩"错加到"上海的成绩"上。
+  但如果你本来想按位置相加，就会得到一堆 `NaN`。这时用 `a.to_numpy() + b.to_numpy()` 绕开对齐。
+</Callout>
+
+## 视图与副本：SettingWithCopyWarning
+
+Pandas 里链式赋值可能不生效，还会给警告：
+
+```python
+# 可能不生效
+df[df.age > 20]['score'] = 100   # 警告：SettingWithCopyWarning
+
+# 正确写法
+df.loc[df.age > 20, 'score'] = 100
+```
+
+<Fold summary="为什么链式赋值不靠谱？">
+  `df[df.age > 20]` 可能返回视图也可能返回副本，规则复杂。链式赋值"取中间结果再改"，改的可能是副本，原表没变。
+  `df.loc[条件, 列]` 是一次性原地修改，明确又安全。看到 SettingWithCopyWarning，就改用 loc。
+</Fold>
+
+## apply 与向量化：什么时候用哪个
+
+```python
+# 向量化（快，优先用）
+df['score2'] = df['score'] * 2
+
+# apply（慢，但灵活）
+df['level'] = df['score'].apply(lambda x: '优' if x >= 90 else '良')
+```
+
+<Callout variant="insight" title="选择口诀">
+  能用 NumPy 的逐元素运算（`+ - * /`、`np.where`、`str` 方法）就用向量化，快；
+  逻辑复杂、没法一行表达时再用 `apply`。`apply` 本质是循环，数据量大时会明显慢。
+</Callout>
+
+## 一个实用模式：条件列
+
+```python
+df['passed'] = np.where(df['score'] >= 60, '及格', '不及格')
+# 或
+df['passed'] = (df['score'] >= 60).map({True: '及格', False: '不及格'})
+```
+
+`np.where` 是最快的条件列写法；`map` 适合把值映射成标签（比如 1→男、0→女）。
+
+## 三种典型任务的写法对比
+
+| 任务 | 向量化 | apply |
+| --- | --- | --- |
+| 数值翻倍 | `df.a * 2` | `df.a.apply(lambda x: x*2)` |
+| 条件打标 | `np.where(...)` | `apply(lambda x: ...)` |
+| 复杂字符串处理 | `.str` 系列 | `apply(自定义函数)` |
+
+优先左列，必要时用右列。
+
+<Quiz
+  questions={[
+    {
+      q: '两个 Series 相加，Pandas 按什么对齐？',
+      options: ['按位置', '按索引标签', '按大小排序', '不对齐'],
+      answer: 1,
+      explain: 'Pandas 按索引标签对齐；一边没有的索引结果会是 NaN。',
+    },
+    {
+      q: '看到 SettingWithCopyWarning，正确做法是？',
+      options: ['忽略它', '改用 df.loc[条件, 列] 一次性修改', '改用 apply', '重启 Python'],
+      answer: 1,
+      explain: '链式赋值可能改到副本，应改用 loc 一次性原地修改。',
+    },
+    {
+      q: '关于 apply，说法正确的是？',
+      options: ['总比向量化快', '本质是循环，复杂逻辑才用', '不能用 lambda', '只能用于数字列'],
+      answer: 1,
+      explain: 'apply 本质是逐元素循环，灵活但较慢；能向量化时优先向量化。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- Series 是列，DataFrame 是表；列自带索引。
+- 相加按索引对齐，缺的位置是 `NaN`。
+- 改数据用 `loc`，避开链式赋值的警告。
+- 能向量化就别用 `apply`；复杂逻辑才请出 `apply`。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pydata/pandas-practice">
+    <span className="pd-next-kicker">下一讲 · 06</span>
+    <span className="pd-next-title">Pandas 实战：一份销售数据清洗</span>
+    <span className="pd-next-desc">读表、清洗、分组、出报表——把三讲的工具串成一次完整分析。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

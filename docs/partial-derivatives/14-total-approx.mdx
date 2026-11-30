@@ -1,0 +1,122 @@
+---
+title: 近似与误差传播
+sidebar_label: 03 · 近似与误差传播
+slug: /total-approx
+description: 全微分的两个实用落点：用线性主部做近似计算，用偏导当灵敏度估计测量误差的传播。
+sidebar_position: 15
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import ErrorPropagationLab from '@site/src/components/ErrorPropagationLab';
+
+<LessonMeta time="18 分钟" level="应用" prereq="全微分、偏导" tools="滑块 + 条形图" />
+
+<p className="lesson-lead">
+  全微分不只是符号练习。它有两个很实在的用处：<strong>算个大概</strong>（函数值近似），
+  以及<strong>估一估误差</strong>（测量的偏差会怎样传到结果里）。这一讲把两件事各做一遍。
+</p>
+
+## 一、用全微分做近似
+
+如果 $|\Delta x|,|\Delta y|$ 很小，那么
+
+$$
+f(x_0+\Delta x,\ y_0+\Delta y)\approx f(x_0,y_0)+f_x\Delta x+f_y\Delta y.
+$$
+
+这叫**线性近似**：在基点附近，用切平面的高度代替曲面的高度。只要基点选得好、增量足够小，误差就很小。
+
+**例 1**：估算 $\sqrt{4.04^{2}+3.97^{2}}$。
+
+取 $f(x,y)=\sqrt{x^2+y^2}$，基点 $(4,4)$（此处 $f=\sqrt{32}=4\sqrt2$，好算）。偏导为
+
+$$
+f_x=\frac{x}{\sqrt{x^2+y^2}},\qquad f_y=\frac{y}{\sqrt{x^2+y^2}}.
+$$
+
+在 $(4,4)$ 处：$f_x=f_y=\dfrac{1}{\sqrt2}\approx0.7071$。取 $\Delta x=0.04$、$\Delta y=-0.03$：
+
+$$
+f\approx4\sqrt2+\tfrac{1}{\sqrt2}\times0.04+\tfrac{1}{\sqrt2}\times(-0.03)
+=4\sqrt2+\tfrac{0.01}{\sqrt2}\approx5.6569+0.0071=5.6639.
+$$
+
+真实值为 $\sqrt{4.04^2+3.97^2}=\sqrt{32.0825}\approx5.6641$，误差不到 $0.0002$，近似非常准。
+
+<Callout variant="tip" title="选基点的技巧">
+  基点要选在"函数值和偏导都容易算"的地方，比如整数点、完全平方数附近。离基点越远、增量越大，线性近似的误差越大。
+</Callout>
+
+## 二、误差传播：偏导是灵敏度
+
+测量总有误差。设 $x$ 的误差限是 $\Delta x$，$y$ 的误差限是 $\Delta y$，结果 $z=f(x,y)$ 会偏多少？
+
+把误差看作增量，用全微分估计最坏情况：
+
+$$
+|\Delta z|\approx|dz|\le|f_x|\cdot|\Delta x|+|f_y|\cdot|\Delta y|.
+$$
+
+这里 $|f_x|$、$|f_y|$ 就是**灵敏度**：偏导越大，那个变量的误差被放大得越厉害。
+
+**例 2**：量一个矩形，长 $x=5\pm0.01$ cm、宽 $y=3\pm0.01$ cm，求面积 $A=xy$ 的误差限。
+
+$A_x=y=3$、$A_y=x=5$，所以
+
+$$
+|\Delta A|\approx3\times0.01+5\times0.01=0.08\ \text{cm}^2.
+$$
+
+面积约 $15\ \text{cm}^2$，相对误差约 $0.08/15\approx0.53\%$。注意长边的灵敏度（5）比宽边（3）大——**长边测得更准，对减小面积误差更有效**。
+
+## 误差传播实验台
+
+下面的实验台把几个常见函数做成可调的滑块。拖动 x、y 的测量值和各自误差限，看绝对误差、相对误差，以及两条"贡献条"——它们显示每个变量的误差各占多少。
+
+<ErrorPropagationLab />
+
+<Callout variant="try" title="动手任务（约 3 分钟）">
+  1. 选「矩形面积 xy」，把 x 的误差限调大、y 的调小，观察两条贡献条怎样此消彼长。
+  2. 保持两个误差限相同，比较 x=5,y=3 与 x=4,y=4：哪种形状下面积的相对误差更小？
+  3. 选「z = x/y」，看看为什么分母 y 的灵敏度特别大。
+  4. 把误差限一档档缩小，看"全微分估计的误差上界"与"四角实测最大偏差"怎样越来越接近。
+</Callout>
+
+## 相对误差：更实用的口径
+
+绝对误差有时不好比较，工程上更常用**相对误差**。对乘积 $z=xy$：
+
+$$
+\frac{dz}{z}=\frac{y\,dx+x\,dy}{xy}=\frac{dx}{x}+\frac{dy}{y}.
+$$
+
+<Callout variant="insight" title="乘法里相对误差相加">
+  上式说明：乘积的相对误差，等于各因子相对误差之和。比如长和宽各差 $0.2\%$，面积大约差 $0.4\%$。
+  这就是为什么误差传播实验台里，"z = x²y" 这类函数对 x 更敏感——x 的相对误差会被指数放大。
+</Callout>
+
+对于一般函数，相对误差可用对数求导：先取 $\ln|z|$，再求微分，$\dfrac{dz}{z}=d(\ln|z|)$，往往更省事。
+
+<Fold summary="为什么相对误差用对数求导更方便？">
+  因为 $\dfrac{dz}{z}=d(\ln|z|)$。对 $z=x^a y^b$ 取对数得 $\ln|z|=a\ln|x|+b\ln|y|$，微分后 $\dfrac{dz}{z}=a\dfrac{dx}{x}+b\dfrac{dy}{y}$。
+  相对误差直接就是各因子相对误差乘以指数，一眼看出放大的倍数。
+</Fold>
+
+## 本讲小结
+
+- 近似：$f(x_0+\Delta x,y_0+\Delta y)\approx f(x_0,y_0)+f_x\Delta x+f_y\Delta y$。
+- 误差传播：$|\Delta z|\le|f_x||\Delta x|+|f_y||\Delta y|$，偏导就是灵敏度。
+- 乘法相对误差相加；一般函数用 $\dfrac{dz}{z}=d(\ln|z|)$ 更快。
+- 误差限越小，线性估计越接近真实偏差（二阶项更小）。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/total-review">
+    <span className="pd-next-kicker">下一讲 · 04</span>
+    <span className="pd-next-title">易错点与自测</span>
+    <span className="pd-next-desc">把最常见的坑排一遍，再做一套综合题检验自己。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

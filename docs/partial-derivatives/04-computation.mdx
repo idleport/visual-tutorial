@@ -1,0 +1,312 @@
+---
+title: 计算法则：把另一个字母当常数
+sidebar_label: 04 · 计算法则
+slug: /computation
+description: 偏导数的计算只有一条主规则，但指数、底数、商、链式法则里都有坑。附随机练习靶场。
+sidebar_position: 5
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Quiz from '@site/src/components/Quiz';
+import PartialDrill from '@site/src/components/PartialDrill';
+
+<LessonMeta time="25 分钟" level="计算训练" prereq="一元求导法则" tools="输入 + 靶场" />
+
+<p className="lesson-lead">
+  算偏导，九成的时间只需要做一件事：<strong>把不是当前变量的字母，统统看成数字。</strong>
+  剩下的一成，是别把“指数上的变量”和“底数上的变量”看混。这一讲把这两件事练熟。
+</p>
+
+## 一条主规则，四个动作
+
+:::info[主规则]
+对 $x$ 求偏导时，把 $y$ 看成常数（像 $2$、$\pi$、$e$ 那样）；对 $y$ 求偏导时，把 $x$ 看成常数。
+:::
+
+具体做起来，是四个动作：
+
+1. **标记**：在草稿纸角落写“$y$ 是常数”或“$x$ 是常数”，防手滑。
+2. **照抄**：只含另一个字母的因子、项，原样抄下来，它们是系数。
+3. **一元求导**：对当前字母用幂、指数、对数、三角、乘积、商、链式法则。
+4. **回代**：如果题目要具体点，把 $(x_0,y_0)$ 代进去，得到数。
+
+:::caution[最常见的三个错]
+- 把 $y$ 当常数，却把 $y$ 的导数写成 $1$（这是对 $y$ 求导才会发生的事）；
+- 对 $x$ 求导时，看到 $y^x$ 就套幂函数公式 $xy^{x-1}$。**错**：这里 $x$ 在指数上，应该用指数函数 $y^x\ln y$；
+- 求完偏导就以为得到了“全导数”。$f_x$ 只是东西向坡度，不代表南北向，也不代表斜向。
+:::
+
+## 例 1：多项式与指数混在一起
+
+设
+
+$$
+f(x,y)=x^2y+\sin y+e^{xy}.
+$$
+
+**对 $x$**：$y$ 是常数，所以 $x^2y$ 像 $y\cdot x^2$，导数是 $2xy$；$\sin y$ 是纯常数，导数为 0；$e^{xy}=e^{y\cdot x}$ 是 $e^{kx}$ 型，导数是 $y e^{xy}$。
+
+$$
+f_x=2xy+0+y e^{xy}=2xy+y e^{xy}.
+$$
+
+**对 $y$**：$x$ 是常数，$x^2y$ 导数是 $x^2$；$\sin y$ 导数是 $\cos y$；$e^{xy}$ 导数是 $x e^{xy}$。
+
+$$
+f_y=x^2+\cos y+x e^{xy}.
+$$
+
+在 $(1, 0)$ 处：
+
+$$
+f_x(1,0)=0+0=0,\qquad f_y(1,0)=1+1+1=3.
+$$
+
+:::tip[检查一下]
+对 $x$ 的偏导里，如果某一项**只含 $y$、不含 $x$**，那它对 $x$ 的偏导一定是 0。
+上面的 $\sin y$ 就属于这种“旁观项”。同理，对 $y$ 求偏导时，只含 $x$ 的项要消失。
+这条检查规则能抓出大部分粗心错误。
+:::
+
+## 例 2：商、对数、根号
+
+**(a)** $z=\dfrac{x}{y}$。
+
+对 $x$：$\dfrac{1}{y}$（$y$ 是常数系数）。对 $y$：$x\cdot\left(\dfrac1y\right)'=-\dfrac{x}{y^2}$。
+
+$$
+z_x=\frac1y,\qquad z_y=-\frac{x}{y^2}.
+$$
+
+**(b)** $z=\ln(x^2+y^2)$。
+
+对 $x$：外层 $\ln u$ 导数是 $1/u$，内层 $u=x^2+y^2$ 对 $x$ 导数是 $2x$：
+
+$$
+z_x=\frac{2x}{x^2+y^2}.
+$$
+
+对 $y$ 同理，内层导数是 $2y$：
+
+$$
+z_y=\frac{2y}{x^2+y^2}.
+$$
+
+注意：$z_y$ 的分母里**仍然有 $x$**。这很正常——冻结 $x$ 只是求导时不动它，不是把它删掉。
+
+**(c)** $z=\sqrt{x^2+y^2}$。
+
+$$
+z_x=\frac{x}{\sqrt{x^2+y^2}},\qquad
+z_y=\frac{y}{\sqrt{x^2+y^2}}.
+$$
+
+这两个式子有个漂亮的几何解释：它们是单位向量 $\left(\dfrac{x}{r},\dfrac{y}{r}\right)$ 的两个分量，指向“从原点径向向外”。曲面 $z=r$ 是一个圆锥，径向坡度恒为 1，但沿 $x$ 轴看，坡度是 $\cos\theta$。这也解释了为什么在锥尖 $(0,0)$ 公式会给出 $0/0$——那里根本没有唯一的切平面。
+
+**(d)** $z=\arctan\dfrac{y}{x}$（$x\ne 0$）。
+
+对 $x$：
+
+$$
+z_x=\frac{1}{1+(y/x)^2}\cdot\left(-\frac{y}{x^2}\right)
+=-\frac{y}{x^2+y^2}.
+$$
+
+对 $y$：
+
+$$
+z_y=\frac{1}{1+(y/x)^2}\cdot\frac{1}{x}
+=\frac{x}{x^2+y^2}.
+$$
+
+这两个结果长得像“旋转 90° 的 $(x,y)$”，不是巧合：$\arctan(y/x)$ 是极角 $\theta$，它的梯度方向是圆周的切向。
+
+## 例 3：指数和底数，谁在动？
+
+这是偏导计算里最经典的陷阱。
+
+### $z=x^y$
+
+- 对 $x$：**指数 $y$ 是常数**，这是幂函数。$z_x=y x^{y-1}$。
+- 对 $y$：**底数 $x$ 是常数**，这是指数函数。$z_y=x^y\ln x$。
+
+### $z=y^x$
+
+- 对 $x$：底数 $y$ 是常数，指数函数。$z_x=y^x\ln y$。
+- 对 $y$：指数 $x$ 是常数，幂函数。$z_y=x y^{x-1}$。
+
+:::caution[口诀要念对]
+“**谁在指数上，就对谁用指数函数**；谁在底数上，就对谁用幂函数。”
+
+$z=x^y$ 对 $x$ 求偏导：$x$ 在底数，用幂函数 $y x^{y-1}$。
+$z=x^y$ 对 $y$ 求偏导：$y$ 在指数，用指数函数 $x^y\ln x$。
+
+很多人一看到 $x^y$ 就条件反射写 $x^y\ln x$，然后两个偏导都写成它。这就是把“对 $y$”抄成了“对 $x$”。
+:::
+
+### 统一看法：取对数
+
+如果你不想背上面两条，可以取对数：
+
+$$
+\ln z=y\ln x.
+$$
+
+对 $x$ 求偏导（$y$ 固定）：
+
+$$
+\frac{1}{z}z_x=\frac{y}{x}
+\quad\Longrightarrow\quad
+z_x=\frac{y\,z}{x}=y x^{y-1}.
+$$
+
+对 $y$ 求偏导（$x$ 固定）：
+
+$$
+\frac{1}{z}z_y=\ln x
+\quad\Longrightarrow\quad
+z_y=z\ln x=x^y\ln x.
+$$
+
+对数求导法把“指数/底数”的纠缠变成了加法，非常适合 $z=x^y$、$z=x^x$、$z=(\sin x)^x$ 这类函数。代价是要求 $z>0$，并且最后要乘回 $z$。
+
+<details className="pd-fold">
+<summary>练一个：z=(sin x)^x，求 z_x</summary>
+<div className="pd-fold-body">
+
+这里只有一个变量 $x$，所以是普通导数，不是偏导。取对数：
+
+$$
+\ln z=x\ln(\sin x).
+$$
+
+两边对 $x$ 求导：
+
+$$
+\frac{z'}{z}=\ln(\sin x)+x\cdot\frac{\cos x}{\sin x}.
+$$
+
+所以
+
+$$
+z'=(\sin x)^x\left(\ln(\sin x)+x\cot x\right).
+$$
+
+这个函数在 $x\in(0,\pi)$ 上有定义且为正。当把 $x$ 换成 $y$、把 $z$ 写成 $f(x,y)$ 时，“取对数”同样可以用来同时检查 $f_x$ 与 $f_y$。
+</div>
+</details>
+
+## 例 4：链式法则，别漏乘
+
+设 $z=f(u,v)$，而 $u=u(x,y)$、$v=v(x,y)$。则
+
+$$
+\frac{\partial z}{\partial x}
+=\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}
++\frac{\partial f}{\partial v}\frac{\partial v}{\partial x}.
+$$
+
+对 $y$ 同理。**每一项都要乘以内层的偏导**，这是链式法则的全部内容。
+
+例如 $z=e^{x^2+y^2}$。令 $u=x^2+y^2$，$z=e^u$：
+
+$$
+z_x=e^u\cdot 2x=2x e^{x^2+y^2},\qquad
+z_y=2y e^{x^2+y^2}.
+$$
+
+再如 $z=\sin(xy)$：
+
+$$
+z_x=\cos(xy)\cdot y,\qquad
+z_y=\cos(xy)\cdot x.
+$$
+
+:::caution[链式法则的两个高频错]
+- **漏乘内层**：$\sin(xy)$ 对 $x$ 求导写成 $\cos(xy)$，漏了 $y$；
+- **内外层弄反**：$e^{xy}$ 对 $x$ 求导写成 $x e^{xy}$，把 $y$ 和 $x$ 的角色对调了。
+:::
+
+## 例 5：先代后求，能省一半力气
+
+如果只要求 $f_x(1,2)$，可以先令 $y=2$：
+
+$$
+f(x,2)=x^2\cdot 2+\sin 2+e^{2x},
+$$
+
+再对 $x$ 求导：
+
+$$
+f_x(x,2)=4x+2e^{2x},
+$$
+
+最后代 $x=1$：
+
+$$
+f_x(1,2)=4+2e^2.
+$$
+
+这比先求含 $y$ 的 $f_x$ 再代点更省事，也更不容易错。**求点处的偏导，可以先冻结，再求导，最后代另一个变量。**
+
+## 靶场：随机十题
+
+下面的靶场会随机生成多项式型函数与点 (2,1)。先自己算在纸上，再输入两个偏导值检查。做错时先看提示，不要急着看解析。
+
+<PartialDrill />
+
+:::tip[靶场使用建议]
+- 每次只按「检查」，不要先看解析；错两次再点「显示解析」。
+- 连续做对 5 题，再换一个曲面去看第 05 讲的高阶偏导。
+- 如果你发现自己总在“纯 $y$ 项”上错，说明你还没有真正把它们当常数——回去重读主规则。
+:::
+
+## 易错清单
+
+| 错误写法 | 正确写法 | 原因 |
+| --- | --- | --- |
+| $\dfrac{\partial}{\partial x}(x^2y)=2x$ | $2xy$ | $y$ 是系数，不是 1 |
+| $\dfrac{\partial}{\partial x}(e^{xy})=e^{xy}$ | $y e^{xy}$ | 漏乘指数内层对 $x$ 的导数 |
+| $\dfrac{\partial}{\partial x}(x^y)=x^y\ln x$ | $y x^{y-1}$ | 对 $x$ 求导时 $y$ 在指数上但它是常数，用幂函数 |
+| $\dfrac{\partial}{\partial y}(y^x)=y^x\ln y$ | $x y^{x-1}$ | 对 $y$ 求导时指数 $x$ 是常数，用幂函数 |
+| $\dfrac{\partial}{\partial x}\ln(xy)=\dfrac{1}{xy}$ | $\dfrac{1}{x}$ | 先拆成 $\ln x+\ln y$ 更清楚 |
+
+<Quiz
+  questions={[
+    {
+      q: '设 f(x,y)=x²e^y。f_x 等于什么？',
+      options: ['2xe^y', 'x²e^y', '2xe^y + x²e^y', '2x'],
+      answer: 0,
+      explain: '对 x 求偏导时 e^y 是常数系数，所以 (x²)′e^y=2xe^y。',
+    },
+    {
+      q: '设 f(x,y)=x^y（x>0）。f_y 等于什么？',
+      options: ['y x^(y−1)', 'x^y ln x', 'x^y / x', 'y x^y'],
+      answer: 1,
+      explain: '对 y 求偏导时底数 x 是常数，这是指数函数 a^y 的导数 a^y ln a，所以 f_y=x^y ln x。',
+    },
+    {
+      q: '设 f(x,y)=ln(x²+y²)。f_x(1,1) 等于多少？',
+      options: ['1/2', '1', '2', 'ln 2'],
+      answer: 1,
+      explain: 'f_x=2x/(x²+y²)。在 (1,1) 处：2/(1+1)=1。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 对谁求导，谁在动；其他字母全部冻结成常数。
+- 冻结的是**变量**，不是它的**值**：$y$ 仍然是 $y$，只是求导时把它当数字。
+- 指数/底数位置决定用指数函数还是幂函数；不行就取对数。
+- 复合函数记得乘内层偏导。
+- 求点值可以先代再求，通常更快。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/higher-order">
+    <span className="pd-next-kicker">下一讲 · 05</span>
+    <span className="pd-next-title">高阶偏导：切完再切，顺序重要吗？</span>
+    <span className="pd-next-desc">$f_{xy}$ 与 $f_{yx}$，大多数时候相等，但不总是。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

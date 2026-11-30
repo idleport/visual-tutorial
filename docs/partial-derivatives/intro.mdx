@@ -1,0 +1,158 @@
+---
+title: 课程导览：偏导数，其实是在问一个很小的问题
+sidebar_label: 课程导览
+slug: /
+description: 用「切片」的直觉理解偏导数：从一元导数出发，经过定义、几何、计算、高阶、可微与梯度，最后落到应用和自测。
+sidebar_position: 1
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Checklist from '@site/src/components/Checklist';
+import Quiz from '@site/src/components/Quiz';
+import SliceDiagram from '@site/src/components/SliceDiagram';
+
+<LessonMeta time="8 分钟" level="零基础可读" prereq="会一元求导" tools="鼠标 / 触屏" />
+
+<p className="lesson-lead">
+  如果你已经会算 <strong>(x²)′ = 2x</strong>，那么偏导数这一章，你其实已经会了一半。
+  剩下的一半不是新公式，而是一个新动作：<strong>把别的变量按住不动</strong>。
+  这门课就围绕这个动作展开——先用手玩，再用眼睛看，最后才动笔算。
+</p>
+
+## 先说结论：偏导数是在问什么？
+
+想象你站在一座山坡上。山坡的高度既和东西方向的位置有关，也和南北方向的位置有关，记成
+
+$$
+z = f(x,\ y).
+$$
+
+现在有人问你：**“这里的坡度是多少？”**
+
+这个问题不够清楚。因为“坡”是有方向的：
+
+- 朝**东**走一步，高度上升得快不快？
+- 朝**北**走一步，高度上升得快不快？
+- 朝东北 45° 走呢？
+
+**偏导数只回答前两个问题**：只让 $x$ 动、$y$ 不动，或者只让 $y$ 动、$x$ 不动。其他的斜方向，要等“方向导数”和“梯度”出场。
+
+所以它并不是一套陌生的新运算，而是：
+
+> 把多元函数**按住其他变量**，切成一条一元函数曲线，然后对这条曲线求普通导数。
+
+<Callout variant="define" title="一句话版本">
+  偏导数 $f_x(x_0,y_0)$，就是<strong>冻结 $y=y_0$</strong> 后，一元函数 $g(x)=f(x,y_0)$ 在 $x_0$ 处的导数。
+  同理，$f_y(x_0,y_0)$ 是<strong>冻结 $x=x_0$</strong> 后，$h(y)=f(x_0,y)$ 在 $y_0$ 处的导数。
+</Callout>
+
+<figure className="pd-figure">
+  <SliceDiagram />
+</figure>
+
+## 为什么一元导数不够用？
+
+一元函数只有一条路可走：$x$ 变大或变小。多元函数不一样，站在点 $P$ 上，你可以朝无穷多个方向走，每个方向的坡度都可能不同。
+
+最典型的例子是马鞍面
+
+$$
+z = x^2 - y^2.
+$$
+
+在原点：
+
+- 沿 $x$ 轴走，$z=x^2$，是个碗，往两边都**上升**；
+- 沿 $y$ 轴走，$z=-y^2$，是个倒扣的碗，往两边都**下降**；
+- 沿 $y=x$ 走，$z=0$，竟然是**平的**。
+
+一个点，三种完全不同的“局部性格”。所以多元函数没有唯一的“导数”，只有**沿某个方向的导数**。偏导数，就是其中最好算、也最基础的两个方向。
+
+## 这门课怎么讲
+
+我不会一上来甩定义，而是按下面这条线走：
+
+1. **先切片**：把曲面切成一条曲线，偏导就退化成你熟悉的一元导数。
+2. **再定义**：把“切片”写成极限，弄清楚记号 $\partial$ 和 $d$ 的区别。
+3. **看几何**：两条切线、一个切平面，曲面在一点附近长什么样。
+4. **动手算**：把另一个变量当常数，练到不假思索。
+5. **往深走**：高阶偏导、混合偏导、偏导存在却不连续/不可微的反例。
+6. **装回整体**：全微分、梯度、方向导数，最后落到误差估计和极值。
+
+## 课程地图
+
+| 讲 | 内容 | 你会解决的问题 | 动手实验 |
+| --- | --- | --- | --- |
+| <Link to="/docs/slice">01</Link> | 切片思想 | 偏导到底在“偏”什么？ | 切片实验台 |
+| <Link to="/docs/definition">02</Link> | 定义与记号 | 极限怎么写？$\partial$ 怎么读？ | 差商显微镜 |
+| <Link to="/docs/geometry">03</Link> | 几何意义 | 两条切线怎样张成切平面？ | 曲面转台 |
+| <Link to="/docs/computation">04</Link> | 计算法则 | 怎样又快又不出错？ | 偏导靶场 |
+| <Link to="/docs/higher-order">05</Link> | 高阶偏导 | $f_{xy}$ 和 $f_{yx}$ 一定相等吗？ | 混合偏导实验室 |
+| <Link to="/docs/differentiability">06</Link> | 偏导 ≠ 可微 | 为什么“两个方向”不够？ | 方向转盘 |
+| <Link to="/docs/gradient">07</Link> | 梯度与方向导数 | 最陡上坡是哪个方向？ | 梯度罗盘 |
+| <Link to="/docs/applications">08</Link> | 应用 | 切平面、误差、极值怎么用？ | 面积微分实验室 |
+| <Link to="/docs/pitfalls">09</Link> | 易错点与自测 | 我到底学会了没有？ | 综合小测 |
+| <Link to="/docs/lab">10</Link> | GeoGebra 工坊 | 自己动手转曲面、切曲线 | GeoGebra 3D |
+
+<Callout variant="try" title="先玩，再看公式">
+  第 01 讲就放了一个可拖动的切片台。建议你现在先跳过去玩两分钟，再回来读定义——
+  身体先记住“按住一个变量”，脑子才不会把偏导当成两个导数相乘。
+</Callout>
+
+## 需要准备的旧知识
+
+只有三样，而且都可以边学边补：
+
+- **一元求导**：幂函数、指数、对数、三角函数的导数；乘积法则、商法则、链式法则。
+- **极限的直觉**：$h\to 0$ 时，差商逼近切线斜率；不要求 $\varepsilon$-$\delta$ 证明。
+- **函数记号**：$z=f(x,y)$、$f(a,b)$、$f_x$ 表示“对第一个位置求导”。
+
+如果其中哪一项不太熟，先做下面两道热身题。做不出来也没关系，第 02 讲会把差商重新讲一遍。
+
+<Quiz
+  questions={[
+    {
+      q: '设 g(x)=x³。用导数公式，g′(2) 等于多少？',
+      options: ['6', '8', '12', '3x²'],
+      answer: 2,
+      explain: 'g′(x)=3x²，所以 g′(2)=3×2²=12。注意 3x² 是导函数，不是某一点的导数值。',
+    },
+    {
+      q: '设 y 是一个常数（比如 y=5）。对 x 求导时，(x²y)′ 等于什么？',
+      options: ['2x + y', '2xy', 'x²', '2x'],
+      answer: 1,
+      explain: 'y 是常数，可以像系数一样提出来：(x²y)′=y·(x²)′=2xy。把 y 想成 5，就是 (5x²)′=10x=2xy。',
+    },
+  ]}
+/>
+
+## 学习清单
+
+把下面几项当成“通关条件”。不用一次做完，学完一讲回来勾一项。
+
+<Checklist
+  storageKey="pd-intro"
+  items={[
+    '我能用自己的话说出：偏导数就是“按住另一个变量，只看一个方向的变化率”。',
+    '我能在 f(x,y) 的式子里指出：f_x 时谁被当成常数。',
+    '我玩过切片实验台，并解释了两条曲线的斜率分别对应哪个偏导。',
+    '我知道 ∂ 和 d 不是同一个符号，∂z/∂x 也不能随便“约分”。',
+    '我见过“偏导存在但不连续”的反例，并说得出它为什么不可微。',
+    '我能把梯度箭头和等高线画在一起，指出最速上升方向。',
+  ]}
+/>
+
+<Callout variant="insight" title="学习建议">
+  每一页都有一到两个可交互的图。<strong>先动手，再读公式</strong>：拖动滑块时，注意哪个数字在变、哪个数字没变。
+  如果你能预测“再拖一点会发生什么”，这一页就真的学会了。
+</Callout>
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/slice">
+    <span className="pd-next-kicker">下一讲 · 01</span>
+    <span className="pd-next-title">切片：把二元函数变回一元函数</span>
+    <span className="pd-next-desc">先不写极限。拿一把刀，把曲面切开看看。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

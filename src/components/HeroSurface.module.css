@@ -1,0 +1,15 @@
+/* 首页 hero 右侧的马鞍面：填满外部容器，自身不撑高布局 */
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}

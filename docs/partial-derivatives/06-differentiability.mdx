@@ -1,0 +1,260 @@
+---
+title: 偏导存在，为什么还不够？
+sidebar_label: 06 · 偏导 ≠ 可微
+slug: /differentiability
+description: 从两条切片到整个邻域：偏导存在推不出连续，更推不出可微；方向转盘给出一个生动的反例。
+sidebar_position: 7
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Quiz from '@site/src/components/Quiz';
+import Callout from '@site/src/components/Callout';
+import DirectionWheel from '@site/src/components/DirectionWheel';
+
+<LessonMeta time="22 分钟" level="概念分水岭" prereq="偏导、极限、连续" tools="转盘 + 滑块" />
+
+<p className="lesson-lead">
+  这是全章最容易“似懂非懂”的一讲。很多人背下了“偏导存在不一定连续、不一定可微”，
+  却说不清到底缺了什么。缺的东西很具体：<strong>偏导只检查了两条路，而可微要求所有路走起来像同一个平面。</strong>
+</p>
+
+## 先看一个熟悉的陷阱
+
+在上一讲，我们见过
+
+$$
+f(x,y)=
+\begin{cases}
+\dfrac{xy}{x^2+y^2}, & (x,y)\ne(0,0),\\
+0, & (x,y)=(0,0).
+\end{cases}
+$$
+
+用定义算一算原点处的两个偏导：
+
+$$
+f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}{h}=\lim_{h\to0}\frac{0}{h}=0,
+$$
+
+$$
+f_y(0,0)=\lim_{k\to0}\frac{f(0,k)-f(0,0)}{k}=\lim_{k\to0}\frac{0}{k}=0.
+$$
+
+两个都存在。可是沿 $y=x$ 靠近原点：
+
+$$
+f(t,t)=\frac{t^2}{2t^2}=\frac12
+\quad\longrightarrow\quad \frac12\ne 0=f(0,0).
+$$
+
+所以 $f$ 在原点**连不连续都谈不上，更别说可微**。但两个偏导却是 0。
+
+为什么会这样？因为偏导只沿着 $x$ 轴和 $y$ 轴走，而这两条路上 $f$ 恒等于 0（因为分子有 $xy$）。函数在其他方向上“鼓起来”了，但坐标轴看不到。
+
+<DirectionWheel />
+
+:::note[转盘在说什么]
+沿 $x$ 轴、$y$ 轴看，极限都是 0；沿 $y=x$ 看，极限是 $\frac12$；沿 $y=-x$ 看，是 $-\frac12$。
+
+二维极限要求**从任意方向、任意路径**靠近都得到同一个数。偏导只检查了两条直线，所以它对这个更强的要求没有发言权。
+
+“偏导存在”甚至不能保证“连续”；“连续 + 偏导存在”也不能保证“可微”。三者是一座比一座高的塔，不能倒着爬。
+:::
+
+## 可微的正式定义
+
+一元函数里，“可导”与“可微”是等价的。多元函数里，它们分道扬镳。
+
+设 $z=f(x,y)$ 在 $(x_0,y_0)$ 的一个邻域内有定义，记
+
+$$
+\Delta z=f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0),\qquad
+\rho=\sqrt{(\Delta x)^2+(\Delta y)^2}.
+$$
+
+如果存在**不依赖于 $\Delta x,\Delta y$** 的常数 $A,B$，使得
+
+$$
+\Delta z=A\,\Delta x+B\,\Delta y+o(\rho),
+\qquad \rho\to0,
+$$
+
+就称 $f$ 在 $(x_0,y_0)$ 处**可微**。并且可以证明：这时 $A=f_x(x_0,y_0)$、$B=f_y(x_0,y_0)$，于是
+
+$$
+\boxed{\;
+dz=f_x\,dx+f_y\,dy
+\;}
+$$
+
+叫 $f$ 的**全微分**。
+
+:::info[把定义翻译成人话]
+可微的意思是：**在这一点附近，曲面的高度变化，可以被一个平面（线性函数）近似到“误差比距离更高阶小”的程度。**
+
+$$
+f(x_0+\Delta x,y_0+\Delta y)
+\approx z_0+f_x\Delta x+f_y\Delta y,
+$$
+
+并且误差 $o(\rho)$ 不仅“小”，还要在**所有方向同时**小：无论你从哪个方向靠近，误差相对于 $\rho$ 都趋于 0。
+
+偏导只保证：沿 $x$ 轴和 $y$ 轴靠近时，误差相对于**各自的一维增量**趋于 0。这是两个不同的要求。
+:::
+
+<Callout variant="define" title="可微的等价极限">
+  下面这个极限存在且等于 0，是“可微”的常用判据：
+  $$
+  \lim_{(\Delta x,\Delta y)\to(0,0)}
+  \frac{f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)-f_x\Delta x-f_y\Delta y}
+  {\sqrt{(\Delta x)^2+(\Delta y)^2}}=0.
+  $$
+  分母是**到 $(x_0,y_0)$ 的距离** $\rho$，不是 $|\Delta x|$ 或 $|\Delta y|$。这一点决定了“所有方向”而不是“两个方向”。
+</Callout>
+
+## 三者之间的关系
+
+$$
+\text{偏导连续}\;\Longrightarrow\;\text{可微}\;\Longrightarrow\;\text{连续},
+$$
+
+以及
+
+$$
+\text{可微}\;\Longrightarrow\;\text{偏导存在（且 }f_x,f_y\text{ 是线性主部的系数）}.
+$$
+
+但这些箭头**都不能反向**。下面这张表值得抄在笔记第一页：
+
+| 命题 | 是否成立 | 反例/说明 |
+| --- | --- | --- |
+| 偏导存在 ⇒ 连续 | 否 | $f=\dfrac{xy}{x^2+y^2}$，原点偏导为 0，但沿 $y=x$ 不连续 |
+| 连续 ⇒ 偏导存在 | 否 | $f=\sqrt{x^2+y^2}$ 在原点连续，但 $f_x(0,0)$ 不存在 |
+| 偏导存在 + 连续 ⇒ 可微 | 否 | $f=\dfrac{xy}{\sqrt{x^2+y^2}}$，原点偏导为 0，连续，但不可微 |
+| 偏导连续 ⇒ 可微 | 是 | 常用充分条件，证明用拉格朗日中值定理 |
+| 可微 ⇒ 偏导连续 | 否 | $f=(x^2+y^2)\sin\dfrac{1}{x^2+y^2}$ 在原点可微，但偏导在原点不连续 |
+
+:::caution[术语提醒]
+一元函数里“可导”和“可微”等价，所以很多人混着说。多元函数里：
+
+- **偏导数存在** ≠ **可导**（人们通常不把多元的“可导”当术语）；
+- **可微** 是一个更强的、整体的性质，它等价于“存在切平面且近似误差是 $o(\rho)$”；
+- 题目说“讨论在原点是否可微”，不能只算两个偏导就交卷。
+:::
+
+## 反例二：连续、偏导存在，仍不可微
+
+考虑
+
+$$
+g(x,y)=
+\begin{cases}
+\dfrac{xy}{\sqrt{x^2+y^2}}, & (x,y)\ne(0,0),\\
+0, & (x,y)=(0,0).
+\end{cases}
+$$
+
+**连续吗？** 当 $(x,y)\ne(0,0)$，
+
+$$
+0\le |g(x,y)|=\frac{|xy|}{\sqrt{x^2+y^2}}
+\le \frac{\frac12(x^2+y^2)}{\sqrt{x^2+y^2}}
+=\frac12\sqrt{x^2+y^2}\to0,
+$$
+
+所以 $g\to0=g(0,0)$，连续。
+
+**偏导存在吗？**
+
+$$
+g_x(0,0)=\lim_{h\to0}\frac{g(h,0)-0}{h}=0,\qquad
+g_y(0,0)=0.
+$$
+
+都存在。
+
+**可微吗？** 如果可微，线性主部只能是 $0\cdot\Delta x+0\cdot\Delta y=0$，于是要求
+
+$$
+\frac{g(h,k)-0}{\sqrt{h^2+k^2}}
+=\frac{hk}{h^2+k^2}\to0
+\qquad (h,k)\to(0,0).
+$$
+
+但沿 $h=k$，这个比值恒等于 $\dfrac12$，不趋于 0。所以 $g$ **不可微**。
+
+有趣的是：沿**任何一条直线** $y=kx$ 靠近原点，$g(x,kx)=\dfrac{k}{\sqrt{1+k^2}}\,|x|\to0$，而且它沿这条直线在原点还可导、导数为 0。所以“沿每条直线都可微”仍然不够——差商 $\dfrac{hk}{h^2+k^2}$ 依赖于**趋近方向**，而多元可微要求它对**所有趋近方式**一致地趋于 0。
+
+<Callout variant="story" title="切平面为什么有“最佳”之名">
+  如果可微，切平面 $z=z_0+f_x\Delta x+f_y\Delta y$ 是曲面在 $P_0$ 处最好的线性近似：
+  误差 $f-z$ 比 $\rho$ 高一阶。不可微时，偏导依然可以定义两条切线，但不存在一张平面能同时把**所有方向**的误差都压到 $o(\rho)$。
+  这就是“两条切线撑不起切平面”的严格含义。
+</Callout>
+
+## 充分条件：偏导连续
+
+:::info[定理]
+若 $f_x$ 与 $f_y$ 在 $(x_0,y_0)$ 的某个邻域内存在，并且在 $(x_0,y_0)$ 处连续，则 $f$ 在 $(x_0,y_0)$ 处可微。
+:::
+
+证明思路（了解即可）：把 $\Delta z$ 拆成两步，
+
+$$
+\Delta z=f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)
+=\bigl[f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0+\Delta y)\bigr]
++\bigl[f(x_0,y_0+\Delta y)-f(x_0,y_0)\bigr].
+$$
+
+对两个方括号分别用一元中值定理，得到
+
+$$
+\Delta z=f_x(\xi,\ y_0+\Delta y)\,\Delta x+f_y(x_0,\ \eta)\,\Delta y,
+$$
+
+其中 $\xi$ 在 $x_0$ 与 $x_0+\Delta x$ 之间，$\eta$ 在 $y_0$ 与 $y_0+\Delta y$ 之间。再用 $f_x,f_y$ 的连续性，把 $\xi,\eta$ 处的值换成 $(x_0,y_0)$ 处的值，误差就是 $o(\rho)$。
+
+这个条件**充分但不必要**：存在偏导不连续却依然可微的函数。所以考试里“偏导连续”常被用作快速判定的充分条件，而不是定义本身。
+
+<Quiz
+  questions={[
+    {
+      q: 'f=xy/(x²+y²)（原点补 0）在原点处，下面哪句正确？',
+      options: ['两个偏导存在，且函数连续', '两个偏导存在，但函数不连续', '两个偏导都不存在，但函数连续', '函数可微，偏导不存在'],
+      answer: 1,
+      explain: '沿坐标轴 f≡0，所以两个偏导都为 0；沿 y=x 极限为 1/2，与 f(0,0)=0 不等，故不连续。',
+    },
+    {
+      q: '“可微”比“两个偏导存在”多要求的核心是什么？',
+      options: [
+        '要求函数连续',
+        '要求两个偏导相等',
+        '要求存在一个线性近似，且误差相对于距离 ρ 是 o(ρ)，对所有方向一致',
+        '要求二阶偏导存在',
+      ],
+      answer: 2,
+      explain: '可微是整体的线性近似：Δz=AΔx+BΔy+o(ρ)，其中 ρ 是欧氏距离，o(ρ) 要对所有趋近方向一致。仅两个偏导只控制两条坐标轴。',
+    },
+    {
+      q: '下面哪个条件能保证 f 在点 P 可微？',
+      options: ['f 在 P 连续', 'f_x、f_y 在 P 存在', 'f_x、f_y 在 P 的某邻域存在且在 P 连续', 'f 沿任意直线方向都可导'],
+      answer: 2,
+      explain: '偏导连续是可微的充分条件。连续、偏导存在、沿任意直线可导都不充分；反例分别见本讲和下一讲。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 偏导存在只控制两条坐标轴方向；连续控制整个邻域；可微要求整个邻域有一个统一的线性近似。
+- 关系：偏导连续 ⇒ 可微 ⇒ 连续且偏导存在；箭头不可逆。
+- 判断分段函数在分界点是否可微：先算偏导，再算 $\Delta z-(f_x\Delta x+f_y\Delta y)$ 除以 $\rho$ 的极限；极限为 0 才可微。
+- 全微分 $dz=f_x\,dx+f_y\,dy$ 是可微时的线性主部，不是无条件等式。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/gradient">
+    <span className="pd-next-kicker">下一讲 · 07</span>
+    <span className="pd-next-title">梯度：把两个偏导装进一个箭头</span>
+    <span className="pd-next-desc">为什么梯度指向最陡上坡？方向导数与等高线有什么关系？</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';

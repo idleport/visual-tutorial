@@ -1,0 +1,102 @@
+/* 课程信息行：一行轻盈的 chips，不是按钮 */
+
+.meta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.62rem;
+  margin: 0.2rem 0 1.4rem;
+  padding: 0 0 0.5rem;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--dsh-muted);
+}
+
+.meta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--dsh-line),
+    color-mix(in srgb, var(--dsh-line) 55%, transparent) 58%,
+    transparent
+  );
+}
+
+.item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.08rem 0.34rem;
+  min-width: 0;
+}
+
+.item + .item::before {
+  content: '';
+  flex: 0 0 auto;
+  align-self: center;
+  width: 3px;
+  height: 3px;
+  margin-right: 0.28rem;
+  border-radius: 50%;
+  background: var(--dsh-line-strong);
+}
+
+.label {
+  margin: 0;
+  color: var(--dsh-muted);
+  font-size: 0.72rem;
+  font-weight: 450;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.value {
+  margin: 0;
+  color: var(--dsh-ink);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+  .meta {
+    gap: 0.22rem 0.5rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.42rem;
+  }
+
+  .item + .item::before {
+    margin-right: 0.18rem;
+  }
+
+  .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  .value {
+    font-size: 0.74rem;
+  }
+}
+
+@media print {
+  .meta {
+    color: #444;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .meta::after {
+    display: none;
+  }
+
+  .value {
+    color: #111;
+  }
+}

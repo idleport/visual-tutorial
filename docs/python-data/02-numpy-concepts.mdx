@@ -1,0 +1,156 @@
+---
+title: NumPy 核心概念：为什么它这么快
+sidebar_label: 02 · 核心概念
+slug: /pydata/numpy-concepts
+description: 讲清 ndarray、dtype、视图与副本、广播规则，以及向量化为什么比 Python 循环快得多。
+sidebar_position: 2
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+
+<LessonMeta time="16 分钟" level="理解原理" prereq="NumPy 速查" tools="阅读 + 代码" />
+
+<p className="lesson-lead">
+  上一讲你会用了，这一讲回答"为什么"。NumPy 快，不是因为写得巧，而是因为它把数据连续存放、
+  把循环挪到了 C 语言里。理解了这几件事，很多坑就不再是坑。
+</p>
+
+## ndarray：一块连续的内存
+
+Python 列表里，每个元素都是一个完整对象，散落在内存各处；NumPy 数组则把同类型元素**紧挨着**存在一块连续内存里，再配一个"说明书"记录形状和类型。
+
+<Callout variant="insight" title="一个类比">
+  列表像一排各有各的房间（元素自带很多信息）；ndarray 像一块整齐的货架，格子里只放数字，
+  货架外贴一张标签写着"3 行 4 列、每格是 8 字节整数"。因为整齐，读写和批量计算都快。
+</Callout>
+
+所以两个数组能直接相加，是因为它们的数字在内存里排得一样整齐，CPU 可以一口气批量处理。
+
+## dtype：类型统一是速度的代价
+
+```python
+a = np.array([1, 2, 3])        # dtype=int64
+b = np.array([1.0, 2.0, 3.0])  # dtype=float64
+c = np.array([1, 2.5, 3])      # dtype=float64（有小数，整体升级）
+```
+
+NumPy 要求数组里所有元素类型一致。这个限制换来了速度，也带来两个要注意的点：
+
+- **类型会统一**：混着整数和小数，会整体变成浮点；
+- **整数溢出**：`np.array([255], dtype=np.uint8) + 1` 会变成 `0`，因为 uint8 最大是 255。
+
+<Fold summary="怎么查看和指定类型？">
+  `a.dtype` 看类型；建数组时用 `np.array([1,2], dtype=np.float32)` 指定。
+  做图像、嵌入向量时常用 `float32` 省内存，做精确计数用 `int64`。
+</Fold>
+
+## 向量化：把循环交给 C
+
+对比一下"给一百万个数加 1"：
+
+```python
+# 慢：Python 循环，每次都要解释一遍
+for i in range(len(x)):
+    x[i] = x[i] + 1
+
+# 快：向量化，一次调用到底层 C 代码
+x = x + 1
+```
+
+<Callout variant="define" title="向量化">
+  用数组表达式代替逐元素循环，让底层用编译好的代码一次性算完。这是 NumPy 快的根本原因，
+  也是为什么写 NumPy 时要尽量"整体操作"，少写 `for`。
+</Callout>
+
+## 视图与副本：切片到底改不改原数组
+
+这是最容易困惑的地方。切片得到的通常是**视图**（view）——它不复制数据，只是"换了个角度看同一块内存"。
+
+```python
+a = np.array([1, 2, 3, 4])
+b = a[1:3]        # 视图
+b[0] = 99
+print(a)          # [1, 99, 3, 4] —— 原数组被改了！
+
+c = a[[1, 2]]     # 花式索引，是副本
+c[0] = 0
+print(a)          # 不受影响
+```
+
+<Callout variant="pitfall" title="怎么判断是视图还是副本？">
+  简单切片 `a[1:3]`、`a[:, 0]` 一般是视图；花式索引 `a[[1,2]]`、布尔索引一般是副本。
+  想明确复制一份，用 `a.copy()`。不确定时，改一下试试看原数组变没变——或者干脆 `copy()` 最保险。
+</Callout>
+
+## 广播：不同形状为什么能相加
+
+上一讲看到 `(2,3)` 加 `(3,)` 能成立。规则其实就两条：
+
+1. 从**右边**对齐维度；
+2. 某个维度上，要么两边相等，要么其中一边是 1（或缺失），就把它"拉伸"过去。
+
+```python
+# (2, 3) + (3,)   →  (3,) 右边对齐到 (1, 3)，1 被拉伸成 2
+# (2, 3) + (2, 1)  →  (2,1) 的第 1 维拉伸成 3
+# (2, 3) + (2,)    →  报错！右边对齐后是 (3,) vs (2,)，都不为 1 也不相等
+```
+
+<Callout variant="insight" title="记住一句话">
+  广播就是"小数组自动补成和大数组一样的形状"，补的前提是对应维度要么相同、要么是 1。
+  从右往左对齐，对不上就报错。
+</Callout>
+
+## 一个综合小例子：归一化
+
+把一组数据按列减去均值、除以标准差（机器学习里极常见的操作）：
+
+```python
+X = np.array([[1., 2.], [3., 4.], [5., 6.]])  # 3 行 2 列
+mean = X.mean(axis=0)   # 每列均值 → 形状 (2,)
+std = X.std(axis=0)     # 每列标准差 → 形状 (2,)
+X_norm = (X - mean) / std   # 广播：(3,2) 减 (2,) 自动对齐
+```
+
+三行代码搞定，没有一层循环——这就是向量化的力量。
+
+<Quiz
+  questions={[
+    {
+      q: 'NumPy 数组比 Python 列表快的主要原因是？',
+      options: ['名字短', '元素类型统一且连续存放，循环在底层 C 执行', '数组不能修改', '用了更多内存'],
+      answer: 1,
+      explain: 'ndarray 同类型、连续内存，配合向量化把循环交给编译好的 C 代码，所以快。',
+    },
+    {
+      q: 'b = a[1:3]（a 是 ndarray），改 b[0] 会怎样？',
+      options: ['不影响 a', 'a 也会跟着变（视图）', '报错', 'a 被复制一份'],
+      answer: 1,
+      explain: '普通切片返回视图，和原数组共享数据；改视图会影响原数组。要独立副本请用 a.copy()。',
+    },
+    {
+      q: '形状 (2,3) 的数组加 (2,) 的数组，会？',
+      options: ['成功广播', '报错，形状对不上', '变成 (2,2)', '自动转置'],
+      answer: 1,
+      explain: '从右对齐：(2,3) 对 (2,)，最后一维 3 vs 2，既不等也不为 1，广播失败。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- ndarray 连续内存 + 类型统一，是速度的根基。
+- 向量化：用数组表达式代替循环。
+- 切片多是视图，改它会改原数组；要副本用 `copy()`。
+- 广播：从右对齐，对应维度相同或为 1 才能拉伸。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/pydata/numpy-practice">
+    <span className="pd-next-kicker">下一讲 · 03</span>
+    <span className="pd-next-title">NumPy 实战：一个小数据任务</span>
+    <span className="pd-next-desc">用今天学的操作，完成一次真实的数据清洗与统计。</span>
+  </Link>
+</div>
+import Link from '@docusaurus/Link';
