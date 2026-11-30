@@ -96,3 +96,24 @@
     animation: none;
   }
 }
+
+/* GeoGebra 许可要求的最低署名：名称 + 官网链接，正文可读、不抢版面 */
+.credit {
+  margin: 0.5rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-style: dotted;
+}
+
+.credit a:hover {
+  color: var(--dsh-brand);
+  text-decoration-style: solid;
+}

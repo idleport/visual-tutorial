@@ -110,6 +110,13 @@ export default function GeoGebraLab() {
             梯度罗盘
           </Link>
         </p>
+        <p className={styles.credit}>
+          Made with{' '}
+          <a href="https://www.geogebra.org" target="_blank" rel="noreferrer">
+            GeoGebra
+          </a>
+          ® · 仅限非商业使用
+        </p>
       </div>
     </section>
   );

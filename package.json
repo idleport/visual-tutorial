@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "packageManager": "pnpm@12.23.0",
+  "license": "MIT",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",

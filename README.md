@@ -97,3 +97,22 @@ sidebars.ts           五个独立侧边栏：math / ml / pydata / csarch / cour
 ```
 
 **站内跳转一律用 `<Link to="...">`**（`@docusaurus/Link`），它会自动补 `baseUrl`；写裸 `<a href="/docs/...">` 在 GitHub Pages 子路径下会 404。这一点在 `AGENTS.md` 里有记录。
+
+## 许可证
+
+本项目**代码与内容分别授权**：
+
+| 范围 | 内容 | 许可 |
+| --- | --- | --- |
+| **代码** | `docusaurus.config.ts`、`sidebars.ts`、`*.ts`/`*.tsx`、`*.css`、构建脚本 | [MIT](./LICENSE) |
+| **讲义** | `docs/` 下的正文与插图（`src/` 下的目录数据属于代码） | [CC BY-NC-SA 4.0](./LICENSE-CONTENT.md) |
+
+简言之：**交互实验组件可以随便拿去用**（保留版权声明即可），
+**讲义可以转载、改编、用于自己的课堂**，但必须署名、注明修改、以同样协议分享，**且不得用于商业用途**。
+
+第三方资源（KaTeX、GeoGebra、Docusaurus、React 等）的许可与例外说明见
+[THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。
+
+> ⚠️ 注意 GeoGebra 只授权**非商业**用途，因此本站整体不可用于商业场景。
+> 若需商业授权，请先联系作者。
+

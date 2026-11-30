@@ -64,6 +64,20 @@ Deployed as a **project site**: `https://idleport.github.io/visual-tutorial/` fr
   It must print nothing.
 - Local preview of a project-site build needs the subpath: serve the **parent** of `build/` and open `http://127.0.0.1:8899/visual-tutorial/`. `python3 -m http.server` has no extensionless fallback, so inner pages must be opened as `.../definition.html`; GitHub Pages performs that fallback itself.
 
+## Licensing
+
+Dual-licensed, and the split is enforced by file location:
+
+- **MIT** (`LICENSE`): all code — `src/**` (including `src/data/course.ts` and the page components), `docusaurus.config.ts`, `sidebars.ts`, configs, build scripts.
+- **CC BY-NC-SA 4.0** (`LICENSE-CONTENT.md`): the course prose and hand-drawn SVG illustrations under `docs/**`.
+- `THIRD-PARTY-NOTICES.md` lists vendored/embedded third-party assets; its statements override both of the above for those assets.
+
+Rules that follow from this:
+
+- **Never paste third-party lesson text or images into `docs/`** expecting MIT to cover it. Attributed short quotes for teaching are fine; copied prose is not authorised by either license.
+- `GeoGebraLab` embeds GeoGebra from `geogebra.org`, which is **non-commercial only**. The site as a whole therefore must not be monetised (paid courses, ads, sponsorship, print sales). The `Made with GeoGebra®` credit line in that component is a license requirement — do not remove it. Removing the component is the only way to lift the restriction.
+- Every new bundled asset (font, icon, image, library) needs a line in `THIRD-PARTY-NOTICES.md` in the same commit.
+
 ## Verification
 
 - Always run both `pnpm typecheck` and `pnpm build` before calling work done.
