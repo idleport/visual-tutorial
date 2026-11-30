@@ -68,13 +68,17 @@ pnpm licenses list
 
 ## 5. 静态图片
 
-`static/img/` 下的 `undraw_docusaurus_*.svg` 来自 Docusaurus 官方初始化模板
-（其源图由 unDraw 提供，Docusaurus 以 MIT 分发模板）。
-这些图片仍会被原样复制到站点 `/img/` 下（`static/` 目录不做裁剪），但当前没有任何页面引用它们：
-唯一 `require` 它们的 `src/components/HomepageFeatures/index.tsx` 没有被任何页面 import。
-删除该组件与这几张图片不会影响站点渲染。
+`static/img/` 下只剩三个文件，均为本项目自制：
 
-`static/img/logo.svg`、`static/img/favicon.svg` 为本项目自制。
+| 文件 | 用途 |
+| --- | --- |
+| `logo.svg` | 导航栏 logo |
+| `favicon.svg` | 站点图标（`docusaurus.config.ts` 的 `favicon`） |
+| `social-card.png` | 社交分享卡（`themeConfig.image`，1200×539） |
+
+Docusaurus 初始化模板自带的图片（`undraw_docusaurus_*.svg`、`docusaurus.png`、
+`docusaurus-social-card.jpg`、模板 `favicon.ico`）已于 2026-11-30 全部删除，
+以免出现在公开站点的 `/img/` 下并被误认为本项目的插图。git 历史里仍可找回。
 
 ## 6. 商标
 
