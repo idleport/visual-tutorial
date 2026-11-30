@@ -70,7 +70,9 @@ pnpm licenses list
 
 `static/img/` 下的 `undraw_docusaurus_*.svg` 来自 Docusaurus 官方初始化模板
 （其源图由 unDraw 提供，Docusaurus 以 MIT 分发模板）。
-这些图片目前仅被未被引用的模板演示页使用，正式页面不依赖它们。
+这些图片仍会被原样复制到站点 `/img/` 下（`static/` 目录不做裁剪），但当前没有任何页面引用它们：
+唯一 `require` 它们的 `src/components/HomepageFeatures/index.tsx` 没有被任何页面 import。
+删除该组件与这几张图片不会影响站点渲染。
 
 `static/img/logo.svg`、`static/img/favicon.svg` 为本项目自制。
 

@@ -6,7 +6,7 @@ import rehypeKatex from 'rehype-katex';
 
 // 这是一个本地教学站点，不依赖远程服务。
 const config: Config = {
-  title: '可视化教程 · 数学与机器学习',
+  title: '可视化教程 · 数学与计算机',
   tagline: '把抽象概念变成能动手的实验：从偏导数到梯度下降',
   favicon: 'img/favicon.svg',
 
@@ -161,7 +161,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `© ${new Date().getFullYear()} 可视化教程 · 数学与机器学习 &nbsp;|&nbsp; 用实验的方式理解原理`,
+      copyright: `© ${new Date().getFullYear()} 可视化教程 · 数学与计算机 &nbsp;|&nbsp; 用实验的方式理解原理`,
     },
     prism: {
       theme: prismThemes.github,

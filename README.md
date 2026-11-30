@@ -45,8 +45,15 @@ pnpm serve          # 本地预览已构建的 build/
 
 ### 一次性配置
 
+**顺序很重要**：先开 Pages 的 Source，再推送代码。反过来推，第一次 workflow 会直接在
+`configure-pages` 这一步失败（`HttpError: Not Found` / `Get Pages site failed`），
+改了设置还要再点一次「重新运行作业」重来。
+
 1. 在 GitHub 新建仓库 `visual-tutorial`，**不要**勾选 Add README / .gitignore / license，保持空仓库。
-2. 本地绑定远程并推送：
+2. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**（不是 `Deploy from a branch`）。
+3. 仓库 **Settings → Environments → github-pages**：确认没有 `Required reviewers` 之类的保护规则，
+   否则 `deploy` 会一直停在 `Waiting for approval`，看着像失败其实是在等人点同意。
+4. 本地绑定远程并推送：
 
    ```bash
    git init -b main          # 若还没有仓库
@@ -56,15 +63,21 @@ pnpm serve          # 本地预览已构建的 build/
    git push -u origin main
    ```
 
-3. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
-4. 仓库 **Settings → Environments → github-pages**：确认没有 `Required reviewers` 之类的保护规则，否则部署任务会一直卡在等待审批。
+推送后 `.github/workflows/deploy.yml` 会自动执行：`pnpm install --frozen-lockfile` → `pnpm typecheck`
+→ `pnpm build` → 上传 `build/` 并发布。在 Actions 标签页能看到 `Deploy to GitHub Pages` 运行；
+**`build` 和 `deploy` 两个 job 都变绿才算真上线**，`deploy` 会打印站点地址。
 
-推送后 `.github/workflows/deploy.yml` 会自动执行：`pnpm install --frozen-lockfile` → `pnpm typecheck` → `pnpm build` → 上传 `build/` 并发布。在 Actions 标签页能看到 `Deploy to GitHub Pages` 运行；`deploy` 这一步成功才是真的上线。
+### workflow 里两处容易改错的地方
 
-### workflow 里两处需要知道的地方
-
-- `pnpm/action-setup@v4` 的 `version: '12'`：与仓库内 `pnpm-lock.yaml` 的生成版本对齐。换 pnpm 大版本时同步改这里，否则 `--frozen-lockfile` 可能因格式差异失败。
-- `storeDir` 覆盖：`pnpm-workspace.yaml` 里写的是本机绝对路径 `/data/dsh-home/...`，runner 上没有这个路径。workflow 用 `--store-dir` 参数和 `npm_config_store_dir` 环境变量把 store 指到 `runner.temp`，**不要为了 CI 去改那个文件**——改了会让你本地重新下载全部依赖。
+- **pnpm 版本只有一个来源**：`package.json` 的 `"packageManager": "pnpm@12.23.0"`。
+  `pnpm/action-setup@v4` 里**不要**再写 `with: version:`——两处都写，一旦不一致会报
+  `Multiple versions of pnpm specified` 或 `ERR_PNPM_BAD_PACKAGE_MANAGER`。升级 pnpm 只改 `package.json` 一处。
+- **不要加 `cache: pnpm`**：`setup-node` 的 pnpm 缓存会在装依赖之前就去校验 store 路径，
+  路径还没生成时直接 `Path Validation Error ... hence no cache is being saved`，把整个 build job 判失败
+  （本站就踩过这个坑）。依赖只有十几个包，装一次十几秒，缓存省下的时间还不够排查它的。
+- `storeDir` 覆盖：`pnpm-workspace.yaml` 里写的是本机绝对路径 `/data/dsh-home/...`，runner 上没有这个路径。
+  workflow 用 `--store-dir` 参数和 `npm_config_store_dir` 环境变量把 store 指到 `runner.temp`，
+  **不要为了 CI 去改那个文件**——改了会让你本地重新下载全部依赖。
 
 ### 自定义域名（可选）
 
