@@ -2,6 +2,7 @@
   "name": "my-docusaurus",
   "version": "0.0.0",
   "private": true,
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
@@ -19,7 +20,6 @@
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@mdx-js/react": "^3.0.0",
-    "always": "^2.2.0",
     "clsx": "^2.0.0",
     "katex": "~0.16.47",
     "prism-react-renderer": "^2.3.0",

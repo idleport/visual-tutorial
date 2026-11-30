@@ -25,14 +25,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 版本由 package.json 的 packageManager 字段决定，这里不要再写死 version，
+      # 否则两处不一致时 pnpm 会直接报 ERR_PNPM_BAD_PACKAGE_MANAGER。
       - uses: pnpm/action-setup@v4
-        with:
-          version: '12'
 
+      # 不加 cache: pnpm —— setup-node 在 pnpm store 尚未生成时会做路径校验，
+      # 找不到缓存目录就让整个 job 失败。本站依赖很少，装一次十几秒，
+      # 不缓存反而更稳、更快。
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
 
       # pnpm-workspace.yaml 里 storeDir 写的是本机绝对路径，
       # 在 runner 上不存在；这里用 --store-dir 覆盖，别去改那个文件。
