@@ -288,7 +288,7 @@ function LearningNotes() {
 export default function Home(): ReactNode {
   return (
     <Layout
-      title="可视化教程 · 数学与计算机"
+      title="可视化教程"
       description="十三套可视化教程，按用途分为数理基础、编程入门、数据分析与 AI、Web 开发、计算机系统五组，每套标注先修要求。">
       <Hero />
       <main>

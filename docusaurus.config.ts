@@ -7,7 +7,7 @@ import {courseGroups, catalogCourses} from './src/data/course';
 
 // 这是一个本地教学站点，不依赖远程服务。
 const config: Config = {
-  title: '可视化教程 · 数学与计算机',
+  title: '可视化教程',
   tagline: '把抽象概念变成能动手的实验：从偏导数到梯度下降',
   favicon: 'img/favicon.svg',
 
@@ -61,17 +61,10 @@ const config: Config = {
       disableSwitch: false,
       respectPrefersColorScheme: true,
     },
-    announcementBar: {
-      id: 'interactive-announcement',
-      content: '数学与计算机两大类、十三套教程：已上线的可立刻动手，规划中的先看大纲 👉',
-      backgroundColor: '#eef2ff',
-      textColor: '#3f3f9e',
-      isCloseable: true,
-    },
     navbar: {
       title: '可视化教程',
       logo: {
-        alt: '可视化教程 · 数学与计算机',
+        alt: '可视化教程',
         src: 'img/logo.svg',
         srcDark: 'img/logo.svg',
       },
@@ -120,7 +113,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `© ${new Date().getFullYear()} 可视化教程 · 数学与计算机 &nbsp;|&nbsp; 用实验的方式理解原理`,
+      copyright: `© ${new Date().getFullYear()} 可视化教程 &nbsp;|&nbsp; 用实验的方式理解原理`,
     },
     prism: {
       theme: prismThemes.github,

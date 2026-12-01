@@ -139,19 +139,6 @@ body {
   color: #fff !important;
 }
 
-/* ---------- 公告条 ---------- */
-div[class^='announcementBar'] {
-  border-bottom: 1px solid #ccfbf1;
-  font-size: 0.82rem;
-  letter-spacing: 0.01em;
-  font-weight: 550;
-}
-[data-theme='dark'] div[class^='announcementBar'] {
-  background: #171a2a;
-  color: #99f6e4;
-  border-color: #2a2f47;
-}
-
 /* ---------- 正文排版 ---------- */
 .theme-doc-markdown {
   font-size: 1.02rem;
