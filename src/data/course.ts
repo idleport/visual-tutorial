@@ -461,6 +461,13 @@ export const labs: Lab[] = [
     symbol: '|Δ|',
   },
   {
+    name: '梯度下降实验台',
+    desc: '选地形、起点和学习率，看参数怎样一步步沿梯度走向损失最低处。',
+    href: '/docs/ml/gradient-descent',
+    color: 'teal',
+    symbol: '∇L',
+  },
+  {
     name: '数组切片实验台',
     desc: '选行选列，看二维数组怎样被切片，形状与代码实时变化。',
     href: '/docs/pydata/numpy-cheatsheet',

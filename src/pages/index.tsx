@@ -1,13 +1,49 @@
-import React, {type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import HeroSurface from '@site/src/components/HeroSurface';
-import {courseCatalog, labs} from '@site/src/data/course';
-import type {CatalogCourse} from '@site/src/data/course';
+import {
+  courseCatalog,
+  labs,
+  modules,
+} from '@site/src/data/course';
 
 import styles from './index.module.css';
+
+const allCatalogCourses = [...courseCatalog.math, ...courseCatalog.cs];
+const catalogByHref = new Map(allCatalogCourses.map((course) => [course.href, course]));
+const availableCourses = modules.map((module) => ({
+  module,
+  catalog: catalogByHref.get(module.href),
+}));
+// 与课程卡片上的「N 讲」口径一致：导览页也计入站内讲数。
+const totalLessons = modules.reduce((sum, module) => sum + module.count, 0);
+
+const featuredLabNames = [
+  '切片实验台',
+  '梯度下降实验台',
+  '数组切片实验台',
+  '缓存命中实验台',
+];
+const featuredLabs = featuredLabNames.flatMap((name) => {
+  const lab = labs.find((item) => item.name === name);
+  return lab ? [lab] : [];
+});
+
+const plannedGroups = [
+  {
+    title: '数学',
+    accent: 'math',
+    courses: courseCatalog.math.filter((course) => course.status === 'coming-soon'),
+  },
+  {
+    title: '计算机',
+    accent: 'cs',
+    courses: courseCatalog.cs.filter((course) => course.status === 'coming-soon'),
+  },
+] as const;
 
 function Hero() {
   return (
@@ -15,66 +51,60 @@ function Hero() {
       <div className={styles.heroGlow} aria-hidden="true" />
       <div className={clsx('container', styles.heroInner)}>
         <div className={styles.heroCopy}>
-          <span className={styles.badge}>可视化教程 · 数学与计算机</span>
           <Heading as="h1" className={styles.heroTitle}>
-            把抽象的规律
+            抽象的原理，
             <br />
-            变成<strong>能动手</strong>的实验
+            动手做一次就明白
           </Heading>
           <p className={styles.heroLead}>
-            数学打牢底子，计算机拓展边界。十三门课程按「数学 / 计算机」两大类整理，
-            每门都标注了先修要求，帮你按正确顺序学下去。
+            高等数学、机器学习、Python 数据科学工具和计算机组成原理已上线。
+            每一讲都从直觉开始，再用可交互实验验证。
           </p>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryBtn} to="/docs/">
-              进入高等数学
-              <span aria-hidden="true">→</span>
+            <Link className={styles.primaryBtn} to="/docs/slice">
+              从偏导数第一课开始
             </Link>
-            <Link className={styles.ghostBtn} to="/docs/csarch/intro">
-              看看计算机
-            </Link>
+            <a className={styles.ghostBtn} href="#available">
+              查看已上线课程
+            </a>
           </div>
-          <dl className={styles.heroStats}>
-            <div>
-              <dt>13</dt>
-              <dd>门课程</dd>
-            </div>
-            <div>
-              <dt>4</dt>
-              <dd>门已上线</dd>
-            </div>
-            <div>
-              <dt>16</dt>
-              <dd>个交互实验</dd>
-            </div>
-          </dl>
+          <ul className={styles.heroFacts} aria-label="站点内容统计">
+            <li>
+              <strong>{modules.length}</strong> 门课程已上线
+            </li>
+            <li>
+              <strong>{totalLessons}</strong> 讲
+            </li>
+            <li>
+              <strong>{labs.length}</strong> 个交互实验
+            </li>
+          </ul>
         </div>
 
-        <div className={styles.heroStage} aria-hidden="true">
+        <figure className={styles.heroStage}>
           <HeroSurface />
-          <div className={styles.stageCaption}>
+          <figcaption className={styles.stageCaption}>
             <span>z = x² − y²</span>
-            <span>按住一个变量，切开曲面</span>
-          </div>
-        </div>
+            <span>拖动旋转曲面，观察两条切片</span>
+          </figcaption>
+        </figure>
       </div>
     </header>
   );
 }
 
 function SectionHead({
-  kicker,
+  id,
   title,
   desc,
 }: {
-  kicker: string;
+  id: string;
   title: string;
   desc: string;
 }) {
   return (
     <div className={styles.sectionHead}>
-      <span className={styles.kicker}>{kicker}</span>
-      <Heading as="h2" className={styles.sectionTitle}>
+      <Heading as="h2" id={id} className={styles.sectionTitle}>
         {title}
       </Heading>
       <p className={styles.sectionDesc}>{desc}</p>
@@ -82,89 +112,66 @@ function SectionHead({
   );
 }
 
-function CourseCard({course}: {course: CatalogCourse}) {
-  const soon = course.status === 'coming-soon';
+function AvailableCourses() {
   return (
-    <Link
-      to={course.href}
-      className={`${styles.courseCard} ${soon ? styles.courseCardSoon : ''}`}
-    >
-      <span className={`${styles.statusPill} ${soon ? styles.statusSoon : styles.statusLive}`}>
-        {soon ? '敬请期待' : '可学习'}
-      </span>
-      <h3 className={styles.courseTitle}>{course.title}</h3>
-      <p className={styles.courseSub}>{course.subtitle}</p>
-      <p className={styles.courseDesc}>{course.desc}</p>
-      <div className={styles.prereqRow}>
-        <span className={styles.prereqLabel}>先修</span>
-        {course.prereq.length ? (
-          course.prereq.map((p) => (
-            <span key={p} className={styles.prereqChip}>
-              {p}
-            </span>
-          ))
-        ) : (
-          <span className={styles.prereqNone}>无需</span>
-        )}
-      </div>
-    </Link>
-  );
-}
-
-function CourseGroup({
-  title,
-  accent,
-  list,
-}: {
-  title: string;
-  accent: 'math' | 'cs';
-  list: CatalogCourse[];
-}) {
-  return (
-    <div className={styles.catBlock}>
-      <div className={styles.catHead}>
-        <span className={`${styles.catDot} ${styles[accent]}`} aria-hidden="true" />
-        <h3 className={styles.catTitle}>{title}</h3>
-        <span className={styles.catCount}>{list.length} 门课程</span>
-      </div>
-      <div className={styles.courseGrid}>
-        {list.map((course) => (
-          <CourseCard key={course.key} course={course} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function CourseCatalog() {
-  return (
-    <section className={styles.catalogBand}>
+    <section id="available" className={styles.availableBand} aria-labelledby="available-title">
       <div className="container">
         <SectionHead
-          kicker="COURSE CATALOG"
-          title="课程目录"
-          desc="按数学、计算机两大类整理。每门课都标注了先修要求；标「敬请期待」的目前只有大纲，内容会陆续补上。"
+          id="available-title"
+          title="现在开始"
+          desc="四门课程已上线。从第一讲顺序学习，或按兴趣直接进入；先修要求写在每张卡片底部。"
         />
-        <CourseGroup title="数学" accent="math" list={courseCatalog.math} />
-        <CourseGroup title="计算机" accent="cs" list={courseCatalog.cs} />
+        <div className={styles.courseGrid}>
+          {availableCourses.map(({module, catalog}) => {
+            const prereq = catalog?.prereq.length
+              ? `先修：${catalog.prereq.join('、')}`
+              : '无需先修';
+            return (
+              <Link
+                key={module.key}
+                to={module.href}
+                className={`${styles.courseCard} ${styles[module.accent]}`}>
+                <div className={styles.courseTop}>
+                  <span className={styles.courseSymbol} aria-hidden="true">
+                    {module.symbol}
+                  </span>
+                  <span className={styles.courseCount}>
+                    {module.count} {module.unit}
+                  </span>
+                </div>
+                <h3 className={styles.courseTitle}>{module.title}</h3>
+                <p className={styles.courseSubtitle}>{module.subtitle}</p>
+                <p className={styles.courseDesc}>{catalog?.desc ?? module.desc}</p>
+                <div className={styles.courseFooter}>
+                  <span className={styles.coursePrereq}>{prereq}</span>
+                  <span className={styles.courseAction}>进入课程</span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
 
-function LabBand() {
+function LabShowcase() {
   return (
-    <section className={styles.labBand}>
+    <section className={styles.labBand} aria-labelledby="labs-title">
       <div className="container">
         <SectionHead
-          kicker="PLAYGROUND"
-          title="不用注册，打开就玩"
-          desc="所有实验都在浏览器里运行；拖动滑块、点击画布、按一下按钮，数字和图形会立刻回应你。"
+          id="labs-title"
+          title="先动手，再回头看公式"
+          desc="实验直接在浏览器里运行。下面四个入口分别来自一门已上线课程，点开就能操作。"
         />
         <div className={styles.labGrid}>
-          {labs.slice(0, 8).map((lab) => (
+          {featuredLabs.map((lab) => (
             <Link key={lab.name} to={lab.href} className={styles.labCard}>
-              <span className={`${styles.labSymbol} ${styles[lab.color]}`}>{lab.symbol}</span>
+              <span
+                className={`${styles.labSymbol} ${styles[lab.color]}`}
+                aria-hidden="true">
+                {lab.symbol}
+              </span>
               <div>
                 <h3>{lab.name}</h3>
                 <p>{lab.desc}</p>
@@ -172,47 +179,94 @@ function LabBand() {
             </Link>
           ))}
         </div>
-        <div className={styles.labFootnote}>
-          共 {labs.length} 个交互实验，分布在已上线的课程里。
+        <details className={styles.allLabs}>
+          <summary>全部 {labs.length} 个实验</summary>
+          <ul className={styles.allLabGrid}>
+            {labs.map((lab) => (
+              <li key={lab.name}>
+                <Link to={lab.href} className={styles.allLabLink}>
+                  <span className={styles.allLabSymbol} aria-hidden="true">
+                    {lab.symbol}
+                  </span>
+                  <span>{lab.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </section>
+  );
+}
+
+function PlannedCourses() {
+  return (
+    <section className={styles.plannedBand} aria-labelledby="planned-title">
+      <div className="container">
+        <SectionHead
+          id="planned-title"
+          title="更多课程与学习顺序"
+          desc="这些课程目前提供导览和大纲。先看先修要求，等正文上线后就能按顺序接着学。"
+        />
+        <div className={styles.plannedColumns}>
+          {plannedGroups.map((group) => (
+            <section
+              key={group.title}
+              className={`${styles.plannedGroup} ${styles[group.accent]}`}
+              aria-labelledby={`planned-${group.accent}`}>
+              <h3 id={`planned-${group.accent}`} className={styles.plannedGroupTitle}>
+                {group.title}
+                <span>{group.courses.length} 门规划课程</span>
+              </h3>
+              <ul className={styles.plannedList}>
+                {group.courses.map((course) => (
+                  <li key={course.key}>
+                    <Link to={course.href} className={styles.plannedRow}>
+                      <span className={styles.plannedMain}>
+                        <span className={styles.plannedTitle}>{course.title}</span>
+                        <span className={styles.plannedSubtitle}>{course.subtitle}</span>
+                      </span>
+                      <span className={styles.plannedPrereq}>
+                        {course.prereq.length
+                          ? `先修：${course.prereq.join('、')}`
+                          : '无需先修'}
+                      </span>
+                      <span className={styles.outlineLink}>查看大纲</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function Principles() {
+function LearningNotes() {
   return (
-    <section className={clsx('container', styles.principles)}>
-      <SectionHead
-        kicker="HOW TO USE"
-        title="三条使用说明"
-        desc="这不是一份可以“看完就会”的讲义。下面三件事，至少做两件，再来判断自己会不会。"
-      />
-      <div className={styles.principleGrid}>
-        <article>
-          <span className={styles.principleNo}>01</span>
-          <h3>先猜，再拖</h3>
-          <p>
-            看到滑块时，别急着动。先猜“往右拖，斜率会变大还是变小？”再动手验证。
-            预测失败的那一下，才是记忆真正写入的时刻。
-          </p>
-        </article>
-        <article>
-          <span className={styles.principleNo}>02</span>
-          <h3>把原理讲出来</h3>
-          <p>
-            合上屏幕，找一个同学，用“按住另一个旋钮”的比喻讲清楚偏导数；
-            再用“沿最陡下坡走”讲清楚梯度下降。讲不出细节，就回对应那一讲。
-          </p>
-        </article>
-        <article>
-          <span className={styles.principleNo}>03</span>
-          <h3>手算一题再看图</h3>
-          <p>
-            图形建立直觉，纸笔负责过关。每讲的例题先自己算，再展开解答。
-            考试时没有滑块，但你可以用同样的“先冻结、后求导”流程。
-          </p>
-        </article>
+    <section className={styles.learningBand} aria-labelledby="learning-title">
+      <div className="container">
+        <SectionHead
+          id="learning-title"
+          title="怎样学得更牢"
+          desc="图形负责建立直觉，纸笔负责确认自己真的会了。"
+        />
+        <ul className={styles.learningList}>
+          <li>
+            <h3>先猜，再拖</h3>
+            <p>看到滑块先预测图形会怎样变化，再动手验证。猜错的地方最值得停下来。</p>
+          </li>
+          <li>
+            <h3>手算一题</h3>
+            <p>每讲至少独立算一道例题，再展开解答。考试时没有滑块，但方法仍然适用。</p>
+          </li>
+          <li>
+            <h3>讲给别人听</h3>
+            <p>合上页面，用自己的话解释一个概念。讲不清楚的细节，就是下一处要复习的内容。</p>
+          </li>
+        </ul>
       </div>
     </section>
   );
@@ -225,25 +279,10 @@ export default function Home(): ReactNode {
       description="数学（高等数学、线性代数、离散数学、概率论）与计算机（组成原理、数据库、网络、React、JavaScript、Node.js、C 语言等）课程目录，每门课标注先修要求。">
       <Hero />
       <main>
-        <CourseCatalog />
-        <LabBand />
-        <Principles />
-        <section className={styles.closingBand}>
-          <div className={clsx('container', styles.closingInner)}>
-            <div>
-              <span className={styles.kicker}>READY?</span>
-              <h2>从一门你感兴趣的课开始。</h2>
-              <p>
-                先看「先修」一栏，按依赖顺序学最省力；
-                已上线的课可以立刻动手，规划中的课可以先读大纲、等内容上线。
-              </p>
-            </div>
-            <Link className={styles.primaryBtn} to="/docs/">
-              开始学习
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </section>
+        <AvailableCourses />
+        <LabShowcase />
+        <PlannedCourses />
+        <LearningNotes />
       </main>
     </Layout>
   );
