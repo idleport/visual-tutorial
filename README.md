@@ -1,4 +1,4 @@
-# 可视化教程 · 数学与计算机
+# 可视化教程
 
 用**能动手的实验**讲清抽象概念：偏导数、全微分、机器学习、Python 数据科学工具、计算机组成原理。
 
@@ -6,14 +6,14 @@
 
 ## 内容结构
 
-| 模块 | 文档目录 | 侧边栏 | 状态 |
-| --- | --- | --- | --- |
-| 高等数学（偏导数 + 全微分） | `docs/partial-derivatives/` | `math` | 16 讲，已上线 |
-| 机器学习 | `docs/ML/` | `ml` | 4 讲，已上线 |
-| Python 数据科学工具 | `docs/python-data/` | `pydata` | 9 讲，已上线 |
-| 计算机组成原理 | `docs/cs-arch/` | `csarch` | 4 讲，已上线 |
-| JavaScript | `docs/javascript/` | `js` | 6 讲，已上线 |
-| 其余 8 套教程（线性代数、离散数学、概率论、C、网络、数据库、React、Node） | `docs/courses/` | `courses` | 仅导览大纲，内容待填充 |
+| 模块                                                                      | 文档目录                    | 侧边栏    | 状态                   |
+| ------------------------------------------------------------------------- | --------------------------- | --------- | ---------------------- |
+| 高等数学（偏导数 + 全微分）                                               | `docs/partial-derivatives/` | `math`    | 16 讲，已上线          |
+| 机器学习                                                                  | `docs/ML/`                  | `ml`      | 4 讲，已上线           |
+| Python 数据科学工具                                                       | `docs/python-data/`         | `pydata`  | 9 讲，已上线           |
+| 计算机组成原理                                                            | `docs/cs-arch/`             | `csarch`  | 4 讲，已上线           |
+| JavaScript                                                                | `docs/javascript/`          | `js`      | 6 讲，已上线           |
+| 其余 8 套教程（线性代数、离散数学、概率论、C、网络、数据库、React、Node） | `docs/courses/`             | `courses` | 仅导览大纲，内容待填充 |
 
 首页 `src/pages/index.tsx` 是教程目录页，按**用途场景**分组（数理基础 / 编程入门 / 数据分析与 AI / Web 开发 / 计算机系统），数据来自 `src/data/course.ts` 的 `catalogCourses` 与 `courseGroups`。
 
@@ -58,10 +58,10 @@ sidebars.ts           六个独立侧边栏：math / ml / pydata / csarch / js /
 
 本项目**代码与内容分别授权**：
 
-| 范围 | 内容 | 许可 |
-| --- | --- | --- |
-| **代码** | `docusaurus.config.ts`、`sidebars.ts`、`*.ts`/`*.tsx`、`*.css`、构建脚本 | [MIT](./LICENSE) |
-| **讲义** | `docs/` 下的正文与插图（`src/` 下的目录数据属于代码） | [CC BY-NC-SA 4.0](./LICENSE-CONTENT.md) |
+| 范围     | 内容                                                                     | 许可                                    |
+| -------- | ------------------------------------------------------------------------ | --------------------------------------- |
+| **代码** | `docusaurus.config.ts`、`sidebars.ts`、`*.ts`/`*.tsx`、`*.css`、构建脚本 | [MIT](./LICENSE)                        |
+| **讲义** | `docs/` 下的正文与插图（`src/` 下的目录数据属于代码）                    | [CC BY-NC-SA 4.0](./LICENSE-CONTENT.md) |
 
 简言之：**交互实验组件可以随便拿去用**（保留版权声明即可），
 **讲义可以转载、改编、用于自己的教学**，但必须署名、注明修改、以同样协议分享，**且不得用于商业用途**。
@@ -71,4 +71,3 @@ sidebars.ts           六个独立侧边栏：math / ml / pydata / csarch / js /
 
 > ⚠️ 注意 GeoGebra 只授权**非商业**用途，因此本站整体不可用于商业场景。
 > 若需商业授权，请先联系作者。
-
