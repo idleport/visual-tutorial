@@ -12,9 +12,10 @@
 | 机器学习 | `docs/ML/` | `ml` | 4 讲，已上线 |
 | Python 数据科学工具 | `docs/python-data/` | `pydata` | 9 讲，已上线 |
 | 计算机组成原理 | `docs/cs-arch/` | `csarch` | 4 讲，已上线 |
-| 其余 9 门课程（线性代数、离散数学、概率论、C、网络、数据库、JS、React、Node） | `docs/courses/` | `courses` | 仅导览大纲，内容待填充 |
+| JavaScript | `docs/javascript/` | `js` | 6 讲，已上线 |
+| 其余 8 套教程（线性代数、离散数学、概率论、C、网络、数据库、React、Node） | `docs/courses/` | `courses` | 仅导览大纲，内容待填充 |
 
-首页 `src/pages/index.tsx` 是课程目录页，数据来自 `src/data/course.ts` 的 `courseCatalog`。
+首页 `src/pages/index.tsx` 是教程目录页，按**用途场景**分组（数理基础 / 编程入门 / 数据分析与 AI / Web 开发 / 计算机系统），数据来自 `src/data/course.ts` 的 `catalogCourses` 与 `courseGroups`。
 
 ## 本地开发
 
@@ -41,14 +42,14 @@ pnpm serve          # 本地预览已构建的 build/
 ## 目录约定
 
 ```
-docs/                 MDX 课程内容（每个模块一个子目录）
+docs/                 MDX 教程内容（每个模块一个子目录）
 src/components/       交互实验与页面组件（每个组件配 .module.css）
 src/components/lab/   实验共享外壳 CSS 与数学工具函数
 src/css/custom.css    全站样式基线 + KaTeX 样式引入
-src/data/course.ts    课程目录 / 章节 / 实验的单一数据源
-src/pages/index.tsx   课程目录首页
+src/data/course.ts    教程目录 / 章节 / 实验的单一数据源
+src/pages/index.tsx   教程目录首页
 static/               .nojekyll、img/、vendor/katex/（原始 KaTeX 资源）
-sidebars.ts           五个独立侧边栏：math / ml / pydata / csarch / courses
+sidebars.ts           六个独立侧边栏：math / ml / pydata / csarch / js / courses
 ```
 
 **站内跳转一律用 `<Link to="...">`**（`@docusaurus/Link`），它会自动补 `baseUrl`；写裸 `<a href="/docs/...">` 在 GitHub Pages 子路径下会 404。这一点在 `AGENTS.md` 里有记录。
@@ -63,7 +64,7 @@ sidebars.ts           五个独立侧边栏：math / ml / pydata / csarch / cour
 | **讲义** | `docs/` 下的正文与插图（`src/` 下的目录数据属于代码） | [CC BY-NC-SA 4.0](./LICENSE-CONTENT.md) |
 
 简言之：**交互实验组件可以随便拿去用**（保留版权声明即可），
-**讲义可以转载、改编、用于自己的课堂**，但必须署名、注明修改、以同样协议分享，**且不得用于商业用途**。
+**讲义可以转载、改编、用于自己的教学**，但必须署名、注明修改、以同样协议分享，**且不得用于商业用途**。
 
 第三方资源（KaTeX、GeoGebra、Docusaurus、React 等）的许可与例外说明见
 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。

@@ -1,0 +1,154 @@
+---
+title: 事件循环：排队规则到底是什么
+sidebar_label: 01 事件循环
+slug: /js/event-loop
+description: 从一个猜顺序的小实验进入，拆开调用栈、微任务队列和宏任务队列，讲清异步代码的执行规则。
+sidebar_position: 2
+---
+
+import Link from '@docusaurus/Link';
+import LessonMeta from '@site/src/components/LessonMeta';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import EventLoopLab from '@site/src/components/EventLoopLab';
+import CodeRunner from '@site/src/components/CodeRunner';
+
+<LessonMeta time="20 分钟" level="核心概念" prereq="会读箭头函数" tools="拖拽式任务队列" />
+
+<p className="lesson-lead">
+  导览里那个谜题只用了 `setTimeout`。如果再混进 Promise，顺序会更绕。
+  先自己推一遍，再往下看。
+</p>
+
+## 先猜：这四行怎么打印
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="A、B、C、D 会按什么顺序出现？"
+  code={`console.log('A');
+
+setTimeout(() => console.log('B'), 0);
+
+Promise.resolve().then(() => console.log('C'));
+
+console.log('D');`}
+/>
+
+<Fold summary="为什么 B 写在 C 前面，却排在后面？" tone="answer">
+  因为它们排进了不同的队列：`setTimeout` 的回调进宏任务队列，
+  Promise 的 `then` 进微任务队列，而微任务总是先被清空。
+</Fold>
+
+要理解这个结果，得先看看 JavaScript 运行时把任务放在哪儿。
+
+## 三个地方
+
+```
+┌──────────────────┐
+│     调用栈        │   正在执行的同步代码
+└──────────────────┘
+         ↓ 空了才轮到下面
+┌──────────────────┐
+│    微任务队列     │   Promise.then / queueMicrotask
+└──────────────────┘
+         ↓ 清空才轮到下面
+┌──────────────────┐
+│    宏任务队列     │   setTimeout / 事件回调
+└──────────────────┘
+```
+
+同步代码进调用栈，执行完就出栈。
+Promise 的 `then` / `catch` / `finally` 回调进微任务队列。
+`setTimeout`、`setInterval`、点击事件、网络请求完成后的回调进宏任务队列。
+
+<Fold summary="为什么分两个队列，一个不够吗？">
+  这是历史形成的取舍。微任务主要用于"在当前任务结束后立刻要做的事"，
+  比如链式调用里下一步的计算；宏任务则是"下一轮再做"。
+  分成两类后，Promise 链可以在同一轮里连续执行完，不必每步都等一整轮。
+</Fold>
+
+## 规则其实就四条
+
+1. 把调用栈里的同步代码执行完；
+2. 清空微任务队列里的**全部**任务；
+3. 从宏任务队列里取**一个**任务执行；
+4. 回到第 2 步。
+
+注意第 2 步和第 3 步的差别：微任务一次全清空，宏任务一次只取一个。
+这个差别是很多面试题的考点。
+
+## 用实验台验证
+
+<EventLoopLab />
+
+点「加载示例」，再一步一步点「单步执行」，把每一步的输出和自己刚才猜的对照一下。
+然后自己加点任务，改一改队列里的组合，看看顺序会不会变。
+
+<Fold summary="宏任务里又产生微任务，会怎样？">
+  比如一个 `setTimeout` 回调里又写了 `Promise.resolve().then(...)`。
+  这个新的微任务会在**下一个宏任务之前**被清空，不会拖到更后面。
+  记住"每取一个宏任务，就把微任务清空一次"就够了。
+</Fold>
+
+## 回头看开头的题
+
+| 步骤 | 发生了什么 | 打印 |
+| --- | --- | --- |
+| 1 | 同步执行第一行 | A |
+| 2 | 遇到 setTimeout，回调排进宏任务队列 | — |
+| 3 | 遇到 Promise.then，回调排进微任务队列 | — |
+| 4 | 同步执行最后一行 | D |
+| 5 | 栈空，清空微任务队列 | C |
+| 6 | 取一个宏任务执行 | B |
+
+顺序就是 A → D → C → B。
+
+<Fold summary="那 setTimeout(0) 到底等了多久？">
+  延迟参数说的是"至少等多久"，不是"到点立刻执行"。
+  哪怕等了 0 毫秒，回调也得排队，等当前代码跑完、微任务清空，
+  轮到宏任务阶段才会执行。
+</Fold>
+
+<Quiz
+  questions={[
+    {
+      q: '微任务队列在什么时候被清空？',
+      options: [
+        '每次有同步代码入栈时',
+        '调用栈清空之后',
+        '所有宏任务都执行完之后',
+        '页面加载完成时',
+      ],
+      answer: 1,
+      explain: '同步代码执行到栈空 → 清空全部微任务 → 取一个宏任务。所以微任务紧跟着同步代码执行。',
+    },
+    {
+      q: '同步代码里依次写 setTimeout(..., 0) 和 Promise.resolve().then(...)，谁先执行？',
+      options: ['setTimeout 的回调', 'Promise.then 的回调', '按书写顺序', '两个一起执行'],
+      answer: 1,
+      explain: 'Promise.then 进微任务队列，setTimeout 进宏任务队列。同步代码结束后先清空微任务，因此 Promise.then 先执行。',
+    },
+    {
+      q: '关于宏任务队列，正确的是？',
+      options: [
+        '每轮事件循环取出全部宏任务',
+        '每轮事件循环只取一个宏任务',
+        '宏任务会立即执行',
+        '宏任务比微任务优先',
+      ],
+      answer: 1,
+      explain: '每轮只取一个宏任务，执行完后再清空微任务，然后进入下一轮。微任务优先级更高。',
+    },
+  ]}
+/>
+
+现在你能解释开头那道题了。下一讲换个角度：既然"待会儿做"这么常见，
+总得有个统一的东西来表示它——这就是 Promise。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/promise">
+    <span className="pd-next-kicker">下一讲 · 02</span>
+    <span className="pd-next-title">Promise：给"待会儿"一个统一写法</span>
+    <span className="pd-next-desc">从一层套一层的回调说起，看看 Promise 怎么把代码摊平。</span>
+  </Link>
+</div>

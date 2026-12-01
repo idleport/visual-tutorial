@@ -1,0 +1,185 @@
+/* 事件循环模拟器 */
+
+.queues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+
+.queue {
+  min-width: 0;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 13px;
+  background: var(--dsh-surface-2);
+}
+
+.queue.sync {
+  border-top: 3px solid var(--dsh-brand);
+}
+
+.queue.micro {
+  border-top: 3px solid var(--dsh-teal);
+}
+
+.queue.macro {
+  border-top: 3px solid var(--dsh-amber);
+}
+
+.queueHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.queueTitle {
+  color: var(--dsh-ink);
+  font-size: 0.9rem;
+  font-weight: 720;
+}
+
+.queueCount {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--dsh-surface);
+  color: var(--dsh-muted);
+  font-size: 0.7rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.queueHint {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--dsh-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.queueBody {
+  display: flex;
+  min-height: 3.4rem;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.task {
+  display: block;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 8px;
+  background: var(--dsh-surface);
+  color: var(--dsh-ink-soft);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.71rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.task b {
+  margin-right: 0.25rem;
+  color: var(--dsh-brand);
+}
+
+.empty {
+  color: var(--dsh-muted);
+  font-size: 0.75rem;
+}
+
+.syncBtn {
+  background: var(--dsh-brand);
+}
+
+.microBtn {
+  background: var(--dsh-teal);
+  border-color: var(--dsh-teal);
+}
+
+.macroBtn {
+  background: var(--dsh-amber);
+  border-color: var(--dsh-amber);
+}
+
+.logWrap {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--dsh-line);
+}
+
+.logTitle {
+  margin: 0 0 0.6rem;
+  color: var(--dsh-ink);
+  font-size: 0.9rem;
+  font-weight: 720;
+}
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 9px;
+  background: var(--dsh-surface-2);
+}
+
+.logNo {
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--dsh-surface);
+  color: var(--dsh-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.logItem code {
+  flex: 1;
+  min-width: 0;
+  color: var(--dsh-ink);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.logBadge {
+  flex: 0 0 auto;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+.logBadge.sync {
+  background: var(--dsh-brand-soft);
+  color: var(--dsh-brand);
+}
+
+.logBadge.micro {
+  background: var(--dsh-teal-soft);
+  color: var(--dsh-teal);
+}
+
+.logBadge.macro {
+  background: var(--dsh-amber-soft);
+  color: var(--dsh-amber);
+}
+
+@media (max-width: 760px) {
+  .queues {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,168 @@
+---
+title: async / await：把异步写得像从上往下读
+sidebar_label: 03 async / await
+slug: /js/async-await
+description: 从一段看似会卡住页面的代码出发，讲清 async 函数返回什么、await 暂停的是什么，以及错误怎么处理。
+sidebar_position: 4
+---
+
+import Link from '@docusaurus/Link';
+import LessonMeta from '@site/src/components/LessonMeta';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import CodeRunner from '@site/src/components/CodeRunner';
+
+<LessonMeta time="18 分钟" level="核心写法" prereq="熟悉 Promise 的三种状态" tools="阅读 + 对比" />
+
+<p className="lesson-lead">
+  先看一段代码。想象页面正在跑它，问自己一个问题：页面会卡住吗？
+</p>
+
+## 先猜：这里会不会卡住
+
+<CodeRunner
+  title="点运行，看它卡不卡"
+  caption="注意最后那行什么时候出现——它没有等数据。"
+  code={`async function load() {
+  console.log('开始');
+  const res = await fetch('/api/slow'); // 稍后才有结果
+  console.log('拿到数据', res.ok);
+}
+
+load();
+console.log('这行什么时候打印？');`}
+/>
+
+两个问题：
+
+1. 等数据的那段时间里，页面是不是什么都干不了？
+2. 最后那行 `console.log` 是在"开始"之后立刻出现，还是等数据回来？
+
+<Fold summary="为什么最后那行没等数据？" tone="answer">
+  页面不会卡住。用户照样能点击、滚动、输入。
+  只有 `load()` 函数自己停在了 `await` 这一行，
+  仿佛它说了一句"我先在这儿等，你们继续"，等数据到了再回来接着往下跑。
+</Fold>
+
+这就是 async / await 的核心：**它暂停的是这个函数，不是整个程序。**
+
+## async 函数总返回 Promise
+
+```js
+async function greet() {
+  return '你好';
+}
+
+greet(); // 得到的是 Promise，不是字符串
+
+greet().then((v) => console.log(v)); // 你好
+```
+
+不管你 `return` 什么——数字、对象、`undefined`——async 函数包出来的都是 Promise。
+返回普通值就用这个值兑现，抛错就用这个错误拒绝。
+
+<Fold summary="丢掉 async 会怎样？">
+  那它就变成普通函数，`return '你好'` 拿到的就是字符串本身，
+  也不能在里面用 `await`。`async` 和 `await` 是配对的：
+  有 `await` 的函数必须标 `async`，标了 `async` 的函数一定返回 Promise。
+</Fold>
+
+## await 在等什么
+
+`await` 后面通常跟一个 Promise。它取出 Promise 兑现的值，赋给左边的变量：
+
+```js
+const response = await fetch('/api/user');
+const user = await response.json();
+console.log(user.name);
+```
+
+读起来跟同步代码一样，从上往下。但底下还是上一讲那套事件循环：
+遇到 `await`，函数挂起；主线程去做别的事；Promise 兑现后，
+续执行的部分被排进微任务队列，等当前调用栈清空再接着跑。
+
+<Fold summary="为什么 await 之后的代码像微任务？">
+  因为它本来就是。函数从 `await` 处恢复执行时，
+  剩下的代码会被放进微任务队列，这正好对上第 01 讲"调用栈清空后清空微任务"的规则。
+</Fold>
+
+## 错误怎么处理
+
+async 函数里抛错，会让它的 Promise 拒绝。用 `try / catch` 就能接住：
+
+```js
+async function load() {
+  try {
+    const res = await fetch('/api/user');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error('加载失败', err.message);
+    return null;
+  } finally {
+    hideLoading();
+  }
+}
+```
+
+<Fold summary="这里为什么不用 .catch()？">
+  因为 `await` 会把 Promise 的拒绝原因重新抛进函数内部，
+  就像普通代码里 `throw` 一样。所以 `try / catch` 就够了，
+  不必再写 `fetch(...).catch(...)` 那种链式调用。
+</Fold>
+
+接住错误之后有个选择：是就地恢复（像上面那样返回 `null`），
+还是 `throw err` 继续交给调用方。
+如果你处理不了，就往上抛；别只打一行日志就沉默，那样调用方会以为一切正常。
+
+## 一个会拖慢速度的习惯
+
+```js
+// 一个接一个，慢
+const a = await fetch('/api/a');
+const b = await fetch('/api/b');
+
+// 一起发出去，快
+const [a, b] = await Promise.all([
+  fetch('/api/a'),
+  fetch('/api/b'),
+]);
+```
+
+如果两个请求互不依赖，没必要让第二个等第一个。
+判断标准很简单：**后面的活儿要不要用前面的结果**。
+要，就串着来；不要，就一起发。下一讲专门讲这个。
+
+<Quiz
+  questions={[
+    {
+      q: 'async 函数返回什么？',
+      options: ['总是 Promise', 'return 的值本身', 'await 的个数', '看有没有 await'],
+      answer: 0,
+      explain: 'async 函数总是返回 Promise。即使 return 普通值，也会被包装成已兑现的 Promise。',
+    },
+    {
+      q: 'await 会阻塞什么？',
+      options: ['整个浏览器主线程', '当前 async 函数', '所有 Promise', '什么都不阻塞'],
+      answer: 1,
+      explain: 'await 只暂停当前 async 函数，主线程可以继续处理其他任务。这正是异步的不阻塞特性。',
+    },
+    {
+      q: 'async 函数里处理 await 抛出的错误，用？',
+      options: ['.catch()', 'try / catch', 'window.onerror', '没办法处理'],
+      answer: 1,
+      explain: 'await 会把拒绝原因重新抛进函数内部，因此普通的 try / catch 就能捕获。',
+    },
+  ]}
+/>
+
+async / await 没有引入任何新能力，它只是把 Promise 链换了个写法。
+下一讲看看几件事怎么一起做——这决定了你的代码是快还是慢。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/concurrency">
+    <span className="pd-next-kicker">下一讲 · 04</span>
+    <span className="pd-next-title">并发与组合：几件事一起做</span>
+    <span className="pd-next-desc">从"两个请求各 1 秒"的问题出发，搞清 all、race、any 各自适合什么场合。</span>
+  </Link>
+</div>

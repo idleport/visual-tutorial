@@ -1,0 +1,192 @@
+---
+title: 并发与组合：几件事一起做
+sidebar_label: 04 并发与组合
+slug: /js/concurrency
+description: 从两个请求要不要一个接一个等这个问题出发，讲清 Promise.all、allSettled、race、any 的差别。
+sidebar_position: 5
+---
+
+import Link from '@docusaurus/Link';
+import LessonMeta from '@site/src/components/LessonMeta';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import CodeRunner from '@site/src/components/CodeRunner';
+
+<LessonMeta time="18 分钟" level="进阶写法" prereq="熟悉 async / await" tools="阅读 + 对比" />
+
+<p className="lesson-lead">
+  先看一个选择题，它关系到用户要等多久。
+</p>
+
+## 先想：这两段代码谁更快
+
+两段代码各发两个请求。点运行，看下方时间线里每一步发生在什么时候。
+
+<CodeRunner
+  title="串行：一个接一个"
+  caption="第二个请求要等第一个回来才发出。看下方时间线，两次等待是叠在一起的。"
+  code={`console.log('发出请求 a');
+await fetch('/api/a');
+console.log('发出请求 b');
+await fetch('/api/b');
+console.log('都拿到了');`}
+/>
+
+<CodeRunner
+  title="并行：一起发出去"
+  caption="两个请求同时开始。对比上面那条时间线，总用时短了一半。"
+  code={`console.log('发出请求 a');
+console.log('发出请求 b');
+await Promise.all([
+  fetch('/api/a'),
+  fetch('/api/b'),
+]);
+console.log('都拿到了');`}
+/>
+
+<Fold summary="为什么差了一倍？" tone="answer">
+  甲里第二个请求要等第一个结束才发出去，两段等待叠在一起。
+  乙里两个请求几乎同时发出，等最慢的那个就好。
+
+  所以乙更快。用户能不能感觉到，就看这一下。
+</Fold>
+
+想并行，得在 `await` 之前就把任务都启动起来：
+
+```js
+const pa = fetch('/api/a'); // 先启动，不 await
+const pb = fetch('/api/b'); // 再启动
+const a = await pa;         // 最后一起等
+const b = await pb;
+```
+
+<Fold summary="什么时候不该并行？">
+  后面要用前面的结果时就不能。比如先拿 token，再用 token 取数据，
+  第二个请求根本没发，得等第一个回来。判断依据始终是：有没有依赖。
+</Fold>
+
+## 四个组合方法
+
+### all：全都要
+
+```js
+const [user, orders] = await Promise.all([
+  fetch('/api/user').then((r) => r.json()),
+  fetch('/api/orders').then((r) => r.json()),
+]);
+```
+
+全部成功才兑现，结果数组按**输入顺序**排列——不管谁先回来。
+任何一个失败，整个 `Promise.all` 立刻拒绝，但其他任务不会因此取消，只是结果没人要了。
+
+<Fold summary="为什么结果顺序和完成顺序无关？">
+  因为数组下标跟传入的位置一一对应。第二个请求就算先回来，
+  它的结果还是放在下标 1 的位置。这一点让代码很省心，不用去猜谁先完成。
+</Fold>
+
+### allSettled：等所有人都答完
+
+```js
+const results = await Promise.allSettled([
+  upload(file1),
+  upload(file2),
+  upload(file3),
+]);
+// 每个元素都是 { status: 'fulfilled', value } 或 { status: 'rejected', reason }
+```
+
+不管成功失败，它都等所有人落定才开始下一步。
+适合"批量做，最后统一数一数成了几个"的场景，比如批量上传。
+
+### race：谁先到算谁
+
+```js
+const data = await Promise.race([
+  fetch('/api/slow'),
+  timeout(3000), // 自己写的：3 秒后拒绝
+]);
+```
+
+第一个落定的就算数，不管它是成功还是失败。
+给慢请求加超时保护，用这个最合适。
+
+### any：第一个成功的
+
+```js
+const data = await Promise.any([
+  fetchFromMirrorA(),
+  fetchFromMirrorB(),
+]);
+```
+
+和 `race` 的区别：`any` 不管失败，只等第一个**成功**的；全都失败才拒绝。
+适合有多个镜像源、只要一个能用的情况。
+
+<Fold summary="四个怎么记？">
+  按你要的结果挑：必须全拿到用 `all`；
+  想知道每个的成败用 `allSettled`；
+  谁快用谁的用 `race`；
+  只要有一个成功就行的用 `any`。
+</Fold>
+
+## 别一次发一万个
+
+并行虽好，但几百个请求一起发出去，浏览器和服务器都吃不消。分批是个够用的办法：
+
+```js
+async function batchRun(tasks, size = 3) {
+  const results = [];
+  for (let i = 0; i < tasks.length; i += size) {
+    const batch = tasks.slice(i, i + size);
+    results.push(...(await Promise.all(batch)));
+  }
+  return results;
+}
+```
+
+每批同时跑 3 个，这批结束再开下一批。
+
+<Quiz
+  questions={[
+    {
+      q: '开头甲乙两段，哪段更快？',
+      options: ['一样快', '甲更快', '乙更快', '取决于网络'],
+      answer: 2,
+      explain: '乙把两个请求同时发出去，只等最慢的一个；甲是串行，两段等待相加，所以乙更快。',
+    },
+    {
+      q: 'Promise.all 中某个任务失败了会怎样？',
+      options: ['等其他任务完成', '立即以该错误拒绝', '自动重试', '忽略，返回 undefined'],
+      answer: 1,
+      explain: '任一任务拒绝，Promise.all 立即拒绝，原因是第一个失败的项；其余任务仍在跑，只是结果被丢弃。',
+    },
+    {
+      q: '要给慢请求加 3 秒超时，最适合用哪个？',
+      options: ['Promise.all', 'Promise.allSettled', 'Promise.race', 'Promise.any'],
+      answer: 2,
+      explain: 'race 以第一个落定的结果为准。让请求与一个 3 秒后拒绝的 Promise 竞速，超时先到就走超时分支。',
+    },
+    {
+      q: 'Promise.any 和 Promise.race 的关键区别？',
+      options: [
+        'any 只等第一个成功，race 看第一个落定',
+        'any 更快',
+        'race 会忽略失败',
+        '两者一样',
+      ],
+      answer: 0,
+      explain: 'race 以第一个落定（无论成败）为准；any 忽略拒绝，只等第一个成功的 Promise。',
+    },
+  ]}
+/>
+
+知道怎么让任务一起跑之后，还有最后一件事：出错了怎么办。
+异步里的错误有点特别——你熟悉的 `try / catch` 有时候并不管用。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/error-handling">
+    <span className="pd-next-kicker">下一讲 · 05</span>
+    <span className="pd-next-title">错误处理：为什么 try / catch 接不住</span>
+    <span className="pd-next-desc">先看一段 catch 永远不执行的代码，再顺着错误冒泡的路径找答案。</span>
+  </Link>
+</div>

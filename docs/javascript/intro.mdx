@@ -1,0 +1,120 @@
+---
+title: JavaScript 导览：先猜一段代码的输出
+sidebar_label: 导览 · 从一道题开始
+slug: /js/
+description: 用一段反直觉的代码进入 JavaScript 的异步世界，讲清同步与异步的区别，并给出五讲的路线图。
+sidebar_position: 1
+---
+
+import Link from '@docusaurus/Link';
+import LessonMeta from '@site/src/components/LessonMeta';
+import Fold from '@site/src/components/Fold';
+import Checklist from '@site/src/components/Checklist';
+import Quiz from '@site/src/components/Quiz';
+import CodeRunner from '@site/src/components/CodeRunner';
+
+<LessonMeta time="10 分钟" level="零基础可读" prereq="会任意一门语言的基础语法" tools="点一下运行" />
+
+<p className="lesson-lead">
+  先看一段很短的代码。在脑子里写下答案，再点运行对一下。
+</p>
+
+## 先猜：这三行会打印什么
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="猜一下控制台里的顺序，然后亲手验证。"
+  code={`console.log('1');
+
+setTimeout(() => console.log('2'), 0);
+
+console.log('3');`}
+/>
+
+<Fold summary="为什么 2 排在最后？" tone="answer">
+  JavaScript 把"现在就做"和"待会儿再做"分成了两条路。
+  `console.log` 属于前者，`setTimeout` 的回调属于后者。
+  后者要排队，等当前代码全部跑完，才有机会轮到它。
+
+  写得最早的那句 `console.log('2')` 反而最后才跑。哪怕延迟写的是 0，它也没能插到 `3` 前面。
+  如果你猜的是 `1 → 2 → 3`，别担心——大多数人第一反应都是这样。
+</Fold>
+
+这就是**异步**。
+
+## 一个生活里的对照
+
+你去奶茶店点单，店员收了钱、给你一个小票，然后继续服务下一个人。
+饮品做好了再叫你的号。你不用站在柜台前干等，店员也没有因为你一个人停下整条队。
+
+JavaScript 处理耗时任务差不多是这个意思：
+
+- **同步**：一件事做完才做下一件。简单，但遇到慢任务就得干等。
+- **异步**：慢任务先挂起，程序继续往下跑，结果出来后再回头处理。
+
+<Checklist
+  title="开始之前"
+  items={[
+    '会写函数、数组、对象，能读懂箭头函数',
+    '知道变量和作用域是怎么回事',
+    '没学过 Promise 也没关系 —— 这正是要从头讲的',
+  ]}
+/>
+
+## 什么时候会碰到它
+
+| 场景 | 为什么不能干等 |
+| --- | --- |
+| 发网络请求 | 等服务器回应可能几百毫秒，页面不能卡住 |
+| 定时器 | 本来就是"到点再做" |
+| 读文件、查数据库 | 比 CPU 慢太多 |
+| 点击、输入 | 用户什么时候操作，程序就得什么时候响应 |
+
+<Fold summary="异步是不是多线程？">
+  不是。JavaScript 还是单线程，同一时刻只执行一段代码。
+  异步的意义是"不用一直等着"，而不是"同时干两件事"。
+  等后面讲事件循环时，你会看到这套机制具体是怎么安排的。
+</Fold>
+
+## 五讲怎么安排
+
+| 讲 | 解决什么问题 |
+| --- | --- |
+| <Link to="/docs/js/event-loop">01 事件循环</Link> | 开头的 `2` 为什么最后才出现 |
+| <Link to="/docs/js/promise">02 Promise</Link> | "待会儿通知你"怎么写才不乱 |
+| <Link to="/docs/js/async-await">03 async / await</Link> | 为什么异步能写得像从上往下读 |
+| <Link to="/docs/js/concurrency">04 并发与组合</Link> | 几件事怎么一起做、怎么控制顺序 |
+| <Link to="/docs/js/error-handling">05 错误处理</Link> | 异步里出错为什么 try / catch 接不住 |
+
+<Quiz
+  questions={[
+    {
+      q: '开头那段代码的输出顺序是？',
+      options: ['1 2 3', '1 3 2', '3 1 2', '2 1 3'],
+      answer: 1,
+      explain: '同步代码先跑完，所以 1、3 先输出；setTimeout 的回调要排队，等同步代码结束后才执行，因此 2 最后。',
+    },
+    {
+      q: '下面哪句话更接近异步的真正含义？',
+      options: [
+        'JavaScript 变成了多线程',
+        '代码不再按书写顺序执行',
+        '慢任务不必阻塞当前代码，结果稍后再通知',
+        'setTimeout(0) 会立刻执行',
+      ],
+      answer: 2,
+      explain: '异步的本质是不阻塞：把慢任务交出去，当前代码继续跑，结果稍后通过回调或 Promise 通知。JavaScript 仍是单线程。',
+    },
+  ]}
+/>
+
+到这里你只需要记住一件事：代码有"现在做"和"待会儿做"两种，
+开头的谜题就是这两种混在一起的结果。下一讲我们把"待会儿"的排队规则拆开看。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/event-loop">
+    <span className="pd-next-kicker">下一讲 · 01</span>
+    <span className="pd-next-title">事件循环：排队规则到底是什么</span>
+    <span className="pd-next-desc">打开模拟器，亲手把任务放进三个队列，看它们谁先谁后。</span>
+  </Link>
+</div>

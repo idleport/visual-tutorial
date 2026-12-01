@@ -5,20 +5,20 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import HeroSurface from '@site/src/components/HeroSurface';
 import {
-  courseCatalog,
+  catalogCourses,
+  courseGroups,
   labs,
   modules,
 } from '@site/src/data/course';
 
 import styles from './index.module.css';
 
-const allCatalogCourses = [...courseCatalog.math, ...courseCatalog.cs];
-const catalogByHref = new Map(allCatalogCourses.map((course) => [course.href, course]));
+const catalogByHref = new Map(catalogCourses.map((course) => [course.href, course]));
 const availableCourses = modules.map((module) => ({
   module,
   catalog: catalogByHref.get(module.href),
 }));
-// 与课程卡片上的「N 讲」口径一致：导览页也计入站内讲数。
+// 与教程卡片上的「N 讲」口径一致：导览页也计入站内讲数。
 const totalLessons = modules.reduce((sum, module) => sum + module.count, 0);
 
 const featuredLabNames = [
@@ -32,18 +32,23 @@ const featuredLabs = featuredLabNames.flatMap((name) => {
   return lab ? [lab] : [];
 });
 
-const plannedGroups = [
-  {
-    title: '数学',
-    accent: 'math',
-    courses: courseCatalog.math.filter((course) => course.status === 'coming-soon'),
-  },
-  {
-    title: '计算机',
-    accent: 'cs',
-    courses: courseCatalog.cs.filter((course) => course.status === 'coming-soon'),
-  },
-] as const;
+// 已上线教程按用途分组（只保留有内容的组）
+const availableGroups = courseGroups
+  .map((group) => ({
+    group,
+    items: availableCourses.filter((item) => item.module.group === group.key),
+  }))
+  .filter((entry) => entry.items.length > 0);
+
+// 规划中教程按用途分组（只保留有内容的组）
+const plannedGroups = courseGroups
+  .map((group) => ({
+    group,
+    courses: catalogCourses.filter(
+      (course) => course.group === group.key && course.status === 'coming-soon',
+    ),
+  }))
+  .filter((entry) => entry.courses.length > 0);
 
 function Hero() {
   return (
@@ -57,7 +62,7 @@ function Hero() {
             动手做一次就明白
           </Heading>
           <p className={styles.heroLead}>
-            高等数学、机器学习、Python 数据科学工具和计算机组成原理已上线。
+            十三套教程按用途分组：数理基础、编程入门、数据分析与 AI、Web 开发、计算机系统。
             每一讲都从直觉开始，再用可交互实验验证。
           </p>
           <div className={styles.heroActions}>
@@ -65,12 +70,12 @@ function Hero() {
               从偏导数第一课开始
             </Link>
             <a className={styles.ghostBtn} href="#available">
-              查看已上线课程
+              查看已上线教程
             </a>
           </div>
           <ul className={styles.heroFacts} aria-label="站点内容统计">
             <li>
-              <strong>{modules.length}</strong> 门课程已上线
+              <strong>{modules.length}</strong> 套教程已上线
             </li>
             <li>
               <strong>{totalLessons}</strong> 讲
@@ -119,37 +124,45 @@ function AvailableCourses() {
         <SectionHead
           id="available-title"
           title="现在开始"
-          desc="四门课程已上线。从第一讲顺序学习，或按兴趣直接进入；先修要求写在每张卡片底部。"
+          desc="五套教程已上线，按用途分成四组。从第一讲顺序学习，或按兴趣直接进入；先修要求写在每张卡片底部。"
         />
-        <div className={styles.courseGrid}>
-          {availableCourses.map(({module, catalog}) => {
-            const prereq = catalog?.prereq.length
-              ? `先修：${catalog.prereq.join('、')}`
-              : '无需先修';
-            return (
-              <Link
-                key={module.key}
-                to={module.href}
-                className={`${styles.courseCard} ${styles[module.accent]}`}>
-                <div className={styles.courseTop}>
-                  <span className={styles.courseSymbol} aria-hidden="true">
-                    {module.symbol}
-                  </span>
-                  <span className={styles.courseCount}>
-                    {module.count} {module.unit}
-                  </span>
-                </div>
-                <h3 className={styles.courseTitle}>{module.title}</h3>
-                <p className={styles.courseSubtitle}>{module.subtitle}</p>
-                <p className={styles.courseDesc}>{catalog?.desc ?? module.desc}</p>
-                <div className={styles.courseFooter}>
-                  <span className={styles.coursePrereq}>{prereq}</span>
-                  <span className={styles.courseAction}>进入课程</span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        {availableGroups.map(({group, items}) => (
+          <div key={group.key} className={styles.groupBlock}>
+            <div className={styles.groupHeader}>
+              <h3 className={styles.groupTitle}>{group.title}</h3>
+              <p className={styles.groupDesc}>{group.desc}</p>
+            </div>
+            <div className={styles.courseRow}>
+              {items.map(({module, catalog}) => {
+                const prereq = catalog?.prereq.length
+                  ? `先修：${catalog.prereq.join('、')}`
+                  : '无需先修';
+                return (
+                  <Link
+                    key={module.key}
+                    to={module.href}
+                    className={`${styles.courseCard} ${styles[module.accent]}`}>
+                    <div className={styles.courseTop}>
+                      <span className={styles.courseSymbol} aria-hidden="true">
+                        {module.symbol}
+                      </span>
+                      <span className={styles.courseCount}>
+                        {module.count} {module.unit}
+                      </span>
+                    </div>
+                    <h4 className={styles.courseTitle}>{module.title}</h4>
+                    <p className={styles.courseSubtitle}>{module.subtitle}</p>
+                    <p className={styles.courseDesc}>{catalog?.desc ?? module.desc}</p>
+                    <div className={styles.courseFooter}>
+                      <span className={styles.coursePrereq}>{prereq}</span>
+                      <span className={styles.courseAction}>进入教程</span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -162,7 +175,7 @@ function LabShowcase() {
         <SectionHead
           id="labs-title"
           title="先动手，再回头看公式"
-          desc="实验直接在浏览器里运行。下面四个入口分别来自一门已上线课程，点开就能操作。"
+          desc="实验直接在浏览器里运行。下面四个入口分别来自一门已上线教程，点开就能操作。"
         />
         <div className={styles.labGrid}>
           {featuredLabs.map((lab) => (
@@ -205,21 +218,21 @@ function PlannedCourses() {
       <div className="container">
         <SectionHead
           id="planned-title"
-          title="更多课程与学习顺序"
-          desc="这些课程目前提供导览和大纲。先看先修要求，等正文上线后就能按顺序接着学。"
+          title="更多教程与学习顺序"
+          desc="这些教程目前提供导览和大纲，同样按用途分组。先看先修要求，等正文上线后就能按顺序接着学。"
         />
-        <div className={styles.plannedColumns}>
-          {plannedGroups.map((group) => (
+        <div className={styles.plannedGrid}>
+          {plannedGroups.map(({group, courses}) => (
             <section
-              key={group.title}
+              key={group.key}
               className={`${styles.plannedGroup} ${styles[group.accent]}`}
-              aria-labelledby={`planned-${group.accent}`}>
-              <h3 id={`planned-${group.accent}`} className={styles.plannedGroupTitle}>
+              aria-labelledby={`planned-${group.key}`}>
+              <h3 id={`planned-${group.key}`} className={styles.plannedGroupTitle}>
                 {group.title}
-                <span>{group.courses.length} 门规划课程</span>
+                <span>{courses.length} 套规划教程</span>
               </h3>
               <ul className={styles.plannedList}>
-                {group.courses.map((course) => (
+                {courses.map((course) => (
                   <li key={course.key}>
                     <Link to={course.href} className={styles.plannedRow}>
                       <span className={styles.plannedMain}>
@@ -276,7 +289,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title="可视化教程 · 数学与计算机"
-      description="数学（高等数学、线性代数、离散数学、概率论）与计算机（组成原理、数据库、网络、React、JavaScript、Node.js、C 语言等）课程目录，每门课标注先修要求。">
+      description="十三套可视化教程，按用途分为数理基础、编程入门、数据分析与 AI、Web 开发、计算机系统五组，每套标注先修要求。">
       <Hero />
       <main>
         <AvailableCourses />

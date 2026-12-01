@@ -1,0 +1,156 @@
+---
+title: 错误处理：为什么 try / catch 接不住
+sidebar_label: 05 错误处理
+slug: /js/error-handling
+description: 从一段 catch 永远不执行的代码出发，讲清 Promise 错误冒泡、catch 的位置和未处理拒绝。
+sidebar_position: 6
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import CodeRunner from '@site/src/components/CodeRunner';
+
+<LessonMeta time="18 分钟" level="进阶写法" prereq="熟悉 Promise 链与 async / await" tools="阅读 + 对比" />
+
+<p className="lesson-lead">
+  先看一段看起来没问题的代码，然后回答一个问题：`catch` 会执行吗？
+</p>
+
+## 先猜：catch 会不会打印
+
+<CodeRunner
+  title="点运行，看谁先打印"
+  caption="留意「接住了」那行有没有出现。"
+  code={`try {
+  setTimeout(() => {
+    throw new Error('出错了');
+  }, 100);
+} catch (err) {
+  console.log('接住了', err.message);
+}`}
+/>
+
+<Fold summary="为什么「接住了」没出现？" tone="answer">
+  `try / catch` 只保护它**正在执行那段时间**里抛出的异常。
+  100 毫秒后回调才跑，那时外层的 `try` 早就结束了，两者根本不在同一段时间里。
+</Fold>
+
+这个例子说明一件事：异步代码的错误，得用异步自己的办法接。
+
+## Promise 的错误会顺着链条往下跑
+
+```js
+fetch('/api/user')
+  .then((r) => r.json())           // 解析失败
+  .then((data) => data.user.name)  // 这行被跳过
+  .catch((err) => console.error(err)); // 在这里接住
+```
+
+链条里任何一步抛错，后面的 `then` 都会被跳过，直到遇见 `catch`。
+如果一直没遇见，这个错误就没人管了——控制台会显示 `Uncaught (in promise)`。
+
+<Fold summary="catch 放在不同位置有区别吗？">
+  有。放在链条最末尾，接住前面所有步骤的错误；
+  放在中间，只接它之前的，之后的 `then` 还能继续跑；
+  每一步后面都放一个，就能针对每一步分别恢复。
+  放在哪儿，取决于你想在哪一层处理。
+</Fold>
+
+## catch 之后还能接着往下走
+
+```js
+fetch('/api/user')
+  .then((r) => r.json())
+  .catch((err) => {
+    console.error('读取失败', err);
+    return { name: '匿名用户' }; // 给个默认值，链条恢复
+  })
+  .then((user) => {
+    console.log(user.name); // 失败时也会执行
+  });
+```
+
+<Fold summary="为什么 catch 里一定要 return？">
+  因为 `catch` 的返回值会成为下一个 `then` 的输入。
+  如果只打日志不返回，下一个 `then` 拿到的就是 `undefined`，
+  后面用到 `user.name` 的地方就会报错。想让流程继续，就得给个值。
+</Fold>
+
+## async 函数里用 try / catch
+
+```js
+async function load() {
+  try {
+    const res = await fetch('/api/user');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error('加载失败', err.message);
+    throw err; // 交给调用方处理
+  } finally {
+    hideLoading();
+  }
+}
+```
+
+`await` 会把 Promise 的拒绝原因重新抛进函数里，所以 `try / catch` 就够用。
+接住之后有两个选择：能自己恢复就返回默认值（像上一节那样），
+处理不了就 `throw err` 往上抛。最怕的是只打一行日志就沉默——
+调用方以为成功了，拿到的是一个空结果。
+
+<Fold summary="什么该放进 finally？">
+  不管成败都要做的收尾工作：关掉加载动画、释放资源、记录耗时。
+  `finally` 不改变最终结果，成功还是成功，失败还是失败。
+</Fold>
+
+## 没人管的错误会怎样
+
+Promise 被拒绝却没有 `catch`，控制台会出现：
+
+```
+Uncaught (in promise) Error: ...
+```
+
+它不会让页面崩溃，但意味着这条错误路径没人处理。
+开发时看到这句，最好回头补上 `catch`，别留到线上才暴露。
+真要做统一兜底，可以监听：
+
+```js
+window.addEventListener('unhandledrejection', (event) => {
+  reportError(event.reason);
+});
+```
+
+<Quiz
+  questions={[
+    {
+      q: '开头那段代码里，catch 为什么不执行？',
+      options: [
+        'try / catch 对 setTimeout 无效',
+        '回调执行时外层 try 已经结束',
+        'setTimeout 会吞掉错误',
+        '错误要写成字符串',
+      ],
+      answer: 1,
+      explain: 'try / catch 只保护同步执行期间的异常。setTimeout 的回调异步执行时，外层 try 块早已结束。',
+    },
+    {
+      q: 'Promise 链中某一步出错，后面的 then 会怎样？',
+      options: ['继续执行', '被跳过直到 catch', '自动重试', '报错但继续'],
+      answer: 1,
+      explain: '错误沿链条向后冒泡，中间的 then 被跳过，直到 catch 接住。',
+    },
+    {
+      q: 'catch 里只写 console.error 不 return，下一个 then 收到什么？',
+      options: ['上一个成功值', 'undefined', '错误对象', '不会执行'],
+      answer: 1,
+      explain: 'catch 没有返回值时，链条以 undefined 恢复为兑现状态，下一个 then 收到的就是 undefined。',
+    },
+  ]}
+/>
+
+到这里五讲就完了。回头串一遍：第 01 讲弄清了排队规则，
+第 02 讲给"待会儿"找到了统一的写法，第 03 讲让代码读起来顺了，
+第 04 讲让互不依赖的任务一起跑，第 05 讲保证出错时有人管。
+剩下的就是多写几遍，把这些变成手感。

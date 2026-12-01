@@ -1,0 +1,213 @@
+/* 代码运行器 */
+
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.codePanel,
+.consolePanel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #1e2437;
+  border-radius: 12px;
+  background: #11152a;
+}
+
+.panelHead {
+  display: flex;
+  height: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.8rem;
+  border-bottom: 1px solid #262c45;
+  background: #171c33;
+  color: #8f9ab8;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.hintSmall {
+  color: #5eead4;
+  font-size: 0.66rem;
+}
+
+.dotGroup {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.dotGroup i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #3a4260;
+}
+
+.dotGroup i:first-child {
+  background: #e06c75;
+}
+
+.dotGroup i:nth-child(2) {
+  background: #e5c07b;
+}
+
+.dotGroup i:nth-child(3) {
+  background: #5eead4;
+}
+
+.editor {
+  display: block;
+  width: 100%;
+  height: 13rem;
+  margin: 0;
+  padding: 0.8rem 0.85rem;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  background: #11152a;
+  color: #d7deef;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  line-height: 1.75;
+  tab-size: 2;
+}
+
+.editor:focus {
+  box-shadow: inset 0 0 0 1px #4f46e5;
+}
+
+.console {
+  height: 13rem;
+  margin: 0;
+  padding: 0.8rem 0.85rem;
+  overflow: auto;
+  background: #11152a;
+  color: #d7deef;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+
+.prompt {
+  color: #6f7b9e;
+}
+
+.outputLine {
+  display: flex;
+  gap: 0.45rem;
+  overflow-wrap: anywhere;
+}
+
+.outputText {
+  white-space: pre-wrap;
+}
+
+.caret {
+  flex: 0 0 auto;
+  color: #5eead4;
+}
+
+.errorLine {
+  display: flex;
+  gap: 0.45rem;
+  color: #fb7185;
+}
+
+.errorLine .caret {
+  color: #fb7185;
+}
+
+.sandboxNote {
+  color: var(--dsh-muted);
+  font-size: 0.72rem;
+}
+
+/* 执行过程时间线 */
+.flowWrap {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--dsh-line);
+}
+
+.flowTitle {
+  margin: 0 0 1.9rem;
+  color: var(--dsh-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.flow {
+  position: relative;
+  height: 4.2rem;
+  margin: 0 0.4rem;
+}
+
+.flowTrack {
+  position: absolute;
+  top: 0.45rem;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dsh-brand), var(--dsh-teal));
+}
+
+.flowNode {
+  position: absolute;
+  top: 0;
+  display: flex;
+  width: 6.5rem;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.flowDot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid var(--dsh-surface);
+  border-radius: 999px;
+  background: var(--dsh-brand);
+  box-shadow: 0 0 0 2px var(--dsh-brand-soft);
+}
+
+.flowError .flowDot {
+  background: var(--dsh-x);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsh-x) 18%, transparent);
+}
+
+.flowStep {
+  margin-top: 0.25rem;
+  color: var(--dsh-brand);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.flowText {
+  max-width: 6.5rem;
+  overflow: hidden;
+  color: var(--dsh-ink-soft);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.62rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flowTime {
+  color: var(--dsh-muted);
+  font-size: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  .editor,
+  .console {
+    height: 10rem;
+  }
+}

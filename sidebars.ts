@@ -1,10 +1,10 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
-// 三套独立的讲义目录：每个教程只看自己的课程，互不混在一起。
+// 三套独立的讲义目录：每个教程只看自己的教程，互不混在一起。
 // 子分组可折叠；Docusaurus 会自动展开当前文档所在分组并高亮当前文档。
 
 const mathSidebar: SidebarsConfig['math'] = [
-  {type: 'doc', id: 'partial-derivatives/intro', label: '课程导览'},
+  {type: 'doc', id: 'partial-derivatives/intro', label: '教程导览'},
   {
     type: 'category',
     label: '① 先建立直觉',
@@ -119,11 +119,33 @@ const csarchSidebar: SidebarsConfig['csarch'] = [
   },
 ];
 
-// 更多课程（规划中）：每门课目前只有一页「导览目录」，按数学/计算机分组。
+const jsSidebar: SidebarsConfig['js'] = [
+  {type: 'doc', id: 'javascript/intro', label: '导览 · 异步是什么'},
+  {
+    type: 'category',
+    label: '① 运行时模型',
+    collapsed: true,
+    items: ['javascript/event-loop'],
+  },
+  {
+    type: 'category',
+    label: '② 异步写法',
+    collapsed: true,
+    items: ['javascript/promise', 'javascript/async-await'],
+  },
+  {
+    type: 'category',
+    label: '③ 并发与错误处理',
+    collapsed: true,
+    items: ['javascript/concurrency', 'javascript/error-handling'],
+  },
+];
+
+// 更多教程（规划中）：每套目前只有一页「导览目录」，按用途分组建目录。
 const coursesSidebar: SidebarsConfig['courses'] = [
   {
     type: 'category',
-    label: '数学',
+    label: '数理基础',
     collapsed: false,
     items: [
       'courses/linear-algebra',
@@ -133,16 +155,21 @@ const coursesSidebar: SidebarsConfig['courses'] = [
   },
   {
     type: 'category',
-    label: '计算机',
+    label: '编程入门',
     collapsed: false,
-    items: [
-      'courses/c-language',
-      'courses/network',
-      'courses/database',
-      'courses/javascript',
-      'courses/react',
-      'courses/nodejs',
-    ],
+    items: ['courses/c-language'],
+  },
+  {
+    type: 'category',
+    label: 'Web 开发',
+    collapsed: false,
+    items: ['courses/react', 'courses/nodejs'],
+  },
+  {
+    type: 'category',
+    label: '计算机系统',
+    collapsed: false,
+    items: ['courses/network', 'courses/database'],
   },
 ];
 
@@ -151,6 +178,7 @@ const sidebars: SidebarsConfig = {
   ml: mlSidebar,
   pydata: pydataSidebar,
   csarch: csarchSidebar,
+  js: jsSidebar,
   courses: coursesSidebar,
 };
 

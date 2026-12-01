@@ -1,0 +1,158 @@
+---
+title: Promise：给"待会儿"一个统一写法
+sidebar_label: 02 Promise
+slug: /js/promise
+description: 从层层嵌套的回调出发，讲清 Promise 的三种状态和 then / catch / finally 的分工。
+sidebar_position: 3
+---
+
+import Link from '@docusaurus/Link';
+import LessonMeta from '@site/src/components/LessonMeta';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import PromiseLab from '@site/src/components/PromiseLab';
+import CodeRunner from '@site/src/components/CodeRunner';
+
+<LessonMeta time="22 分钟" level="核心概念" prereq="理解事件循环的基本规则" tools="状态机实验" />
+
+<p className="lesson-lead">
+  先看你熟悉不熟悉这个形状。
+</p>
+
+## 先看：三层套下去是什么感觉
+
+<CodeRunner
+  title="回调写法：一层套一层"
+  caption="点运行，看三步是怎么一步步走完的。"
+  code={`login(user, (err, token) => {
+  getProfile(token, (err, profile) => {
+    getOrders(profile.id, (err, orders) => {
+      render(profile, orders);
+    });
+  });
+});`}
+/>
+
+三层缩进。如果再往下加一层，缩进就划出屏幕了。
+
+<Fold summary="这段代码真正让人难受的地方在哪？">
+  不是缩进本身，而是三件事搅在一起：每一步的正常逻辑、每一步的错误处理、
+  以及"下一步要等上一步完成"的依赖关系。
+  Promise 把这三件事拆开了：正常逻辑放进 then，错误处理集中到 catch，等待由链式调用自动完成。
+</Fold>
+
+换成 Promise，同样的事长这样：
+
+```js
+login(user)
+  .then((token) => getProfile(token))
+  .then((profile) => getOrders(profile.id))
+  .then((orders) => render(orders))
+  .catch((err) => showError(err));
+```
+
+代码从"横着长"变成"竖着走"。
+
+## Promise 是什么
+
+一句话：一个代表**未来结果**的对象。
+现在它可能还没有值，但它保证将来会给你一个交代——要么成了，要么失败了。
+
+它只有三种状态：
+
+| 状态 | 意思 | 谁会被调用 |
+| --- | --- | --- |
+| `pending` | 还没结果 | 没人 |
+| `fulfilled` | 成功了，有值 | `then` |
+| `rejected` | 失败了，有原因 | `catch` |
+
+<Fold summary="状态能来回变吗？">
+  不能。`pending` 一旦变成 `fulfilled` 或 `rejected`，就定死了。
+  对已经成功的 Promise 再调用 `reject`，什么都不会发生。
+  下面的实验台可以亲手验证这一点。
+</Fold>
+
+## 先玩状态机
+
+<PromiseLab />
+
+点一下 `resolve` 或 `reject`，看看右边哪些回调亮起来。
+再试试状态变了之后点另一个按钮——什么都不会发生，这就是"状态不可逆"。
+
+## then、catch、finally 各干什么
+
+```js
+fetch('/api/user')
+  .then((res) => res.json())       // 成功，接着处理
+  .catch((err) => console.error(err)) // 任何一步失败都到这里
+  .finally(() => hideLoading());      // 不管成败都做
+```
+
+- `then` 接住成功的值，还能返回一个新值传给下一环。
+- `catch` 接住失败的原因，而且会顺着链条往前抓——前面哪一步出错都能接住。
+- `finally` 不管结果怎样都执行，适合做收尾，比如关掉加载动画。
+
+<Fold summary="then 其实也能接错误，为什么不用？">
+  `then(onFulfilled, onRejected)` 确实能写两个回调，
+  但那样每行都得重复一遍错误分支。把 `catch` 统一放到链条末尾，
+  成功路径和失败路径就分开了，读起来清爽得多。
+</Fold>
+
+## 一个高频的坑
+
+```js
+Promise.resolve(2)
+  .then((n) => {
+    setTimeout(() => console.log(n + 1), 100); // 忘了 return
+  })
+  .then((v) => console.log('下一步拿到', v));  // undefined
+```
+
+第二个 `then` 拿到的是 `undefined`，而且不会等那个定时器。
+原因是 `then` 的回调没 `return`，链条就当作这一步已经结束了。
+
+<Fold summary="怎么改？">
+  把异步操作包成 Promise 返回出去：
+
+  ```js
+  .then((n) => new Promise((resolve) => {
+    setTimeout(() => resolve(n + 1), 100);
+  }))
+  ```
+
+  下一个 `then` 就会等它兑现，拿到 3。
+</Fold>
+
+<Quiz
+  questions={[
+    {
+      q: 'Promise 从 pending 变成 fulfilled 后，还能再变成 rejected 吗？',
+      options: ['可以，看最后一次调用', '可以，但要等一个微任务', '不可以，状态不可逆', '值为空时可以'],
+      answer: 2,
+      explain: '状态一旦落定就永久保持，之后再调用 resolve 或 reject 都不起作用。',
+    },
+    {
+      q: '链条中某一步抛错，哪段代码能接住？',
+      options: ['紧跟其后的 then', '链条末尾的 catch', '任意位置的 finally', '错误被忽略'],
+      answer: 1,
+      explain: '错误会沿链条向后冒泡，末尾的 catch 能接住它前面任意一步的异常。',
+    },
+    {
+      q: 'finally 什么时候执行？',
+      options: ['只在成功时', '只在失败时', '成功失败都执行', '会改变状态'],
+      answer: 2,
+      explain: 'finally 不管结果如何都执行，适合做清理，比如隐藏加载动画。',
+    },
+  ]}
+/>
+
+Promise 让"待会儿做"有了统一的形状。下一讲看看怎么把这个形状写得更顺眼——
+答案是 async / await，它并没有新东西，只是换了个写法。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/async-await">
+    <span className="pd-next-kicker">下一讲 · 03</span>
+    <span className="pd-next-title">async / await：把异步写得像从上往下读</span>
+    <span className="pd-next-desc">先看一段会让人以为页面卡住的代码，再弄明白 await 到底暂停了什么。</span>
+  </Link>
+</div>

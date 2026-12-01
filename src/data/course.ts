@@ -1,7 +1,25 @@
 // 教程网站的数据模型：四个模块（高等数学、机器学习、Python 数据科学工具、计算机组成原理）
-// 首页的模块卡、课程卡、实验卡都从这里读取。
+// 首页的模块卡、教程卡、实验卡都从这里读取。
 
-export type ModuleKey = 'math' | 'ml' | 'pydata' | 'csarch';
+export type GroupKey = 'foundation' | 'programming' | 'data-ai' | 'web' | 'systems';
+
+export type CourseGroup = {
+  key: GroupKey;
+  title: string;
+  desc: string;
+  accent: 'indigo' | 'sky' | 'teal' | 'amber' | 'rose';
+};
+
+// 按用途场景分组：从数理基础，到编程入门、数据分析与 AI、Web 开发、计算机系统。
+export const courseGroups: CourseGroup[] = [
+  {key: 'foundation', title: '数理基础', desc: '先把数学底子打牢，后面的语言、数据与算法都靠它。', accent: 'indigo'},
+  {key: 'programming', title: '编程入门', desc: '从一门语言开始，把想法写成能运行的代码。', accent: 'sky'},
+  {key: 'data-ai', title: '数据分析与 AI', desc: '处理数据、看清规律，让机器从数据里学东西。', accent: 'teal'},
+  {key: 'web', title: 'Web 开发', desc: '做能在浏览器里跑、能被别人访问的产品。', accent: 'amber'},
+  {key: 'systems', title: '计算机系统', desc: '理解程序背后的硬件、网络与数据存储。', accent: 'rose'},
+];
+
+export type ModuleKey = 'math' | 'ml' | 'pydata' | 'csarch' | 'js';
 
 export type Module = {
   key: ModuleKey;
@@ -12,14 +30,16 @@ export type Module = {
   href: string;
   count: number;
   unit: string;
-  accent: 'indigo' | 'teal' | 'amber' | 'rose';
+  accent: 'indigo' | 'teal' | 'amber' | 'rose' | 'sky';
   symbol: string;
+  group: GroupKey;
   tags: string[];
 };
 
 export const modules: Module[] = [
   {
     key: 'math',
+    group: 'foundation',
     no: '01',
     title: '高等数学',
     subtitle: '多元函数微分学',
@@ -33,6 +53,7 @@ export const modules: Module[] = [
   },
   {
     key: 'ml',
+    group: 'data-ai',
     no: '02',
     title: '机器学习',
     subtitle: '从数据里学规律',
@@ -46,6 +67,7 @@ export const modules: Module[] = [
   },
   {
     key: 'pydata',
+    group: 'data-ai',
     no: '03',
     title: 'Python 数据科学工具',
     subtitle: 'NumPy · Pandas · Matplotlib',
@@ -59,6 +81,7 @@ export const modules: Module[] = [
   },
   {
     key: 'csarch',
+    group: 'systems',
     no: '04',
     title: '计算机组成原理',
     subtitle: '从 0 和 1 到 CPU',
@@ -69,6 +92,20 @@ export const modules: Module[] = [
     accent: 'rose',
     symbol: 'CPU',
     tags: ['补码', '缓存', '指令周期'],
+  },
+  {
+    key: 'js',
+    group: 'programming',
+    no: '05',
+    title: 'JavaScript',
+    subtitle: '事件循环 · Promise · async/await',
+    desc: '从单线程为什么能异步讲起，用事件循环模拟器看懂执行顺序，再掌握 Promise 与 async/await 的写法和错误处理。',
+    href: '/docs/js/',
+    count: 6,
+    unit: '讲',
+    accent: 'sky',
+    symbol: 'JS',
+    tags: ['事件循环', 'Promise', 'async/await'],
   },
 ];
 
@@ -502,10 +539,24 @@ export const labs: Lab[] = [
     color: 'teal',
     symbol: 'hit',
   },
+  {
+    name: '事件循环模拟器',
+    desc: '放进同步任务、微任务和宏任务，单步执行，看它们谁先谁后。',
+    href: '/docs/js/event-loop',
+    color: 'y',
+    symbol: '↻',
+  },
+  {
+    name: 'Promise 状态机',
+    desc: '点 resolve 或 reject，看状态怎样变化、哪些回调会被触发。',
+    href: '/docs/js/promise',
+    color: 'amber',
+    symbol: 'P',
+  },
 ];
 
-// ===== 课程目录（数学 / 计算机 两大类）=====
-// 用于首页「课程目录」板块：列出全部课程、先修要求与上线状态。
+// ===== 教程目录（按用途场景分组）=====
+// 用于首页与「更多教程」侧边栏：列出全部教程、所属分组、先修要求与上线状态。
 export type CourseStatus = 'available' | 'coming-soon';
 
 export type CatalogCourse = {
@@ -513,131 +564,29 @@ export type CatalogCourse = {
   title: string;
   subtitle: string;
   href: string;
+  group: GroupKey;
   prereq: string[];
   status: CourseStatus;
   desc: string;
 };
 
-export const courseCatalog: {math: CatalogCourse[]; cs: CatalogCourse[]} = {
-  math: [
-    {
-      key: 'calculus',
-      title: '高等数学',
-      subtitle: '多元函数微分学',
-      href: '/docs/',
-      prereq: ['高中数学'],
-      status: 'available',
-      desc: '偏导数与全微分：用切片的直觉理解变化率、梯度与近似。',
-    },
-    {
-      key: 'linear-algebra',
-      title: '线性代数',
-      subtitle: '向量、矩阵与线性变换',
-      href: '/docs/courses/linear-algebra',
-      prereq: ['高中数学'],
-      status: 'coming-soon',
-      desc: '矩阵运算、行列式、特征值——机器学习与图形的数学地基。',
-    },
-    {
-      key: 'discrete-math',
-      title: '离散数学',
-      subtitle: '集合、逻辑与图论',
-      href: '/docs/courses/discrete-math',
-      prereq: ['高中数学'],
-      status: 'coming-soon',
-      desc: '集合、命题逻辑、关系和图——计算机科学的理论基石。',
-    },
-    {
-      key: 'probability',
-      title: '概率论与数理统计',
-      subtitle: '随机性与数据的规律',
-      href: '/docs/courses/probability',
-      prereq: ['高等数学'],
-      status: 'coming-soon',
-      desc: '随机变量、常见分布、期望方差与统计推断。',
-    },
-  ],
-  cs: [
-    {
-      key: 'csarch',
-      title: '计算机组成原理',
-      subtitle: '从 0 和 1 到 CPU',
-      href: '/docs/csarch/intro',
-      prereq: [],
-      status: 'available',
-      desc: '补码、缓存、指令周期——机器到底怎么运转。',
-    },
-    {
-      key: 'c-language',
-      title: 'C 语言',
-      subtitle: '贴近硬件的编程入门',
-      href: '/docs/courses/c-language',
-      prereq: ['计算机组成原理'],
-      status: 'coming-soon',
-      desc: '变量、指针、内存管理——理解程序与硬件的桥梁。',
-    },
-    {
-      key: 'network',
-      title: '计算机网络',
-      subtitle: '数据怎样在网络上跑',
-      href: '/docs/courses/network',
-      prereq: ['计算机组成原理'],
-      status: 'coming-soon',
-      desc: '分层模型、IP 与 TCP、HTTP、DNS 与路由。',
-    },
-    {
-      key: 'database',
-      title: '数据库',
-      subtitle: '结构化地存取数据',
-      href: '/docs/courses/database',
-      prereq: ['编程基础'],
-      status: 'coming-soon',
-      desc: '关系模型、SQL、索引、事务与设计范式。',
-    },
-    {
-      key: 'python-data',
-      title: 'Python 数据科学工具',
-      subtitle: 'NumPy · Pandas · Matplotlib',
-      href: '/docs/pydata/numpy-cheatsheet',
-      prereq: ['Python 基础'],
-      status: 'available',
-      desc: '数组计算、表格处理与数据可视化三件套。',
-    },
-    {
-      key: 'javascript',
-      title: 'JavaScript',
-      subtitle: '网页的编程语言',
-      href: '/docs/courses/javascript',
-      prereq: ['编程基础'],
-      status: 'coming-soon',
-      desc: '语法、函数、对象与浏览器交互。',
-    },
-    {
-      key: 'react',
-      title: 'React',
-      subtitle: '构建交互式界面',
-      href: '/docs/courses/react',
-      prereq: ['JavaScript'],
-      status: 'coming-soon',
-      desc: '组件、状态与 Hooks，做出可交互的前端应用。',
-    },
-    {
-      key: 'nodejs',
-      title: 'Node.js',
-      subtitle: '用 JavaScript 写后端',
-      href: '/docs/courses/nodejs',
-      prereq: ['JavaScript', '计算机网络'],
-      status: 'coming-soon',
-      desc: '模块、npm、HTTP 服务与异步编程。',
-    },
-    {
-      key: 'ml',
-      title: '机器学习',
-      subtitle: '从数据里学规律',
-      href: '/docs/ml/intro',
-      prereq: ['高等数学', '线性代数', '概率论'],
-      status: 'available',
-      desc: '监督学习、损失函数与梯度下降。',
-    },
-  ],
-};
+export const catalogCourses: CatalogCourse[] = [
+  // 数理基础
+  {key: 'calculus', title: '高等数学', subtitle: '多元函数微分学', href: '/docs/', group: 'foundation', prereq: ['高中数学'], status: 'available', desc: '偏导数与全微分：用切片的直觉理解变化率、梯度与近似。'},
+  {key: 'linear-algebra', title: '线性代数', subtitle: '向量、矩阵与线性变换', href: '/docs/courses/linear-algebra', group: 'foundation', prereq: ['高中数学'], status: 'coming-soon', desc: '矩阵运算、行列式、特征值——机器学习与图形的数学地基。'},
+  {key: 'discrete-math', title: '离散数学', subtitle: '集合、逻辑与图论', href: '/docs/courses/discrete-math', group: 'foundation', prereq: ['高中数学'], status: 'coming-soon', desc: '集合、命题逻辑、关系和图——计算机科学的理论基石。'},
+  {key: 'probability', title: '概率论与数理统计', subtitle: '随机性与数据的规律', href: '/docs/courses/probability', group: 'foundation', prereq: ['高等数学'], status: 'coming-soon', desc: '随机变量、常见分布、期望方差与统计推断。'},
+  // 编程入门
+  {key: 'c-language', title: 'C 语言', subtitle: '贴近硬件的编程入门', href: '/docs/courses/c-language', group: 'programming', prereq: ['计算机组成原理'], status: 'coming-soon', desc: '变量、指针、内存管理——理解程序与硬件的桥梁。'},
+  {key: 'javascript', title: 'JavaScript', subtitle: '事件循环 · Promise · async/await', href: '/docs/js/', group: 'programming', prereq: ['编程基础'], status: 'available', desc: '从事件循环到错误处理，用两个交互实验看懂异步代码的执行顺序。'},
+  // 数据分析与 AI
+  {key: 'python-data', title: 'Python 数据科学工具', subtitle: 'NumPy · Pandas · Matplotlib', href: '/docs/pydata/numpy-cheatsheet', group: 'data-ai', prereq: ['Python 基础'], status: 'available', desc: '数组计算、表格处理与数据可视化三件套。'},
+  {key: 'ml', title: '机器学习', subtitle: '从数据里学规律', href: '/docs/ml/intro', group: 'data-ai', prereq: ['高等数学', '线性代数', '概率论'], status: 'available', desc: '监督学习、损失函数与梯度下降。'},
+  // Web 开发
+  {key: 'react', title: 'React', subtitle: '构建交互式界面', href: '/docs/courses/react', group: 'web', prereq: ['JavaScript'], status: 'coming-soon', desc: '组件、状态与 Hooks，做出可交互的前端应用。'},
+  {key: 'nodejs', title: 'Node.js', subtitle: '用 JavaScript 写后端', href: '/docs/courses/nodejs', group: 'web', prereq: ['JavaScript', '计算机网络'], status: 'coming-soon', desc: '模块、npm、HTTP 服务与异步编程。'},
+  // 计算机系统
+  {key: 'csarch', title: '计算机组成原理', subtitle: '从 0 和 1 到 CPU', href: '/docs/csarch/intro', group: 'systems', prereq: [], status: 'available', desc: '补码、缓存、指令周期——机器到底怎么运转。'},
+  {key: 'network', title: '计算机网络', subtitle: '数据怎样在网络上跑', href: '/docs/courses/network', group: 'systems', prereq: ['计算机组成原理'], status: 'coming-soon', desc: '分层模型、IP 与 TCP、HTTP、DNS 与路由。'},
+  {key: 'database', title: '数据库', subtitle: '结构化地存取数据', href: '/docs/courses/database', group: 'systems', prereq: ['编程基础'], status: 'coming-soon', desc: '关系模型、SQL、索引、事务与设计范式。'},
+];
