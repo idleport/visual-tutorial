@@ -1,6 +1,7 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+import {catalogCourses} from './src/data/course';
 
-// 三套独立的讲义目录：每个教程只看自己的教程，互不混在一起。
+// 每个教程一个独立侧边栏，只包含它自己，互不混在一起。
 // 子分组可折叠；Docusaurus 会自动展开当前文档所在分组并高亮当前文档。
 
 const mathSidebar: SidebarsConfig['math'] = [
@@ -141,37 +142,16 @@ const jsSidebar: SidebarsConfig['js'] = [
   },
 ];
 
-// 更多教程（规划中）：每套目前只有一页「导览目录」，按用途分组建目录。
-const coursesSidebar: SidebarsConfig['courses'] = [
-  {
-    type: 'category',
-    label: '数理基础',
-    collapsed: false,
-    items: [
-      'courses/linear-algebra',
-      'courses/discrete-math',
-      'courses/probability',
-    ],
-  },
-  {
-    type: 'category',
-    label: '编程入门',
-    collapsed: false,
-    items: ['courses/c-language'],
-  },
-  {
-    type: 'category',
-    label: 'Web 开发',
-    collapsed: false,
-    items: ['courses/react', 'courses/nodejs'],
-  },
-  {
-    type: 'category',
-    label: '计算机系统',
-    collapsed: false,
-    items: ['courses/network', 'courses/database'],
-  },
-];
+// 规划中的教程：每套一个独立侧边栏，只放它自己，不与其它教程混在一起。
+// 侧边栏 id 取 course.key；将来补齐章节时，把对应 doc id 加进该教程这一条即可。
+const plannedSidebars = Object.fromEntries(
+  catalogCourses
+    .filter((course) => course.status === 'coming-soon')
+    .map((course) => [
+      course.key,
+      [{type: 'doc' as const, id: course.href.replace(/^\/docs\//, '')}],
+    ]),
+) as SidebarsConfig;
 
 const sidebars: SidebarsConfig = {
   math: mathSidebar,
@@ -179,7 +159,7 @@ const sidebars: SidebarsConfig = {
   pydata: pydataSidebar,
   csarch: csarchSidebar,
   js: jsSidebar,
-  courses: coursesSidebar,
+  ...plannedSidebars,
 };
 
 export default sidebars;

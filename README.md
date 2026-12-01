@@ -49,7 +49,7 @@ src/css/custom.css    全站样式基线 + KaTeX 样式引入
 src/data/course.ts    教程目录 / 章节 / 实验的单一数据源
 src/pages/index.tsx   教程目录首页
 static/               .nojekyll、img/、vendor/katex/（原始 KaTeX 资源）
-sidebars.ts           六个独立侧边栏：math / ml / pydata / csarch / js / courses
+sidebars.ts           每套教程一个独立侧边栏：5 套已上线（math/ml/pydata/csarch/js）+ 8 套规划各自一个
 ```
 
 **站内跳转一律用 `<Link to="...">`**（`@docusaurus/Link`），它会自动补 `baseUrl`；写裸 `<a href="/docs/...">` 在 GitHub Pages 子路径下会 404。这一点在 `AGENTS.md` 里有记录。
