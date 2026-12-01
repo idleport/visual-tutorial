@@ -1,17 +1,17 @@
 @import url('../../static/vendor/katex/katex.min.css');
 /* ============================================================
    可视化教程 —— 全站视觉基线
-   主色：靛蓝（数学的冷静）  辅色：青绿（山坡/等高线）  点缀：琥珀
+   主色：青碧（青出于蓝，数学的冷静）  辅色：青绿（山坡/等高线）  点缀：琥珀
    ============================================================ */
 
 :root {
-  --ifm-color-primary: #4f46e5;
-  --ifm-color-primary-dark: #4338ca;
-  --ifm-color-primary-darker: #3b32be;
-  --ifm-color-primary-darkest: #312e81;
-  --ifm-color-primary-light: #6366f1;
-  --ifm-color-primary-lighter: #818cf8;
-  --ifm-color-primary-lightest: #c7d2fe;
+  --ifm-color-primary: #0f766e;
+  --ifm-color-primary-dark: #115e59;
+  --ifm-color-primary-darker: #134e4a;
+  --ifm-color-primary-darkest: #0f3d3a;
+  --ifm-color-primary-light: #14b8a6;
+  --ifm-color-primary-lighter: #2dd4bf;
+  --ifm-color-primary-lightest: #99f6e4;
 
   --ifm-font-family-base: "Inter", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
@@ -40,8 +40,8 @@
   --dsh-surface-2: #f4f4fb;
   --dsh-line: #e5e5f0;
   --dsh-line-strong: #cfd0e2;
-  --dsh-brand: #4f46e5;
-  --dsh-brand-soft: #eef0ff;
+  --dsh-brand: #0f766e;
+  --dsh-brand-soft: #e6f7f4;
   --dsh-teal: #0f766e;
   --dsh-teal-soft: #e6f7f4;
   --dsh-amber: #b45309;
@@ -52,20 +52,20 @@
   --dsh-shadow: 0 1px 2px rgba(23, 23, 56, 0.04),
     0 10px 30px -12px rgba(23, 23, 56, 0.14);
   --dsh-shadow-lg: 0 2px 4px rgba(23, 23, 56, 0.04),
-    0 24px 60px -24px rgba(35, 32, 90, 0.28);
+    0 24px 60px -24px rgba(15, 23, 42, 0.28);
   --dsh-radius: 18px;
   --dsh-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
     "STSong", Georgia, serif;
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #a5b4fc;
-  --ifm-color-primary-dark: #8f9ef7;
-  --ifm-color-primary-darker: #818cf8;
-  --ifm-color-primary-darkest: #6366f1;
-  --ifm-color-primary-light: #b8c4fd;
-  --ifm-color-primary-lighter: #c7d2fe;
-  --ifm-color-primary-lightest: #e0e7ff;
+  --ifm-color-primary: #5eead4;
+  --ifm-color-primary-dark: #2dd4bf;
+  --ifm-color-primary-darker: #14b8a6;
+  --ifm-color-primary-darkest: #0d9488;
+  --ifm-color-primary-light: #99f6e4;
+  --ifm-color-primary-lighter: #ccfbf1;
+  --ifm-color-primary-lightest: #f0fdfa;
   --ifm-background-color: #0d0f17;
   --ifm-toc-border-color: #272b3b;
   --ifm-navbar-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -78,8 +78,8 @@
   --dsh-surface-2: #1a1f31;
   --dsh-line: #272c3f;
   --dsh-line-strong: #3a4059;
-  --dsh-brand: #a5b4fc;
-  --dsh-brand-soft: #1e2140;
+  --dsh-brand: #5eead4;
+  --dsh-brand-soft: #122a2a;
   --dsh-teal: #5eead4;
   --dsh-teal-soft: #122a2a;
   --dsh-amber: #fbbf24;
@@ -104,8 +104,8 @@ body {
 }
 
 ::selection {
-  background: #c7d2fe;
-  color: #1e1b4b;
+  background: #99f6e4;
+  color: #042f2e;
 }
 
 /* ---------- 导航栏 ---------- */
@@ -122,33 +122,33 @@ body {
   text-decoration: none;
 }
 .navbar-start-button {
-  background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
+  background: linear-gradient(135deg, #0f766e, #115e59) !important;
   color: #fff !important;
   border-radius: 999px;
   padding: 0.45rem 1.05rem !important;
   font-weight: 650 !important;
   font-size: 0.86rem;
-  box-shadow: 0 6px 16px -8px rgba(79, 70, 229, 0.8);
+  box-shadow: 0 6px 16px -8px rgba(15, 118, 110, 0.8);
 }
 .navbar-start-button:hover {
-  background: linear-gradient(135deg, #4338ca, #3730a3) !important;
+  background: linear-gradient(135deg, #115e59, #0f3d3a) !important;
   transform: translateY(-1px);
 }
 [data-theme='dark'] .navbar-start-button {
-  background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+  background: linear-gradient(135deg, #14b8a6, #0f766e) !important;
   color: #fff !important;
 }
 
 /* ---------- 公告条 ---------- */
 div[class^='announcementBar'] {
-  border-bottom: 1px solid #e0e7ff;
+  border-bottom: 1px solid #ccfbf1;
   font-size: 0.82rem;
   letter-spacing: 0.01em;
   font-weight: 550;
 }
 [data-theme='dark'] div[class^='announcementBar'] {
   background: #171a2a;
-  color: #c7d2fe;
+  color: #99f6e4;
   border-color: #2a2f47;
 }
 
@@ -260,7 +260,7 @@ div[class^='announcementBar'] {
   font-size: 1.16em;
 }
 [data-theme='dark'] .katex {
-  color: #eef0ff;
+  color: #e6f7f4;
 }
 .katex-display::-webkit-scrollbar {
   height: 5px;

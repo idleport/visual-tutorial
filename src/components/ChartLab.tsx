@@ -5,7 +5,7 @@ import styles from './ChartLab.module.css';
 type ChartType = 'line' | 'bar' | 'scatter';
 
 const COLORS = [
-  {key: 'indigo', label: '靛蓝', hex: '#4f46e5'},
+  {key: 'cyan', label: '青蓝', hex: '#0e7490'},
   {key: 'teal', label: '青绿', hex: '#0d9488'},
   {key: 'amber', label: '琥珀', hex: '#d97706'},
 ];

@@ -48,10 +48,10 @@ type Drag =
 
 function hexToRgb(hex: string): Rgb {
   const raw = hex.trim().replace('#', '');
-  if (raw.length !== 3 && raw.length !== 6) return [79, 70, 229];
+  if (raw.length !== 3 && raw.length !== 6) return [15, 118, 110];
   const full = raw.length === 3 ? raw.split('').map((c) => c + c).join('') : raw;
   const n = Number.parseInt(full, 16);
-  if (!Number.isFinite(n)) return [79, 70, 229];
+  if (!Number.isFinite(n)) return [15, 118, 110];
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
@@ -172,11 +172,11 @@ export default function SurfaceExplorer({ initial = 'saddle' }: { initial?: Surf
     const xColor = css('--dsh-x', '#dc2626');
     const yColor = css('--dsh-y', '#2563eb');
     const tealColor = css('--dsh-teal', '#0f766e');
-    const brandColor = css('--dsh-brand', '#4f46e5');
+    const brandColor = css('--dsh-brand', '#0f766e');
     const baseColor = css('--dsh-surface-2', '#f4f4fb');
 
     const rampLow = hexToRgb(theme === 'dark' ? '#67e8f9' : '#38bdf8');
-    const rampHigh = hexToRgb(theme === 'dark' ? '#a5b4fc' : '#4338ca');
+    const rampHigh = hexToRgb(theme === 'dark' ? '#5eead4' : '#115e59');
     const ramp: string[] = [];
     for (let i = 0; i <= 32; i += 1) ramp.push(mixRgb(rampLow, rampHigh, i / 32));
 
@@ -298,7 +298,7 @@ export default function SurfaceExplorer({ initial = 'saddle' }: { initial?: Surf
     }
     ctx.globalAlpha = 1;
 
-    // 3. 曲面线框：16×16 网格，颜色随高度由浅青到靛蓝，背面更淡
+    // 3. 曲面线框：16×16 网格，颜色随高度由浅青到深青，背面更淡
     if (!onlySlices) {
       const step = (2 * d) / WIRE_N;
       const seg = (ax: number, ay: number, bx: number, by: number) => {

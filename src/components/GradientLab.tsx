@@ -425,7 +425,7 @@ export default function GradientLab() {
       ctx.beginPath();
       ctx.ellipse(sx(0), sy(0), a, b, 0, 0, Math.PI * 2);
       ctx.globalAlpha = whole ? 0.46 : 0.24;
-      ctx.strokeStyle = palette.dark ? '#eef0ff' : '#191a2e';
+      ctx.strokeStyle = palette.dark ? '#e6f7f4' : '#191a2e';
       ctx.lineWidth = whole ? Math.max(0.9, 1.05 * base) : Math.max(0.7, 0.8 * base);
       ctx.stroke();
     }
