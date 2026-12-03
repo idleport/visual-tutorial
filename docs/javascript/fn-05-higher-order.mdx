@@ -1,0 +1,103 @@
+---
+title: 高阶函数与回调
+sidebar_label: 05 高阶函数与回调
+slug: /js/functions/higher-order
+sidebar_position: 5
+description: JavaScript 高阶函数与回调：函数作为值、回调函数、map/filter/reduce，以及常见误区。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 10 分钟" level="直观 + 动手" prereq="作用域与闭包" tools="点一下运行" />
+
+<p className="lesson-lead">
+  在 JS 里，函数是「一等公民」——可以像数字一样赋给变量、当参数传、当返回值。
+  于是就有了<strong>高阶函数</strong>和<strong>回调</strong>，这也是后面异步编程的基础。
+</p>
+
+## 先猜：把函数当参数传
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="repeat 接收一个函数 action，并反复调用它。会打印什么？"
+  code={`function repeat(n, action) {
+  for (let i = 0; i < n; i++) action(i);
+}
+
+repeat(3, (i) => console.log('第 ' + (i + 1) + ' 次'));`}
+/>
+
+会依次打印「第 1 次」「第 2 次」「第 3 次」。`repeat` 就是一个**高阶函数**：它接收函数作为参数。
+
+## 两个概念
+- **高阶函数**：接收函数作为参数，或者返回一个函数。
+- **回调函数**：作为参数传进去、稍后才被调用的那个函数。
+
+`repeat` 里的 `action` 就是回调；`repeat` 本身是高阶函数。
+
+## 数组三件套：map / filter / reduce
+
+处理一批数据时，最常用这三个高阶函数：
+
+<CodeRunner
+  title="map / filter / reduce"
+  code={`const nums = [1, 2, 3, 4, 5];
+
+console.log(nums.map((x) => x * x));           // [1, 4, 9, 16, 25]（逐个变换）
+console.log(nums.filter((x) => x % 2 === 0));  // [2, 4]（筛选）
+console.log(nums.reduce((a, b) => a + b, 0));  // 15（汇总成一个值）`}
+/>
+
+| 方法 | 作用 | 返回 |
+| --- | --- | --- |
+| `map` | 每个元素都换成一个新值 | 长度相同的新数组 |
+| `filter` | 只保留满足条件的元素 | 可能变短的数组 |
+| `reduce` | 把整个数组「折叠」成一个值 | 单个结果 |
+
+它们都是「你给我一个规则（函数），我来遍历」。这比手写 for 循环更短、更好读。
+
+## 预告一个坑：forEach 里的 async 不会等你
+
+<CodeRunner
+  title="forEach 不会等待 async 回调"
+  code={`const ids = [1, 2, 3];
+
+// 你以为会按顺序等，其实 forEach 不会等异步回调
+ids.forEach(async (id) => {
+  await null;
+  console.log('处理完', id);
+});
+console.log('forEach 后面的代码先跑了');`}
+/>
+
+会先打印「forEach 后面的代码先跑了」，再打印处理完。因为 `forEach` 不关心回调里的 Promise。这属于异步的内容，下一模块会正式展开——现在先记住这个现象：**想在循环里逐个等待，要用 `for...of` + `await`，别用 `forEach`。**
+
+<Callout variant="insight" title="和异步的桥梁">
+  回调是异步编程最原始的形态。理解了「函数可以稍后再被调用」，下一模块的事件循环、Promise、async/await 就都有落脚点了。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '把一个数组 [1,2,3,4] 里的偶数挑出来，用哪个方法最合适？',
+      options: ['map', 'filter', 'reduce', 'forEach'],
+      answer: 1,
+      explain: 'filter 保留满足条件的元素，正好用来挑偶数；map 是逐个变换，reduce 是汇总成一个值。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions)、[Array.prototype.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)、[filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)、[reduce](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/objects">
+    <span className="pd-next-kicker">下一模块 · ③</span>
+    <span className="pd-next-title">对象与原型</span>
+    <span className="pd-next-desc">对象怎么用、原型链是什么、class 只是语法糖？</span>
+  </Link>
+</div>

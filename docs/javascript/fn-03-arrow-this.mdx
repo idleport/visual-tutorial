@@ -1,0 +1,104 @@
+---
+title: 箭头函数与 this
+sidebar_label: 03 箭头函数与 this
+slug: /js/functions/arrow-this
+sidebar_position: 3
+description: JavaScript 箭头函数与 this：箭头函数语法、this 绑定规则，以及 call/apply/bind 的用法。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="参数与返回值" tools="点一下运行" />
+
+<p className="lesson-lead">
+  箭头函数写法更短，但它和普通函数最大的区别不在语法，而在 <strong>this</strong>：
+  箭头函数没有自己的 this，它沿用「定义它时外层」的 this。
+</p>
+
+## 先猜：对象里的普通方法 vs 箭头方法
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="regular 和 arrow 都写了 this.nickname，为什么打印不一样？"
+  code={`const user = {
+  nickname: '小明',
+  regular() {
+    return this.nickname;
+  },
+  arrow: () => this.nickname,
+};
+
+console.log(user.regular()); // 小明
+console.log(user.arrow());   // undefined`}
+/>
+
+`regular()` 里的 `this` 指向 `user`；而 `arrow` 是箭头函数，它的 `this` 不是 `user`，而是**定义它时所在的外层**的 `this`（这里是全局/undefined），所以拿不到 `nickname`。
+
+## this 由「怎么调用」决定，不由「在哪定义」
+
+对**普通函数**来说，`this` 看的是调用方式：
+
+| 调用方式 | this 指向 |
+| --- | --- |
+| `obj.method()` | `obj` 这个对象 |
+| 单独调用 `fn()` | 严格模式是 `undefined`，非严格是全局对象 |
+| `fn.call(x)` / `fn.apply(x)` | 你指定的 `x` |
+| `new fn()` | 新创建的对象 |
+
+而**箭头函数**不参与这套规则：它没有自己的 `this`，直接用外层作用域的 `this`（这叫「词法作用域」的 this）。
+
+## call / apply / bind：手动指定 this
+
+当你想让普通函数在某个对象上运行时，可以用这三个方法：
+
+<CodeRunner
+  title="call / apply / bind 对比"
+  code={`function introduce(greeting) {
+  return greeting + '，我是' + this.nickname;
+}
+const alice = { nickname: 'Alice' };
+
+console.log(introduce.call(alice, '你好'));  // 你好，我是Alice
+console.log(introduce.apply(alice, ['嗨']));  // 嗨，我是Alice
+
+const bound = introduce.bind(alice);
+console.log(bound('嘿'));                     // 嘿，我是Alice`}
+/>
+
+- `call(thisArg, a, b)`：立即调用，参数逐个传
+- `apply(thisArg, [a, b])`：立即调用，参数用数组传
+- `bind(thisArg)`：**不立即调用**，返回一个 this 已绑定的新函数
+
+<Callout variant="pitfall" title="最常见的坑">
+  把对象的方法写成箭头函数（比如 `arrow: () => this.x`），它就拿不到这个对象——因为箭头函数不认「被谁调用」，只认「在哪定义」。同理，事件回调、定时器里要用到你想要的 `this` 时，普通函数 + `bind` 或箭头函数要分清场景。
+</Callout>
+
+## 小结：一句话记住
+- 普通函数：`this` 看**谁调用**它。
+- 箭头函数：`this` 看**它写在哪**（外层是谁）。
+
+<Quiz
+  questions={[
+    {
+      q: '下面哪个运算符会「立即调用」函数？',
+      options: ['bind', 'call 和 apply', '只有 bind', 'new'],
+      answer: 1,
+      explain: 'call 和 apply 会立即调用并指定 this；bind 只是返回一个绑定好 this 的新函数，不立即执行。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)、[this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)、[Function.prototype.call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/functions/scope-closure">
+    <span className="pd-next-kicker">下一讲 · 04</span>
+    <span className="pd-next-title">作用域与闭包</span>
+    <span className="pd-next-desc">函数怎么「记住」外面的变量？计数器是怎么做到的？</span>
+  </Link>
+</div>

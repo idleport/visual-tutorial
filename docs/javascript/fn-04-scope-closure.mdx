@@ -1,0 +1,127 @@
+---
+title: 作用域与闭包
+sidebar_label: 04 作用域与闭包
+slug: /js/functions/scope-closure
+sidebar_position: 4
+description: JavaScript 作用域与闭包：作用域链、闭包原理与用途，以及 var/let 的经典坑。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="箭头函数与 this" tools="点一下运行" />
+
+<p className="lesson-lead">
+  闭包不是一个特殊语法，而是「函数记住了它出生时所在的作用域」这件事。
+  理解了它，你就明白 JS 里很多看起来像「魔法」的写法。
+</p>
+
+## 先猜：这个计数器为什么每次加一
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="每调用一次 counter()，count 就加一。可 count 明明在 makeCounter 里面，为什么没被清掉？"
+  code={`function makeCounter() {
+  let count = 0;
+  return function () {
+    count += 1;
+    return count;
+  };
+}
+
+const counter = makeCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3`}
+/>
+
+因为内部返回的那个函数**记住了** `makeCounter` 里的 `count`。即使 `makeCounter` 已经执行完，`count` 也没有消失——它被内层函数「关」在里面了。这就是**闭包**。
+
+## 作用域链
+
+函数可以访问「自己内部」和「自己外层」的变量，一层层往外找，直到全局。这叫作用域链：
+
+```js
+const outer = '外层';
+
+function a() {
+  const inner = '内层';
+  function b() {
+    console.log(outer, inner); // 都能访问到
+  }
+  b();
+}
+a();
+```
+
+反过来不行：外层访问不到内层的变量（内层变量对外层是「私有」的）。
+
+## 闭包的两个典型用途
+
+**① 数据私有**：上面的 `count` 只能通过 `counter()` 改，外部没法直接改它。
+
+**② 工厂函数 / 保存状态**：每次调用 `makeCounter()` 都会得到一个**独立**的计数器：
+
+<CodeRunner
+  title="每次调用都有独立的状态"
+  code={`function makeCounter() {
+  let count = 0;
+  return () => (count += 1);
+}
+
+const c1 = makeCounter();
+const c2 = makeCounter();
+console.log(c1()); // 1
+console.log(c1()); // 2
+console.log(c2()); // 1（c2 是另一个独立的计数器）`}
+/>
+
+## var 的经典坑：循环里全是同一个变量
+
+<CodeRunner
+  title="var vs let 在循环里的区别"
+  caption="先猜两行分别打印什么，再运行。"
+  code={`for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log('var:', i), 0);
+}
+for (let j = 0; j < 3; j++) {
+  setTimeout(() => console.log('let:', j), 0);
+}`}
+/>
+
+`var` 那组打印 `3 3 3`，`let` 那组打印 `0 1 2`。原因：`var` 是**函数作用域**，三个回调共用同一个 `i`，等它们执行时 `i` 已经是 3；`let` 是**块级作用域**，每次循环都是一个全新的 `j`，被各自的闭包记住。
+
+| 关键字 | 作用域 | 能否重复声明 |
+| --- | --- | --- |
+| `var` | 函数作用域 | 能 |
+| `let` | 块级作用域 | 不能（同作用域） |
+| `const` | 块级作用域 | 不能，且不能重新赋值 |
+
+<Callout variant="insight" title="闭包也有代价">
+  被闭包长期引用的变量不会被回收。用得好是「保存状态」，用得不好（比如在长生命周期对象上挂很多闭包）可能占内存。多数场景不用担心，知道这回事即可。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '为什么上面 var 那组最后都打印 3？',
+      options: ['因为 setTimeout 有延迟', '因为 var 是函数作用域，三个回调共用一个 i', '因为箭头函数没有 this', '因为 let 会报错'],
+      answer: 1,
+      explain: 'var 声明的 i 是函数级作用域，三个回调捕获的是同一个 i；循环结束后 i 已经是 3。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures)、[Functions · Function scopes and closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#function_scopes_and_closures)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/functions/higher-order">
+    <span className="pd-next-kicker">下一讲 · 05</span>
+    <span className="pd-next-title">高阶函数与回调</span>
+    <span className="pd-next-desc">函数为什么能当参数传？map / filter / reduce 怎么用？</span>
+  </Link>
+</div>

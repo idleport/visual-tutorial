@@ -11,6 +11,7 @@ import Callout from '@site/src/components/Callout';
 import Checklist from '@site/src/components/Checklist';
 import Quiz from '@site/src/components/Quiz';
 import SliceDiagram from '@site/src/components/SliceDiagram';
+import Link from '@docusaurus/Link';
 
 <LessonMeta time="8 分钟" level="零基础可读" prereq="会一元求导" tools="鼠标 / 触屏" />
 
@@ -82,6 +83,24 @@ $$
 
 ## 教程地图
 
+整门《高等数学》按章安排如下（标「待填充」的讲义正在整理；本教程当前已上线的是第 8 章）：
+
+| 章 | 内容 | 状态 |
+| --- | --- | --- |
+| <Link to="/docs/functions-limits">第 1 章</Link> | 函数与极限 | 待填充 |
+| <Link to="/docs/derivative-differential">第 2 章</Link> | 导数与微分 | 待填充 |
+| <Link to="/docs/mean-value-theorems">第 3 章</Link> | 微分中值定理与导数应用 | 待填充 |
+| <Link to="/docs/indefinite-integral">第 4 章</Link> | 不定积分 | 待填充 |
+| <Link to="/docs/definite-integral">第 5 章</Link> | 定积分及其应用 | 待填充 |
+| <Link to="/docs/differential-equations">第 6 章</Link> | 微分方程 | 待填充 |
+| <Link to="/docs/vectors-geometry">第 7 章</Link> | 向量代数与空间解析几何 | 待填充 |
+| 第 8 章 | 多元函数微分学（已上线，明细见下） | 已上线 |
+| <Link to="/docs/multiple-integrals">第 9 章</Link> | 重积分 | 待填充 |
+| <Link to="/docs/line-surface-integrals">第 10 章</Link> | 曲线积分与曲面积分 | 待填充 |
+| <Link to="/docs/infinite-series">第 11 章</Link> | 无穷级数 | 待填充 |
+
+### 第 8 章 · 多元函数微分学（已上线）
+
 | 讲 | 内容 | 你会解决的问题 | 动手实验 |
 | --- | --- | --- | --- |
 | <Link to="/docs/slice">01</Link> | 切片思想 | 偏导到底在“偏”什么？ | 切片实验台 |
@@ -94,6 +113,11 @@ $$
 | <Link to="/docs/applications">08</Link> | 应用 | 切平面、误差、极值怎么用？ | 面积微分实验室 |
 | <Link to="/docs/pitfalls">09</Link> | 易错点与自测 | 我到底学会了没有？ | 综合小测 |
 | <Link to="/docs/lab">10</Link> | GeoGebra 工坊 | 自己动手转曲面、切曲线 | GeoGebra 3D |
+| <Link to="/docs/total-intro">11</Link> | 全微分导览 | 怎样把两块切片拼成一张平面？ | —（导览） |
+| <Link to="/docs/total-def">12</Link> | 定义与线性主部 | dz 凭什么代表 Δz？ | 线性化实验台 |
+| <Link to="/docs/total-computation">13</Link> | 计算与形式不变性 | 全微分怎么算？形式不变性是什么？ | — |
+| <Link to="/docs/total-approx">14</Link> | 近似与误差传播 | 怎样用它做近似、估误差？ | 误差传播实验室 |
+| <Link to="/docs/total-review">15</Link> | 易错点与综合自测 | 我到底学会了吗？ | 综合自测 |
 
 <Callout variant="try" title="先玩，再看公式">
   第 01 讲就放了一个可拖动的切片台。建议你现在先跳过去玩两分钟，再回来读定义——
@@ -155,4 +179,3 @@ $$
     <span className="pd-next-desc">先不写极限。拿一把刀，把曲面切开看看。</span>
   </Link>
 </div>
-import Link from '@docusaurus/Link';

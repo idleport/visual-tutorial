@@ -1,0 +1,103 @@
+---
+title: class 与继承
+sidebar_label: 04 class 与继承
+slug: /js/objects/class
+sidebar_position: 4
+description: JavaScript class 与继承：class 语法、constructor、extends、super，以及 getter/setter。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="原型与原型链" tools="点一下运行" />
+
+<p className="lesson-lead">
+  <code>class</code> 是「对象 + 原型链」那套机制的语法糖，写起来更像传统面向对象语言。
+  这一讲讲清 class、constructor、extends 和 super。
+</p>
+
+## 先猜：子类怎么覆盖父类的方法
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="Dog 继承了 Animal，又自己写了 speak，会打印哪个？"
+  code={`class Animal {
+  constructor(name) { this.name = name; }
+  speak() { return this.name + ' 发出声音'; }
+}
+
+class Dog extends Animal {
+  speak() { return this.name + ' 汪汪叫'; }
+}
+
+const d = new Dog('旺财');
+console.log(d.speak());            // 旺财 汪汪叫
+console.log(d instanceof Animal);  // true`}
+/>
+
+子类 `Dog` 重写了 `speak`，所以调用的是自己的版本；但 `d` 仍然是 `Animal` 的实例。
+
+## class 的几个要点
+- `class` 里的方法，实际存在于 `prototype` 上（和上一讲一致）。
+- `constructor` 在 `new` 时自动执行。
+- `extends` 继承父类；子类构造器里要先 `super(...)` 再使用 `this`。
+
+<CodeRunner
+  title="super 调用父类构造器"
+  code={`class Animal {
+  constructor(name) { this.name = name; }
+}
+class Cat extends Animal {
+  constructor(name, color) {
+    super(name);        // 先调父类构造器
+    this.color = color;
+  }
+  info() { return this.color + ' 的 ' + this.name; }
+}
+console.log(new Cat('咪咪', '橘色').info()); // 橘色 的 咪咪`}
+/>
+
+## getter / setter：看起来像属性，其实是方法
+
+<CodeRunner
+  title="用 get/set 访问像属性一样"
+  code={`class Circle {
+  constructor(r) { this.r = r; }
+  get area() { return (Math.PI * this.r ** 2).toFixed(2); }
+  set radius(v) { this.r = v; }
+}
+
+const c = new Circle(1);
+console.log(c.area);  // 3.14（读 area 时自动调用 get）
+c.radius = 2;         // 赋值时自动调用 set
+console.log(c.area);  // 12.57`}
+/>
+
+<Callout variant="pitfall" title="class 和函数声明的区别">
+  `class` 不会被提升（必须先定义后使用），而且必须用 `new` 调用（直接 `Circle()` 会报错）。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '子类构造器里，在使用 this 之前必须先做什么？',
+      options: ['调用 super()', '调用 constructor', '用 new', '什么都不用'],
+      answer: 0,
+      explain: '用 extends 的子类，构造器里必须先调用 super() 初始化父类，之后才能使用 this。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Using classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/objects/json">
+    <span className="pd-next-kicker">下一讲 · 05</span>
+    <span className="pd-next-title">JSON 与对象常用操作</span>
+    <span className="pd-next-desc">对象怎么和字符串互转？浅拷贝和深拷贝差在哪？</span>
+  </Link>
+</div>

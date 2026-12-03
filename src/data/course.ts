@@ -1,13 +1,13 @@
 // 教程网站的数据模型：四个模块（高等数学、机器学习、Python 数据科学工具、计算机组成原理）
 // 首页的模块卡、教程卡、实验卡都从这里读取。
 
-export type GroupKey = 'foundation' | 'programming' | 'data-ai' | 'web' | 'systems';
+export type GroupKey = 'foundation' | 'programming' | 'data-ai' | 'web' | 'systems' | 'tooling';
 
 export type CourseGroup = {
   key: GroupKey;
   title: string;
   desc: string;
-  accent: 'indigo' | 'sky' | 'teal' | 'amber' | 'rose';
+  accent: 'indigo' | 'sky' | 'teal' | 'amber' | 'rose' | 'emerald';
 };
 
 // 按用途场景分组：从数理基础，到编程入门、数据分析与 AI、Web 开发、计算机系统。
@@ -17,6 +17,7 @@ export const courseGroups: CourseGroup[] = [
   {key: 'data-ai', title: '数据分析与 AI', desc: '处理数据、看清规律，让机器从数据里学东西。', accent: 'teal'},
   {key: 'web', title: 'Web 开发', desc: '做能在浏览器里跑、能被别人访问的产品。', accent: 'amber'},
   {key: 'systems', title: '计算机系统', desc: '理解程序背后的硬件、网络与数据存储。', accent: 'rose'},
+  {key: 'tooling', title: '工具与工程化', desc: 'Git、Docker、Linux——把代码管起来、跑起来、部署出去的基本功。', accent: 'emerald'},
 ];
 
 export type ModuleKey = 'math' | 'ml' | 'pydata' | 'csarch' | 'js';
@@ -42,14 +43,14 @@ export const modules: Module[] = [
     group: 'foundation',
     no: '01',
     title: '高等数学',
-    subtitle: '多元函数微分学',
-    desc: '用「切片」的直觉理解偏导数与全微分：从一元导数出发，经过定义、几何、计算、可微与梯度，最后落到近似和误差。',
+    subtitle: '从函数极限到多元微积分',
+    desc: '按整门高等数学的顺序补齐：从函数与极限、导数与微分，到积分、微分方程、级数与多元微积分。',
     href: '/docs/',
     count: 16,
     unit: '讲',
     accent: 'indigo',
     symbol: '∂',
-    tags: ['偏导数', '全微分', '可微', '梯度'],
+    tags: ['函数极限', '导数与微分', '积分', '多元微积分'],
   },
   {
     key: 'ml',
@@ -95,17 +96,17 @@ export const modules: Module[] = [
   },
   {
     key: 'js',
-    group: 'programming',
+    group: 'web',
     no: '05',
     title: 'JavaScript',
-    subtitle: '事件循环 · Promise · async/await',
-    desc: '从单线程为什么能异步讲起，用事件循环模拟器看懂执行顺序，再掌握 Promise 与 async/await 的写法和错误处理。',
+    subtitle: '从语言基础到异步与工程化',
+    desc: '按整门课的顺序补齐 JavaScript：从变量、函数、对象等语言基础，到异步与 DOM，再到模块与工程化。',
     href: '/docs/js/',
-    count: 6,
+    count: 16,
     unit: '讲',
     accent: 'sky',
     symbol: 'JS',
-    tags: ['事件循环', 'Promise', 'async/await'],
+    tags: ['语言基础', '异步', 'DOM', '工程化'],
   },
 ];
 
@@ -572,13 +573,13 @@ export type CatalogCourse = {
 
 export const catalogCourses: CatalogCourse[] = [
   // 数理基础
-  {key: 'calculus', title: '高等数学', subtitle: '多元函数微分学', href: '/docs/', group: 'foundation', prereq: ['高中数学'], status: 'available', desc: '偏导数与全微分：用切片的直觉理解变化率、梯度与近似。'},
+  {key: 'calculus', title: '高等数学', subtitle: '从函数极限到多元微积分', href: '/docs/', group: 'foundation', prereq: ['高中数学'], status: 'available', desc: '按整门高等数学的顺序补齐：从函数极限到多元微积分。'},
   {key: 'linear-algebra', title: '线性代数', subtitle: '向量、矩阵与线性变换', href: '/docs/courses/linear-algebra', group: 'foundation', prereq: ['高中数学'], status: 'coming-soon', desc: '矩阵运算、行列式、特征值——机器学习与图形的数学地基。'},
   {key: 'discrete-math', title: '离散数学', subtitle: '集合、逻辑与图论', href: '/docs/courses/discrete-math', group: 'foundation', prereq: ['高中数学'], status: 'coming-soon', desc: '集合、命题逻辑、关系和图——计算机科学的理论基石。'},
   {key: 'probability', title: '概率论与数理统计', subtitle: '随机性与数据的规律', href: '/docs/courses/probability', group: 'foundation', prereq: ['高等数学'], status: 'coming-soon', desc: '随机变量、常见分布、期望方差与统计推断。'},
   // 编程入门
   {key: 'c-language', title: 'C 语言', subtitle: '贴近硬件的编程入门', href: '/docs/courses/c-language', group: 'programming', prereq: ['计算机组成原理'], status: 'coming-soon', desc: '变量、指针、内存管理——理解程序与硬件的桥梁。'},
-  {key: 'javascript', title: 'JavaScript', subtitle: '事件循环 · Promise · async/await', href: '/docs/js/', group: 'programming', prereq: ['编程基础'], status: 'available', desc: '从事件循环到错误处理，用两个交互实验看懂异步代码的执行顺序。'},
+  {key: 'javascript', title: 'JavaScript', subtitle: '从语言基础到异步与工程化', href: '/docs/js/', group: 'web', prereq: ['编程基础'], status: 'available', desc: '按整门课的顺序补齐 JavaScript：从语言基础到异步与工程化，异步 5 讲已上线。'},
   // 数据分析与 AI
   {key: 'python-data', title: 'Python 数据科学工具', subtitle: 'NumPy · Pandas · Matplotlib', href: '/docs/pydata/numpy-cheatsheet', group: 'data-ai', prereq: ['Python 基础'], status: 'available', desc: '数组计算、表格处理与数据可视化三件套。'},
   {key: 'ml', title: '机器学习', subtitle: '从数据里学规律', href: '/docs/ml/intro', group: 'data-ai', prereq: ['高等数学', '线性代数', '概率论'], status: 'available', desc: '监督学习、损失函数与梯度下降。'},
@@ -589,4 +590,13 @@ export const catalogCourses: CatalogCourse[] = [
   {key: 'csarch', title: '计算机组成原理', subtitle: '从 0 和 1 到 CPU', href: '/docs/csarch/intro', group: 'systems', prereq: [], status: 'available', desc: '补码、缓存、指令周期——机器到底怎么运转。'},
   {key: 'network', title: '计算机网络', subtitle: '数据怎样在网络上跑', href: '/docs/courses/network', group: 'systems', prereq: ['计算机组成原理'], status: 'coming-soon', desc: '分层模型、IP 与 TCP、HTTP、DNS 与路由。'},
   {key: 'database', title: '数据库', subtitle: '结构化地存取数据', href: '/docs/courses/database', group: 'systems', prereq: ['编程基础'], status: 'coming-soon', desc: '关系模型、SQL、索引、事务与设计范式。'},
+  {key: 'postgresql', title: 'PostgreSQL', subtitle: '开源关系型数据库', href: '/docs/courses/postgresql', group: 'systems', prereq: ['数据库'], status: 'coming-soon', desc: '安装配置、SQL 实操、索引与事务，把 PostgreSQL 用起来。'},
+  {key: 'python', title: 'Python 编程', subtitle: '从语法到实战', href: '/docs/courses/python', group: 'programming', prereq: ['编程基础'], status: 'coming-soon', desc: '语法、数据结构、函数与模块，用 Python 把想法写成程序。'},
+  {key: 'java', title: 'Java', subtitle: '面向对象的编程入门', href: '/docs/courses/java', group: 'programming', prereq: ['编程基础'], status: 'coming-soon', desc: '类与对象、继承与接口、集合与异常，打好面向对象的地基。'},
+  {key: 'deep-learning', title: '深度学习', subtitle: '神经网络的原理与实践', href: '/docs/courses/deep-learning', group: 'data-ai', prereq: ['机器学习', '线性代数', '高等数学'], status: 'coming-soon', desc: '从感知机到 CNN、RNN，理解神经网络怎样从数据里学习。'},
+  // 工具与工程化
+  {key: 'git', title: 'Git', subtitle: '版本控制与协作', href: '/docs/courses/git', group: 'tooling', prereq: ['编程基础'], status: 'coming-soon', desc: '提交、分支、合并与协作，把代码的每一步都管好。'},
+  {key: 'docker', title: 'Docker', subtitle: '容器化与部署', href: '/docs/courses/docker', group: 'tooling', prereq: ['Linux 基础'], status: 'coming-soon', desc: '镜像、容器与 Compose，把应用打包成到哪都能跑的环境。'},
+  {key: 'linux', title: 'Linux', subtitle: '命令行与系统管理', href: '/docs/courses/linux', group: 'tooling', prereq: [], status: 'coming-soon', desc: '命令行、文件权限、进程与网络诊断，熟悉开发者最常用的系统。'},
+  {key: 'typescript', title: 'TypeScript', subtitle: '给 JavaScript 加上类型', href: '/docs/courses/typescript', group: 'web', prereq: ['JavaScript'], status: 'coming-soon', desc: '类型系统、接口与泛型，用类型把 JavaScript 写得更稳。'},
 ];

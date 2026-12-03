@@ -6,53 +6,70 @@ import {catalogCourses} from './src/data/course';
 
 const mathSidebar: SidebarsConfig['math'] = [
   {type: 'doc', id: 'partial-derivatives/intro', label: '教程导览'},
+  {type: 'doc', id: 'partial-derivatives/c01-functions-limits', label: '第 1 章 · 函数与极限'},
+  {type: 'doc', id: 'partial-derivatives/c02-derivative-differential', label: '第 2 章 · 导数与微分'},
+  {type: 'doc', id: 'partial-derivatives/c03-mean-value', label: '第 3 章 · 微分中值定理与导数应用'},
+  {type: 'doc', id: 'partial-derivatives/c04-indefinite-integral', label: '第 4 章 · 不定积分'},
+  {type: 'doc', id: 'partial-derivatives/c05-definite-integral', label: '第 5 章 · 定积分及其应用'},
+  {type: 'doc', id: 'partial-derivatives/c06-differential-equations', label: '第 6 章 · 微分方程'},
+  {type: 'doc', id: 'partial-derivatives/c07-vectors-geometry', label: '第 7 章 · 向量代数与空间解析几何'},
   {
     type: 'category',
-    label: '① 先建立直觉',
-    collapsed: true,
-    items: ['partial-derivatives/slice', 'partial-derivatives/definition'],
-  },
-  {
-    type: 'category',
-    label: '② 几何与计算',
-    collapsed: true,
-    items: [
-      'partial-derivatives/geometry',
-      'partial-derivatives/computation',
-      'partial-derivatives/higher-order',
-    ],
-  },
-  {
-    type: 'category',
-    label: '③ 从局部到整体',
+    label: '第 8 章 · 多元函数微分学',
     collapsed: true,
     items: [
-      'partial-derivatives/differentiability',
-      'partial-derivatives/gradient',
+      {
+        type: 'category',
+        label: '① 先建立直觉',
+        collapsed: true,
+        items: ['partial-derivatives/slice', 'partial-derivatives/definition'],
+      },
+      {
+        type: 'category',
+        label: '② 几何与计算',
+        collapsed: true,
+        items: [
+          'partial-derivatives/geometry',
+          'partial-derivatives/computation',
+          'partial-derivatives/higher-order',
+        ],
+      },
+      {
+        type: 'category',
+        label: '③ 从局部到整体',
+        collapsed: true,
+        items: [
+          'partial-derivatives/differentiability',
+          'partial-derivatives/gradient',
+        ],
+      },
+      {
+        type: 'category',
+        label: '④ 应用与检验',
+        collapsed: true,
+        items: [
+          'partial-derivatives/applications',
+          'partial-derivatives/pitfalls',
+          'partial-derivatives/lab',
+        ],
+      },
+      {
+        type: 'category',
+        label: '⑤ 全微分',
+        collapsed: true,
+        items: [
+          'partial-derivatives/total-intro',
+          'partial-derivatives/total-def',
+          'partial-derivatives/total-computation',
+          'partial-derivatives/total-approx',
+          'partial-derivatives/total-review',
+        ],
+      },
     ],
   },
-  {
-    type: 'category',
-    label: '④ 应用与检验',
-    collapsed: true,
-    items: [
-      'partial-derivatives/applications',
-      'partial-derivatives/pitfalls',
-      'partial-derivatives/lab',
-    ],
-  },
-  {
-    type: 'category',
-    label: '⑤ 全微分',
-    collapsed: true,
-    items: [
-      'partial-derivatives/total-intro',
-      'partial-derivatives/total-def',
-      'partial-derivatives/total-computation',
-      'partial-derivatives/total-approx',
-      'partial-derivatives/total-review',
-    ],
-  },
+  {type: 'doc', id: 'partial-derivatives/c09-multiple-integrals', label: '第 9 章 · 重积分'},
+  {type: 'doc', id: 'partial-derivatives/c10-line-surface-integrals', label: '第 10 章 · 曲线积分与曲面积分'},
+  {type: 'doc', id: 'partial-derivatives/c11-infinite-series', label: '第 11 章 · 无穷级数'},
 ];
 
 const mlSidebar: SidebarsConfig['ml'] = [
@@ -121,32 +138,67 @@ const csarchSidebar: SidebarsConfig['csarch'] = [
 ];
 
 const jsSidebar: SidebarsConfig['js'] = [
-  {type: 'doc', id: 'javascript/intro', label: '导览 · 异步是什么'},
+  'javascript/intro',
+  'javascript/module-basics',
   {
     type: 'category',
-    label: '① 运行时模型',
+    label: '② 函数与作用域',
     collapsed: true,
-    items: ['javascript/event-loop'],
+    items: [
+      'javascript/module-functions',
+      'javascript/fn-01-definition',
+      'javascript/fn-02-parameters',
+      'javascript/fn-03-arrow-this',
+      'javascript/fn-04-scope-closure',
+      'javascript/fn-05-higher-order',
+    ],
   },
   {
     type: 'category',
-    label: '② 异步写法',
+    label: '③ 对象与原型',
     collapsed: true,
-    items: ['javascript/promise', 'javascript/async-await'],
+    items: [
+      'javascript/module-objects',
+      'javascript/obj-01-properties',
+      'javascript/obj-02-destructuring',
+      'javascript/obj-03-prototype',
+      'javascript/obj-04-class',
+      'javascript/obj-05-json-object',
+    ],
   },
+  'javascript/module-collections',
   {
     type: 'category',
-    label: '③ 并发与错误处理',
+    label: '⑤ 异步',
     collapsed: true,
-    items: ['javascript/concurrency', 'javascript/error-handling'],
+    items: [
+      'javascript/event-loop',
+      'javascript/promise',
+      'javascript/async-await',
+      'javascript/concurrency',
+      'javascript/error-handling',
+    ],
   },
+  'javascript/module-browser',
+  'javascript/module-engineering',
+];
+
+// 离散数学：6 个章节各是一篇独立文档，与「教程导览」平级列出，不再多套一层分类。
+const discreteMathSidebar: SidebarsConfig['discrete-math'] = [
+  {type: 'doc', id: 'courses/discrete-math', label: '教程导览'},
+  'courses/discrete-math/sets',
+  'courses/discrete-math/logic',
+  'courses/discrete-math/relations',
+  'courses/discrete-math/graph',
+  'courses/discrete-math/combinatorics',
+  'courses/discrete-math/number-theory',
 ];
 
 // 规划中的教程：每套一个独立侧边栏，只放它自己，不与其它教程混在一起。
 // 侧边栏 id 取 course.key；将来补齐章节时，把对应 doc id 加进该教程这一条即可。
 const plannedSidebars = Object.fromEntries(
   catalogCourses
-    .filter((course) => course.status === 'coming-soon')
+    .filter((course) => course.status === 'coming-soon' && course.key !== 'discrete-math')
     .map((course) => [
       course.key,
       [{type: 'doc' as const, id: course.href.replace(/^\/docs\//, '')}],
@@ -159,6 +211,7 @@ const sidebars: SidebarsConfig = {
   pydata: pydataSidebar,
   csarch: csarchSidebar,
   js: jsSidebar,
+  'discrete-math': discreteMathSidebar,
   ...plannedSidebars,
 };
 

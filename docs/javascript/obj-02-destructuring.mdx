@@ -1,0 +1,107 @@
+---
+title: 解构与展开
+sidebar_label: 02 解构与展开
+slug: /js/objects/destructuring
+sidebar_position: 2
+description: JavaScript 对象的解构与展开：解构赋值、默认值、剩余属性、展开运算符与浅拷贝。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 10 分钟" level="直观 + 动手" prereq="对象的创建与属性" tools="点一下运行" />
+
+<p className="lesson-lead">
+  解构让你「按名字把对象里的值取出来」，比一个个写 <code>obj.xxx</code> 短得多；
+  展开运算符则能把对象「拆开再拼起来」，常用来合并对象或做拷贝。
+</p>
+
+## 先猜：一次取出好几个值
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="name、age 怎么被取出来的？rest 又是什么？"
+  code={`const user = { name: '小明', age: 18, city: '上海' };
+const { name, age } = user;
+console.log(name, age); // 小明 18
+
+const { name: n, ...rest } = user;
+console.log(n, rest); // 小明 { age: 18, city: '上海' }`}
+/>
+
+## 解构的几种写法
+
+```js
+const { a, b } = obj;          // 按属性名取值
+const { a: renameA } = obj;    // 取出来后改名
+const { role = '游客' } = obj;  // 没有这个属性时用默认值
+```
+
+<CodeRunner
+  title="默认值：属性不存在才生效"
+  code={`const user = { name: '小明' };
+const { role = '游客' } = user;
+console.log(role); // 游客
+const { name = '无名' } = user;
+console.log(name); // 小明（有值，不用默认）`}
+/>
+
+## 展开运算符 ...：合并与拷贝
+
+<CodeRunner
+  title="展开 = 把属性摊开再组合"
+  code={`const a = { x: 1 };
+const b = { ...a, y: 2 };
+console.log(b); // { x: 1, y: 2 }
+
+const c = Object.assign({}, a, { y: 3 });
+console.log(c); // { x: 1, y: 3 }`}
+/>
+
+`{ ...a, y: 2 }` 会先把手 `a` 里的属性全部摊开，再放新的 `y`。`Object.assign({}, a, { y: 3 })` 效果类似，都是**浅拷贝 + 合并**。
+
+<Callout variant="pitfall" title="展开是「浅拷贝」">
+  浅拷贝只复制第一层。如果属性值是对象，复制出来的新对象里，那一层还是和原对象**共享同一个引用**。
+</Callout>
+
+<CodeRunner
+  title="浅拷贝的坑：嵌套对象还是同一个"
+  code={`const a = { nested: { v: 1 } };
+const b = { ...a };
+b.nested.v = 2;
+console.log(a.nested.v); // 2 —— 因为 b.nested 和 a.nested 是同一个对象`}
+/>
+
+要真正独立，需要**深拷贝**（下一讲 JSON 那节会讲一种做法）。
+
+| 写法 | 作用 |
+| --- | --- |
+| `const { x } = obj` | 取出属性 x |
+| `const { x = 默认 } = obj` | 属性不存在时用默认值 |
+| `const { x: 新名 } = obj` | 取出并改名 |
+| `{ ...obj }` | 浅拷贝 / 合并 |
+
+<Quiz
+  questions={[
+    {
+      q: 'const { size = 10 } = obj 中，obj 里如果有 size: undefined，size 的值是？',
+      options: ['undefined', '10', 'null', '报错'],
+      answer: 1,
+      explain: '默认值在属性值为 undefined（或属性不存在）时生效，所以 size 会取默认值 10。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)、[Spread syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/objects/prototype">
+    <span className="pd-next-kicker">下一讲 · 03</span>
+    <span className="pd-next-title">原型与原型链</span>
+    <span className="pd-next-desc">新建的对象怎么「继承」到方法？原型链是怎么一层层往上找的？</span>
+  </Link>
+</div>

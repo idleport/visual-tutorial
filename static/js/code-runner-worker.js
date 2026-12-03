@@ -129,7 +129,9 @@
         'showError',
         'hideLoading',
         'user',
-        code,
+        `return (async function () {
+${code}
+})();`,
       );
       Promise.resolve(
         run(

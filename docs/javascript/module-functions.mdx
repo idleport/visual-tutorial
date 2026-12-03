@@ -1,0 +1,34 @@
+---
+title: 函数与作用域（模块导览）
+sidebar_label: 模块导览
+slug: /js/functions
+sidebar_position: 3
+description: JavaScript 函数与作用域模块：函数的定义与调用、参数与返回值、箭头函数与 this、作用域与闭包、高阶函数与回调。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="模块导览" level="零基础可读（先看语言基础）" prereq="语言基础" tools="点开各讲跟练" />
+
+<p className="lesson-lead">
+  函数是 JavaScript 的基本单位：它把一段操作打包起来，随时调用。这个模块从「怎么定义和调用」一路讲到闭包和高阶函数——
+  这几点吃透，后面读任何 JS 代码都会顺很多。
+</p>
+
+## 本模块五讲
+
+| 讲 | 内容 | 你会搞清楚的问题 |
+| --- | --- | --- |
+| <Link to="/docs/js/functions/definition">01 函数的定义与调用</Link> | 声明 / 表达式、提升、递归 | 为什么有的函数能先调用后定义？ |
+| <Link to="/docs/js/functions/parameters">02 参数与返回值</Link> | 默认参数、剩余参数、传参 | 参数缺省怎么办？对象为什么改得到？ |
+| <Link to="/docs/js/functions/arrow-this">03 箭头函数与 this</Link> | 箭头函数、this、call/apply/bind | this 到底指向谁？ |
+| <Link to="/docs/js/functions/scope-closure">04 作用域与闭包</Link> | 作用域链、闭包 | 函数怎么「记住」外面的变量？ |
+| <Link to="/docs/js/functions/higher-order">05 高阶函数与回调</Link> | 函数作为值、回调、map/filter | 为什么能把函数当参数传？ |
+
+<Callout variant="insight" title="学习建议">
+  每一讲都有能直接运行的小例子。先在心里猜输出，再点运行对答案——猜对了就往下走，猜错了正好是你要重点看的地方。
+</Callout>
+
+<p>回到 <Link to="/docs/js/">JavaScript 导览</Link>。</p>

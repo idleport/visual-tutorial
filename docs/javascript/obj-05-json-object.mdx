@@ -1,0 +1,97 @@
+---
+title: JSON 与对象常用操作
+sidebar_label: 05 JSON 与对象常用操作
+slug: /js/objects/json
+sidebar_position: 5
+description: JavaScript JSON 与对象常用操作：JSON.parse/stringify、Object.keys/values/entries/assign，以及浅拷贝与深拷贝。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 10 分钟" level="直观 + 动手" prereq="class 与继承" tools="点一下运行" />
+
+<p className="lesson-lead">
+  日常打交道最多的两件事：把对象转成字符串（存起来 / 传给后端），以及用一组对象方法处理键值。
+  这一讲把 JSON 和 <code>Object.*</code> 过一遍，再讲清浅拷贝和深拷贝。
+</p>
+
+## 先猜：对象和字符串来回转
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="对象转成字符串是什么样？再转回来还能用吗？"
+  code={`const obj = { name: '小明', tags: ['a', 'b'] };
+const str = JSON.stringify(obj);
+console.log(str);            // {"name":"小明","tags":["a","b"]}
+const back = JSON.parse(str);
+console.log(back.tags[0]);   // a`}
+/>
+
+- `JSON.stringify(obj)`：对象 → JSON 字符串
+- `JSON.parse(str)`：JSON 字符串 → 对象
+
+<Callout variant="pitfall" title="JSON 不是万能的">
+  `JSON.stringify` 会丢掉函数、`undefined`、`Symbol`；遇到循环引用会直接报错。它只适合「纯数据」的转换。
+</Callout>
+
+## Object 常用方法
+
+<CodeRunner
+  title="keys / values / entries / assign"
+  code={`const obj = { a: 1, b: 2 };
+console.log(Object.keys(obj));    // ['a', 'b']
+console.log(Object.values(obj));  // [1, 2]
+console.log(Object.entries(obj)); // [['a', 1], ['b', 2]]
+
+const merged = Object.assign({}, obj, { c: 3 });
+console.log(merged);              // { a: 1, b: 2, c: 3 }`}
+/>
+
+## 浅拷贝 vs 深拷贝
+
+上一讲提过，`{ ...obj }` 是**浅拷贝**。要做**深拷贝**（连同嵌套对象也复制一份），常用两种办法：
+
+<CodeRunner
+  title="用 JSON 做深拷贝（纯数据场景）"
+  code={`const original = { nested: { v: 1 } };
+const copy = JSON.parse(JSON.stringify(original));
+copy.nested.v = 2;
+console.log(original.nested.v); // 1（深拷贝，互不影响）`}
+/>
+
+| 方式 | 特点 |
+| --- | --- |
+| `{ ...obj }` / `Object.assign` | 浅拷贝，嵌套对象仍共享 |
+| `JSON.parse(JSON.stringify(obj))` | 深拷贝，但会丢函数/undefined，Date 变字符串 |
+| `structuredClone(obj)` | 现代深拷贝方案，支持更多类型 |
+| 第三方库（如 lodash `cloneDeep`） | 功能最全，需额外依赖 |
+
+<Callout variant="insight" title="怎么选">
+  数据是纯 JSON（不含函数、日期）时，`JSON.parse(JSON.stringify())` 简单够用；需要保留日期等类型，用 `structuredClone` 或专门的库。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '下面哪种是「浅拷贝」？',
+      options: ['JSON.parse(JSON.stringify(obj))', '{ ...obj }', 'structuredClone(obj)', 'lodash.cloneDeep(obj)'],
+      answer: 1,
+      explain: '展开运算符 {...obj} 只复制第一层，是浅拷贝；其余三种都能实现（或接近）深拷贝。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[JSON](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON)、[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)、[structuredClone](https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/collections">
+    <span className="pd-next-kicker">下一模块 · ④</span>
+    <span className="pd-next-title">数组与集合</span>
+    <span className="pd-next-desc">用 map / filter / reduce 和 Map / Set 处理一批数据。</span>
+  </Link>
+</div>

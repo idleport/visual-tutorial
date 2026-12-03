@@ -1,0 +1,34 @@
+---
+title: 对象与原型（模块导览）
+sidebar_label: 模块导览
+slug: /js/objects
+sidebar_position: 4
+description: JavaScript 对象与原型模块：对象的创建与属性、解构与展开、原型与原型链、class 与继承、JSON 与对象常用操作。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="模块导览" level="零基础可读（先看函数与作用域）" prereq="函数与作用域" tools="点开各讲跟练" />
+
+<p className="lesson-lead">
+  对象是 JavaScript 里「装东西」的核心容器：把相关的数据和函数打包在一起。
+  这个模块从对象怎么用讲起，一路到原型链、class，再到 JSON 和对象常用操作——这几块是读懂任何 JS 项目的基本功。
+</p>
+
+## 本模块五讲
+
+| 讲 | 内容 | 你会搞清楚的问题 |
+| --- | --- | --- |
+| <Link to="/docs/js/objects/properties">01 对象的创建与属性</Link> | 字面量、增删改查、遍历 | 对象的属性到底怎么读写？ |
+| <Link to="/docs/js/objects/destructuring">02 解构与展开</Link> | 解构、默认值、剩余、展开 | `const {a} = obj` 是什么写法？ |
+| <Link to="/docs/js/objects/prototype">03 原型与原型链</Link> | prototype、__proto__、查找 | 为什么说「一切皆对象」？ |
+| <Link to="/docs/js/objects/class">04 class 与继承</Link> | class、extends、super | class 只是原型链的语法糖吗？ |
+| <Link to="/docs/js/objects/json">05 JSON 与对象常用操作</Link> | JSON、Object.*、浅/深拷贝 | 怎么复制对象才不会踩坑？ |
+
+<Callout variant="insight" title="学习建议">
+  每讲都有能直接运行的小例子。先猜输出、再点运行对答案；原型链那一讲建议多动手改改例子，印象会深很多。
+</Callout>
+
+<p>回到 <Link to="/docs/js/">JavaScript 导览</Link>。</p>

@@ -278,6 +278,11 @@
   --course-soft: #fff1f2;
 }
 
+.courseCard.emerald {
+  --course-accent: #047857;
+  --course-soft: #ecfdf5;
+}
+
 .courseCard.sky {
   --course-accent: #0284c7;
   --course-soft: #e0f2fe;
@@ -538,6 +543,10 @@
 
 .plannedGroup.rose {
   --group-accent: #be123c;
+}
+
+.plannedGroup.emerald {
+  --group-accent: #047857;
 }
 
 .plannedGroupTitle {

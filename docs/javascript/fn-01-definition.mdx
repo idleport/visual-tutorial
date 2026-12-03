@@ -1,0 +1,142 @@
+---
+title: 函数的定义与调用
+sidebar_label: 01 函数的定义与调用
+slug: /js/functions/definition
+sidebar_position: 1
+description: JavaScript 函数的定义与调用：函数声明、函数表达式、函数提升、递归与 IIFE。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 10 分钟" level="直观 + 动手" prereq="语言基础" tools="点一下运行" />
+
+<p className="lesson-lead">
+  函数就是把一段操作打包、起个名字，随时「喊一声」就能用。JS 里定义函数有几种写法，
+  看起来差不多，但「能不能先用后定义」完全不一样——这是新手最常踩的坑。
+</p>
+
+## 先猜：先调用，后定义，会报错吗
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="add 在被定义之前就调用了。你觉得会打印 5，还是报错？"
+  code={`console.log(add(2, 3));
+
+function add(a, b) {
+  return a + b;
+}`}
+/>
+
+不报错，会打印 `5`。原因是**函数声明会被提升**：JS 在真正执行前，先把整段函数声明提到了当前作用域的顶部。
+
+## 三种常见写法
+
+**① 函数声明**——用 `function` 开头，带名字：
+
+```js
+function add(a, b) {
+  return a + b;
+}
+```
+
+它会被提升，所以可以先调用、后定义。
+
+**② 函数表达式**——把函数赋给一个变量：
+
+```js
+const sub = function (a, b) {
+  return a + b;
+};
+```
+
+它**不会**把整个函数提升，只是变量 `sub` 被声明了；在赋值完成之前读到它，会报错。下面这个例子会把这个错误抓出来给你看：
+
+<CodeRunner
+  title="函数表达式没有提升"
+  caption="在赋值之前调用 sub，会发生什么？"
+  code={`try {
+  console.log(sub(5, 2));
+} catch (e) {
+  console.log(e.name + ': ' + e.message);
+}
+
+const sub = function (a, b) {
+  return a + b;
+};`}
+/>
+
+**③ 箭头函数**——最简短的写法，下一讲（箭头函数与 this）细讲：
+
+```js
+const mul = (a, b) => a * b;
+```
+
+<Callout variant="pitfall" title="常见坑">
+  只有**函数声明**能「先用后定义」。把函数写成 `const fn = function () {}` 或箭头函数，再在前面调用，就会报 `Cannot access 'fn' before initialization`。
+</Callout>
+
+## 函数可以调用自己：递归
+
+函数体里可以再调用自己，这叫递归。下面用递归算阶乘：
+
+<CodeRunner
+  title="递归：factorial(5)"
+  caption="factorial 在自己的函数体里又调用了 factorial。"
+  code={`function factorial(n) {
+  return n <= 1 ? 1 : n * factorial(n - 1);
+}
+
+console.log(factorial(5)); // 120`}
+/>
+
+递归和循环能做的事很像，区别是递归更适合「一层套一层」的问题，比如遍历树形结构。要注意写清楚**停止条件**，否则会无限递归。
+
+## IIFE：定义完立刻调用
+
+有时候你只想临时跑一段代码、又不想留下变量名，可以用「立即调用函数表达式」：
+
+<CodeRunner
+  title="IIFE：定义即执行"
+  caption="外层的一对括号把函数变成表达式，最后一对括号立刻调用它。"
+  code={`const value = (function () {
+  const secret = 42;
+  return secret + 1;
+})();
+
+console.log(value); // 43
+// 这里访问不到 secret，它被关在函数内部了`}
+/>
+
+## 小结
+
+| 写法 | 例子 | 会提升吗 |
+| --- | --- | --- |
+| 函数声明 | `function f() {}` | ✅ 整个提升，可先用后定义 |
+| 函数表达式 | `const f = function () {}` | ❌ 赋值前调用会报错 |
+| 箭头函数 | `const f = () => {}` | ❌ 赋值前调用会报错 |
+
+<Quiz
+  questions={[
+    {
+      q: '下面哪种写法可以在它被定义之前就调用？',
+      options: ['function greet() {}', 'const greet = function () {}', 'const greet = () => {}', '三种都可以'],
+      answer: 0,
+      explain: '只有函数声明会整体提升，所以能先调用后定义；函数表达式和箭头函数依赖变量赋值，赋值前调用会报错。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Functions 指南 · Defining functions / Calling functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/functions/parameters">
+    <span className="pd-next-kicker">下一讲 · 02</span>
+    <span className="pd-next-title">参数与返回值</span>
+    <span className="pd-next-desc">参数缺了会怎样？为什么传对象能被改？</span>
+  </Link>
+</div>

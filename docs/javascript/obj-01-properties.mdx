@@ -1,0 +1,101 @@
+---
+title: 对象的创建与属性
+sidebar_label: 01 对象的创建与属性
+slug: /js/objects/properties
+sidebar_position: 1
+description: JavaScript 对象的创建与属性：对象字面量、点/方括号访问、增删改查与遍历。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 10 分钟" level="直观 + 动手" prereq="函数与作用域" tools="点一下运行" />
+
+<p className="lesson-lead">
+  对象就是一组「键 → 值」的配对，把相关的数据和方法装在一起。
+  这一讲先把对象最基本的玩法——怎么建、怎么读写、怎么遍历——过一遍。
+</p>
+
+## 先猜：这些访问会打印什么
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="点访问、方括号访问、加一个新属性、再列出所有键。"
+  code={`const user = { name: '小明', age: 18 };
+console.log(user.name);
+console.log(user['age']);
+user.city = '上海';
+console.log(Object.keys(user));`}
+/>
+
+分别打印「小明」「18」，最后是 `['name', 'age', 'city']`。
+
+## 创建与访问
+
+```js
+const user = { name: '小明', age: 18 }; // 对象字面量
+user.name;        // 点访问：属性名是固定标识符时用
+user['age'];      // 方括号：键是变量、或含特殊字符时用
+```
+
+## 增、删、改、查
+
+- **改 / 增**：直接赋值 `user.age = 19;`、`user.city = '上海';`
+- **删**：`delete user.city;`
+- **查**：访问不存在的属性会得到 `undefined`（不会报错）
+
+<CodeRunner
+  title="方括号可以用变量当键，也能删属性"
+  code={`const key = 'level';
+const user = { name: '小明' };
+user[key] = 'high';       // 等价于 user['level'] = 'high'
+console.log(user.level);  // high
+
+delete user.name;
+console.log('name' in user); // false`}
+/>
+
+## 遍历：for...in 和 Object.keys
+
+<CodeRunner
+  title="for...in 会带上继承来的可枚举属性"
+  code={`const obj = { a: 1, b: 2 };
+for (const k in obj) {
+  console.log(k, obj[k]);
+}
+console.log(Object.keys(obj)); // ['a', 'b']（只包含自身属性）`}
+/>
+
+| 方式 | 遍历范围 |
+| --- | --- |
+| `for...in` | 自身 + **继承来的**可枚举属性（通常只用它遍历自身，配合 `hasOwnProperty`） |
+| `Object.keys` | 只包含**自身**的可枚举属性 |
+
+<Callout variant="pitfall" title="访问链式属性要小心">
+  访问不存在的属性得到 `undefined`，不会报错；但如果接着往下取（`user.address.city`），就会因为 `undefined.city` 抛 `TypeError`。可以用可选链 `user?.address?.city` 避免。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: 'user 对象里没有 age 属性时，console.log(user.age) 会怎样？',
+      options: ['报错', '打印 null', '打印 undefined', '打印 0'],
+      answer: 2,
+      explain: '访问不存在的属性返回 undefined，不会报错；但继续在这个 undefined 上取属性才会抛错。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Working with objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/objects/destructuring">
+    <span className="pd-next-kicker">下一讲 · 02</span>
+    <span className="pd-next-title">解构与展开</span>
+    <span className="pd-next-desc">怎么把对象里的属性一次取出来？浅拷贝又是什么？</span>
+  </Link>
+</div>

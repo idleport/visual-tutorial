@@ -1,0 +1,128 @@
+---
+title: 参数与返回值
+sidebar_label: 02 参数与返回值
+slug: /js/functions/parameters
+sidebar_position: 2
+description: JavaScript 函数参数与返回值：默认参数、剩余参数、arguments 对象，以及传值/传引用的区别。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 10 分钟" level="直观 + 动手" prereq="函数的定义与调用" tools="点一下运行" />
+
+<p className="lesson-lead">
+  函数靠参数拿输入、靠 return 给输出。JS 有两个现代好用的参数写法：默认值和剩余参数，
+  还有一个历史遗留的 arguments。搞清楚它们，你写的函数会好用很多。
+</p>
+
+## 先猜：完全没传参数会怎样
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="只传 name 时没问题；完全不传，会打印什么？"
+  code={`function greet(name) {
+  return '你好，' + name;
+}
+console.log(greet('小明'));
+console.log(greet());`}
+/>
+
+第二次会打印「你好，undefined」——没传的参数值就是 `undefined`。这通常不是想要的，于是有了默认参数。
+
+## 默认参数
+
+<CodeRunner
+  title="默认参数只在「没传 / undefined」时生效"
+  code={`function greet(name = '朋友') {
+  return '你好，' + name;
+}
+console.log(greet());          // 你好，朋友（没传，用默认值）
+console.log(greet(undefined)); // 你好，朋友（undefined 也触发默认值）
+console.log(greet(null));      // 你好，null（null 不触发默认值）`}
+/>
+
+注意：**只有传 `undefined`（或不传）才用默认值**；传 `null`、`0`、`''` 都不会触发。
+
+## 剩余参数 ...
+
+参数个数不确定时，用 `...nums` 把多余的实参收成一个**真正的数组**：
+
+<CodeRunner
+  title="剩余参数收集成真数组"
+  code={`function sum(...nums) {
+  return nums.reduce((a, b) => a + b, 0);
+}
+console.log(sum(1, 2, 3, 4)); // 10
+console.log(sum(5));          // 5`}
+/>
+
+剩余参数必须是最后一个参数；拿到的是真数组，可以直接用 map / filter / reduce。
+
+## arguments（旧写法，了解即可）
+
+普通函数里还有一个类数组对象 `arguments`，装着全部实参：
+
+<CodeRunner
+  title="arguments 是类数组，不是真数组"
+  code={`function show() {
+  console.log('个数:', arguments.length);
+  console.log('第一项:', arguments[0]);
+  console.log('是真数组吗:', Array.isArray(arguments));
+}
+show('a', 'b', 'c');`}
+/>
+
+它打印：个数 3、第一项 a、是真数组吗 false。因为它不是真数组，很多数组方法用不了，所以新代码更推荐用剩余参数。**箭头函数没有自己的 arguments。**
+
+## 传参：原始类型按值，对象是「引用的副本」
+
+<CodeRunner
+  title="改原始类型 vs 改对象属性"
+  code={`function changeNum(x) { x = 999; }
+let n = 1;
+changeNum(n);
+console.log(n); // 1（原始类型按值传，改不到外面）
+
+function changeObj(o) { o.make = 'Toyota'; }
+const car = { make: 'Honda' };
+changeObj(car);
+console.log(car.make); // Toyota（对象是引用，改属性会影响外面）`}
+/>
+
+<Callout variant="pitfall" title="别混淆">
+  传对象时，传的是「引用的副本」：改它的**属性**，外面看得到；但把整个参数**重新赋值**成另一个对象，外面看不到。
+</Callout>
+
+## 小结
+
+| 写法 | 作用 |
+| --- | --- |
+| `name = '默认'` | 没传 / `undefined` 时用默认值 |
+| `...rest` | 把多余实参收成真数组 |
+| `arguments` | 旧式类数组，箭头函数里没有 |
+
+<Quiz
+  questions={[
+    {
+      q: 'function f(x = 1) {} 中，调用 f(null) 时 x 的值是多少？',
+      options: ['1', 'null', 'undefined', '报错'],
+      answer: 1,
+      explain: '默认值只在传入 undefined（或不传）时生效；传入 null 时 x 就是 null。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Function parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#function_parameters)、[Default parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters)、[Rest parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)、[arguments](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/functions/arrow-this">
+    <span className="pd-next-kicker">下一讲 · 03</span>
+    <span className="pd-next-title">箭头函数与 this</span>
+    <span className="pd-next-desc">this 到底指向谁？为什么箭头函数里它变来变去？</span>
+  </Link>
+</div>

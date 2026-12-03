@@ -1,0 +1,89 @@
+---
+title: 原型与原型链
+sidebar_label: 03 原型与原型链
+slug: /js/objects/prototype
+sidebar_position: 3
+description: JavaScript 原型与原型链：prototype、__proto__、Object.getPrototypeOf、原型链查找与 hasOwnProperty。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="较抽象 + 动手" prereq="对象的创建与属性" tools="点一下运行" />
+
+<p className="lesson-lead">
+  在 JS 里，对象之间靠「原型」连起来：你访问一个属性，如果对象自己没有，就会沿着原型链往上找。
+  理解了这条链，就理解了「一切皆对象」和 class 的底层。
+</p>
+
+## 先猜：p.sayHi 是哪来的
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="p 自己没写 sayHi，为什么能调用？"
+  code={`function Person(name) { this.name = name; }
+Person.prototype.sayHi = function () {
+  return '你好，我是' + this.name;
+};
+
+const p = new Person('小明');
+console.log(p.sayHi());                 // 你好，我是小明
+console.log(p.hasOwnProperty('name'));  // true（自身属性）
+console.log(p.hasOwnProperty('sayHi')); // false（来自原型）`}
+/>
+
+`p` 自己只存了 `name`；`sayHi` 在 `Person.prototype` 上，`p` 是通过**原型链**找到它的。
+
+## 原型链是怎么接起来的
+
+- 每个函数都有一个 `prototype` 属性（一个对象）。
+- 用 `new` 创建对象时，新对象的原型（`[[Prototype]]`）就指向这个 `prototype`。
+- 访问属性时：先看对象自己，没有就顺着 `[[Prototype]]` 往上找，一层层直到 `Object.prototype`，再到 `null`。
+
+<CodeRunner
+  title="链的尽头是 Object.prototype → null"
+  code={`const obj = {};
+console.log(Object.getPrototypeOf(obj) === Object.prototype); // true
+console.log(Object.getPrototypeOf(Object.prototype));          // null`}
+/>
+
+## 三个容易混的写法
+
+| 写法 | 是什么 |
+| --- | --- |
+| `Fn.prototype` | 函数自带的「原型对象」，`new` 出来的对象以它为原型 |
+| `obj.__proto__` | 访问/修改对象的原型（旧写法，**不建议直接改**） |
+| `Object.getPrototypeOf(obj)` | 读取对象原型的推荐写法 |
+
+<Callout variant="insight" title="用谁更稳">
+  读原型用 `Object.getPrototypeOf`；创建带指定原型的对象用 `Object.create(proto)`；要「像类一样」地组织，直接用下一讲的 `class`。别在业务代码里手动改 `__proto__`。
+</Callout>
+
+## 为什么要懂原型链
+- 你调用的很多方法（`toString`、`hasOwnProperty`）其实都在原型上，不是你对象自己定义的。
+- class、继承，底层都是原型链（下一讲会看到它们其实是同一个机制）。
+
+<Quiz
+  questions={[
+    {
+      q: 'p.hasOwnProperty("sayHi") 返回 false，说明什么？',
+      options: ['sayHi 不存在', 'sayHi 是原型上的方法，不是 p 自身属性', 'p 没有原型', 'sayHi 被删了'],
+      answer: 1,
+      explain: 'p 能调用 sayHi，但它是从原型链上找到的，不属于 p 自身，所以 hasOwnProperty 返回 false。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Object prototypes](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object_prototypes)、[Object.getPrototypeOf](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getPrototypeOf)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/objects/class">
+    <span className="pd-next-kicker">下一讲 · 04</span>
+    <span className="pd-next-title">class 与继承</span>
+    <span className="pd-next-desc">class / extends / super 写起来像面向对象，其实底层还是原型链。</span>
+  </Link>
+</div>

@@ -62,7 +62,7 @@ function Hero() {
             动手做一次就明白
           </Heading>
           <p className={styles.heroLead}>
-            十三套教程按用途分组：数理基础、编程入门、数据分析与 AI、Web 开发、计算机系统。
+            {catalogCourses.length} 套教程按用途分组：{courseGroups.map((group) => group.title).join('、')}。
             每一讲都从直觉开始，再用可交互实验验证。
           </p>
           <div className={styles.heroActions}>
@@ -289,7 +289,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title="可视化教程"
-      description="十三套可视化教程，按用途分为数理基础、编程入门、数据分析与 AI、Web 开发、计算机系统五组，每套标注先修要求。">
+      description={`${catalogCourses.length} 套可视化教程，按用途分为${courseGroups.map((group) => group.title).join('、')}共 ${courseGroups.length} 组，每套标注先修要求。`}>
       <Hero />
       <main>
         <AvailableCourses />
