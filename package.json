@@ -14,7 +14,11 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "verify:math": "node scripts/check-math.mjs",
+    "verify": "pnpm typecheck && pnpm build && pnpm verify:math && pnpm verify:facts && pnpm verify:interactive",
+    "verify:interactive": "node --experimental-strip-types scripts/check_interactive_math.mjs",
+    "verify:facts": "sh -c 'if command -v uv >/dev/null 2>&1; then export UV_CACHE_DIR=\"${UV_CACHE_DIR:-$PWD/.uv-cache}\"; exec uv run scripts/check_math_facts.py; elif [ -x .venv-sympy/bin/python ]; then exec .venv-sympy/bin/python scripts/check_math_facts.py; else exec python3 scripts/check_math_facts.py; fi'"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

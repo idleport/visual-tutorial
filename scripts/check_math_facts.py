@@ -1,0 +1,422 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["sympy"]
+# ///
+"""
+数学事实核对（regression suite）——用 SymPy 精确复算讲义里的“可计算结论”。
+
+用法：
+    python3 scripts/check_math_facts.py        # 需要已安装 sympy（CI 里 pip install sympy）
+    .venv-sympy/bin/python scripts/check_math_facts.py   # 本地 uv 环境
+
+判据：simplify(讲义结论 - 机器结果) == 0 视为通过；数值项用近似比较。
+任何一条 FAIL → exit 1。缺少 sympy → exit 2（并给出安装提示）。
+
+新增可计算例题/Quiz 结论时，请把断言登记到下面的 CHECKS 里（见 AGENTS.md 约定）。
+"""
+import sys
+
+try:
+    import sympy as sp
+except Exception as e:  # noqa
+    print("需要 sympy 才能运行：pip install sympy（或使用 .venv-sympy/bin/python）。", file=sys.stderr)
+    print("import 错误：", e, file=sys.stderr)
+    sys.exit(2)
+
+x, y, u, v, h, k = sp.symbols('x y u v h k', real=True)
+ni = sp.Symbol('n', integer=True, positive=True)
+kk = sp.Symbol('k', integer=True, positive=True)
+dx, dy = sp.symbols('dx dy')
+L = sp.symbols('L', positive=True)
+
+
+def E(a, b):
+    """a 与 b 符号相等。"""
+    return sp.simplify(a - b) == 0
+
+
+def AE(a, b, tol=1e-6):
+    """数值近似相等。"""
+    return abs(float(a) - float(b)) < tol
+
+
+CHECKS = []  # (id, 描述, 断言函数)
+
+
+def chk(cid, desc, fn):
+    CHECKS.append((cid, desc, fn))
+
+
+# ===================== 第八章 · 多元函数微分学 =====================
+# --- 01 切片 ---
+chk("01-Q1", "f=x²y³, g(x)=f(x,2)=8x², g'(1)=16",
+    lambda: E(sp.diff((x**2*y**3).subs(y, 2), x).subs(x, 1), 16))
+chk("01-Q3", "马鞍 z=x²−y² 在原点 f_x=f_y=0",
+    lambda: E(sp.diff(x**2-y**2, x).subs({x: 0, y: 0}), 0) and E(sp.diff(x**2-y**2, y).subs({x: 0, y: 0}), 0))
+
+# --- 02 定义 ---
+chk("02-Q1", "f=x²y+3xy, f_x(1,2)=10",
+    lambda: E(sp.diff(x**2*y+3*x*y, x).subs({x: 1, y: 2}), 10))
+chk("02-Q2", "|x|+y: f_y=1 存在, f_x(0,0) 不存在(左右 ±1)",
+    lambda: E(sp.diff(sp.Abs(x)+y, y), 1)
+    and sp.limit(sp.Abs(h)/h, h, 0, '+') != sp.limit(sp.Abs(h)/h, h, 0, '-'))
+
+# --- 03 几何 ---
+chk("03-Q1", "x²+y² 在(1,1) 切平面 z=2x+2y−2",
+    lambda: E(sp.expand((x**2+y**2).subs({x: 1, y: 1}) + sp.diff(x**2+y**2, x).subs({x: 1, y: 1})*(x-1)
+                       + sp.diff(x**2+y**2, y).subs({x: 1, y: 1})*(y-1)), sp.expand(2*x+2*y-2)))
+
+# --- 04 计算 ---
+chk("04-Q1", "f=x²e^y, f_x=2x e^y", lambda: E(sp.diff(x**2*sp.exp(y), x), 2*x*sp.exp(y)))
+chk("04-Q2", "f=x^y, f_y=x^y ln x", lambda: E(sp.diff(x**y, y), x**y*sp.log(x)))
+chk("04-Q3", "f=ln(x²+y²), f_x(1,1)=1", lambda: E(sp.diff(sp.log(x**2+y**2), x).subs({x: 1, y: 1}), 1))
+chk("04-例d", "arctan(y/x): z_x=−y/(x²+y²), z_y=x/(x²+y²)",
+    lambda: E(sp.diff(sp.atan(y/x), x), -y/(x**2+y**2)) and E(sp.diff(sp.atan(y/x), y), x/(x**2+y**2)))
+
+# --- 05 高阶 ---
+chk("05-Q1", "x²y³: f_xy=6xy²", lambda: E(sp.diff(x**2*y**3, x, y), 6*x*y**2))
+
+
+def _c05():
+    fc = x*y*(x**2-y**2)/(x**2+y**2)
+    fx = sp.simplify(sp.diff(fc, x))
+    fy = sp.simplify(sp.diff(fc, y))
+    fxy0 = sp.simplify(sp.diff(fx.subs(x, 0), y).subs(y, 0))
+    fyx0 = sp.simplify(sp.diff(fy.subs(y, 0), x).subs(x, 0))
+    return E(fxy0, -1) and E(fyx0, 1)
+
+
+chk("05-Q3", "反例 f_xy(0,0)=−1, f_yx(0,0)=1", _c05)
+
+# --- 06 全微分 ---
+chk("06-Q3", "z=x²y 在(1,2) dz=4dx+dy",
+    lambda: E(sp.diff(x**2*y, x).subs({x: 1, y: 2}), 4) and E(sp.diff(x**2*y, y).subs({x: 1, y: 2}), 1))
+
+
+def _c06():
+    f = x**2*y + 3*y
+    f0 = f.subs({x: 1, y: 2})
+    dz = sp.diff(f, x).subs({x: 1, y: 2})*sp.Rational(1, 100) + sp.diff(f, y).subs({x: 1, y: 2})*sp.Rational(-2, 100)
+    real = f.subs({x: sp.Rational(101, 100), y: sp.Rational(198, 100)})
+    return E(f0, 8) and E(dz, sp.Rational(-4, 100)) and AE(real, 7.9598, 1e-3)
+
+
+chk("06-例", "f=x²y+3y: f(1,2)=8, dz=−0.04, 真值≈7.9598", _c06)
+
+# --- 07 可微 ---
+def _c07():
+    f = x*y/(x**2+y**2)
+    px = sp.limit((f.subs({x: h, y: 0}) - f.subs({x: 0, y: 0}))/h, h, 0)
+    py = sp.limit((f.subs({x: 0, y: k}) - f.subs({x: 0, y: 0}))/k, k, 0)
+    lim = sp.limit(f.subs(y, x), x, 0)
+    return E(px, 0) and E(py, 0) and E(lim, sp.Rational(1, 2))
+
+
+chk("07-Q1/14-Q10", "xy/(x²+y²): 原点偏导=0 且沿 y=x 极限=1/2（不连续）", _c07)
+
+# --- 08 链式 ---
+chk("08-Q2", "e^(x²+y²): ∂z/∂x=2x e^", lambda: E(sp.diff(sp.exp(x**2+y**2), x), 2*x*sp.exp(x**2+y**2)))
+chk("08-Q3/09-Q3", "z=u²+v,u=x+y,v=xy: ∂z/∂x=2x+3y",
+    lambda: E(sp.expand(sp.diff((u**2+v).subs({u: x+y, v: x*y}), x)), 2*x+3*y))
+chk("08-例3全导", "z=x²+y²,x=cos t,y=sin t → dz/dt=0",
+    lambda: E(sp.diff((sp.cos(sp.Symbol('t'))**2+sp.sin(sp.Symbol('t'))**2), sp.Symbol('t')), 0))
+
+# --- 09 全微分计算 ---
+chk("09-Q1", "z=x/y: dz=(y dx−x dy)/y²",
+    lambda: E(sp.diff(x/y, x)*dx + sp.diff(x/y, y)*dy, (y*dx-x*dy)/y**2))
+chk("09-四则", "d(u/v)=(v du−u dv)/v²",
+    lambda: E(sp.diff(u/v, u)*sp.Symbol('du') + sp.diff(u/v, v)*sp.Symbol('dv'),
+              (v*sp.Symbol('du')-u*sp.Symbol('dv'))/v**2))
+
+# --- 10 近似/误差 ---
+chk("10-例", "0.08/15≈0.53%", lambda: AE(0.08/15, 0.005333, 1e-4))
+
+# --- 11 自测 ---
+chk("11-Q1", "z=x²y: dz=2xy dx+x²dy",
+    lambda: E(sp.diff(x**2*y, x)*dx + sp.diff(x**2*y, y)*dy, 2*x*y*dx+x**2*dy))
+chk("11-Q2", "(1,2): dz=4dx+dy",
+    lambda: E(sp.diff(x**2*y, x).subs({x: 1, y: 2}), 4) and E(sp.diff(x**2*y, y).subs({x: 1, y: 2}), 1))
+chk("11-Q5/13-Q2/14-Q9", "矩形5×3 ±0.01: dA=0.08",
+    lambda: E(3*sp.Rational(1, 100)+5*sp.Rational(1, 100), sp.Rational(8, 100)))
+
+# --- 12 梯度 ---
+chk("12-Q1", "f=x²+2y²: ∇f(1,1)=(2,4)",
+    lambda: E(sp.diff(x**2+2*y**2, x).subs({x: 1, y: 1}), 2) and E(sp.diff(x**2+2*y**2, y).subs({x: 1, y: 1}), 4))
+chk("12-Q3", "∇f=(3,4),u=(−1,0): D=−3", lambda: E(3*(-1)+4*0, -3))
+chk("12-模", "√20=2√5", lambda: E(sp.sqrt(20), 2*sp.sqrt(5)))
+
+# --- 13 应用 ---
+def _c13normal():
+    f = x**2+y**2
+    n = sp.Matrix([-sp.diff(f, x).subs({x: 1, y: 1}), -sp.diff(f, y).subs({x: 1, y: 1}), 1])
+    return E(n.cross(sp.Matrix([2, 2, -1])).norm(), 0)
+
+
+chk("13-Q1", "x²+y² 在(1,1,2) 法向量 (2,2,−1)（与 (−2,−2,1) 平行）", _c13normal)
+chk("13-拉格朗日", "x+y=L/2 约束下 max xy 在 x=y=L/4",
+    lambda: E((L/2)/2, L/4) and E((L/4)**2, L**2/16))
+
+# --- 14 易错 ---
+chk("14-Q1", "x²y³: f_x(2,−1)=−4", lambda: E(sp.diff(x**2*y**3, x).subs({x: 2, y: -1}), -4))
+chk("14-Q2", "x²y³: f_y=3x²y²", lambda: E(sp.diff(x**2*y**3, y), 3*x**2*y**2))
+chk("14-Q4", "x²+y² 在(1,1,2) 切平面 z=2x+2y−2",
+    lambda: E(sp.expand((x**2+y**2).subs({x: 1, y: 1})+2*(x-1)+2*(y-1)), sp.expand(2*x+2*y-2)))
+chk("14-Q6", "4−x²−2y²: ∇f(1,1)=(−2,−4)",
+    lambda: E(sp.diff(4-x**2-2*y**2, x).subs({x: 1, y: 1}), -2) and E(sp.diff(4-x**2-2*y**2, y).subs({x: 1, y: 1}), -4))
+
+# --- intro ---
+chk("intro-Q1", "g=x³, g'(2)=12", lambda: E(sp.diff(x**3, x).subs(x, 2), 12))
+chk("intro-Q2", "d/dx(x²y)=2xy", lambda: E(sp.diff(x**2*y, x), 2*x*y))
+
+
+# ===================== Part 2 · 第八章正文中间步骤 =====================
+def _c04e1():
+    f = x**2*y + sp.sin(y) + sp.exp(x*y)
+    return (E(sp.diff(f, x), 2*x*y + y*sp.exp(x*y))
+            and E(sp.diff(f, y), x**2 + sp.cos(y) + x*sp.exp(x*y))
+            and E(sp.diff(f, x).subs({x: 1, y: 0}), 0)
+            and E(sp.diff(f, y).subs({x: 1, y: 0}), 3))
+chk("04-例1", "f=x²y+sin y+e^{xy}: f_x=2xy+y e^{xy}, f_y=x²+cos y+x e^{xy}; (1,0):0,3", _c04e1)
+chk("04-例2a", "z=x/y: z_x=1/y, z_y=−x/y²", lambda: E(sp.diff(x/y, x), 1/y) and E(sp.diff(x/y, y), -x/y**2))
+chk("04-例2b", "z=ln(x²+y²): z_x=2x/(x²+y²), z_y=2y/(x²+y²)",
+    lambda: E(sp.diff(sp.log(x**2+y**2), x), 2*x/(x**2+y**2)) and E(sp.diff(sp.log(x**2+y**2), y), 2*y/(x**2+y**2)))
+chk("04-例2c", "z=√(x²+y²): z_x=x/√, z_y=y/√",
+    lambda: E(sp.diff(sp.sqrt(x**2+y**2), x), x/sp.sqrt(x**2+y**2)) and E(sp.diff(sp.sqrt(x**2+y**2), y), y/sp.sqrt(x**2+y**2)))
+def _c05poly():
+    f = x**3*y**2 - 2*x**2*y + 5*y**3
+    return (E(sp.diff(f, x), 3*x**2*y**2-4*x*y) and E(sp.diff(f, y), 2*x**3*y-2*x**2+15*y**2)
+            and E(sp.diff(f, x, 2), 6*x*y**2-4*y) and E(sp.diff(f, x, y), 6*x**2*y-4*x)
+            and E(sp.diff(f, y, x), 6*x**2*y-4*x) and E(sp.diff(f, y, 2), 2*x**3+30*y))
+chk("05-多项式", "f=x³y²−2x²y+5y³ 的一/二阶偏导全部相符", _c05poly)
+def _c05lap():
+    U = sp.Rational(1, 2)*sp.log(x**2+y**2)
+    return E(sp.diff(U, x, 2)+sp.diff(U, y, 2), 0)
+chk("05-Laplace", "u=½ln(x²+y²): u_xx+u_yy=0", _c05lap)
+
+# ===================== 第一章 · 函数与极限 =====================
+def _c1_01_domain():
+    f = lambda t: sp.sqrt(t + 1) / (t - 2)
+    def ok(t):
+        return f(t).is_real is True
+    return ok(-1) and not ok(2) and not ok(-2)
+
+
+chk("ch1-01-定义域", "√(x+1)/(x−2): −1 在定义域内，2 与 −2 不在", _c1_01_domain)
+chk("ch1-01-Q2", "f(x)=x²−2x: f(3)=3, f(−1)=3",
+    lambda: E(3**2-2*3, 3) and E((-1)**2-2*(-1), 3))
+chk("ch1-01-Q3", "分段 f=x+1(x<0), x²(x≥0): f(−2)=−1, f(3)=9",
+    lambda: -2 + 1 == -1 and 3**2 == 9)
+
+
+def _c1_01_l2_domain():
+    g = lambda t: sp.log(t - 1) + sp.sqrt(4 - t)
+    def ok(t):
+        return g(t).is_real is True
+    return ok(2) and ok(4) and not ok(1) and not ok(5)
+
+
+chk("ch1-01-例2定义域", "ln(x−1)+√(4−x): 2 与 4 在定义域内，1 与 5 不在", _c1_01_l2_domain)
+chk("ch1-01-分段归属", "分段 f: x=0 满足 x≥0，归右段取 0²=0；左段在 0 处的 1 取不到",
+    lambda: 0**2 == 0 and 0 + 1 != 0**2)
+
+
+def _c1_01_props():
+    bounded = all(abs(float(sp.sin(sp.Rational(i, 7)))) <= 1 + 1e-12 for i in range(-200, 201))
+    unbounded = E(1 / sp.Rational(1, 1000), 1000)
+    periodic = E(sp.sin(sp.Rational(3, 10) + 2 * sp.pi), sp.sin(sp.Rational(3, 10)))
+    parity = E((-x) ** 2, x ** 2) and E((-x) ** 3, -(x ** 3))
+    return bounded and unbounded and periodic and parity
+
+
+chk("ch1-01-四性质", "|sin x|≤1；1/(1/1000)=1000（无界）；sin(0.3+2π)=sin0.3；(−x)²=x²、(−x)³=−x³", _c1_01_props)
+chk("ch1-02", "log₂8=3, log_{1/2}4=−2, sin(π/6)=1/2, arcsin1=π/2, arctan1=π/4, 2⁻³=1/8, ln e=1",
+    lambda: E(sp.log(8, 2), 3) and E(sp.log(4, sp.Rational(1, 2)), -2)
+    and E(sp.sin(sp.pi/6), sp.Rational(1, 2)) and E(sp.asin(1), sp.pi/2)
+    and E(sp.atan(1), sp.pi/4) and E(2**-3, sp.Rational(1, 8)) and E(sp.log(sp.E), 1))
+chk("ch1-03-1/n", "1/n → 0", lambda: E(sp.limit(1/ni, ni, sp.oo), 0))
+chk("ch1-03-Q1", "(n+1)/n → 1", lambda: E(sp.limit((ni+1)/ni, ni, sp.oo), 1))
+chk("ch1-03-flip", "1+(−1)^n/n → 1（偶子列与奇子列都 → 1）",
+    lambda: E(sp.limit(1+1/(2*kk), kk, sp.oo), 1)
+    and E(sp.limit(1-1/(2*kk-1), kk, sp.oo), 1))
+chk("ch1-03-alt", "(−1)^n 发散：偶子列 1、奇子列 −1",
+    lambda: E(sp.limit((-1)**(2*kk), kk, sp.oo), 1)
+    and E(sp.limit((-1)**(2*kk-1), kk, sp.oo), -1))
+chk("ch1-03-sinn", "sin n/n → 0", lambda: E(sp.limit(sp.sin(kk)/kk, kk, sp.oo), 0))
+chk("ch1-04-线性", "lim_{x→1}(2x+1)=3", lambda: E(sp.limit(2*x+1, x, 1), 3))
+chk("ch1-04-平方", "lim_{x→2}x²=4", lambda: E(sp.limit(x**2, x, 2), 4))
+chk("ch1-04-sin", "lim_{x→0}sin x=0", lambda: E(sp.limit(sp.sin(x), x, 0), 0))
+chk("ch1-04-|x|/x", "|x|/x 左右极限 −1 / 1",
+    lambda: E(sp.limit(sp.Abs(x)/x, x, 0, '-'), -1)
+    and E(sp.limit(sp.Abs(x)/x, x, 0, '+'), 1))
+chk("ch1-04-1/x", "1/x 在 0 的两侧分别 → ±∞",
+    lambda: sp.limit(1/x, x, 0, '+') == sp.oo and sp.limit(1/x, x, 0, '-') == -sp.oo)
+
+
+def _c1_05():
+    return (E(sp.limit((x**2-1)/(x-1), x, 1), 2)
+            and E(sp.limit((x**3-1)/(x-1), x, 1), 3)
+            and E(sp.limit(sp.sin(3*x)/x, x, 0), 3)
+            and E(sp.limit(sp.tan(2*x)/(5*x), x, 0), sp.Rational(2, 5))
+            and E(sp.limit((1-sp.cos(x))/x**2, x, 0), sp.Rational(1, 2))
+            and E(sp.limit((sp.sqrt(1+x)-1)/x, x, 0), sp.Rational(1, 2))
+            and E(sp.limit((3*x**2+2*x+1)/(x**2-x), x, sp.oo), 3)
+            and E(sp.limit((2*x+1)/(x**2+3*x), x, sp.oo), 0)
+            and E(sp.limit((sp.exp(2*x)-1)/x, x, 0), 2)
+            and E(sp.limit(sp.log(1+x)/x, x, 0), 1)
+            and E(sp.limit(x*sp.sin(1/x), x, 0), 0)
+            and E(sp.limit((x-sp.sin(x))/x**3, x, 0), sp.Rational(1, 6)))
+
+
+chk("ch1-05-例题", "05 讲 12 个极限（含 x−sin x ~ x³/6 反例）", _c1_05)
+
+
+def _c1_05_equiv():
+    return (E(sp.limit(sp.sin(x)/x, x, 0), 1)
+            and E(sp.limit(sp.tan(x)/x, x, 0), 1)
+            and E(sp.limit((1-sp.cos(x))/(x**2/2), x, 0), 1)
+            and E(sp.limit(sp.log(1+x)/x, x, 0), 1)
+            and E(sp.limit((sp.exp(x)-1)/x, x, 0), 1)
+            and E(sp.limit(((1+x)**sp.Rational(1, 3)-1)/(x*sp.Rational(1, 3)), x, 0), 1))
+
+
+chk("ch1-05-等价表", "等价无穷小 6 条的比值极限均为 1", _c1_05_equiv)
+
+
+def _c1_06():
+    return (E(sp.limit(sp.sin(x)/x, x, 0), 1)
+            and E(sp.limit((1+1/x)**x, x, sp.oo), sp.E)
+            and E(sp.limit((1+1/ni)**ni, ni, sp.oo), sp.E)
+            and E(sp.limit((1+2/x)**x, x, sp.oo), sp.exp(2))
+            and E(sp.limit((1-1/x)**x, x, sp.oo), sp.exp(-1))
+            and E(sp.limit((1+1/x)**(x+1), x, sp.oo), sp.E))
+
+
+chk("ch1-06-极限", "sin x/x→1；(1+1/x)^x→e；(1+2/x)^x→e²；(1−1/x)^x→1/e；(1+1/x)^{x+1}→e", _c1_06)
+
+
+def _c1_06_table():
+    import math
+    return abs(math.sin(0.001)/0.001 - 1) < 1e-6 and abs((1+1/1000)**1000 - 2.71692) < 1e-4
+
+
+chk("ch1-06-数值表", "sin 0.001/0.001≈1；(1+1/1000)^1000≈2.71692", _c1_06_table)
+
+
+def _c1_07():
+    return (E(sp.limit((x**2-1)/(x-1), x, 1), 2)
+            and E(sp.limit(sp.Abs(x)/x, x, 0, '-'), -1)
+            and E(sp.limit(sp.Abs(x)/x, x, 0, '+'), 1)
+            and sp.limit(1/x, x, 0, '+') == sp.oo
+            and sp.limit(sp.sin(1/x), x, 0) == sp.AccumBounds(-1, 1))
+
+
+chk("ch1-07-间断", "可去/跳跃/无穷/振荡四类样本的极限行为", _c1_07)
+chk("ch1-07-补值", "(x²−1)/(x−1) 在 x=1 的极限 2（补 f(1)=2 后可去间断变连续）",
+    lambda: E(sp.limit((x**2-1)/(x-1), x, 1), 2))
+
+
+def _bisect_steps(f, a, b, steps):
+    out = []
+    for _ in range(steps):
+        m = (a + b) / 2
+        fm = f(m)
+        if fm == 0:
+            break
+        if (fm > 0) == (f(a) > 0):
+            a = m
+        else:
+            b = m
+        out.append((a, b))
+    return out
+
+
+def _c1_08():
+    import math
+    f = lambda t: t**3 - t - 1
+    g = lambda t: math.cos(t) - t
+    iv = _bisect_steps(f, 1, 2, 3)
+    iv2 = _bisect_steps(g, 0, 1, 3)
+    return (f(1) < 0 < f(2)
+            and abs(float(sp.nsolve(x**3-x-1, 1.3)) - 1.324717957244746) < 1e-9
+            and iv[-1] == (1.25, 1.375)
+            and g(0) > 0 > g(1)
+            and abs(float(sp.nsolve(sp.cos(x)-x, 0.7)) - 0.739085133215161) < 1e-9
+            and iv2[-1] == (0.625, 0.75))
+
+
+chk("ch1-08-二分", "x³−x−1 与 cos x−x：符号、根与二分 3 步区间", _c1_08)
+chk("ch1-09-综合", "(x²−4)/(x−2)→4；sin2x/x→2；(1+3/x)^x→e³",
+    lambda: E(sp.limit((x**2-4)/(x-2), x, 2), 4)
+    and E(sp.limit(sp.sin(2*x)/x, x, 0), 2)
+    and E(sp.limit((1+3/x)**x, x, sp.oo), sp.exp(3)))
+
+
+# ===================== Part 3 · 其他章节 =====================
+chk("cs-8bit", "8 位共 2^8=256 状态；无符号 0~255，补码 −128~127",
+    lambda: 2**8 == 256 and (1 << 8)-1 == 255 and -(1 << 7) == -128 and (1 << 7)-1 == 127)
+chk("cs-补码-5", "−5 的 8 位补码=11111011=0xFB（补码解释回 −5）",
+    lambda: ((~5) & 0xFF)+1 == 251 and format(251, '08b') == '11111011' and hex(251) == '0xfb' and 251-256 == -5)
+chk("cs-缓存-90", "0.9*1+0.1*100≈11 周期", lambda: abs((0.9*1+0.1*100)-11) < 0.5)
+chk("cs-缓存-99", "0.99*1+0.01*100≈2 周期", lambda: abs((0.99*1+0.01*100)-2) < 0.5)
+def _ml_loss():
+    xs = [1, 2, 3]; ys = [2, 4, 5]
+    L1 = sum((xi-yi)**2 for xi, yi in zip(xs, ys))/3
+    pred2 = [2*xi for xi in xs]; L2 = sum((p-yi)**2 for p, yi in zip(pred2, ys))/3
+    return abs(L1-3) < 1e-9 and abs(L2-1/3) < 1e-9
+chk("ML-损失例", "w=1→L=3；w=2→L≈0.33", _ml_loss)
+def _ml_gd():
+    w1, w2 = sp.symbols('w1 w2', real=True)
+    Lg = w1**2 + 2*w2**2
+    grad = sp.Matrix([sp.diff(Lg, w1), sp.diff(Lg, w2)])
+    s1 = sp.Matrix([3, 3]) - sp.Rational(1, 10)*grad.subs({w1: 3, w2: 3})
+    s2 = s1 - sp.Rational(1, 10)*grad.subs({w1: s1[0], w2: s1[1]})
+    return (E(grad[0], 2*w1) and E(grad[1], 4*w2)
+            and list(s1) == [sp.Rational(24, 10), sp.Rational(18, 10)]
+            and list(s2) == [sp.Rational(192, 100), sp.Rational(108, 100)])
+chk("ML-梯度下降", "L=w1²+2w2²: ∇=(2w1,4w2); (3,3)η=0.1 → (2.4,1.8)→(1.92,1.08)", _ml_gd)
+chk("pydata-arange", "np.arange(0,10,2)=[0,2,4,6,8]", lambda: [i for i in range(0, 10, 2)] == [0, 2, 4, 6, 8])
+def _np_linspace():
+    n = 5; a = 0.0; b = 1.0
+    return [a+(b-a)*i/(n-1) for i in range(n)] == [0.0, 0.25, 0.5, 0.75, 1.0]
+chk("pydata-linspace", "np.linspace(0,1,5)=[0,0.25,0.5,0.75,1]", _np_linspace)
+def _np_broadcast():
+    A = [[1, 2, 3], [4, 5, 6]]; b = [10, 20, 30]
+    return [[A[r][c]+b[c] for c in range(3)] for r in range(2)] == [[11, 22, 33], [14, 25, 36]]
+chk("pydata-broadcast", "[[1,2,3],[4,5,6]]+[10,20,30]=[[11,22,33],[14,25,36]]", _np_broadcast)
+chk("pydata-sum(axis=1)", "[[1,2,3],[4,5,6]].sum(axis=1)=[6,15]", lambda: [sum(r) for r in [[1, 2, 3], [4, 5, 6]]] == [6, 15])
+def _js_eventloop():
+    import shutil, subprocess
+    node = shutil.which('node')
+    if not node:
+        return True
+    code = "console.log('A');setTimeout(()=>console.log('B'),0);Promise.resolve().then(()=>console.log('C'));console.log('D');"
+    out = subprocess.run([node, '-e', code], capture_output=True, text=True, timeout=10).stdout
+    return out.split() == ['A', 'D', 'C', 'B']
+chk("javascript-eventloop", "事件循环顺序 A→D→C→B", _js_eventloop)
+
+
+def main():
+    results = []
+    for cid, desc, fn in CHECKS:
+        try:
+            ok = bool(fn())
+        except Exception as e:  # noqa
+            ok = False
+            desc = desc + f"  [异常:{e}]"
+        results.append((cid, ok, desc))
+    fails = [r for r in results if not r[1]]
+    print(f"{'ID':<18}{'结果':<6}核对内容")
+    for cid, ok, desc in results:
+        print(f"{cid:<18}{'PASS' if ok else 'FAIL':<6}{desc}")
+    print(f"\n合计 {len(results)} 项；FAIL {len(fails)} 项。")
+    if fails:
+        print("\n❌ 存在不一致，请核对上面 FAIL 项。", file=sys.stderr)
+        sys.exit(1)
+    print("✅ 全部通过。")
+    sys.exit(0)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 // @ts-ignore CSS Modules are resolved by the Docusaurus bundler, not by tsc.
 import styles from './Checklist.module.css';
+import MathText from './MathText';
 
 type ChecklistProps = {
   items: string[];
@@ -98,7 +99,7 @@ export default function Checklist({
                 onChange={() => toggle(index)}
               />
               <span className={flags[index] ? styles.doneText : styles.text}>
-                {item}
+                <MathText text={item} />
               </span>
             </label>
           </li>

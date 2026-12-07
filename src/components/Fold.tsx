@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode, SyntheticEvent } from 'react';
 // @ts-ignore CSS Modules are resolved by the Docusaurus bundler, not by tsc.
 import styles from './Fold.module.css';
+import MathText from './MathText';
 
 type FoldProps = {
   summary?: string;
@@ -27,7 +28,7 @@ export default function Fold({
         setOpen(event.currentTarget.open)
       }
     >
-      <summary className={styles.summary}>{summary}</summary>
+      <summary className={styles.summary}><MathText text={summary} /></summary>
       <div className={styles.body}>{children}</div>
     </details>
   );

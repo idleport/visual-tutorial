@@ -30,3 +30,11 @@ pnpm-debug.log*
 
 # 本机截图与临时文件
 .screenshots/
+
+# 生成物 / 交付产物（含本地浏览器 profile、NSS 证书/密钥库与媒体文件）——勿提交
+/.archify/
+/artifacts/
+
+# local tooling for math verification (not committed)
+/.venv-sympy/
+/.uv-cache/

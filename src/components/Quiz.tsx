@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 // @ts-ignore CSS Modules are resolved by the Docusaurus bundler, not by tsc.
 import styles from './Quiz.module.css';
+import MathText from './MathText';
 
 export type QuizQuestion = {
   q: string;
@@ -116,7 +117,9 @@ export default function Quiz({
               <span className={styles.num} aria-hidden="true">
                 {String(questionIndex + 1).padStart(2, '0')}
               </span>
-              <span className={styles.qText}>{question.q}</span>
+              <span className={styles.qText}>
+                <MathText text={question.q} />
+              </span>
             </p>
 
             <div
@@ -153,7 +156,9 @@ export default function Quiz({
                     onClick={() => choose(questionIndex, optionIndex)}
                   >
                     <span className={styles.badge}>{letter}</span>
-                    <span className={styles.optionText}>{option}</span>
+                    <span className={styles.optionText}>
+                      <MathText text={option} />
+                    </span>
                     {isRightOption ? (
                       <span className={styles.flagOk}>&#10003; 正确</span>
                     ) : null}
@@ -169,7 +174,9 @@ export default function Quiz({
               {answered ? (
                 <div className={styles.explain} id={explainId}>
                   <span className={styles.explainLabel}>解析</span>
-                  <p className={styles.explainText}>{question.explain}</p>
+                  <p className={styles.explainText}>
+                    <MathText text={question.explain} />
+                  </p>
                 </div>
               ) : null}
             </div>

@@ -49,6 +49,18 @@ jobs:
       - name: Build site
         run: pnpm build
 
+      - name: Verify math rendering
+        run: pnpm verify:math
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Verify math facts (uv single-file script)
+        run: uv run scripts/check_math_facts.py
+
+      - name: Verify interactive lab math
+        run: pnpm verify:interactive
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
