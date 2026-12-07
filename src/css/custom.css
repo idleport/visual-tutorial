@@ -109,10 +109,24 @@ body {
 }
 
 /* ---------- 导航栏 ---------- */
+/*
+ * 毛玻璃不能直接写在 .navbar 上：backdrop-filter 会让元素成为 position: fixed
+ * 后代的包含块，而 Docusaurus 的移动端抽屉 .navbar-sidebar（position: fixed;
+ * top:0; bottom:0）就在 .navbar 里面。写上去的结果是抽屉被压成一条 66px 高的
+ * 横条，点汉堡菜单看起来「没反应」。所以模糊交给伪元素承担。
+ */
 .navbar {
-  backdrop-filter: saturate(1.6) blur(14px);
-  background: color-mix(in srgb, var(--ifm-navbar-background-color) 88%, transparent);
+  background: transparent;
   border-bottom: 1px solid color-mix(in srgb, var(--dsh-line) 60%, transparent);
+}
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--ifm-navbar-background-color) 88%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
 }
 .navbar__title {
   font-weight: 800;
