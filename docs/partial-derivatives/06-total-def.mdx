@@ -1,9 +1,9 @@
 ---
 title: 定义与线性主部：dz 凭什么代表 Δz
-sidebar_label: 01 · 定义与线性主部
+sidebar_label: 06 · 全微分：定义与线性主部
 slug: /total-def
 description: 全微分的正式定义：可微、线性主部与 o(ρ)。用线性化实验台看清误差怎样比距离收缩得更快。
-sidebar_position: 13
+sidebar_position: 7
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
@@ -46,7 +46,7 @@ $$
 
 <Callout variant="pitfall" title="o(ρ) 不是随便写的">
   $o(\rho)$ 表示"比 $\rho$ 更高阶的小量"，即 $\dfrac{o(\rho)}{\rho}\to0$。它必须**对所有趋近方向同时成立**：
-  无论你沿 $x$ 轴、$y$ 轴还是任意斜线靠近，$(\Delta z-dz)/\rho$ 都要趋于 0。只沿两条坐标轴成立是不够的——这正是第 06 讲"偏导存在却不连续"的反例告诉我们的事。
+  无论你沿 $x$ 轴、$y$ 轴还是任意斜线靠近，$\frac{\Delta z-dz}{\rho}$ 都要趋于 0。只沿两条坐标轴成立是不够的——这正是第 07 讲"偏导存在却不连续"的反例告诉我们的事。
 </Callout>
 
 ## 线性化实验台
@@ -57,10 +57,10 @@ $$
 <LinearizationLab />
 
 <Callout variant="try" title="动手任务（约 3 分钟）">
-  1. 选「z = x² + y²」，把 P 放在 $(0.8,0.5)$，方向选 $\pi/4$，观察切线怎样贴着曲线。
+  1. 选「z = x² + y²」，把 P 放在 $(0.8,0.5)$，方向选 $\frac{\pi}{4}$，观察切线怎样贴着曲线。
   2. 把步长从 0.8 逐档缩到 0.0125，盯住"误差"和"误差 / ρ²"两列：误差快速变小，而误差 / ρ² 大致稳定。
   3. 换「z = e^(xy)」，重复第 2 步。误差 / ρ² 稳定，说明误差是 $\rho$ 的二阶小量。
-  4. 把方向拨到 $\pi/2$，此时 $dy$ 为 0，全微分只剩 $f_y\,dy$——退回到一元微分的样子。
+  4. 把方向拨到 $\frac{\pi}{2}$，此时 $dy$ 为 0，全微分只剩 $f_y\,dy$——退回到一元微分的样子。
 </Callout>
 
 ## 为什么误差是二阶的？
@@ -154,10 +154,10 @@ $$
 - 可微要求切平面在所有方向上贴合；仅偏导存在不够。
 
 <div className="pd-next">
-  <Link className="pd-next-link" to="/docs/total-computation">
-    <span className="pd-next-kicker">下一讲 · 02</span>
-    <span className="pd-next-title">计算与形式不变性</span>
-    <span className="pd-next-desc">一元求导工具照用，再认识一个"怎么写都对"的漂亮性质。</span>
+  <Link className="pd-next-link" to="/docs/differentiability">
+    <span className="pd-next-kicker">下一讲 · 07</span>
+    <span className="pd-next-title">偏导存在，为什么还不够？</span>
+    <span className="pd-next-desc">从“两条切片”到“整个邻域”：连续、可微、切平面之间的裂缝。</span>
   </Link>
 </div>
 import Link from '@docusaurus/Link';

@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import shell from './lab/lab.module.css';
 import styles from './PartialDrill.module.css';
+import TeX from './TeX';
 
 type Term = { a: number; m: number; n: number };
 type Problem = { terms: Term[]; x0: number; y0: number };
@@ -291,7 +292,7 @@ export default function PartialDrill() {
         <div className={styles.fields}>
           <div className={styles.field}>
             <label className={styles.fieldLabel} htmlFor="drill-fx">
-              ∂f/∂x |<sub>P</sub>
+              <TeX tex={"\\frac{\\partial f}{\\partial x}"} /> |<sub>P</sub>
             </label>
             <span className={styles.fieldHint} id="drill-fx-hint">
               冻结 y，把 y 当常数
@@ -316,7 +317,7 @@ export default function PartialDrill() {
 
           <div className={styles.field}>
             <label className={styles.fieldLabel} htmlFor="drill-fy">
-              ∂f/∂y |<sub>P</sub>
+              <TeX tex={"\\frac{\\partial f}{\\partial y}"} /> |<sub>P</sub>
             </label>
             <span className={styles.fieldHint} id="drill-fy-hint">
               冻结 x，把 x 当常数
@@ -367,11 +368,11 @@ export default function PartialDrill() {
             <>
               <span className={result.fxOk ? styles.ok : styles.bad}>
                 <span className={styles.icon}>{result.fxOk ? '✓' : '✗'}</span>
-                ∂f/∂x：{result.fxOk ? '正确' : '还不对'}
+                <TeX tex={"\\frac{\\partial f}{\\partial x}"} />：{result.fxOk ? '正确' : '还不对'}
               </span>
               <span className={result.fyOk ? styles.ok : styles.bad}>
                 <span className={styles.icon}>{result.fyOk ? '✓' : '✗'}</span>
-                ∂f/∂y：{result.fyOk ? '正确' : '还不对'}
+                <TeX tex={"\\frac{\\partial f}{\\partial y}"} />：{result.fyOk ? '正确' : '还不对'}
               </span>
               {solvedOnFirstTry && <span className={styles.award}>连击 +1</span>}
               {solvedOnRetry && <span className={styles.retryTag}>已订正 · 连击不增加</span>}
@@ -403,7 +404,7 @@ export default function PartialDrill() {
               {problem.terms.map((t, i) => (
                 <div className={styles.solRow} key={`sx-${i}`}>
                   <span className={styles.solLhs}>
-                    ∂/∂x (<TermExpr term={t} />)
+                    <TeX tex={"\\frac{\\partial}{\\partial x}"} /> (<TermExpr term={t} />)
                   </span>
                   <span className={styles.solArrowDash}>→</span>
                   <span className={styles.solMid}>
@@ -417,7 +418,7 @@ export default function PartialDrill() {
                 </div>
               ))}
               <div className={styles.solTotal}>
-                ∂f/∂x |<sub>P</sub> = {fmt(answerFx)}
+                <TeX tex={"\\frac{\\partial f}{\\partial x}"} /> |<sub>P</sub> = {fmt(answerFx)}
               </div>
             </div>
 
@@ -426,7 +427,7 @@ export default function PartialDrill() {
               {problem.terms.map((t, i) => (
                 <div className={styles.solRow} key={`sy-${i}`}>
                   <span className={styles.solLhs}>
-                    ∂/∂y (<TermExpr term={t} />)
+                    <TeX tex={"\\frac{\\partial}{\\partial y}"} /> (<TermExpr term={t} />)
                   </span>
                   <span className={styles.solArrowDash}>→</span>
                   <span className={styles.solMid}>
@@ -440,7 +441,7 @@ export default function PartialDrill() {
                 </div>
               ))}
               <div className={styles.solTotal}>
-                ∂f/∂y |<sub>P</sub> = {fmt(answerFy)}
+                <TeX tex={"\\frac{\\partial f}{\\partial y}"} /> |<sub>P</sub> = {fmt(answerFy)}
               </div>
             </div>
           </div>
@@ -449,7 +450,7 @@ export default function PartialDrill() {
         <div className={shell.note}>
           <b>口诀：</b>对谁求导，谁在动；其余字母，全冰冻。冻住的因子照抄，冻住的指数不动。
           <br />
-          <span className={styles.noteMono}>∂f/∂x</span> 只让 x 变，y 在整条式子里当常数。
+          <span className={styles.noteMono}><TeX tex={"\\frac{\\partial f}{\\partial x}"} /></span> 只让 x 变，y 在整条式子里当常数。
         </div>
       </div>
     </div>

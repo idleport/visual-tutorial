@@ -2,6 +2,7 @@ import React, {useEffect, useMemo, useState} from 'react';
 import shell from './lab/lab.module.css';
 import styles from './LimitLab.module.css';
 import {clamp} from './lab/math';
+import TeX from './TeX';
 
 const HS = [1, 0.5, 0.25, 0.1, 0.05, 0.01, 0.005, 0.001, 0.0001];
 
@@ -25,8 +26,8 @@ const PRESETS: Preset[] = [
     label: 'z = x²y',
     short: 'x²y',
     tex: 'z = x^{2}y',
-    dxTex: '\\partial z/\\partial x = 2xy',
-    dyTex: '\\partial z/\\partial y = x^{2}',
+    dxTex: '\\frac{\\partial z}{\\partial x} = 2xy',
+    dyTex: '\\frac{\\partial z}{\\partial y} = x^{2}',
     f: (x, y) => x * x * y,
     fx: (x, y) => 2 * x * y,
     fy: (x, y) => x * x,
@@ -36,8 +37,8 @@ const PRESETS: Preset[] = [
     label: 'z = sin x · cos y',
     short: 'sin·cos',
     tex: 'z = \\sin x\\,\\cos y',
-    dxTex: '\\partial z/\\partial x = \\cos x\\,\\cos y',
-    dyTex: '\\partial z/\\partial y = -\\sin x\\,\\sin y',
+    dxTex: '\\frac{\\partial z}{\\partial x} = \\cos x\\,\\cos y',
+    dyTex: '\\frac{\\partial z}{\\partial y} = -\\sin x\\,\\sin y',
     f: (x, y) => Math.sin(x) * Math.cos(y),
     fx: (x, y) => Math.cos(x) * Math.cos(y),
     fy: (x, y) => -Math.sin(x) * Math.sin(y),
@@ -47,8 +48,8 @@ const PRESETS: Preset[] = [
     label: 'z = e^(xy)',
     short: 'e^(xy)',
     tex: 'z = e^{xy}',
-    dxTex: '\\partial z/\\partial x = y\\,e^{xy}',
-    dyTex: '\\partial z/\\partial y = x\\,e^{xy}',
+    dxTex: '\\frac{\\partial z}{\\partial x} = y\\,e^{xy}',
+    dyTex: '\\frac{\\partial z}{\\partial y} = x\\,e^{xy}',
     f: (x, y) => Math.exp(x * y),
     fx: (x, y) => y * Math.exp(x * y),
     fy: (x, y) => x * Math.exp(x * y),
@@ -58,8 +59,8 @@ const PRESETS: Preset[] = [
     label: 'z = x² + y²',
     short: 'x² + y²',
     tex: 'z = x^{2} + y^{2}',
-    dxTex: '\\partial z/\\partial x = 2x',
-    dyTex: '\\partial z/\\partial y = 2y',
+    dxTex: '\\frac{\\partial z}{\\partial x} = 2x',
+    dyTex: '\\frac{\\partial z}{\\partial y} = 2y',
     f: (x, y) => x * x + y * y,
     fx: (x, y) => 2 * x,
     fy: (x, y) => 2 * y,
@@ -300,13 +301,15 @@ export default function LimitLab() {
         </div>
 
         <p className={styles.formulaRow}>
-          <code className={styles.formula}>{preset.tex}</code>
-          <code className={`${styles.formula} ${axis === 'x' ? styles.formulaActive : ''}`}>
-            {preset.dxTex}
-          </code>
-          <code className={`${styles.formula} ${axis === 'y' ? styles.formulaActive : ''}`}>
-            {preset.dyTex}
-          </code>
+          <span className={styles.formula}>
+            <TeX tex={preset.tex} />
+          </span>
+          <span className={`${styles.formula} ${axis === 'x' ? styles.formulaActive : ''}`}>
+            <TeX tex={preset.dxTex} />
+          </span>
+          <span className={`${styles.formula} ${axis === 'y' ? styles.formulaActive : ''}`}>
+            <TeX tex={preset.dyTex} />
+          </span>
         </p>
 
         <div className={shell.readouts}>
@@ -335,7 +338,7 @@ export default function LimitLab() {
         </div>
 
         <p className={styles.quotientLine}>
-          差商 = [{axis === 'x' ? 'f(x₀+h, y₀) − f(x₀, y₀)' : 'f(x₀, y₀+h) − f(x₀, y₀)'}] / h =（
+          差商 = <TeX tex={`\\frac{${axis === 'x' ? 'f(x_0+h,y_0)-f(x_0,y_0)' : 'f(x_0,y_0+h)-f(x_0,y_0)'}}{h}`} /> =（
           {fmtNum(moved, 6)} − {fmtNum(base, 6)}）/ {fmtNum(h, 4)}
         </p>
 
@@ -498,8 +501,8 @@ export default function LimitLab() {
         </p>
 
         <p className={shell.note}>
-          h 是 x（或 y）的增量，不是 0。这里用的是前进差商 [f(x₀+h, y₀) − f(x₀, y₀)] / h（对 y 则是
-          [f(x₀, y₀+h) − f(x₀, y₀)] / h）：h 不是 0，只能越来越小，差商才越来越靠近偏导数。
+          h 是 x（或 y）的增量，不是 0。这里用的是前进差商 <TeX tex={"\\frac{f(x_0+h,\\ y_0)-f(x_0,\\ y_0)}{h}"} />（对 y 则是
+          <TeX tex={"\\frac{f(x_0,\\ y_0+h)-f(x_0,\\ y_0)}{h}"} />）：h 不是 0，只能越来越小，差商才越来越靠近偏导数。
           h 小到 1e-7 以下时，双精度浮点的舍入误差会盖过函数本身的变化，最后几位数字开始乱跳——不是数学错了，
           是计算机只能记住有限位数。屏幕上只显示有限位小数，看起来不动，也不代表两边已经严格相等。
         </p>

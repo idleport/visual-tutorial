@@ -2,6 +2,7 @@ import React, {useMemo, useState} from 'react';
 import shell from './lab/lab.module.css';
 import styles from './LinearizationLab.module.css';
 import {clamp, fmt} from './lab/math';
+import TeX from './TeX';
 
 type Preset = {
   key: string;
@@ -276,7 +277,9 @@ export default function LinearizationLab() {
         </div>
 
         <p className={styles.formulaRow}>
-          <code className={styles.formula}>{preset.tex}</code>
+          <span className={styles.formula}>
+            <TeX tex={preset.tex} />
+          </span>
           <code className={styles.formula}>
             dz = fₓΔx + f<sub>y</sub>Δy
           </code>

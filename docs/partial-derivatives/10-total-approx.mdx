@@ -1,9 +1,9 @@
 ---
 title: 近似与误差传播
-sidebar_label: 03 · 近似与误差传播
+sidebar_label: 10 · 近似与误差传播
 slug: /total-approx
 description: 全微分的两个实用落点：用线性主部做近似计算，用偏导当灵敏度估计测量误差的传播。
-sidebar_position: 15
+sidebar_position: 11
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
@@ -70,7 +70,7 @@ $$
 |\Delta A|\approx3\times0.01+5\times0.01=0.08\ \text{cm}^2.
 $$
 
-面积约 $15\ \text{cm}^2$，相对误差约 $0.08/15\approx0.53\%$。注意长边的灵敏度（5）比宽边（3）大——**长边测得更准，对减小面积误差更有效**。
+面积约 $15\ \text{cm}^2$，相对误差约 $\frac{0.08}{15}\approx0.53\%$。注意长边的灵敏度（5）比宽边（3）大——**长边测得更准，对减小面积误差更有效**。
 
 ## 误差传播实验台
 
@@ -81,7 +81,7 @@ $$
 <Callout variant="try" title="动手任务（约 3 分钟）">
   1. 选「矩形面积 xy」，把 x 的误差限调大、y 的调小，观察两条贡献条怎样此消彼长。
   2. 保持两个误差限相同，比较 x=5,y=3 与 x=4,y=4：哪种形状下面积的相对误差更小？
-  3. 选「z = x/y」，看看为什么分母 y 的灵敏度特别大。
+  3. 选「z = x/y」，把 y 调小或让 $x>y$，看看为什么 $|\partial z/\partial y|=x/y^2$ 会急剧增大、对 y 的测量误差更敏感。
   4. 把误差限一档档缩小，看"全微分估计的误差上界"与"四角实测最大偏差"怎样越来越接近。
 </Callout>
 
@@ -114,8 +114,8 @@ $$
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/total-review">
-    <span className="pd-next-kicker">下一讲 · 04</span>
-    <span className="pd-next-title">易错点与自测</span>
+    <span className="pd-next-kicker">下一讲 · 11</span>
+    <span className="pd-next-title">全微分专项自测</span>
     <span className="pd-next-desc">把最常见的坑排一遍，再做一套综合题检验自己。</span>
   </Link>
 </div>

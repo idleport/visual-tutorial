@@ -1,0 +1,212 @@
+---
+title: 多元复合函数的求导法则：沿每条路径乘起来，再相加
+sidebar_label: 08 · 复合函数求导
+slug: /chain-rule
+description: 链式法则的完整版：用依赖树理清谁依赖谁，一个中间变量、多个交叉中间变量、全导数三种结构一次讲透，再配三个逐步例题和交互依赖树。
+sidebar_position: 9
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Quiz from '@site/src/components/Quiz';
+import ChainRuleTree from '@site/src/components/ChainRuleTree';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="20 分钟" level="计算 + 应用" prereq="偏导数、一元链式法则" tools="点选 + 树状图" />
+
+<p className="lesson-lead">
+  第 04 讲里，链式法则只是「例 4」露了一下脸。可一旦函数套函数，它就成了整章最常用的一把刀：
+  <strong>外层对中间变量求偏导，乘上中间变量对内层求偏导，再把每条路径的结果加起来。</strong>
+  这一讲把这句话讲透——先画一张「谁依赖谁」的树，再把公式一格一格填上去。
+</p>
+
+## 先说结论：一条路径，串起一串偏导
+
+一元链式法则你已经很熟：$y=f(u)$、$u=u(x)$，则
+
+$$
+\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.
+$$
+
+多元不过是把它"复制粘贴"到每一条路上。设 $z=f(u,v)$，而 $u=u(x,y)$、$v=v(x,y)$。
+
+从 $z$ 走到 $x$，有**两条路**：一条经过 $u$，一条经过 $v$。每条路上把偏导相乘，再把两条路的结果相加：
+
+$$
+\frac{\partial z}{\partial x}
+=\underbrace{\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}}_{\text{路径 } z\to u\to x}
++\underbrace{\frac{\partial f}{\partial v}\frac{\partial v}{\partial x}}_{\text{路径 } z\to v\to x}.
+$$
+
+对 $y$ 完全同理，只是把每条路的"终点"从 $x$ 换成 $y$：
+
+$$
+\frac{\partial z}{\partial y}
+=\frac{\partial f}{\partial u}\frac{\partial u}{\partial y}
++\frac{\partial f}{\partial v}\frac{\partial v}{\partial y}.
+$$
+
+<Callout variant="define" title="一句话版本">
+  链式法则 = **沿每条依赖路径，把偏导连乘起来；有几条路径通到同一个自变量，就把结果加起来。**
+  记住"乘积之和"这四个字，比死背公式稳得多。
+</Callout>
+
+## 为什么不能"直接把 x 当自变量硬算"？
+
+因为 $z$ 的式子里**根本没有 $x$**，它只认得 $u$ 和 $v$。$x$ 是藏在 $u,v$ 里面的。
+
+- $x$ 动一下，先让 $u$ 和 $v$ 动（这一步是 $\frac{\partial u}{\partial x}$、$\frac{\partial v}{\partial x}$）；
+- $u,v$ 动了，才轮到 $z$ 动（这一步是 $\frac{\partial f}{\partial u}$、$\frac{\partial f}{\partial v}$）。
+
+这条"传导链"每一环都要乘一个偏导，所以叫链式法则。**漏掉任何一环，或者漏掉任何一条路径，结果就不对。**
+
+## 依赖树：把"谁依赖谁"画出来
+
+把 $z=f(u,v)$、$u=u(x,y)$、$v=v(x,y)$ 画成一张树：$z$ 在顶，$u,v$ 在中间，$x,y$ 在底。上层依赖下层，箭头从上往下。
+
+点下面按钮，切到"对 $x$"或"对 $y$"，看哪些边被点亮——被点亮的，就是这一次要连乘的路径。
+
+<figure className="pd-figure">
+  <ChainRuleTree />
+</figure>
+
+你会看到：对 $x$ 求偏导时，$z\to u\to x$ 和 $z\to v\to x$ 两条边链同时亮；对 $y$ 时换成另外两条。这就是"路径乘积之和"的图形版。
+
+## 三种必须掌握的结构
+
+### 结构一：一个中间变量
+
+设 $z=f(u)$，而 $u=u(x,y)$。这时只有一条路径：
+
+$$
+\frac{\partial z}{\partial x}=\frac{\partial f}{\partial u}\,\frac{\partial u}{\partial x},\qquad
+\frac{\partial z}{\partial y}=\frac{\partial f}{\partial u}\,\frac{\partial u}{\partial y}.
+$$
+
+例如 $z=e^{u}$、$u=x^2+y^2$，则
+
+$$
+\frac{\partial z}{\partial x}=e^{u}\cdot 2x=2x\,e^{x^2+y^2}.
+$$
+
+外层是 $e^{u}$（求导还是 $e^{u}$），内层 $x^2+y^2$ 对 $x$ 求导得 $2x$，相乘即可。
+
+### 结构二：多个中间变量、交叉依赖（最常用）
+
+设 $z=f(u,v)$，$u=u(x,y)$，$v=v(x,y)$，就是上面那张依赖树。公式是两条路径相加：
+
+$$
+\frac{\partial z}{\partial x}=\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial f}{\partial v}\frac{\partial v}{\partial x}.
+$$
+
+**核心套路：外层两个偏导（如 $\frac{\partial f}{\partial u}$）分别乘以内层对应偏导（如 $\frac{\partial u}{\partial x}$），然后相加。**
+
+### 结构三：全导数（中间变量其实是一元函数）
+
+设 $z=f(x,y)$，但 $x=x(t)$、$y=y(t)$ 都只依赖一个 $t$。这时 $z$ 最终只依赖 $t$，求的是**全导数**，用直写的 $\dfrac{dz}{dt}$（不是偏导 $\partial$）：
+
+$$
+\frac{dz}{dt}=\frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt}.
+$$
+
+<Callout variant="insight" title="偏导还是全导数，看「最后剩几个自变量」">
+  - 求完还依赖两个自变量（$x,y$）→ 用偏导 $\frac{\partial z}{\partial x}$、$\frac{\partial z}{\partial y}$；
+  - 最后只剩一个自变量（$t$）→ 用全导数 $\frac{dz}{dt}$（直写的 $d$）。
+  树有几条路径通到那个变量，就加几项。
+</Callout>
+
+## 三个逐步例题
+
+### 例 1：一个中间变量
+
+设 $z=e^{x^2+y^2}$，求 $\dfrac{\partial z}{\partial x}$。
+
+令 $u=x^2+y^2$，则 $z=e^{u}$：
+
+$$
+\frac{\partial z}{\partial x}=e^{u}\cdot\frac{\partial u}{\partial x}
+=e^{x^2+y^2}\cdot 2x=2x\,e^{x^2+y^2}.
+$$
+
+### 例 2：交叉依赖，两条路径相加
+
+设 $z=u^2+v$，其中 $u=x+y$、$v=xy$，求 $\dfrac{\partial z}{\partial x}$ 与 $\dfrac{\partial z}{\partial y}$。
+
+先列出四个内层偏导：$\frac{\partial u}{\partial x}=1$、$\frac{\partial u}{\partial y}=1$、$\frac{\partial v}{\partial x}=y$、$\frac{\partial v}{\partial y}=x$；外层是 $\frac{\partial z}{\partial u}=2u$、$\frac{\partial z}{\partial v}=1$。代入两条路径：
+
+$$
+\frac{\partial z}{\partial x}=2u\cdot 1+1\cdot y=2(x+y)+y=2x+3y,
+$$
+
+$$
+\frac{\partial z}{\partial y}=2u\cdot 1+1\cdot x=2(x+y)+x=3x+2y.
+$$
+
+直接把 $z=(x+y)^2+xy$ 展开成 $x^2+3xy+y^2$ 再求导，也能得到同样结果——链式法则的价值在于**不用展开**。
+
+### 例 3：全导数
+
+设 $z=x^2+y^2$，而 $x=\cos t$、$y=\sin t$，求 $\dfrac{dz}{dt}$。
+
+$$
+\frac{dz}{dt}=\frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt}
+=2x\cdot(-\sin t)+2y\cdot(\cos t).
+$$
+
+代入 $x=\cos t$、$y=\sin t$：$-2\cos t\sin t+2\sin t\cos t=0$。这不奇怪——因为 $x^2+y^2=\cos^2t+\sin^2t=1$ 是常数，$z$ 恒等于 1，导数自然是 0。链式法则给出的答案，和"先化简再求导"完全一致。
+
+## 和"一阶微分形式不变性"的关系
+
+链式法则还有一个漂亮的等价写法。写 $dz=\frac{\partial f}{\partial u}\,du+\frac{\partial f}{\partial v}\,dv$，再代 $du=\frac{\partial u}{\partial x}\,dx+\frac{\partial u}{\partial y}\,dy$、$dv=\frac{\partial v}{\partial x}\,dx+\frac{\partial v}{\partial y}\,dy$，整理后 $dx$ 的系数正好是 $\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial f}{\partial v}\frac{\partial v}{\partial x}$——还是链式法则。
+
+这条"形式不变性"在 <Link to="/docs/total-computation">第 09 讲 · 全微分计算与形式不变性</Link> 里会正式展开。现在只需记住：**它和链式法则说的是同一件事，只是换了个入口。**
+
+## 高频错误
+
+<Callout variant="pitfall" title="四个最容易踩的坑">
+  <ul>
+    <li><strong>漏乘内层</strong>：$\sin(xy)$ 对 $x$ 求导写成 $\cos(xy)$，漏了内层的 $y$，应为 $y\cos(xy)$。</li>
+    <li><strong>交叉项漏加</strong>：算出 $\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}$ 就停手，忘了还有 $\frac{\partial f}{\partial v}\frac{\partial v}{\partial x}$ 这条路径。</li>
+    <li><strong>把全导数写成偏导</strong>：$x,y$ 都只依赖 $t$ 时，应是 $\frac{dz}{dt}$，别写成 $\frac{\partial z}{\partial x}$。</li>
+    <li><strong>内外层角色反</strong>：$e^{xy}$ 对 $x$ 求导是 $y\,e^{xy}$，不是 $x\,e^{xy}$。</li>
+  </ul>
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '设 z=f(u,v)，而 u、v 都是 x、y 的函数。则 $\\frac{\\partial z}{\\partial x}$ 等于？',
+      options: ['$\\frac{\\partial f}{\\partial u}\\cdot\\frac{\\partial u}{\\partial x}$', '$\\frac{\\partial f}{\\partial v}\\cdot\\frac{\\partial v}{\\partial x}$', '$\\frac{\\partial f}{\\partial u}\\cdot\\frac{\\partial u}{\\partial x} + \\frac{\\partial f}{\\partial v}\\cdot\\frac{\\partial v}{\\partial x}$', '$\\frac{\\partial f}{\\partial u}\\cdot\\frac{\\partial u}{\\partial y} + \\frac{\\partial f}{\\partial v}\\cdot\\frac{\\partial v}{\\partial y}$'],
+      answer: 2,
+      explain: '对 x 求偏导有两条路径：z→u→x 贡献 $\\frac{\\partial f}{\\partial u}\\cdot\\frac{\\partial u}{\\partial x}$，z→v→x 贡献 $\\frac{\\partial f}{\\partial v}\\cdot\\frac{\\partial v}{\\partial x}$，两者相加。',
+    },
+    {
+      q: '设 z=e^{x²+y²}，则 $\\frac{\\partial z}{\\partial x}$ 等于？',
+      options: ['e^{x²+y²}', '2x·e^{x²+y²}', '2y·e^{x²+y²}', 'x·e^{x²+y²}'],
+      answer: 1,
+      explain: '外层 e^u 求导仍是 e^u，内层 x²+y² 对 x 求导是 2x，相乘得 2x·e^{x²+y²}。',
+    },
+    {
+      q: '设 z=u²+v，u=x+y，v=xy，则 $\\frac{\\partial z}{\\partial x}$ 等于？',
+      options: ['2x+y', '2x+3y', '3x+2y', '2u+x'],
+      answer: 1,
+      explain: '$\\frac{\\partial z}{\\partial u}=2u$，$\\frac{\\partial u}{\\partial x}=1$；$\\frac{\\partial z}{\\partial v}=1$，$\\frac{\\partial v}{\\partial x}=y$。所以 $\\frac{\\partial z}{\\partial x}=2u+y=2(x+y)+y=2x+3y$。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 链式法则一句话：**沿每条路径把偏导相乘，再把所有路径的结果相加。**
+- 先画依赖树，数清"有几条路通到目标变量"，再逐条写、逐条乘。
+- 结构二（多个交叉中间变量）是绝对主角：$\frac{\partial z}{\partial x}=\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial f}{\partial v}\frac{\partial v}{\partial x}$。
+- 最后只剩一个自变量时用**全导数** $\frac{dz}{dt}$，不是偏导。
+- 漏乘内层、交叉项漏加，是最常见的两个错，做完回头数一遍路径。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/total-computation">
+    <span className="pd-next-kicker">下一讲 · 09</span>
+    <span className="pd-next-title">全微分计算与形式不变性</span>
+    <span className="pd-next-desc">用 $dz=\frac{\partial f}{\partial u}\,du+\frac{\partial f}{\partial v}\,dv$ 再走一遍链式法则，体会"怎么写都对"。</span>
+  </Link>
+</div>

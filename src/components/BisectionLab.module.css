@@ -1,0 +1,119 @@
+.bisect {
+  margin-top: 1.6rem;
+}
+
+.formula {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin: 0.85rem 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--dsh-ink);
+}
+
+.rootTag {
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.6rem;
+}
+
+.plotBg {
+  fill: var(--dsh-surface-2);
+}
+
+.grid {
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.tick {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.zeroLine {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.interval {
+  fill: color-mix(in srgb, var(--dsh-amber) 14%, transparent);
+  stroke: color-mix(in srgb, var(--dsh-amber) 40%, transparent);
+  stroke-width: 1;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--dsh-brand);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.mLine {
+  stroke: var(--dsh-teal);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 4;
+}
+
+.point {
+  fill: var(--dsh-teal);
+  stroke: var(--dsh-surface);
+  stroke-width: 1.5;
+}
+
+.mLabel {
+  fill: var(--dsh-teal);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.tableWrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.36rem 0.6rem;
+  text-align: right;
+  border-bottom: 1px solid var(--dsh-line);
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+
+.table th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dsh-muted);
+  background: var(--dsh-surface-2);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.activeRow td {
+  color: var(--dsh-brand);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--dsh-brand) 5%, transparent);
+}

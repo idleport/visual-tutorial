@@ -1,34 +1,116 @@
 ---
-title: 函数与极限
-sidebar_label: 第 1 章 · 函数与极限
+title: 函数与极限：微积分的地基
+sidebar_label: 本章导览
 slug: /functions-limits
 sidebar_position: 2
-description: 高等数学第 1 章：函数的概念与表示、数列与函数极限、无穷小与连续性，内容待填充。
+description: 高等数学第 1 章的章导览：为什么先学函数与极限、9 讲怎么排、每讲有哪些实验、需要准备哪些旧知识。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
+import Checklist from '@site/src/components/Checklist';
+import Quiz from '@site/src/components/Quiz';
 import Link from '@docusaurus/Link';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="高中数学" tools="待定" />
+<LessonMeta time="10 分钟" level="章节导览" prereq="高中数学" tools="先读后玩" />
 
 <p className="lesson-lead">
-  这一章是整门高等数学的地基：先把「函数」说清楚，再讲极限——所有导数、积分都建立在它之上。
+  整门高等数学只有一个核心动作：<strong>无限靠近</strong>。
+  导数是在一点附近「靠近」，积分是把无穷多小块「加起来」，级数是在无穷多项上「求和」。
+  这一章先把函数说清楚，再把「靠近」写成可以检查的极限。
 </p>
 
-## 本章要讲什么
+## 为什么先学这章
 
-- 函数的概念与表示、定义域与值域
-- 数列极限与函数极限
-- 无穷小与无穷大、极限的运算法则
-- 两个重要极限，以及函数的连续性
+微积分和初等数学最大的区别，是它研究**变化**，而描述变化要用**极限**。
 
-<Callout variant="insight" title="为什么先学这章">
-  极限是整个微积分的语言，没有它，导数和积分都无从定义。
+- 没有极限，就说不出「切线斜率」到底是什么；
+- 没有极限，也算不出「曲线下的面积」；
+- 没有极限，连续、可导、可积这些词都没有定义。
+
+所以这一章不是「复习函数」，而是在搭后面所有章节都要用的脚手架。
+
+<Callout variant="insight" title="一句话路线">
+  函数 → 数列极限 → 函数极限 → 运算法则与无穷小 → 两个重要极限 → 连续 → 闭区间上的连续函数。
+  每一步都在为下一步准备语言。
 </Callout>
 
-<Callout variant="insight" title="内容即将上线">
-  本章讲义正在整理，敬请期待。
+## 本章地图
+
+| 组 | 讲 | 解决什么 | 实验 |
+| --- | --- | --- | --- |
+| ① 函数 | <Link to="/docs/function-basics">01 函数是什么</Link> | 定义域怎么求？ | 函数机器 |
+| ① 函数 | <Link to="/docs/elementary-functions">02 初等函数图鉴</Link> | 五类基本函数长什么样？ | 初等函数图鉴 |
+| ② 极限 | <Link to="/docs/sequence-limit">03 数列极限</Link> | ε 与 N 是什么关系？ | 数列极限实验台 |
+| ② 极限 | <Link to="/docs/function-limit">04 函数的极限</Link> | 为什么要「去心」？ | ε-δ 显微镜 |
+| ② 极限 | <Link to="/docs/limit-laws">05 运算法则与无穷小</Link> | 0/0、∞/∞ 怎么办？ | 极限靶场 |
+| ② 极限 | <Link to="/docs/two-important-limits">06 两个重要极限</Link> | 两个公式为什么重要？ | 两个重要极限实验台 |
+| ③ 连续 | <Link to="/docs/continuity">07 连续与间断</Link> | 间断怎么分类？ | 间断点博物馆 |
+| ③ 连续 | <Link to="/docs/closed-interval-continuity">08 闭区间上的连续函数</Link> | 连续能保证什么？ | 二分法实验室 |
+| ④ 检验 | <Link to="/docs/limits-review">09 易错点与自测</Link> | 整章学会了吗？ | 综合小测 |
+
+## 怎么学
+
+1. **先玩再读**：第 03 讲的数列极限实验台最直观。先拖 ε，看 N 怎么变，再回来看 ε-N 定义，会顺很多。
+2. **每讲只抓一个动作**：01 抓「定义域」、03 抓「任意 ε 存在 N」、04 抓「去心」、07 抓「极限 = 函数值」。
+3. **最后用 09 收口**：先做综合题，再回头补对应的那一讲，不要从头再读一遍。
+
+<Callout variant="try" title="建议的打开方式">
+  如果你只有 20 分钟：先看 03 的实验台，再读 03 的 ε-N 定义，最后做 03 的三道 Quiz。
+  如果你有一整个下午：按 01 → 09 的顺序走，每讲做完「动手任务」再往下。
 </Callout>
 
-<p>回到 <Link to="/docs/">高等数学导览</Link>。</p>
+## 需要准备的旧知识
+
+- **函数记号**：$f(x)$、定义域、值域、复合函数；
+- **绝对值与不等式**：$\vert a-b\vert<\varepsilon$ 的几何含义；
+- **基本初等函数的图像**：幂、指数、对数、三角；
+- **弧度制**：后面 $\sin x/x\to1$ 只在弧度制下成立。
+
+如果哪一项不太熟，不用先停下来补：第 01、02 讲会把它们重新过一遍。
+
+## 热身小测
+
+<Quiz
+  questions={[
+    {
+      q: '函数 f(x)=1/(x−2) 的定义域是？',
+      options: ['全体实数', 'x ≠ 2', 'x > 2', 'x ≠ 0'],
+      answer: 1,
+      explain: '分母不能为 0：x−2≠0，即 x≠2。',
+    },
+    {
+      q: '数列 1, 1/2, 1/3, 1/4, … 随着 n 增大，趋向于？',
+      options: ['1', '0', '无穷大', '不存在'],
+      answer: 1,
+      explain: 'n 越大，1/n 越小，趋向 0；第 03 讲会把这个「趋向」写成 ε-N 定义。',
+    },
+  ]}
+/>
+
+## 学习清单
+
+<Checklist
+  storageKey="ch1-functions-limits-intro"
+  items={[
+    '我知道这一章要解决的核心问题：把「无限靠近」写成极限。',
+    '我能说出 9 讲分别属于哪一组，以及每讲的一个关键动作。',
+    '我准备好函数记号、绝对值不等式和基本初等函数图像。',
+    '我玩过至少一个实验台，并能预测拖动参数后会发生什么。',
+    '我知道学完这一章要去第 2 章学导数与微分。',
+  ]}
+/>
+
+## 延伸阅读
+
+- OpenStax *Calculus Volume 1*，第 1 章（函数）：<a href="https://openstax.org/books/calculus-volume-1/pages/1-introduction" target="_blank" rel="noreferrer">openstax.org</a>
+- OpenStax *Calculus Volume 1*，第 2 章（极限）：<a href="https://openstax.org/books/calculus-volume-1/pages/2-introduction" target="_blank" rel="noreferrer">openstax.org</a>
+- MIT OpenCourseWare 18.01SC *Single Variable Calculus*：<a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" target="_blank" rel="noreferrer">ocw.mit.edu</a>
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/function-basics">
+    <span className="pd-next-kicker">下一讲 · 01</span>
+    <span className="pd-next-title">函数：一台把输入变成输出的机器</span>
+    <span className="pd-next-desc">先不碰极限，把「每个输入只给一个输出」说清楚。</span>
+  </Link>
+</div>

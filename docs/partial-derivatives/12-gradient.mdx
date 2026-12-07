@@ -1,9 +1,9 @@
 ---
 title: 梯度：把两个偏导装进一个箭头
-sidebar_label: 07 · 梯度与方向导数
+sidebar_label: 12 · 梯度与方向导数
 slug: /gradient
 description: 方向导数、梯度、最速上升方向与等高线的关系；用「梯度罗盘」亲手转方向、走山路。
-sidebar_position: 8
+sidebar_position: 13
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
@@ -94,9 +94,9 @@ $$
 | 夹角 $\varphi$ | $\cos\varphi$ | $D_{\mathbf u}f$ | 含义 |
 | --- | --- | --- | --- |
 | $0$ | $1$ | $\|\nabla f\|$ | 与梯度同向，上升最快 |
-| $60^\circ$ | $1/2$ | $\|\nabla f\|/2$ | 上升速度减半 |
+| $60^\circ$ | $\frac{1}{2}$ | $\frac{\|\nabla f\|}{2}$ | 上升速度减半 |
 | $90^\circ$ | $0$ | $0$ | 沿等高线，瞬时高度不变 |
-| $120^\circ$ | $-1/2$ | $-\|\nabla f\|/2$ | 开始下降 |
+| $120^\circ$ | $-\frac{1}{2}$ | $-\frac{\|\nabla f\|}{2}$ | 开始下降 |
 | $180^\circ$ | $-1$ | $-\|\nabla f\|$ | 与梯度反向，下降最快 |
 
 所以：
@@ -141,7 +141,7 @@ $$
 F_x(P_0)(x-x_0)+F_y(P_0)(y-y_0)+F_z(P_0)(z-z_0)=0.
 $$
 
-第 08 讲会用它求 $z=f(x,y)$ 的切平面与法线。
+第 13 讲会用它求 $z=f(x,y)$ 的切平面与法线。
 :::
 
 ## 算一个例子
@@ -192,7 +192,7 @@ $$
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/applications">
-    <span className="pd-next-kicker">下一讲 · 08</span>
+    <span className="pd-next-kicker">下一讲 · 13</span>
     <span className="pd-next-title">用起来：切平面、误差与极值</span>
     <span className="pd-next-desc">把偏导装进三个真实问题：近似、误差、优化。</span>
   </Link>

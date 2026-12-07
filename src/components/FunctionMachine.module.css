@@ -1,0 +1,174 @@
+.machine {
+  margin-top: 1.6rem;
+}
+
+.formula {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0.35rem;
+  font-size: 1rem;
+  color: var(--dsh-ink);
+}
+
+.formulaTag {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--dsh-muted);
+}
+
+.machineSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.arrow {
+  stroke: var(--dsh-muted);
+  stroke-width: 1.6;
+}
+
+.arrowHead {
+  fill: var(--dsh-muted);
+}
+
+.box {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.4;
+}
+
+.boxBad {
+  stroke: var(--dsh-x);
+  stroke-dasharray: 5 4;
+}
+
+.ruleBox {
+  fill: color-mix(in srgb, var(--dsh-brand) 7%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.5;
+}
+
+.boxLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.boxValue {
+  fill: var(--dsh-ink);
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.boxValueBad {
+  fill: var(--dsh-x);
+}
+
+.ruleValue {
+  fill: var(--dsh-brand);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.sliderRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.6rem 0 0.9rem;
+}
+
+.sliderLabel {
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+}
+
+.sliderValue {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plotBg {
+  fill: var(--dsh-surface-2);
+}
+
+.grid {
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.axis {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.axisLabel {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.tick {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--dsh-brand);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.probe {
+  stroke: var(--dsh-teal);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
+}
+
+.point {
+  fill: var(--dsh-teal);
+  stroke: var(--dsh-surface);
+  stroke-width: 1.5;
+}
+
+.pointHole {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-x);
+  stroke-width: 2;
+}
+
+.pointLabel {
+  fill: var(--dsh-teal);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pointLabelBad {
+  fill: var(--dsh-x);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .sliderRow {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}

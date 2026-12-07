@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import shell from './lab/lab.module.css';
 import styles from './MixedPartialLab.module.css';
+import TeX from './TeX';
 
 type Preset = {
   id: string;
   label: string;
   tex: string;
+  latex?: string;
   f: (x: number, y: number) => number;
   fxyTex: string;
   fyxTex: string;
@@ -76,6 +78,7 @@ const COUNTER_PRESET: Preset = {
   id: 'counter',
   label: 'f = xy（x² − y²）/（x² + y²），原点补 0',
   tex: 'xy（x² − y²）/（x² + y²）',
+  latex: '\\frac{xy(x^2-y^2)}{x^2+y^2}',
   f: (x, y) => {
     const r = x * x + y * y;
     if (r === 0) return 0;
@@ -213,7 +216,7 @@ export default function MixedPartialLab() {
           </div>
           <div className={styles.currentFormula}>
             <span className={styles.formulaK}>f(x, y) =</span>
-            <span className={styles.formulaV}>{preset.tex}</span>
+            <span className={styles.formulaV}>{preset.latex ? <TeX tex={preset.latex} /> : preset.tex}</span>
             {preset.counter && <span className={styles.counterTag}>反例</span>}
           </div>
         </div>
@@ -473,7 +476,7 @@ export default function MixedPartialLab() {
           的某邻域内存在，且在 P 点连续，则 f<sub>xy</sub>(P) = f<sub>yx</sub>(P)。
           这里的“连续”是条件，不是装饰。反例中两个混合偏导在原点都不连续，所以换一条求导顺序，答案就换了。
           <br />
-          <b>记号约定：</b>本课 f<sub>xy</sub> = (f<sub>x</sub>)<sub>y</sub>，先 x 后
+          <b>记号约定：</b>本教程 f<sub>xy</sub> = (f<sub>x</sub>)<sub>y</sub>，先 x 后
           y；有的书 ∂²z/∂x∂y 顺序相反，读题看定义。
         </div>
 

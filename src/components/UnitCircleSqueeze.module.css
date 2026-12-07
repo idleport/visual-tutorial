@@ -1,0 +1,131 @@
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.axis {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.axisLabel {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.sector {
+  fill: color-mix(in srgb, var(--dsh-amber) 22%, transparent);
+  stroke: none;
+}
+
+.arc {
+  fill: none;
+  stroke: var(--dsh-amber);
+  stroke-width: 3;
+}
+
+.triOab {
+  fill: color-mix(in srgb, var(--dsh-teal) 14%, transparent);
+  stroke: var(--dsh-teal);
+  stroke-width: 1.8;
+}
+
+.triOac {
+  fill: none;
+  stroke: color-mix(in srgb, var(--dsh-x) 45%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.circle {
+  fill: none;
+  stroke: var(--dsh-brand);
+  stroke-width: 2;
+}
+
+.radius {
+  stroke: var(--dsh-brand);
+  stroke-width: 1.4;
+}
+
+.tangent {
+  stroke: var(--dsh-x);
+  stroke-width: 1.6;
+}
+
+.drop {
+  stroke: var(--dsh-teal);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.rightAngle {
+  fill: none;
+  stroke: var(--dsh-muted);
+  stroke-width: 1;
+}
+
+.angleArc {
+  fill: none;
+  stroke: var(--dsh-amber);
+  stroke-width: 1.6;
+}
+
+.dot {
+  fill: var(--dsh-ink);
+}
+
+.label {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.small {
+  fill: var(--dsh-ink-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  margin-right: 0.4rem;
+  vertical-align: 0.02rem;
+}
+
+.swatchTri {
+  background: color-mix(in srgb, var(--dsh-teal) 40%, var(--dsh-surface));
+  border: 1px solid var(--dsh-teal);
+}
+
+.swatchSector {
+  background: color-mix(in srgb, var(--dsh-amber) 40%, var(--dsh-surface));
+  border: 1px solid var(--dsh-amber);
+}
+
+.swatchLine {
+  background: transparent;
+  border: 1px dashed var(--dsh-x);
+}

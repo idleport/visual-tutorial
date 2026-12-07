@@ -1,0 +1,328 @@
+.wrap {
+  margin: 0;
+}
+
+/* 两栏对照图：桌面并排，窄屏上下堆叠 */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 通用图元 ---------- */
+.axis {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.axisLabel {
+  fill: var(--dsh-muted);
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+.panel {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.panelTitleOk {
+  fill: var(--dsh-brand);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.panelTitleBad {
+  fill: var(--dsh-x);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.panelSub {
+  fill: var(--dsh-muted);
+  font-size: 12.5px;
+  text-anchor: middle;
+}
+
+.node {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-brand);
+  stroke-width: 1.8;
+}
+
+.nodeBad {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-x);
+  stroke-width: 1.8;
+}
+
+.nodeText {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.ruleBox {
+  fill: var(--dsh-brand-soft);
+  stroke: var(--dsh-brand);
+  stroke-width: 1.4;
+}
+
+.ruleBoxBad {
+  fill: color-mix(in srgb, var(--dsh-x) 9%, var(--dsh-surface));
+  stroke: var(--dsh-x);
+  stroke-width: 1.4;
+}
+
+.ruleTitle {
+  fill: var(--dsh-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.ruleSub {
+  fill: var(--dsh-ink-soft);
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.flow {
+  stroke: var(--dsh-brand);
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.flowBad {
+  stroke: var(--dsh-x);
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.headBrand {
+  fill: var(--dsh-brand);
+}
+
+.headBad {
+  fill: var(--dsh-x);
+}
+
+.labelInline {
+  fill: var(--dsh-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- 数轴图 ---------- */
+.rowLabel {
+  fill: var(--dsh-ink-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-anchor: end;
+}
+
+.base {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.ghost {
+  stroke: var(--dsh-muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 5;
+  opacity: 0.75;
+}
+
+.seg {
+  stroke: var(--dsh-brand);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.guide {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.dotIn {
+  fill: var(--dsh-brand);
+}
+
+.dotOut {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-x);
+  stroke-width: 2.4;
+}
+
+.tick {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1;
+}
+
+.tickLabel {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.interval {
+  fill: var(--dsh-brand);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.legendText {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  text-anchor: end;
+}
+
+/* ---------- 函数图像 ---------- */
+.curveA {
+  fill: none;
+  stroke: var(--dsh-brand);
+  stroke-width: 2.2;
+}
+
+.curveB {
+  fill: none;
+  stroke: var(--dsh-y);
+  stroke-width: 2.2;
+}
+
+.curveBad {
+  fill: none;
+  stroke: var(--dsh-x);
+  stroke-width: 2;
+}
+
+.testLine {
+  stroke: var(--dsh-muted);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+.band {
+  fill: color-mix(in srgb, var(--dsh-brand) 9%, transparent);
+  stroke: none;
+}
+
+.boundLine {
+  stroke: var(--dsh-brand);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+}
+
+.dotFill {
+  fill: var(--dsh-brand);
+}
+
+.dotFillBad {
+  fill: var(--dsh-x);
+}
+
+.dotHollow {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-amber);
+  stroke-width: 2.4;
+}
+
+.seam {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.step {
+  stroke: var(--dsh-brand);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.stepJump {
+  stroke: var(--dsh-brand);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+
+.stepLabel {
+  fill: var(--dsh-ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.note {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+/* ---------- 四性质卡片 ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  padding: 0.7rem 0.85rem 0.75rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 14px;
+  background: var(--dsh-surface-2);
+}
+
+.cardTitle {
+  margin: 0 0 0.1rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.cardFormula {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  color: var(--dsh-ink-soft);
+}
+
+.cardNote {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--dsh-muted);
+}
+
+.cardSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

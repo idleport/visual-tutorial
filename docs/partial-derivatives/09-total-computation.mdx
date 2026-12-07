@@ -1,9 +1,9 @@
 ---
 title: 计算与形式不变性
-sidebar_label: 02 · 计算与形式不变性
+sidebar_label: 09 · 全微分计算与形式不变性
 slug: /total-computation
 description: 全微分的计算法则：四则运算、复合函数，以及一阶微分形式不变性这个"怎么写都对"的漂亮性质。
-sidebar_position: 14
+sidebar_position: 10
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
@@ -59,7 +59,7 @@ $$
 dz=2xy\,dx+(x^2+3)\,dy.
 $$
 
-在点 $(1,2)$ 处代入系数，得 $dz=4\,dx+4\,dy$——和第 01 讲的例题一致。
+在点 $(1,2)$ 处代入系数，得 $dz=4\,dx+4\,dy$——和第 06 讲的例题一致。
 
 ## 例 2：用规则拆开算
 
@@ -87,14 +87,14 @@ $$
 这是全微分最漂亮的性质。设 $z=f(u,v)$，而 $u=u(x,y)$、$v=v(x,y)$ 又是 $x,y$ 的函数。那么无论把 $u,v$ 看作**自变量**还是**中间变量**，下面这个式子的形式都不变：
 
 $$
-dz=f_u\,du+f_v\,dv.
+dz=\frac{\partial f}{\partial u}\,du+\frac{\partial f}{\partial v}\,dv.
 $$
 
 <Callout variant="define" title="不变性在说什么">
-  当 $u,v$ 是自变量时，$du,dv$ 就是它们的微分；当 $u,v$ 是 $x,y$ 的函数时，$du=u_x dx+u_y dy$、$dv=v_x dx+v_y dy$。
-  把这两个式子代进 $dz=f_u du+f_v dv$，得到
+  当 $u,v$ 是自变量时，$du,dv$ 就是它们的微分；当 $u,v$ 是 $x,y$ 的函数时，$du=\frac{\partial u}{\partial x}dx+\frac{\partial u}{\partial y}dy$、$dv=\frac{\partial v}{\partial x}dx+\frac{\partial v}{\partial y}dy$。
+  把这两个式子代进 $dz=\frac{\partial f}{\partial u}du+\frac{\partial f}{\partial v}dv$，得到
   $$
-  dz=(f_u u_x+f_v v_x)\,dx+(f_u u_y+f_v v_y)\,dy,
+  dz=\left(\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial f}{\partial v}\frac{\partial v}{\partial x}\right)dx+\left(\frac{\partial f}{\partial u}\frac{\partial u}{\partial y}+\frac{\partial f}{\partial v}\frac{\partial v}{\partial y}\right)dy,
   $$
   括号里正是链式法则给出的 $f_x$ 和 $f_y$。**同一个式子，两种身份，结果相同。**
 </Callout>
@@ -127,21 +127,21 @@ $$
 <Quiz
   questions={[
     {
-      q: '设 z = x/y，则 dz 等于？',
-      options: ['(y dx − x dy)/y²', 'dx/dy', '(x dy − y dx)/y²', 'dx + dy'],
+      q: '设 $z=\\frac{x}{y}$，则 dz 等于？',
+      options: ['$\\frac{y\\,dx-x\\,dy}{y^2}$', '$\\frac{dx}{dy}$', '$\\frac{x\\,dy-y\\,dx}{y^2}$', 'dx + dy'],
       answer: 0,
-      explain: '用商的规则：dz = (y dx − x dy)/y² = (1/y)dx − (x/y²)dy。',
+      explain: '用商的规则：$dz=\\frac{y\\,dx-x\\,dy}{y^2}=\\frac{1}{y}dx-\\frac{x}{y^2}dy$。',
     },
     {
       q: '一阶微分形式不变性说的是？',
       options: [
         'dz 的值永远不变',
-        'dz = f_u du + f_v dv 中，u、v 是自变量还是中间变量，形式都一样',
+        '$dz = \\frac{\\partial f}{\\partial u} du + \\frac{\\partial f}{\\partial v} dv$ 中，u、v 是自变量还是中间变量，形式都一样',
         '二阶微分也满足同样性质',
         '全微分与偏导无关',
       ],
       answer: 1,
-      explain: '无论 u、v 是自变量还是中间变量，一阶微分 dz = f_u du + f_v dv 的形式保持不变。二阶不成立。',
+      explain: '无论 u、v 是自变量还是中间变量，一阶微分 $dz = \\frac{\\partial f}{\\partial u} du + \\frac{\\partial f}{\\partial v} dv$ 的形式保持不变。二阶不成立。',
     },
     {
       q: 'z = u² + v，u = x + y，v = xy，则 ∂z/∂x 等于？',
@@ -155,13 +155,13 @@ $$
 ## 本讲小结
 
 - 计算全微分：求两个偏导，拼成 $dz=f_x dx+f_y dy$。
-- 四则运算规则与一元完全同形：$d(uv)=v\,du+u\,dv$，$d(u/v)=(v\,du-u\,dv)/v^2$。
-- 一阶微分形式不变性：$dz=f_u du+f_v dv$ 对自变量和中间变量形式一致。
+- 四则运算规则与一元完全同形：$d(uv)=v\,du+u\,dv$，$d\!\left(\frac{u}{v}\right)=\frac{v\,du-u\,dv}{v^2}$。
+- 一阶微分形式不变性：$dz=\frac{\partial f}{\partial u}du+\frac{\partial f}{\partial v}dv$ 对自变量和中间变量形式一致。
 - 不变性只对一阶成立；二级微分不要照搬。
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/total-approx">
-    <span className="pd-next-kicker">下一讲 · 03</span>
+    <span className="pd-next-kicker">下一讲 · 10</span>
     <span className="pd-next-title">近似与误差传播</span>
     <span className="pd-next-desc">把全微分用起来：算个大概，再估一估误差会放大多少倍。</span>
   </Link>

@@ -1,9 +1,9 @@
 ---
 title: 偏导存在，为什么还不够？
-sidebar_label: 06 · 偏导 ≠ 可微
+sidebar_label: 07 · 偏导 ≠ 可微
 slug: /differentiability
 description: 从两条切片到整个邻域：偏导存在推不出连续，更推不出可微；方向转盘给出一个生动的反例。
-sidebar_position: 7
+sidebar_position: 8
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
@@ -20,7 +20,7 @@ import DirectionWheel from '@site/src/components/DirectionWheel';
 
 ## 先看一个熟悉的陷阱
 
-在上一讲，我们见过
+在第 02 讲里，我们见过
 
 $$
 f(x,y)=
@@ -218,10 +218,10 @@ $$
 <Quiz
   questions={[
     {
-      q: 'f=xy/(x²+y²)（原点补 0）在原点处，下面哪句正确？',
+      q: '$f=\\frac{xy}{x^2+y^2}$（原点补 0）在原点处，下面哪句正确？',
       options: ['两个偏导存在，且函数连续', '两个偏导存在，但函数不连续', '两个偏导都不存在，但函数连续', '函数可微，偏导不存在'],
       answer: 1,
-      explain: '沿坐标轴 f≡0，所以两个偏导都为 0；沿 y=x 极限为 1/2，与 f(0,0)=0 不等，故不连续。',
+      explain: '沿坐标轴 f≡0，所以两个偏导都为 0；沿 y=x 极限为 $\\frac{1}{2}$，与 f(0,0)=0 不等，故不连续。',
     },
     {
       q: '“可微”比“两个偏导存在”多要求的核心是什么？',
@@ -251,10 +251,10 @@ $$
 - 全微分 $dz=f_x\,dx+f_y\,dy$ 是可微时的线性主部，不是无条件等式。
 
 <div className="pd-next">
-  <Link className="pd-next-link" to="/docs/gradient">
-    <span className="pd-next-kicker">下一讲 · 07</span>
-    <span className="pd-next-title">梯度：把两个偏导装进一个箭头</span>
-    <span className="pd-next-desc">为什么梯度指向最陡上坡？方向导数与等高线有什么关系？</span>
+  <Link className="pd-next-link" to="/docs/chain-rule">
+    <span className="pd-next-kicker">下一讲 · 08</span>
+    <span className="pd-next-title">多元复合函数的求导法则</span>
+    <span className="pd-next-desc">一层套一层的函数怎么求导？沿依赖树的每条路径把偏导相乘。</span>
   </Link>
 </div>
 import Link from '@docusaurus/Link';

@@ -1,0 +1,120 @@
+.continuity {
+  margin-top: 1.6rem;
+}
+
+.formula {
+  margin: 0.85rem 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--dsh-ink);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.6rem;
+}
+
+.plotBg {
+  fill: var(--dsh-surface-2);
+}
+
+.grid {
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.axis {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.axisLabel {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.tick {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.asymptote {
+  stroke: var(--dsh-amber);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--dsh-brand);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.solid {
+  fill: var(--dsh-brand);
+  stroke: var(--dsh-surface);
+  stroke-width: 1.5;
+}
+
+.hole {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-x);
+  stroke-width: 2;
+}
+
+.pointLabel {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.pointLabelBad {
+  fill: var(--dsh-x);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.fixBox {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px dashed var(--dsh-line-strong);
+  border-radius: 11px;
+  background: var(--dsh-surface-2);
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--dsh-ink-soft);
+  cursor: pointer;
+}
+
+.checkRow input {
+  accent-color: var(--dsh-brand);
+}
+
+.fillRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--dsh-muted);
+}
+
+.fillRow input[type='range'] {
+  flex: 1;
+}
+
+.fillRow b {
+  color: var(--dsh-ink);
+  font-variant-numeric: tabular-nums;
+}

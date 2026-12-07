@@ -1,0 +1,104 @@
+.canvasWrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0.4rem 0 0.2rem;
+}
+
+.svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+.edge {
+  stroke: var(--ifm-color-emphasis-300);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease;
+  opacity: 0.55;
+}
+
+.edgeActive {
+  stroke: #0f766e;
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.edgeLabel {
+  fill: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+  stroke: var(--ifm-background-surface-color, #fff);
+  stroke-width: 3;
+}
+
+.node {
+  fill: var(--ifm-background-surface-color, #fff);
+  stroke: var(--ifm-color-emphasis-400);
+  stroke-width: 2;
+  transition: stroke 0.18s ease, fill 0.18s ease;
+}
+
+.nodeActive {
+  stroke: #0f766e;
+  stroke-width: 3;
+}
+
+.nodeTarget {
+  fill: #ccfbf1;
+}
+
+.nodeLabel {
+  fill: var(--ifm-font-color-base, #1f2937);
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.formula {
+  margin-top: 0.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--ifm-color-emphasis-100);
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.formulaHead {
+  font-size: 0.92rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.formulaBody {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0.3rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.termA {
+  color: #0f766e;
+}
+
+.termB {
+  color: #b45309;
+}
+
+.plus {
+  color: var(--ifm-color-emphasis-500);
+  font-weight: 700;
+}
+
+.caption {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ifm-color-emphasis-600);
+  line-height: 1.7;
+}

@@ -1,0 +1,207 @@
+---
+title: 函数的极限：从左右两侧靠近
+sidebar_label: 04 · 函数的极限
+slug: /function-limit
+description: 把数列的 n→∞ 换成 x→x₀：去心邻域、ε-δ 定义、左右极限与极限存在的充要条件。
+sidebar_position: 4
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import EpsilonDeltaLab from '@site/src/components/EpsilonDeltaLab';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="20 分钟" level="建立直觉 + 定义" prereq="数列极限、绝对值不等式" tools="拖动滑块" />
+
+<p className="lesson-lead">
+  数列只能「一项一项往后走」；函数可以「从左边靠、从右边靠、从很远的地方靠」。
+  这一讲把「靠近」的几种方式分清楚，再把数列极限的 ε-N 升级成函数的 <strong>ε-δ</strong>。
+</p>
+
+## 先看一个「挖掉一点」的例子
+
+设
+
+$$
+f(x)=\frac{x^2-1}{x-1}.
+$$
+
+在 $x=1$ 处，分母为 0，函数没有定义。但当 $x$ 靠近 1（但不等于 1）时，可以约分：
+
+$$
+f(x)=\frac{(x-1)(x+1)}{x-1}=x+1\qquad(x\ne 1).
+$$
+
+所以 $x$ 越靠近 1，$f(x)$ 越靠近 2。我们写
+
+$$
+\lim_{x\to 1}\frac{x^2-1}{x-1}=2,
+$$
+
+并特别强调：**这个极限与 $f(1)$ 有没有定义、等于多少，完全无关**。极限看的是「靠近的过程」，不是「到达那一点」。
+
+<Callout variant="define" title="x→x₀ 时的极限（ε-δ）">
+  设函数 $f$ 在 $x_0$ 的某个**去心邻域**内有定义。如果存在常数 $A$，使得对任意 $\varepsilon>0$，都存在 $\delta>0$，当
+  $$
+  0<\vert x-x_0\vert<\delta
+  $$
+  时，总有
+  $$
+  \vert f(x)-A\vert<\varepsilon,
+  $$
+  就称 $x\to x_0$ 时 $f(x)$ 的极限为 $A$，记作
+  $$
+  \lim_{x\to x_0}f(x)=A.
+  $$
+</Callout>
+
+「去心」两个字很关键：$0<\vert x-x_0\vert$ 把 $x=x_0$ 本身排除在外。这就是为什么函数在 $x_0$ 处没定义，也照样可以有极限。
+
+## 无限远：x→∞
+
+除了「靠近某一点」，还可以问「$x$ 越来越大时，$f(x)$ 靠近谁」。
+
+- 若对任意 $\varepsilon>0$，存在 $X>0$，当 $\vert x\vert>X$ 时 $\vert f(x)-A\vert<\varepsilon$，就记 $\lim\limits_{x\to\infty}f(x)=A$。
+- 若只关心 $x$ 往正方向跑，写 $\lim\limits_{x\to+\infty}$；只往负方向跑，写 $\lim\limits_{x\to-\infty}$。
+
+例如
+
+$$
+\lim_{x\to\infty}\frac1x=0,\qquad
+\lim_{x\to+\infty}\frac1x=0,\qquad
+\lim_{x\to-\infty}\frac1x=0.
+$$
+
+而 $\lim\limits_{x\to\infty}x$ 不存在（它跑向无穷，不是收敛到某个有限数）。
+
+## 左右极限
+
+$x$ 靠近 $x_0$ 有两条路：从左边（$x<x_0$）和从右边（$x>x_0$）。
+
+- 左极限：$\lim\limits_{x\to x_0^-}f(x)$，只让 $x<x_0$ 靠近；
+- 右极限：$\lim\limits_{x\to x_0^+}f(x)$，只让 $x>x_0$ 靠近。
+
+**极限存在的充要条件**：
+
+$$
+\lim_{x\to x_0}f(x)=A
+\quad\Longleftrightarrow\quad
+\lim_{x\to x_0^-}f(x)=\lim_{x\to x_0^+}f(x)=A.
+$$
+
+两个单侧极限都存在、并且相等，双侧极限才存在；只要有一个不存在，或者两个不相等，双侧极限就不存在。
+
+### 三个标准例子
+
+**例 1**：$f(x)=\dfrac{\vert x\vert}{x}$ 在 $x=0$。
+
+- $x<0$ 时 $\vert x\vert=-x$，所以 $f(x)=-1$，左极限是 $-1$；
+- $x>0$ 时 $\vert x\vert=x$，所以 $f(x)=1$，右极限是 $1$。
+
+左右不相等，所以 $\lim\limits_{x\to 0}\dfrac{\vert x\vert}{x}$ **不存在**。
+
+**例 2**：$f(x)=\dfrac1x$ 在 $x=0$。
+
+$x\to 0^+$ 时 $1/x\to+\infty$，$x\to 0^-$ 时 $1/x\to-\infty$。两个单侧都不收敛到有限数，所以双侧极限不存在（它不是「无穷大」，而是「不存在」）。
+
+**例 3**：分段函数
+
+$$
+f(x)=\begin{cases}
+x+1, & x<1,\\
+2x, & x\ge 1.
+\end{cases}
+$$
+
+在 $x=1$：左极限 $\lim\limits_{x\to1^-}(x+1)=2$，右极限 $\lim\limits_{x\to1^+}2x=2$，相等，所以 $\lim\limits_{x\to1}f(x)=2$。注意此时 $f(1)=2$，恰好接上了——这就是下一章要讲的「连续」。
+
+## 三条常用性质
+
+1. **唯一性**：极限存在则唯一。
+2. **局部有界性**：若 $\lim\limits_{x\to x_0}f(x)=A$，则存在去心邻域，使 $f$ 在其中**有界**。
+3. **保号性**：若 $A>0$，则在 $x_0$ 的某个去心邻域内 $f(x)>0$（更精确地 $f(x)>A/2$）。
+
+## 归结原则：用数列来研究函数
+
+如果 $\lim\limits_{x\to x_0}f(x)=A$，那么对**任意**满足 $x_n\to x_0$ 且 $x_n\ne x_0$ 的数列，都有 $f(x_n)\to A$。
+
+反过来也成立：如果对每个这样的数列都有 $f(x_n)\to A$，那么函数的极限就是 $A$。
+
+这个原则常用来**证明极限不存在**：只要找到两个都趋于 $x_0$ 的数列，使 $f(x_n)$ 趋于不同的值，极限就不存在。比如例 1 里取 $x_n=1/n$ 和 $x_n=-1/n$，分别得到 $1$ 和 $-1$。
+
+下面这个实验台把 $\varepsilon$ 与 $\delta$ 画成两条带子。拖 $\varepsilon$，看程序给出的 $\delta$ 怎样回应。
+
+<EpsilonDeltaLab />
+
+<Callout variant="try" title="动手任务（约 4 分钟）">
+  1. 选 $f(x)=2x+1$，$x_0=1$。ε=0.1 时 δ 是多少？ε=0.01 呢？两者是什么关系？
+  2. 选 $f(x)=x^2$，$x_0=2$。ε=0.1 时 δ 是多少？带内最大偏差有没有超过 ε？
+  3. 选 $\sin x$，$x_0=0$。δ 和 ε 相等，为什么这样取就够了？
+  4. 选 $\vert x\vert/x$，$x_0=0$。为什么 δ 显示「不存在」？左右两条横带分别在哪里？
+</Callout>
+
+<details className="pd-answer">
+  <summary>任务参考答案</summary>
+
+  1. δ=ε/2：ε=0.1 时 δ=0.05，ε=0.01 时 δ=0.005。ε 缩小 10 倍，δ 也缩小 10 倍。
+  2. δ=min(1, ε/5)=0.02（ε=0.1）。带内最大偏差约 0.04，小于 0.1，校验通过。
+  3. 因为 $\vert\sin x\vert\le\vert x\vert$：只要 $\vert x\vert<\varepsilon$，就有 $\vert\sin x\vert<\varepsilon$，所以 δ=ε 就够用。
+  4. 左极限是 −1、右极限是 1，两条横带（−1±ε 与 1±ε）分开；任何竖带都同时含左右两侧的点，无法同时落进一条带子，所以不存在统一的 δ。
+</details>
+
+<Callout variant="pitfall" title="三个常见错误">
+  1. **把极限和函数值混为一谈**：极限存在不要求 $f(x_0)$ 有定义；$f(x_0)$ 存在也不保证极限等于它。
+  2. **只看一边**：双侧极限要求左右极限都存在且相等；$x\to x_0$ 不是「从右边靠近」。
+  3. **把「不存在」写成「等于无穷」**：$1/x$ 在 0 处极限不存在；只有明确写 $\lim=+\infty$ 时，才是在说「跑向正无穷」。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: 'lim(x→1) (2x+1) 等于？',
+      options: ['1', '2', '3', '不存在'],
+      answer: 2,
+      explain: '把 x=1 代入连续的一次函数即可：2×1+1=3。这里函数在 x=1 处有定义且连续，极限就等于函数值。',
+    },
+    {
+      q: 'f(x)=|x|/x 在 x=0 处？',
+      options: [
+        '极限为 1',
+        '极限为 −1',
+        '极限为 0',
+        '左右极限分别为 −1 和 1，极限不存在',
+      ],
+      answer: 3,
+      explain: 'x<0 时 f(x)=−1，左极限 −1；x>0 时 f(x)=1，右极限 1。左右不相等，双侧极限不存在。',
+    },
+    {
+      q: '若 lim(x→x₀) f(x)=A，则下列哪项一定成立？',
+      options: [
+        'f(x₀)=A',
+        'f 在 x₀ 处有定义',
+        'f 在 x₀ 的某个去心邻域内有界',
+        'f 在 x₀ 处连续',
+      ],
+      answer: 2,
+      explain: '极限存在只保证「靠近时」的行为，不保证 f(x₀) 有定义或等于 A；连续才要求极限等于函数值。局部有界性则是极限存在的必然结果。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- $x\to x_0$ 的极限用 $\varepsilon$-$\delta$ 定义，关键在**去心**：$0<\vert x-x_0\vert<\delta$。
+- $x\to\infty$ 用「$\vert x\vert>X$」定义；$\infty$ 与 $+\infty$ 要分清。
+- 双侧极限存在 ⟺ 左右极限都存在且相等。
+- 极限与 $f(x_0)$ 无关；连续才把两者绑在一起。
+- 归结原则：函数极限可以用数列极限来验证或否定。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/limit-laws">
+    <span className="pd-next-kicker">下一讲 · 05</span>
+    <span className="pd-next-title">极限运算法则与无穷小</span>
+    <span className="pd-next-desc">极限怎么加、减、乘、除？无穷小又是什么？</span>
+  </Link>
+</div>

@@ -1,0 +1,124 @@
+.drill {
+  margin-top: 1.6rem;
+}
+
+.topRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.progress {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--dsh-brand);
+}
+
+.streak {
+  font-size: 0.76rem;
+  color: var(--dsh-muted);
+}
+
+.question {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 1.08rem;
+  font-weight: 650;
+  color: var(--dsh-ink);
+  line-height: 1.9;
+}
+
+.inputRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inputLabel {
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+}
+
+.input {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 0.46rem 0.6rem;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 9px;
+  background: var(--dsh-surface);
+  color: var(--dsh-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.input:focus {
+  outline: 2px solid color-mix(in srgb, var(--dsh-brand) 40%, transparent);
+  outline-offset: 1px;
+  border-color: var(--dsh-brand);
+}
+
+.inputError {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--dsh-x);
+}
+
+.feedback {
+  margin-top: 0.8rem;
+  padding: 0.66rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.good {
+  background: color-mix(in srgb, var(--dsh-teal) 10%, var(--dsh-surface));
+  border: 1px solid color-mix(in srgb, var(--dsh-teal) 28%, var(--dsh-line));
+  color: var(--dsh-ink-soft);
+}
+
+.bad {
+  background: color-mix(in srgb, var(--dsh-x) 7%, var(--dsh-surface));
+  border: 1px solid color-mix(in srgb, var(--dsh-x) 24%, var(--dsh-line));
+  color: var(--dsh-ink-soft);
+}
+
+.steps {
+  margin: 0.8rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--dsh-ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.done {
+  padding: 0.9rem 0;
+}
+
+.doneTitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--dsh-ink);
+}
+
+.doneText {
+  margin: 0 0 0.8rem;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--dsh-ink-soft);
+}

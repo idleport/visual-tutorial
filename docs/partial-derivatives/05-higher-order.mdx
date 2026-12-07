@@ -200,7 +200,7 @@ $$
       explain: '仅有混合偏导存在不够，反例正是两个都存在但不相等。需要它们在点附近存在，并在该点连续（或至少有一个满足更强的可微性条件）。',
     },
     {
-      q: '在反例 f=xy(x²−y²)/(x²+y²)（原点补 0）中，f_xy(0,0) 与 f_yx(0,0) 分别是？',
+      q: '在反例 $f=\\frac{xy(x^2-y^2)}{x^2+y^2}$（原点补 0）中，f_xy(0,0) 与 f_yx(0,0) 分别是？',
       options: ['0 和 0', '1 和 −1', '−1 和 1', '都不存在'],
       answer: 2,
       explain: '先对 x 得 f_x(0,y)=−y，再对 y 求导得 −1；先对 y 得 f_y(x,0)=x，再对 x 求导得 1。两个混合偏导都存在，但不相等。',
@@ -216,10 +216,10 @@ $$
 - 高阶偏导可以继续求；记号顺序要跟教材约定对齐。
 
 <div className="pd-next">
-  <Link className="pd-next-link" to="/docs/differentiability">
+  <Link className="pd-next-link" to="/docs/total-def">
     <span className="pd-next-kicker">下一讲 · 06</span>
-    <span className="pd-next-title">偏导存在，为什么还不够？</span>
-    <span className="pd-next-desc">从“两条切片”到“整个邻域”：连续、可微、切平面之间的裂缝。</span>
+    <span className="pd-next-title">全微分：定义与线性主部</span>
+    <span className="pd-next-desc">把两个方向的切片拼成一张切平面：dz 到底怎样近似 Δz？</span>
   </Link>
 </div>
 import Link from '@docusaurus/Link';

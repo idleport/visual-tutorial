@@ -1,9 +1,9 @@
 ---
 title: 易错点清单与综合自测
-sidebar_label: 09 · 易错点 & 自测
+sidebar_label: 14 · 易错点 & 自测
 slug: /pitfalls
 description: 偏导数一章最常见的十个坑、纸笔速查表，以及一套带解析的综合自测。
-sidebar_position: 10
+sidebar_position: 15
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
@@ -19,19 +19,19 @@ import Checklist from '@site/src/components/Checklist';
 
 ## 十个高频坑
 
-### 坑 1：$\partial$ 与 $d$ 混用
+### 坑 1：∂ 与 d 混用
 
 一元导数 $\dfrac{dz}{dx}$ 不需要声明“谁被固定”；偏导 $\dfrac{\partial z}{\partial x}$ 则隐含“固定其余变量”。写 $\dfrac{dz}{dx}$ 表示偏导，会把“其余变量也一起变”的误会带进来。
 
-### 坑 2：以为 $\partial z/\partial x$ 可以约分
+### 坑 2：以为 ∂z/∂x 可以约分
 
-$\dfrac{\partial z}{\partial x}$ 是一个整体记号，不是分数。$\partial z$ 单独没有定义，说“约掉 $\partial$ 得 $z/x$”是错的。
+$\dfrac{\partial z}{\partial x}$ 是一个整体记号，不是分数。$\partial z$ 单独没有定义，说“约掉 $\partial$ 得 $\frac{z}{x}$”是错的。
 
 :::caution[反例]
 令 $z=x+y$。则 $\dfrac{\partial z}{\partial x}=1$，但 $\dfrac{z}{x}=1+\dfrac{y}{x}$。两者显然不同，而且后者还依赖于 $y$。
 :::
 
-### 坑 3：把 $y$ 当常数，却把 $y$ 的项漏掉
+### 坑 3：把 y 当常数，却把 y 的项漏掉
 
 对 $x$ 求偏导时，$y^3$ 是常数，导数为 0；但 $xy^3$ 的导数是 $y^3$，不是 0。区别在于**这一项里有没有 $x$**。
 
@@ -123,7 +123,7 @@ $$
       q: 'f(x,y)=|x|+y 在原点，关于偏导的说法哪个正确？',
       options: ['f_x 与 f_y 都存在', 'f_x 存在，f_y 不存在', 'f_x 不存在，f_y 存在', '两者都不存在'],
       answer: 2,
-      explain: 'f_x 的差商是 |h|/h，左右极限 ±1，不存在；f_y 的差商是 k/k=1，存在。',
+      explain: 'f_x 的差商是 $\\frac{|h|}{h}$，左右极限 ±1，不存在；f_y 的差商是 $\\frac{k}{k}=1$，存在。',
     },
     {
       q: '曲面 z=x²+y² 在点 (1,1,2) 处的切平面是？',
@@ -163,9 +163,9 @@ $$
     },
     {
       q: '下面哪个函数在原点处两个偏导都存在，但不连续？',
-      options: ['x²+y²', 'xy/(x²+y²)（原点补 0）', '√(x²+y²)', 'sin(xy)'],
+      options: ['x²+y²', '$\\frac{xy}{x^2+y^2}$（原点补 0）', '√(x²+y²)', 'sin(xy)'],
       answer: 1,
-      explain: '沿两条坐标轴它恒为 0，偏导存在；沿 y=x 极限为 1/2，不连续。√(x²+y²) 连续但偏导不存在。',
+      explain: '沿两条坐标轴它恒为 0，偏导存在；沿 y=x 极限为 $\\frac{1}{2}$，不连续。√(x²+y²) 连续但偏导不存在。',
     },
   ]}
 />
@@ -191,13 +191,15 @@ $$
 - 几何没画面 → 回 <Link to="/docs/geometry">03 · 几何意义</Link>，把曲面转台拖到侧视
 - 计算总错 → 回 <Link to="/docs/computation">04 · 计算法则</Link>，做十道靶场
 - 混合偏导不理解 → 回 <Link to="/docs/higher-order">05 · 高阶偏导</Link>，把反例点拖回原点
-- 可微/连续混乱 → 回 <Link to="/docs/differentiability">06 · 偏导 ≠ 可微</Link>
-- 梯度没直觉 → 回 <Link to="/docs/gradient">07 · 梯度</Link>，按「对齐梯度」再按「垂直梯度」
+- 全微分不清 → 回 <Link to="/docs/total-def">06 · 全微分：定义与线性主部</Link>
+- 可微/连续混乱 → 回 <Link to="/docs/differentiability">07 · 偏导 ≠ 可微</Link>
+- 复合求导不熟 → 回 <Link to="/docs/chain-rule">08 · 复合函数求导</Link>，把依赖树的每条路径数一遍
+- 梯度没直觉 → 回 <Link to="/docs/gradient">12 · 梯度</Link>，按「对齐梯度」再按「垂直梯度」
 :::
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/lab">
-    <span className="pd-next-kicker">最后一站 · 10</span>
+    <span className="pd-next-kicker">下一讲 · 15</span>
     <span className="pd-next-title">GeoGebra 3D 工坊</span>
     <span className="pd-next-desc">用自己的手，把函数、平面和截线拼出来。</span>
   </Link>

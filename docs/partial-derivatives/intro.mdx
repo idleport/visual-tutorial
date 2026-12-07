@@ -2,7 +2,7 @@
 title: 教程导览：偏导数，其实是在问一个很小的问题
 sidebar_label: 教程导览
 slug: /
-description: 用「切片」的直觉理解偏导数：从一元导数出发，经过定义、几何、计算、高阶、可微与梯度，最后落到应用和自测。
+description: 用「切片」的直觉理解偏导数：从定义、几何、计算、高阶，到全微分与可微、多元复合函数求导，再到梯度、极值与综合自测。
 sidebar_position: 1
 ---
 
@@ -77,17 +77,18 @@ $$
 1. **先切片**：把曲面切成一条曲线，偏导就退化成你熟悉的一元导数。
 2. **再定义**：把“切片”写成极限，弄清楚记号 $\partial$ 和 $d$ 的区别。
 3. **看几何**：两条切线、一个切平面，曲面在一点附近长什么样。
-4. **动手算**：把另一个变量当常数，练到不假思索。
-5. **往深走**：高阶偏导、混合偏导、偏导存在却不连续/不可微的反例。
-6. **装回整体**：全微分、梯度、方向导数，最后落到误差估计和极值。
+4. **动手算**：把另一个变量当常数，练到不假思索；再往深走，看高阶偏导与混合偏导。
+5. **拼成整体**：把两个方向的切片拼成一张切平面，讲清全微分与“可微”到底在说什么。
+6. **层层套娃**：函数套函数时，用依赖树把多元复合函数的求导法则（链式法则）一条条理出来。
+7. **拿去用**：全微分的近似与误差、梯度与方向导数、极值，最后用一套综合自测收尾。
 
 ## 教程地图
 
-整门《高等数学》按章安排如下（标「待填充」的讲义正在整理；本教程当前已上线的是第 8 章）：
+整门《高等数学》按章安排如下（标「待填充」的讲义正在整理；本教程当前已上线的是第 1 章与第 8 章）：
 
 | 章 | 内容 | 状态 |
 | --- | --- | --- |
-| <Link to="/docs/functions-limits">第 1 章</Link> | 函数与极限 | 待填充 |
+| <Link to="/docs/functions-limits">第 1 章</Link> | 函数与极限（已上线，明细见章导览） | 已上线 |
 | <Link to="/docs/derivative-differential">第 2 章</Link> | 导数与微分 | 待填充 |
 | <Link to="/docs/mean-value-theorems">第 3 章</Link> | 微分中值定理与导数应用 | 待填充 |
 | <Link to="/docs/indefinite-integral">第 4 章</Link> | 不定积分 | 待填充 |
@@ -99,6 +100,11 @@ $$
 | <Link to="/docs/line-surface-integrals">第 10 章</Link> | 曲线积分与曲面积分 | 待填充 |
 | <Link to="/docs/infinite-series">第 11 章</Link> | 无穷级数 | 待填充 |
 
+<Callout variant="try" title="第 1 章已上线">
+  函数与极限这一章已经补齐：<Link to="/docs/functions-limits">章导览 + 9 讲</Link>。
+  想按整门高等数学的顺序学，就从第 1 章开始；只关心偏导数，可以直接跳到第 8 章。
+</Callout>
+
 ### 第 8 章 · 多元函数微分学（已上线）
 
 | 讲 | 内容 | 你会解决的问题 | 动手实验 |
@@ -108,16 +114,16 @@ $$
 | <Link to="/docs/geometry">03</Link> | 几何意义 | 两条切线怎样张成切平面？ | 曲面转台 |
 | <Link to="/docs/computation">04</Link> | 计算法则 | 怎样又快又不出错？ | 偏导靶场 |
 | <Link to="/docs/higher-order">05</Link> | 高阶偏导 | $f_{xy}$ 和 $f_{yx}$ 一定相等吗？ | 混合偏导实验室 |
-| <Link to="/docs/differentiability">06</Link> | 偏导 ≠ 可微 | 为什么“两个方向”不够？ | 方向转盘 |
-| <Link to="/docs/gradient">07</Link> | 梯度与方向导数 | 最陡上坡是哪个方向？ | 梯度罗盘 |
-| <Link to="/docs/applications">08</Link> | 应用 | 切平面、误差、极值怎么用？ | 面积微分实验室 |
-| <Link to="/docs/pitfalls">09</Link> | 易错点与自测 | 我到底学会了没有？ | 综合小测 |
-| <Link to="/docs/lab">10</Link> | GeoGebra 工坊 | 自己动手转曲面、切曲线 | GeoGebra 3D |
-| <Link to="/docs/total-intro">11</Link> | 全微分导览 | 怎样把两块切片拼成一张平面？ | —（导览） |
-| <Link to="/docs/total-def">12</Link> | 定义与线性主部 | dz 凭什么代表 Δz？ | 线性化实验台 |
-| <Link to="/docs/total-computation">13</Link> | 计算与形式不变性 | 全微分怎么算？形式不变性是什么？ | — |
-| <Link to="/docs/total-approx">14</Link> | 近似与误差传播 | 怎样用它做近似、估误差？ | 误差传播实验室 |
-| <Link to="/docs/total-review">15</Link> | 易错点与综合自测 | 我到底学会了吗？ | 综合自测 |
+| <Link to="/docs/total-def">06</Link> | 全微分：定义与线性主部 | $dz$ 凭什么代表 $\Delta z$？ | 线性化实验台 |
+| <Link to="/docs/differentiability">07</Link> | 偏导 ≠ 可微 | 为什么“两个方向”不够？ | 方向转盘 |
+| <Link to="/docs/chain-rule">08</Link> | 多元复合函数求导法则 | 函数套函数，怎么一层层求偏导？ | 依赖树（点选） |
+| <Link to="/docs/total-computation">09</Link> | 全微分计算与形式不变性 | 全微分怎么算？形式不变性是什么？ | — |
+| <Link to="/docs/total-approx">10</Link> | 近似与误差传播 | 怎样用它做近似、估误差？ | 误差传播实验室 |
+| <Link to="/docs/total-review">11</Link> | 全微分专项自测 | 全微分我到底学会了没有？ | 综合小测 |
+| <Link to="/docs/gradient">12</Link> | 梯度与方向导数 | 最陡上坡是哪个方向？ | 梯度罗盘 |
+| <Link to="/docs/applications">13</Link> | 应用 | 切平面、误差、极值怎么用？ | 面积微分实验室 |
+| <Link to="/docs/pitfalls">14</Link> | 易错点与综合自测 | 整章我到底学会了没有？ | 综合小测 |
+| <Link to="/docs/lab">15</Link> | GeoGebra 工坊 | 自己动手转曲面、切曲线 | GeoGebra 3D |
 
 <Callout variant="try" title="先玩，再看公式">
   第 01 讲就放了一个可拖动的切片台。建议你现在先跳过去玩两分钟，再回来读定义——
@@ -174,7 +180,7 @@ $$
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/slice">
-    <span className="pd-next-kicker">下一讲 · 01</span>
+    <span className="pd-next-kicker">第 8 章 · 01</span>
     <span className="pd-next-title">切片：把二元函数变回一元函数</span>
     <span className="pd-next-desc">先不写极限。拿一把刀，把曲面切开看看。</span>
   </Link>

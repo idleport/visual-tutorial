@@ -1,0 +1,218 @@
+---
+title: 极限运算法则与无穷小
+sidebar_label: 05 · 运算法则与无穷小
+slug: /limit-laws
+description: 极限的四则运算法则、无穷小与无穷大、等价无穷小替换，以及 0/0、∞/∞ 两类未定式怎么处理。
+sidebar_position: 5
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import LimitDrill from '@site/src/components/LimitDrill';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="20 分钟" level="计算训练" prereq="极限的定义" tools="键盘输入" />
+
+<p className="lesson-lead">
+  前面两讲把「极限是什么」说清楚了，这一讲开始「算极限」。
+  好消息是：极限和加减乘除基本「可交换」；坏消息是，有两类式子不能直接代，需要先变形。
+</p>
+
+## 无穷小：以 0 为极限的变量
+
+如果 $\lim\limits_{x\to x_0}\alpha(x)=0$（或 $x\to\infty$ 时），就称 $\alpha(x)$ 是 $x\to x_0$ 时的**无穷小**。
+
+要点：
+
+- 无穷小是一个**变量**（随 $x$ 变化），不是一个「很小的数」；
+- 常数 $0$ 是无穷小（它的极限就是 0）；
+- 无穷小可以正、可以负、可以来回变号；唯一的要求是「绝对值越来越小，趋向 0」。
+
+**无穷大**则相反：如果对任意 $M>0$，都存在去心邻域使 $\vert f(x)\vert>M$，就称 $f(x)$ 是无穷大，记 $\lim f(x)=\infty$。
+
+两者有一个干净的关系：若 $\alpha$ 是无穷小且 $\alpha\ne 0$，则 $\dfrac1\alpha$ 是无穷大；若 $f$ 是无穷大，则 $\dfrac1f$ 是无穷小。
+
+<Callout variant="pitfall" title="0 是无穷小，但 0 不能作分母">
+  说「0 是无穷小」没问题；但「无穷小的倒数一定是无穷大」需要 $\alpha\ne 0$ 这个前提。
+  像 $x\sin\frac1x$ 在 $x\to0$ 时是无穷小，可它在很多点恰好等于 0，倒数根本没有定义。
+</Callout>
+
+## 无穷小的三条性质
+
+1. **有限个**无穷小的和、差仍是无穷小（无限个不一定）。
+2. **有限个**无穷小的乘积仍是无穷小。
+3. **有界函数 × 无穷小 = 无穷小**。这条特别有用：$\sin\frac1x$ 有界，$x$ 是无穷小，所以 $x\sin\frac1x\to0$。
+
+## 极限的四则运算法则
+
+设 $\lim f(x)=A$，$\lim g(x)=B$（两个极限都存在且有限），则
+
+$$
+\begin{aligned}
+\lim\,[f(x)\pm g(x)]&=A\pm B,\\
+\lim\,[f(x)g(x)]&=AB,\\
+\lim\frac{f(x)}{g(x)}&=\frac AB\qquad(B\ne0).
+\end{aligned}
+$$
+
+另外，常数可以提出来：$\lim\,[c\,f(x)]=cA$。
+
+**前提不能丢**：两个极限都存在，才能拆开算；商的法则还要求分母极限不为 0。如果 $\lim f$ 不存在，$\lim(f+g)$ 仍可能存在（比如 $f=x$、$g=-x$ 在 $x\to\infty$ 时），不能硬拆。
+
+<Callout variant="insight" title="为什么这些法则成立？">
+  直觉来自「误差可以控制」：$f\to A$、$g\to B$，那么 $f+g$ 与 $A+B$ 的差，就是两个误差相加，仍然可以任意小。
+  严格的 ε-δ 证明就是把「两个误差各分一半」写出来。
+</Callout>
+
+## 两类未定式：先变形，再代值
+
+直接代入会得到 $\frac00$ 或 $\frac\infty\infty$ 的，叫**未定式**。「未定」的意思是：结果取决于具体的函数，不能一概而论。
+
+### 0/0：因式分解、有理化
+
+**例 1**：
+
+$$
+\lim_{x\to1}\frac{x^2-1}{x-1}
+=\lim_{x\to1}\frac{(x-1)(x+1)}{x-1}
+=\lim_{x\to1}(x+1)=2.
+$$
+
+**例 2**：
+
+$$
+\lim_{x\to0}\frac{\sqrt{1+x}-1}{x}
+=\lim_{x\to0}\frac{(1+x)-1}{x(\sqrt{1+x}+1)}
+=\lim_{x\to0}\frac{1}{\sqrt{1+x}+1}
+=\frac12.
+$$
+
+### ∞/∞：同除最高次
+
+**例 3**：
+
+$$
+\lim_{x\to\infty}\frac{3x^2+2x+1}{x^2-x}
+=\lim_{x\to\infty}\frac{3+\frac2x+\frac1{x^2}}{1-\frac1x}
+=\frac31=3.
+$$
+
+规律：分子分母同除最高次幂，低次项都趋于 0，剩下最高次项的系数比。若分母次数更高，极限是 0；若分子次数更高，则跑向无穷。
+
+## 无穷小的比较
+
+两个无穷小都趋于 0，但「趋近的速度」可能差很多。设 $\alpha,\beta$ 都是无穷小，且 $\alpha\ne0$：
+
+- 若 $\lim\dfrac{\beta}{\alpha}=0$，称 $\beta$ 是比 $\alpha$ **高阶**的无穷小，记 $\beta=o(\alpha)$；
+- 若 $\lim\dfrac{\beta}{\alpha}=c\ne0$，称二者**同阶**；
+- 若 $\lim\dfrac{\beta}{\alpha}=1$，称二者**等价**，记 $\beta\sim\alpha$。
+
+**等价无穷小替换定理**：若 $\alpha\sim\alpha'$，$\beta\sim\beta'$，且 $\lim\dfrac{\beta'}{\alpha'}$ 存在，则
+
+$$
+\lim\frac{\beta}{\alpha}=\lim\frac{\beta'}{\alpha'}.
+$$
+
+也就是说，在**乘除**里，可以把因子换成它的等价无穷小。
+
+<Callout variant="pitfall" title="加减里不能随便换">
+  经典反例：$\lim\limits_{x\to0}\dfrac{x-\sin x}{x^3}=\dfrac16$。
+  如果直接把 $\sin x$ 换成 $x$，会得到 $\dfrac{x-x}{x^3}=0$，完全错了——因为 $x-\sin x$ 是两个**同阶项相减**，
+  误差被放大成了 $x^3$ 量级。等价替换只对乘除因子安全；加减要先通分、因式分解或合并同类项。
+</Callout>
+
+### 常用等价无穷小（x→0）
+
+| 函数 | 等价于 |
+| --- | --- |
+| $\sin x$ | $x$ |
+| $\tan x$ | $x$ |
+| $\arcsin x$ | $x$ |
+| $\arctan x$ | $x$ |
+| $1-\cos x$ | $\dfrac{x^2}{2}$ |
+| $\ln(1+x)$ | $x$ |
+| $e^x-1$ | $x$ |
+| $(1+x)^a-1$ | $ax$ |
+
+这些都可以用「两个重要极限」或泰勒展开验证。用的时候注意：$x$ 换成 $3x$、$x^2$ 等整体时，公式照样成立，例如 $\sin 3x\sim 3x$、$e^{2x}-1\sim 2x$。
+
+## 例题
+
+<Fold summary="例：求 lim(x→0) (e^{2x}−1)/x。">
+
+  由 $e^u-1\sim u$（$u\to0$），令 $u=2x$，得 $e^{2x}-1\sim 2x$。所以
+  $$
+  \lim_{x\to0}\frac{e^{2x}-1}{x}
+  =\lim_{x\to0}\frac{2x}{x}=2.
+  $$
+</Fold>
+
+<Fold summary="例：求 lim(x→0) (1−cos x)/x²。">
+
+  由 $1-\cos x\sim\dfrac{x^2}{2}$，得
+  $$
+  \lim_{x\to0}\frac{1-\cos x}{x^2}
+  =\lim_{x\to0}\frac{x^2/2}{x^2}=\frac12.
+  $$
+</Fold>
+
+## 动手实验：极限靶场
+
+下面 12 道题覆盖了因式分解、有理化、等价替换、∞/∞ 和「有界 × 无穷小」。输入数字或分数判分，做错可以看提示再来。
+
+<LimitDrill />
+
+<Callout variant="try" title="动手任务（约 5 分钟）">
+  1. 先做前 4 题，全部用因式分解或等价替换；卡住时先看提示，不要直接看步骤。
+  2. 第 7、8 题是 ∞/∞：先判断分子分母的次数，再决定答案是 0、系数比，还是无穷。
+  3. 第 12 题是「有界 × 无穷小」，想想为什么不能直接代入。
+  4. 做完一轮后点「重新洗牌」，看首答正确率有没有提高。
+</Callout>
+
+<Callout variant="pitfall" title="四个高频错误">
+  1. **忘前提**：两个极限都存在才能拆；$\lim(f+g)$ 存在不保证 $\lim f$、$\lim g$ 各自存在。
+  2. **∞−∞ 直接得 0**：错，要先通分或有理化。
+  3. **加减里用等价替换**：见上面的 $x-\sin x$ 反例。
+  4. **把无穷小当成 0 直接约**：无穷小是「趋于 0」，不是「等于 0」；约分前要说明它不为 0。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: 'lim(x→1) (x²−1)/(x−1) 等于？',
+      options: ['0', '1', '2', '不存在'],
+      answer: 2,
+      explain: '因式分解：(x²−1)/(x−1)=(x+1)，x→1 时趋于 2。x=1 处原式无定义，但极限看的是去心邻域。',
+    },
+    {
+      q: '下列等价无穷小（x→0）中，错误的是？',
+      options: ['sin x ~ x', '1−cos x ~ x²/2', 'ln(1+x) ~ x', 'eˣ−1 ~ x²'],
+      answer: 3,
+      explain: 'eˣ−1 ~ x，不是 x²。其余三条都是标准等价无穷小。',
+    },
+    {
+      q: 'lim(x→0) sin(3x)/x 等于？',
+      options: ['0', '1', '3', '不存在'],
+      answer: 2,
+      explain: 'sin(3x) ~ 3x，所以 sin(3x)/x ~ 3x/x = 3。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 无穷小 = 以 0 为极限的变量；$0$ 是无穷小，但无穷小不一定是 $0$。
+- 四则法则：两个极限都存在才能拆；分母极限不为 0 才能除。
+- $0/0$ 用因式分解/有理化；$\infty/\infty$ 同除最高次。
+- 等价无穷小替换只在**乘除**中安全；加减先变形。
+- 常用等价表要背熟：$\sin x\sim x$、$1-\cos x\sim x^2/2$、$\ln(1+x)\sim x$、$e^x-1\sim x$。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/two-important-limits">
+    <span className="pd-next-kicker">下一讲 · 06</span>
+    <span className="pd-next-title">两个重要极限</span>
+    <span className="pd-next-desc">sin x/x → 1 与 (1+1/x)ˣ → e，两个必须记住的极限。</span>
+  </Link>
+</div>

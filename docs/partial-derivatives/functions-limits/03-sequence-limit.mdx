@@ -1,0 +1,202 @@
+---
+title: 数列极限：无限靠近到底是什么意思
+sidebar_label: 03 · 数列极限
+slug: /sequence-limit
+description: 从 1/n 的数值表出发，把「无限靠近」写成 ε-N 定义；再看收敛、发散、有界性与夹逼准则。
+sidebar_position: 3
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import SequenceLimitLab from '@site/src/components/SequenceLimitLab';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="18 分钟" level="建立直觉 + 定义" prereq="函数、绝对值、不等式" tools="拖动滑块" />
+
+<p className="lesson-lead">
+  极限是微积分的语言，而数列极限是它最干净的版本：没有连续变量，只有一个一个往后排的数。
+  这一讲只回答一个问题：<strong>说一个数列「趋于 L」，到底在说什么？</strong>
+</p>
+
+## 从 1/n 说起
+
+看这个数列：
+
+$$
+1,\ \frac12,\ \frac13,\ \frac14,\ \dots,\ \frac1n,\ \dots
+$$
+
+把前几项列成表：
+
+| $n$ | 1 | 2 | 5 | 10 | 100 | 1000 |
+| --- | --- | --- | --- | --- | --- | --- |
+| $a_n=1/n$ | 1 | 0.5 | 0.2 | 0.1 | 0.01 | 0.001 |
+
+直观上，它「越来越接近 0」。但「越来越接近」是一句很模糊的话：
+
+- 接近 0.1 算不算近？
+- 接近 0.000001 呢？
+- 如果我说「必须近到 10⁻¹²」，你能保证从某一项之后都做到吗？
+
+数学要把「要多近有多近」变成一个可以检查的句子。办法是：**你先给出允许的误差，我再告诉你从第几项开始保证不超**。
+
+<Callout variant="define" title="数列极限的 ε-N 定义">
+  设 $\{a_n\}$ 是一个数列，$L$ 是一个常数。如果对**任意**给定的 $\varepsilon>0$，都**存在**一个正整数 $N$，使得当 $n>N$ 时，总有
+  $$
+  \vert a_n-L\vert<\varepsilon,
+  $$
+  那么就称数列 $\{a_n\}$ **收敛于 $L$**，记作
+  $$
+  \lim_{n\to\infty}a_n=L.
+  $$
+  如果不存在这样的 $L$，就说这个数列**发散**。
+</Callout>
+
+这个定义里，谁先谁后很重要：
+
+1. **你**先给 $\varepsilon$（允许的误差）；
+2. **我**再给出 $N$（从第几项之后保证）；
+3. 从此以后（$n>N$），所有项都必须落在 $L$ 的 $\varepsilon$ 邻域里。
+
+$\varepsilon$ 越小，$N$ 通常越大。**$N$ 可以依赖 $\varepsilon$**，但不能依赖 $n$。
+
+## 几何图像：一条带子
+
+把 $L\pm\varepsilon$ 画成一条水平带子。定义说的是：
+
+> 不管你把带子收得多窄，从某一项开始，后面所有点都掉在这条带子里。
+
+带子外面的点只能有**有限个**（最多前 $N$ 个）。这就是「极限只由足够靠后的项决定」的准确含义。
+
+## 例：证明 lim 1/n = 0
+
+要证：对任意 $\varepsilon>0$，存在 $N$，当 $n>N$ 时 $\left\vert\frac1n-0\right\vert<\varepsilon$。
+
+**找 N**：要让 $\frac1n<\varepsilon$，只需 $n>\frac1\varepsilon$。所以取
+
+$$
+N=\left\lceil\frac1\varepsilon\right\rceil
+$$
+
+（不小于 $1/\varepsilon$ 的最小整数）。当 $n>N$ 时，
+
+$$
+\frac1n<\frac1N\le\varepsilon,
+$$
+
+严格说 $n>N$ 给出 $1/n<1/N\le\varepsilon$，即 $1/n<\varepsilon$。证完。
+
+<Callout variant="insight" title="证明的套路">
+  ε-N 证明不是「算出极限」，而是「给定 ε，把 N 找出来」。找 N 的过程通常从不等式
+  $\vert a_n-L\vert<\varepsilon$ 反解出 $n>$ 某个东西，再取整。
+</Callout>
+
+## 收敛与发散
+
+- **收敛**：存在有限数 $L$，使 $\lim a_n=L$。
+- **发散**：不存在这样的 $L$。发散有两种常见样子：跑向无穷（$a_n=n$），或者在几个值之间来回跳（$a_n=(-1)^n$）。
+
+判断 $(-1)^n$ 发散，最方便的工具是**子列**：
+
+- 取偶数项：$a_{2k}=1$，这个子列恒为 1，极限是 1；
+- 取奇数项：$a_{2k-1}=-1$，这个子列恒为 −1，极限是 −1。
+
+如果整个数列收敛于 $L$，那么**任何**子列都必须收敛于同一个 $L$。现在两个子列极限不同，所以原数列不可能收敛。
+
+<Callout variant="pitfall" title="「越来越接近」不等于「收敛」">
+  数列 $1,\ 0,\ 1,\ 0,\ 1,\ 0,\dots$ 的每一项都「接近」0 或 1，但它不收敛。
+  另一个常见误解是：$a_n=1+\frac1n$ 的每一项都大于 1，所以极限「应该大于 1」——错，极限等于 1，**极限不要求取到**。
+</Callout>
+
+## 三条常用性质
+
+1. **唯一性**：收敛数列的极限只有一个。若同时有 $\lim a_n=L$ 和 $\lim a_n=M$，则 $L=M$。
+2. **有界性**：收敛数列一定有界。反过来不成立：$(-1)^n$ 有界，但发散。
+3. **保号性**：若 $\lim a_n=L>0$，那么从某一项起 $a_n>0$（更精确地，$a_n>L/2$）。极限为正，尾巴就为正。
+
+## 夹逼准则
+
+如果存在两个数列 $\{b_n\}$、$\{c_n\}$，满足
+
+$$
+b_n\le a_n\le c_n\quad(n\ge n_0),
+$$
+
+并且 $\lim b_n=\lim c_n=L$，那么 $\lim a_n=L$。
+
+**例**：证明 $\lim \dfrac{\sin n}{n}=0$。
+
+因为 $\vert\sin n\vert\le 1$，所以
+
+$$
+-\frac1n\le \frac{\sin n}{n}\le \frac1n.
+$$
+
+左右两边的极限都是 0，由夹逼准则，中间的极限也是 0。这个例子后面还会用到：**有界量乘无穷小，还是无穷小**。
+
+## 动手实验：把 ε 调小
+
+下面这个实验台把点列和 $\varepsilon$ 带画在一起。选一个数列，拖动 ε，看「从第几项开始全部落入带内」。
+
+<SequenceLimitLab />
+
+<Callout variant="try" title="动手任务（约 4 分钟）">
+  1. 选 $a_n=1/n$，ε 取 0.1。N 是多少？再把 ε 调到 0.01，N 变成多少？
+  2. 选 $a_n=n/(n+2)$，ε 取 0.01。为什么显示「画面外」？这和它收敛矛盾吗？
+  3. 选 $a_n=(-1)^n$。带子还在吗？为什么找不到 N？
+  4. 选 $a_n=\sin(n)/n$，观察振幅怎样被 $1/n$ 压小。
+</Callout>
+
+<details className="pd-answer">
+  <summary>任务参考答案</summary>
+
+  1. ε=0.1 时 N=10（n>10 后 1/n 小于 0.1）；ε=0.01 时 N=100。ε 缩小 10 倍，N 放大约 10 倍。
+  2. 不矛盾。$n/(n+2)$ 收敛到 1，但速度慢：ε=0.01 需要 $2/(n+2)<0.01$，即 $n>198$，超出画面只画到 100 的范围。把 ε 调大就能在画面内看到 N。
+  3. 没有带子：$(-1)^n$ 不收敛，没有 L，也就没有 $L\pm\varepsilon$。它在 1 和 −1 之间跳，任何一条窄带都锁不住它。
+  4. $\vert\sin n\vert\le 1$，所以振幅被 $1/n$ 压住；上下包络线是 $\pm 1/n$，一起趋向 0。
+</details>
+
+<Quiz
+  questions={[
+    {
+      q: '数列 aₙ=(n+1)/n 的极限是？',
+      options: ['0', '1', '2', '不存在'],
+      answer: 1,
+      explain: '(n+1)/n = 1 + 1/n。1/n→0，所以整个数列趋于 1。',
+    },
+    {
+      q: '下列数列中发散的是？',
+      options: ['aₙ = 1/n', 'aₙ = (n+1)/n', 'aₙ = 1 + (−1)ⁿ/n', 'aₙ = (−1)ⁿ'],
+      answer: 3,
+      explain: '前三个都收敛（分别趋于 0、1、1）；(−1)ⁿ 的偶子列趋于 1、奇子列趋于 −1，两个子列极限不同，所以发散。',
+    },
+    {
+      q: '在 ε-N 定义里，N 的作用是？',
+      options: [
+        'N 是数列的最大值',
+        'N 是允许的误差',
+        '从第 N 项之后，所有项都落在 L±ε 内',
+        'N 必须等于 ε',
+      ],
+      answer: 2,
+      explain: 'ε 是误差上限，N 是「从第几项之后保证」的分界；N 可以依赖 ε，通常 ε 越小 N 越大。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 数列极限：**任意 ε>0，存在 N，n>N 时 $\vert a_n-L\vert<\varepsilon$**。
+- 几何上就是：再窄的带子，外面也只能剩有限个点。
+- 收敛 ⇒ 有界；有界不一定收敛。两个子列极限不同 ⇒ 发散。
+- 夹逼准则：被两条趋于同一极限的「夹板」夹住，极限就被定住了。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/function-limit">
+    <span className="pd-next-kicker">下一讲 · 04</span>
+    <span className="pd-next-title">函数的极限：从左右两侧靠近</span>
+    <span className="pd-next-desc">把 n→∞ 换成 x→x₀，再学 ε-δ 与左右极限。</span>
+  </Link>
+</div>

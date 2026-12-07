@@ -1,0 +1,117 @@
+.eps {
+  margin-top: 1.6rem;
+}
+
+.formula {
+  margin: 0.85rem 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--dsh-ink);
+}
+
+.hintInline {
+  margin: 0;
+  grid-column: 1 / -1;
+  align-self: end;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--dsh-muted);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.85rem;
+}
+
+.plotBg {
+  fill: var(--dsh-surface-2);
+}
+
+.xBand {
+  fill: color-mix(in srgb, var(--dsh-amber) 14%, transparent);
+  stroke: color-mix(in srgb, var(--dsh-amber) 38%, transparent);
+  stroke-width: 1;
+}
+
+.yBand {
+  fill: color-mix(in srgb, var(--dsh-brand) 10%, transparent);
+  stroke: color-mix(in srgb, var(--dsh-brand) 28%, transparent);
+  stroke-width: 1;
+}
+
+.grid {
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.tick {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.aLine {
+  stroke: var(--dsh-brand);
+  stroke-width: 1.1;
+  stroke-dasharray: 5 4;
+}
+
+.x0Line {
+  stroke: var(--dsh-amber);
+  stroke-width: 1.1;
+  stroke-dasharray: 5 4;
+}
+
+.lineLabel,
+.aLabel {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--dsh-brand);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.point {
+  fill: var(--dsh-brand);
+  stroke: var(--dsh-surface);
+  stroke-width: 1.6;
+}
+
+.hole {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-x);
+  stroke-width: 2;
+}
+
+.sideLine {
+  stroke: var(--dsh-x);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+
+.sideLabel {
+  fill: var(--dsh-x);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.presetNote {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--dsh-ink-soft);
+}
+.noLimit {
+  fill: var(--dsh-x);
+  font-size: 12px;
+  font-weight: 700;
+}

@@ -1,0 +1,186 @@
+.gallery {
+  margin-top: 1.6rem;
+}
+
+.formula {
+  margin: 0.85rem 0 0.35rem;
+  font-size: 1.05rem;
+  color: var(--dsh-ink);
+}
+
+.singleControl {
+  margin-top: 0.6rem;
+  max-width: 320px;
+}
+
+.controls {
+  margin-top: 0.55rem;
+}
+
+.aNote {
+  margin: 0;
+  align-self: end;
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+  line-height: 1.6;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  margin-top: 0.4rem;
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plotBg {
+  fill: var(--dsh-surface-2);
+}
+
+.grid {
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.axis {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.axisLabel {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.tick {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--dsh-brand);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.probe {
+  stroke: var(--dsh-teal);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
+}
+
+.point {
+  fill: var(--dsh-teal);
+  stroke: var(--dsh-surface);
+  stroke-width: 1.5;
+}
+
+.pointHole {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-x);
+  stroke-width: 2;
+}
+
+.props {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.props > div {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: baseline;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px dashed var(--dsh-line);
+}
+
+.props > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.props dt {
+  font-size: 0.74rem;
+  color: var(--dsh-muted);
+}
+
+.props dd {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dsh-ink);
+  line-height: 1.55;
+}
+
+.sliderRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.9rem 0 0.2rem;
+}
+
+.sliderLabel {
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+  white-space: nowrap;
+}
+
+.sliderValue {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .sliderRow {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+
+.invalidInline {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--dsh-x);
+}
+
+.invalidChart {
+  fill: var(--dsh-x);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.invalidPanel {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px dashed color-mix(in srgb, var(--dsh-x) 30%, var(--dsh-line));
+  border-radius: 10px;
+  background: var(--dsh-surface-2);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--dsh-muted);
+}

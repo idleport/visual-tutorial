@@ -2,6 +2,7 @@ import React, {useMemo, useState} from 'react';
 import shell from './lab/lab.module.css';
 import styles from './ErrorPropagationLab.module.css';
 import {fmt} from './lab/math';
+import TeX from './TeX';
 
 type Preset = {
   key: string;
@@ -222,7 +223,7 @@ export default function ErrorPropagationLab() {
 
         <div className={shell.readouts}>
           <div className={shell.readout}>
-            <div className={shell.readoutK}>计算结果 {preset.tex}</div>
+            <div className={shell.readoutK}>计算结果 <TeX tex={preset.tex} /></div>
             <div className={`${shell.readoutV} ${styles.valueInk}`}>
               {fmtNum(value, 3)} {preset.unit}
             </div>

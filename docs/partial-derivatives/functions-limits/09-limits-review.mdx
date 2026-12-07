@@ -1,0 +1,177 @@
+---
+title: 易错点与综合自测：第 1 章收尾
+sidebar_label: 09 · 易错点与自测
+slug: /limits-review
+description: 函数与极限整章的 10 个高频错误、公式速查，以及 8 道综合自测题。
+sidebar_position: 9
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Checklist from '@site/src/components/Checklist';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="20 分钟" level="复习 + 自测" prereq="本讲之前 8 讲" tools="纸笔" />
+
+<p className="lesson-lead">
+  这一讲不再引入新概念，只做三件事：把整章最容易踩的坑排一遍，把必须记住的公式收成一张表，再用 8 道综合题检查你到底学会了没有。
+</p>
+
+## 十个高频错误
+
+1. **不先求定义域**：$\ln(x-1)$ 要求 $x>1$，$\sqrt{x+1}$ 要求 $x\ge-1$，分母不能为 0。定义域错了，后面全错。
+2. **把极限和函数值混为一谈**：$\lim\limits_{x\to x_0}f(x)$ 与 $f(x_0)$ 是两个东西；前者看「靠近」，后者看「那一点」。
+3. **只看单侧极限**：双侧极限存在要求左右极限都存在且相等；$\dfrac{\vert x\vert}{x}$ 在 0 处就是反例。
+4. **把无穷小当成「很小的数」**：无穷小是**以 0 为极限的变量**；0 是无穷小，但无穷小不一定是 0。
+5. **忘掉四则法则的前提**：只有两个极限都存在，才能拆开加减乘除；商的法则还要求分母极限不为 0。
+6. **在加减里用等价无穷小替换**：$x-\sin x$ 不能换成 $x-x=0$，正确结果是 $\dfrac16 x^3$ 量级。
+7. **三角函数没用弧度制**：$\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$ 只在弧度制下成立。
+8. **第二个重要极限没有「配平」**：括号里是 $\frac ax$，指数就要配成 $x/a$ 再取 $a$ 次方；$\left(1+\frac2x\right)^x\to e^2$，不是 $e$。
+9. **连续只看极限**：连续要求**有定义 + 极限存在 + 两者相等**三条同时成立。
+10. **闭区间定理丢前提**：最值、介值、零点定理都要求**闭区间 + 连续**；开区间或间断都可能失效。
+
+<Callout variant="pitfall" title="错题怎么复盘">
+  不要只记「这题答案是 2」。回到错的那一步，问自己：是定义域没看、法则前提没查、还是等价替换用错了位置？
+  把原因写在一句话里，比抄十遍答案有用。
+</Callout>
+
+## 公式速查
+
+**两个重要极限**（弧度制）：
+
+$$
+\lim_{x\to0}\frac{\sin x}{x}=1,
+\qquad
+\lim_{x\to\infty}\left(1+\frac1x\right)^x=e.
+$$
+
+**推广**：
+
+$$
+\lim_{x\to0}\frac{\sin ax}{x}=a,
+\qquad
+\lim_{x\to\infty}\left(1+\frac ax\right)^x=e^a.
+$$
+
+**等价无穷小**（$x\to0$）：
+
+| 函数 | 等价于 |
+| --- | --- |
+| $\sin x,\ \tan x,\ \arcsin x,\ \arctan x$ | $x$ |
+| $1-\cos x$ | $\dfrac{x^2}{2}$ |
+| $\ln(1+x)$ | $x$ |
+| $e^x-1$ | $x$ |
+| $(1+x)^a-1$ | $ax$ |
+
+**间断点分类**：
+
+- 第一类：左右极限都存在 → 相等为可去，不相等为跳跃；
+- 第二类：至少一个不存在 → 无穷、振荡等。
+
+**闭区间上的连续函数**：最值定理、介值定理、零点定理（$f(a)f(b)<0$ ⇒ 至少一个零点）。
+
+## 整章地图
+
+| 组 | 讲 | 一句话 |
+| --- | --- | --- |
+| ① 函数 | <Link to="/docs/function-basics">01 函数</Link> | 定义域 + 对应法则；每个输入一个输出 |
+| | <Link to="/docs/elementary-functions">02 初等函数</Link> | 五类基本函数的图像与定义域 |
+| ② 极限 | <Link to="/docs/sequence-limit">03 数列极限</Link> | 任意 ε，存在 N |
+| | <Link to="/docs/function-limit">04 函数的极限</Link> | ε-δ、左右极限、去心邻域 |
+| | <Link to="/docs/limit-laws">05 运算法则与无穷小</Link> | 四则、0/0、∞/∞、等价替换 |
+| | <Link to="/docs/two-important-limits">06 两个重要极限</Link> | sin x/x → 1，(1+1/x)ˣ → e |
+| ③ 连续 | <Link to="/docs/continuity">07 连续与间断</Link> | 极限 = 函数值；两类四种间断 |
+| | <Link to="/docs/closed-interval-continuity">08 闭区间上的连续函数</Link> | 最值、介值、零点、二分法 |
+| ④ 检验 | 09 本讲 | 易错点 + 综合自测 |
+
+## 综合自测
+
+<Quiz
+  questions={[
+    {
+      q: 'lim(x→2) (x²−4)/(x−2) 等于？',
+      options: ['0', '2', '4', '不存在'],
+      answer: 2,
+      explain: '因式分解：(x²−4)/(x−2)=x+2，x→2 时趋于 4。x=2 处原式无定义，但极限看去心邻域。',
+    },
+    {
+      q: 'lim(x→0) (1−cos x)/x² 等于？',
+      options: ['0', '1/2', '1', '2'],
+      answer: 1,
+      explain: '1−cos x ~ x²/2，所以极限是 1/2。',
+    },
+    {
+      q: 'lim(x→∞) (1+3/x)ˣ 等于？',
+      options: ['1', 'e', 'e³', '3e'],
+      answer: 2,
+      explain: '把 3/x 看成 1/(x/3)，指数配成 x/3：(1+3/x)^x = [(1+1/(x/3))^{x/3}]³ → e³。',
+    },
+    {
+      q: 'f(x)=(x²−1)/(x−1) 在 x=1 处的间断类型是？',
+      options: ['可去间断', '跳跃间断', '无穷间断', '振荡间断'],
+      answer: 0,
+      explain: '左右极限都是 2，f(1) 没有定义，属于第一类可去间断；补上 f(1)=2 就连续。',
+    },
+    {
+      q: 'f(x)=1/x 在 x=0 处的间断类型是？',
+      options: ['可去间断', '跳跃间断', '无穷间断', '振荡间断'],
+      answer: 2,
+      explain: 'x→0⁺ 时 +∞，x→0⁻ 时 −∞，至少一侧不存在有限极限，属于第二类无穷间断。',
+    },
+    {
+      q: 'f 在 [a,b] 上连续，且 f(a)f(b)<0。可以推出？',
+      options: [
+        'f 在 (a,b) 内至少有一个零点',
+        'f 在 (a,b) 内恰有一个零点',
+        'f 在 [a,b] 上没有零点',
+        'f 在 (a,b) 内一定单调',
+      ],
+      answer: 0,
+      explain: '零点定理只保证至少一个；唯一性、单调性都要另外证明。',
+    },
+    {
+      q: 'lim(x→0) sin(2x)/x 等于？',
+      options: ['0', '1', '2', '不存在'],
+      answer: 2,
+      explain: 'sin(2x) ~ 2x，所以 sin(2x)/x → 2。',
+    },
+    {
+      q: '下列数列中发散的是？',
+      options: ['1/n', '(n+1)/n', '1+(−1)ⁿ/n', '(−1)ⁿ'],
+      answer: 3,
+      explain: '(−1)ⁿ 的偶子列趋于 1、奇子列趋于 −1，两个子列极限不同，所以发散；其余三个都收敛。',
+    },
+  ]}
+/>
+
+## 学习清单
+
+<Checklist
+  storageKey="ch1-limits-review"
+  items={[
+    '我能说出函数的三要素，并求出常见式子的定义域。',
+    '我能用自己的话解释 ε-N 定义里 ε 与 N 的关系。',
+    '我能写出 ε-δ 定义，并说清「去心」是什么意思。',
+    '我能判断 0/0 与 ∞/∞，并用因式分解、有理化或等价替换算出来。',
+    '我记住了两个重要极限，并能处理 sin(ax)/x、(1+a/x)ˣ 这类变形。',
+    '我能把间断点分成两类四种，并各举一个例子。',
+    '我知道零点定理的前提，并能用二分法估根。',
+  ]}
+/>
+
+## 本章小结
+
+- 函数是「定义域 + 对应法则」；初等函数在定义区间内连续。
+- 极限是「任意 ε，存在 N 或 δ」的逼近语言；左右极限决定双侧极限是否存在。
+- 无穷小比较与等价替换是计算极限的主力，但加减里要小心。
+- 连续把极限与函数值绑在一起；闭区间上的连续函数有最值、介值、零点三件「保底」。
+- 下一章开始研究「变化有多快」——导数与微分。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/derivative-differential">
+    <span className="pd-next-kicker">下一章 · 第 2 章</span>
+    <span className="pd-next-title">导数与微分（待填充）</span>
+    <span className="pd-next-desc">从切线斜率出发，把「瞬时变化率」变成一个可计算的极限。</span>
+  </Link>
+</div>

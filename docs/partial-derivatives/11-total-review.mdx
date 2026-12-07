@@ -1,9 +1,9 @@
 ---
 title: 全微分易错点与综合自测
-sidebar_label: 04 · 易错点 & 自测
+sidebar_label: 11 · 全微分专项自测
 slug: /total-review
 description: 全微分一章最常见的易错点、纸笔速查表，以及一套带解析的综合自测。
-sidebar_position: 16
+sidebar_position: 12
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
@@ -88,10 +88,10 @@ $dx,dy$ 是自变量的**微小增量**，不是 0。它们可以取任意小的
       explain: 'dz 是线性主部，真实增量 Δz = dz + o(ρ)，误差是比 ρ 更高阶的小量。',
     },
     {
-      q: '设 z = x/y，当 y 增大时（x 不变），z 的误差对谁更敏感？',
+      q: '设 $z=\\frac{x}{y}$，且 $x>y>0$。按全微分，$z$ 的绝对误差对谁更敏感（设 $dx,dy$ 量级相同）？',
       options: ['对 x 更敏感', '对 y 更敏感', '两者一样', '无法判断'],
       answer: 1,
-      explain: '|f_y| = x/y²，随 y 减小而急剧增大；分母 y 的灵敏度通常更大，测量时要格外小心。',
+      explain: '|f_x|=1/y，|f_y|=x/y²，比值 |f_y|/|f_x|=x/y>1（因 x>y），所以对 y 更敏感；且 y 越接近 0、|f_y| 越大越敏感。注：若看相对误差，dz/z=dx/x−dy/y，两者其实同阶。',
     },
     {
       q: '长 5、宽 3 的矩形，长宽各有 ±0.01 的误差，面积误差限约为？',
@@ -142,17 +142,17 @@ $dx,dy$ 是自变量的**微小增量**，不是 0。它们可以取任意小的
 />
 
 :::tip[如果你还卡着]
-- 定义不清 → 回 <Link to="/docs/total-def">01 · 定义与线性主部</Link>
-- 计算总错 → 回 <Link to="/docs/total-computation">02 · 计算与形式不变性</Link>
-- 近似与误差混乱 → 回 <Link to="/docs/total-approx">03 · 近似与误差传播</Link>
+- 定义不清 → 回 <Link to="/docs/total-def">06 · 全微分：定义与线性主部</Link>
+- 计算总错 → 回 <Link to="/docs/total-computation">09 · 全微分计算与形式不变性</Link>
+- 近似与误差混乱 → 回 <Link to="/docs/total-approx">10 · 近似与误差传播</Link>
 - 偏导基础不牢 → 回 <Link to="/docs/computation">偏导数 · 计算法则</Link>
 :::
 
 <div className="pd-next">
-  <Link className="pd-next-link" to="/docs/">
-    <span className="pd-next-kicker">回到起点</span>
-    <span className="pd-next-title">教程导览</span>
-    <span className="pd-next-desc">用两份学习清单检查一遍，把"切片拼成平面"讲给另一个人听。</span>
+  <Link className="pd-next-link" to="/docs/gradient">
+    <span className="pd-next-kicker">下一讲 · 12</span>
+    <span className="pd-next-title">梯度与方向导数</span>
+    <span className="pd-next-desc">把两个偏导装进一个箭头，找出最陡上坡的方向。</span>
   </Link>
 </div>
 import Link from '@docusaurus/Link';

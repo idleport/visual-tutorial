@@ -1,0 +1,225 @@
+---
+title: 两个重要极限：sin x/x 与自然常数 e
+sidebar_label: 06 · 两个重要极限
+slug: /two-important-limits
+description: 第一个重要极限 sin x/x → 1（弧度制下的夹逼），第二个重要极限 (1+1/x)ˣ → e，以及它们的推广与常见变形。
+sidebar_position: 6
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import TwoLimitsLab from '@site/src/components/TwoLimitsLab';
+import UnitCircleSqueeze from '@site/src/components/UnitCircleSqueeze';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="18 分钟" level="公式 + 计算" prereq="三角函数的图像、极限运算法则" tools="切换 + 滑块" />
+
+<p className="lesson-lead">
+  有两个极限，几乎每一本微积分教材都会单独给它们一节：
+  $\sin x/x\to1$ 与 $(1+1/x)^x\to e$。
+  它们一个定义了三角函数的导数，一个定义了自然常数 $e$。这一讲把它们的来路、推广和常见变形一次讲清。
+</p>
+
+## 第一个重要极限：sin x / x → 1
+
+$$
+\lim_{x\to0}\frac{\sin x}{x}=1.
+$$
+
+先注意三件事：
+
+1. $x=0$ 时 $\sin x/x$ 没有定义（分母为 0），但极限照样可以存在；
+2. $x$ 必须用**弧度制**。用角度制，这个极限会变成 $\pi/180$，不再等于 1；
+3. 它描述的是「$x$ 很小时，$\sin x$ 与 $x$ 几乎一样」。
+
+### 几何证明的思路
+
+在单位圆里，设圆心角 $x\in\left(0,\dfrac{\pi}{2}\right)$。比较三块面积：
+
+<figure className="pd-figure">
+  <UnitCircleSqueeze />
+  <figcaption className="muted small">
+    单位圆里三块面积依次增大：三角形 OAB 小于扇形 OAB，扇形 OAB 小于三角形 OAC。
+  </figcaption>
+</figure>
+
+- 三角形 $OAB$ 的面积：$\dfrac12\sin x$；
+- 扇形 $OAB$ 的面积：$\dfrac12 x$；
+- 三角形 $OAC$ 的面积：$\dfrac12\tan x$。
+
+于是
+
+$$
+\sin x<x<\tan x.
+$$
+
+两边同除以 $\sin x$（正数，不等号方向不变）：
+
+$$
+1<\frac{x}{\sin x}<\frac{1}{\cos x}
+\quad\Longrightarrow\quad
+\cos x<\frac{\sin x}{x}<1.
+$$
+
+当 $x\to0^+$ 时 $\cos x\to1$，左右两边都趋于 1，由夹逼准则得 $\dfrac{\sin x}{x}\to1$。$x<0$ 时利用 $\sin x/x$ 是偶函数，结论相同。
+
+<Callout variant="insight" title="为什么它这么重要？">
+  因为它把「弧长」和「弦长」在无穷小尺度上等同起来：$\sin x\sim x$。
+  有了它，$(\sin x)'=\cos x$ 才能推出来；没有它，整个三角函数的求导都无从谈起。
+</Callout>
+
+### 推广与例题
+
+把 $x$ 换成 $ax$（$a\ne0$）：
+
+$$
+\lim_{x\to0}\frac{\sin ax}{x}=a,
+\qquad
+\lim_{x\to0}\frac{\sin ax}{\sin bx}=\frac ab.
+$$
+
+**例 1**：
+
+$$
+\lim_{x\to0}\frac{\sin 3x}{x}
+=\lim_{x\to0}\frac{3x}{x}=3.
+$$
+
+**例 2**：
+
+$$
+\lim_{x\to0}\frac{1-\cos x}{x^2}
+=\lim_{x\to0}\frac{2\sin^2\frac x2}{x^2}
+=\frac12\left(\lim_{x\to0}\frac{\sin\frac x2}{\frac x2}\right)^2
+=\frac12.
+$$
+
+这里用了半角公式 $1-\cos x=2\sin^2\dfrac x2$，再把 $\dfrac{\sin(x/2)}{x/2}$ 整体看成第一个重要极限。
+
+## 第二个重要极限：自然常数 e
+
+$$
+\lim_{x\to\infty}\left(1+\frac1x\right)^x=e,
+$$
+
+其中 $e\approx2.718281828$。数列版本同样成立：
+
+$$
+\lim_{n\to\infty}\left(1+\frac1n\right)^n=e.
+$$
+
+这个极限的严格证明要用「单调有界准则」：数列 $\left(1+\frac1n\right)^n$ 单调递增且有上界，所以收敛；它的极限就**定义**为 $e$。
+
+### 为什么不是 1？
+
+底数 $1+\frac1x\to1$，指数 $x\to\infty$，看起来像「$1$ 的无穷次方」，很容易误以为答案是 1。但底数一直在**大于 1** 的位置，指数又越来越大，两者在「拔河」：
+
+- 底数想往 1 靠（拉低结果）；
+- 指数想放大（抬高结果）。
+
+最后的结果是两者平衡在 $e\approx2.718$。这类 $\frac00$、$\frac\infty\infty$、$1^\infty$ 的式子都叫**未定式**，不能直接代。
+
+### 推广与例题
+
+把 $x$ 换成 $\frac1t$，或者把 $1$ 换成 $a$，可以得到一组常用变形（$x\to\infty$）：
+
+$$
+\left(1+\frac ax\right)^x\to e^a,
+\qquad
+\left(1-\frac1x\right)^x\to e^{-1},
+\qquad
+\left(1+\frac1x\right)^{x+1}\to e.
+$$
+
+**例 3**：
+
+$$
+\lim_{x\to\infty}\left(1+\frac2x\right)^x
+=\lim_{x\to\infty}\left[\left(1+\frac2x\right)^{x/2}\right]^2
+=e^2.
+$$
+
+**例 4**：
+
+$$
+\lim_{x\to\infty}\left(1-\frac1x\right)^x
+=\lim_{x\to\infty}\left[\left(1+\frac{-1}{x}\right)^{x}\right]
+=e^{-1}.
+$$
+
+**例 5**：
+
+$$
+\lim_{x\to\infty}\left(1+\frac1x\right)^{x+1}
+=\lim_{x\to\infty}\left(1+\frac1x\right)^x\cdot\left(1+\frac1x\right)
+=e\cdot1=e.
+$$
+
+<Callout variant="pitfall" title="「互为倒数」不能拆散">
+  第二个重要极限的关键是：括号里的 $\frac1x$ 与指数上的 $x$ **互为倒数**。
+  如果写成 $\left(1+\frac1x\right)^{2x}$，那是 $e^2$；写成 $\left(1+\frac2x\right)^{x}$，也是 $e^2$。
+  但 $\left(1+\frac1x\right)^{x^2}$ 就发散了——指数和括号里的无穷小必须「配平」。
+</Callout>
+
+## 动手实验：看它怎样贴近
+
+下面这个实验台把两个极限放在两个标签页里。拖动 x，看数值表最后一列「与目标的差」怎样趋近 0。
+
+<TwoLimitsLab />
+
+<Callout variant="try" title="动手任务（约 4 分钟）">
+  1. 在 $\sin x/x$ 页，把 x 从 1 调到 0.001。数值表里的差从多少变到多少？缩小了多少个数量级？
+  2. 在 $(1+1/x)^x$ 页，把 x 从 1 调到 100000。它和 e 的差怎样变化？为什么 x 要取得这么大才「像」？
+  3. 想一想：为什么 $\sin x/x$ 在 x=0 处没有定义，极限却存在？
+  4. 如果把第二个极限改成 $(1+2/x)^x$，极限会变成多少？用实验台验证你的猜测（提示：先算 $e^2$）。
+</Callout>
+
+<details className="pd-answer">
+  <summary>任务参考答案</summary>
+
+  1. x=1 时 $\sin1/1\approx0.841471$，差约 0.1585；x=0.001 时差约 $1.7\times10^{-7}$，缩小了约 6 个数量级（每缩小 10 倍 x，误差约缩小 100 倍，因为展开是 $1-x^2/6+\cdots$）。
+  2. x=1 时 $(1+1)^1=2$，差约 0.718；x=100000 时约 2.718268，差约 $1.4\times10^{-5}$。收敛很慢，因为误差主项是 $\frac{1}{2x}$ 量级。
+  3. 极限只看 $x\ne0$ 且 $x\to0$ 的过程，不要求 $x=0$ 处有定义；这正是「去心邻域」的含义。
+  4. $(1+2/x)^x\to e^2\approx7.389056$。把 $2/x$ 看成 $1/(x/2)$，指数配成 $x/2$ 再平方即可。
+</details>
+
+<Quiz
+  questions={[
+    {
+      q: 'lim(x→0) sin(3x)/x 等于？',
+      options: ['0', '1', '3', '1/3'],
+      answer: 2,
+      explain: '把 sin(3x) 看成 sin(3x) ~ 3x，于是 sin(3x)/x ~ 3x/x = 3。也可以用换元 t=3x。',
+    },
+    {
+      q: 'lim(x→∞) (1+2/x)ˣ 等于？',
+      options: ['1', 'e', 'e²', '2e'],
+      answer: 2,
+      explain: '令 t=x/2，则 (1+2/x)^x = [(1+1/t)^t]^2 → e²。关键是括号里的 2/x 与指数 x 要配平成 x/2。',
+    },
+    {
+      q: 'lim(x→0) (1−cos x)/x² 等于？',
+      options: ['0', '1/2', '1', '2'],
+      answer: 1,
+      explain: '用 1−cos x ~ x²/2，立刻得到 1/2；也可以用半角公式化成 (sin(x/2)/(x/2))²/2。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- $\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$，前提是**弧度制**；几何上由 $\sin x<x<\tan x$ 夹逼得到。
+- $\lim\limits_{x\to\infty}\left(1+\dfrac1x\right)^x=e$，数列版本 $\left(1+\frac1n\right)^n\to e$。
+- 推广：$\left(1+\frac ax\right)^x\to e^a$，$\left(1-\frac1x\right)^x\to e^{-1}$。
+- 第二个极限的关键是「括号里的无穷小与指数互为倒数」；$1^\infty$ 是未定式，不能直接得 1。
+
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/continuity">
+    <span className="pd-next-kicker">下一讲 · 07</span>
+    <span className="pd-next-title">连续与间断：极限等于函数值</span>
+    <span className="pd-next-desc">极限存在还不够，还要「接得上」。</span>
+  </Link>
+</div>
