@@ -1,0 +1,436 @@
+/* 全屏暗色 IDE 式练习工作区 */
+.challenge {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b1020;
+  color: #d7deef;
+}
+
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(320px, 38%) 1fr;
+}
+
+/* ---------- 左：题目 ---------- */
+.left {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 1.3rem 1.4rem 1.8rem;
+  background: #0e1424;
+  border-right: 1px solid #20263c;
+}
+
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #5eead4;
+  background: #0f3b38;
+  border: 1px solid #1f5b56;
+  border-radius: 8px;
+  padding: 0.15rem 0.5rem;
+}
+
+.level {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f2c078;
+  background: #3a2c12;
+  border: 1px solid #6b4e1c;
+  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+}
+
+.title {
+  margin: 0.35rem 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.38;
+  color: #e6ecf7;
+}
+
+.caption {
+  margin: 0 0 0.7rem;
+  font-size: 0.82rem;
+  color: #93a0bd;
+}
+
+.prompt {
+  color: #c6cee0;
+  line-height: 1.72;
+  font-size: 0.92rem;
+}
+
+.prompt p {
+  margin: 0.35rem 0;
+}
+
+.prompt code {
+  background: #1b2236;
+  border: 1px solid #2a3350;
+  border-radius: 5px;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.85em;
+  color: #9fe7d8;
+}
+
+.hints {
+  margin-top: 0.9rem;
+}
+
+/* 折叠（提示 / 答案），暗色 */
+.details {
+  margin: 0.55rem 0;
+  border: 1px solid #232a42;
+  border-radius: 10px;
+  background: #111827;
+  overflow: hidden;
+}
+
+.detailsAnswer {
+  border-color: #234a44;
+  background: #0f211f;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+  color: #c6cee0;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::after {
+  content: '+';
+  color: #5eead4;
+  font-weight: 800;
+}
+
+.details[open] .summary::after {
+  content: '–';
+}
+
+.detailsBody {
+  padding: 0.1rem 0.85rem 0.75rem;
+  color: #b9c2d8;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.solution {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border-radius: 9px;
+  background: #0b1a18;
+  color: #e6f7f4;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  overflow: auto;
+}
+
+.solution code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  white-space: pre;
+  border: none;
+}
+
+/* ---------- 右：代码 + 控制台 ---------- */
+.right {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1.1rem 1rem;
+  background: #0b1020;
+}
+
+.editorHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: #8f9ab8;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  flex: none;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #5eead4;
+}
+
+.editor {
+  flex: 1;
+  min-height: 140px;
+  width: 100%;
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #1e2437;
+  border-radius: 10px;
+  outline: 0;
+  resize: none;
+  background: #11152a;
+  color: #d7deef;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.editor:focus {
+  box-shadow: inset 0 0 0 1px #0f766e;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.65rem 0;
+  flex: none;
+}
+
+.runBtn,
+.checkBtn,
+.ghostBtn {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.runBtn {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.checkBtn {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.ghostBtn {
+  background: transparent;
+  color: #b9c2d8;
+  border-color: #2a3350;
+}
+
+.runBtn:disabled,
+.checkBtn:disabled,
+.ghostBtn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.score {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #5eead4;
+}
+
+.consoleHead {
+  margin: 0.1rem 0 0.35rem;
+  font-size: 0.72rem;
+  color: #8f9ab8;
+  letter-spacing: 0.04em;
+  flex: none;
+}
+
+.console {
+  height: 120px;
+  flex: none;
+  overflow: auto;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #1e2437;
+  border-radius: 9px;
+  background: #0b1020;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.consoleHint {
+  color: #6f7b9e;
+}
+
+.logLine,
+.errorLine {
+  display: flex;
+  gap: 0.45rem;
+  overflow-wrap: anywhere;
+}
+
+.errorLine {
+  color: #fb7185;
+}
+
+.caret {
+  flex: 0 0 auto;
+  color: #5eead4;
+}
+
+.errorLine .caret {
+  color: #fb7185;
+}
+
+/* ---------- 底部测试用例（通栏） ---------- */
+.testsSection {
+  flex: none;
+  max-height: 36vh;
+  overflow: auto;
+  padding: 0.7rem 1.1rem 1rem;
+  border-top: 1px solid #20263c;
+  background: #0b1020;
+}
+
+.testsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.testsHead {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #8f9ab8;
+  letter-spacing: 0.04em;
+}
+
+.testsWrap {
+  border: 1px solid #1e2437;
+  border-radius: 9px;
+  overflow: auto;
+}
+
+.tests {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.tests th:nth-child(1) {
+  width: 17%;
+}
+
+.tests th:nth-child(2) {
+  width: 27%;
+}
+
+.tests th:nth-child(3) {
+  width: 22%;
+}
+
+.tests th:nth-child(4) {
+  width: 22%;
+}
+
+.tests th:nth-child(5) {
+  width: 12%;
+}
+
+.tests th {
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  color: #8f9ab8;
+  font-weight: 700;
+  background: #141a2c;
+  border-bottom: 1px solid #232a42;
+  white-space: nowrap;
+}
+
+.tests td {
+  padding: 0.45rem 0.6rem;
+  vertical-align: top;
+  color: #c6cee0;
+  border-bottom: 1px solid #1b2236;
+  overflow-wrap: anywhere;
+}
+
+.tests tr:last-child td {
+  border-bottom: none;
+}
+
+.tests tbody tr,
+.tests tbody td {
+  background: transparent !important;
+}
+
+.tcName {
+  white-space: normal;
+  color: #e6ecf7;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.tcName small {
+  display: block;
+  color: #8f9ab8;
+  font-weight: 500;
+}
+
+.codeText {
+  display: block;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.76rem;
+  color: #9fe7d8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.expect {
+  color: #cbd5e1;
+}
+
+.actual {
+  color: #fca5a5;
+}
+
+.status {
+  text-align: center;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 42%) minmax(0, 58%);
+  }
+
+  .left {
+    border-right: none;
+    border-bottom: 1px solid #20263c;
+  }
+}

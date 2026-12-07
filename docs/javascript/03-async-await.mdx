@@ -8,6 +8,7 @@ sidebar_position: 4
 
 import Link from '@docusaurus/Link';
 import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
 import Fold from '@site/src/components/Fold';
 import Quiz from '@site/src/components/Quiz';
 import CodeRunner from '@site/src/components/CodeRunner';
@@ -133,6 +134,19 @@ const [a, b] = await Promise.all([
 判断标准很简单：**后面的活儿要不要用前面的结果**。
 要，就串着来；不要，就一起发。下一讲专门讲这个。
 
+<Callout variant="pitfall" title="别在 forEach 里 await">
+  `arr.forEach(async (x) => { await ... })` 里的 `await` 不会让 `forEach` 等它——`forEach` 会同步返回，回调却被丢进异步里各跑各的。
+  想按顺序等，用 `for (const x of arr) { await ... }`；想并行，用 `Promise.all(arr.map(async ...))`。
+</Callout>
+
+## 动手实践
+
+<Link className="practice-cta" to="/practice/async-sleep">
+  <span className="practice-cta-kicker">独立练习页</span>
+  <span className="practice-cta-title">用 Promise 封装 sleep，再用 await 串行执行 →</span>
+  <span className="practice-cta-desc">点开在整页宽屏里写代码，自动判对错（多组测试用例）。</span>
+</Link>
+
 <Quiz
   questions={[
     {
@@ -158,6 +172,9 @@ const [a, b] = await Promise.all([
 
 async / await 没有引入任何新能力，它只是把 Promise 链换了个写法。
 下一讲看看几件事怎么一起做——这决定了你的代码是快还是慢。
+
+## 参考来源
+- MDN：[async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)、[await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await)、[Making asynchronous programming easier with async and await](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises)
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/js/concurrency">

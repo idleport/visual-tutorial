@@ -7,6 +7,7 @@ sidebar_position: 6
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
 import Fold from '@site/src/components/Fold';
 import Quiz from '@site/src/components/Quiz';
 import CodeRunner from '@site/src/components/CodeRunner';
@@ -104,6 +105,11 @@ async function load() {
   `finally` 不改变最终结果，成功还是成功，失败还是失败。
 </Fold>
 
+<Callout variant="pitfall" title="try / catch 只接「同一段时间」的错误">
+  在 async 函数里，被 `await` 的 Promise 拒绝会被 `try / catch` 接住；
+  但「创建了却不管、也没 await」的 Promise，它的拒绝不会进 `catch`——那属于「未处理拒绝」，要靠 `.catch` 或 `unhandledrejection` 兜底。
+</Callout>
+
 ## 没人管的错误会怎样
 
 Promise 被拒绝却没有 `catch`，控制台会出现：
@@ -154,3 +160,6 @@ window.addEventListener('unhandledrejection', (event) => {
 第 02 讲给"待会儿"找到了统一的写法，第 03 讲让代码读起来顺了，
 第 04 讲让互不依赖的任务一起跑，第 05 讲保证出错时有人管。
 剩下的就是多写几遍，把这些变成手感。
+
+## 参考来源
+- MDN：[try...catch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch)、[Promise.prototype.catch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch)、[async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)、[unhandledrejection](https://developer.mozilla.org/en-US/docs/Web/API/Window/unhandledrejection_event)

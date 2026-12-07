@@ -1,0 +1,167 @@
+---
+title: 条件与分支
+sidebar_label: 03 条件与分支
+slug: /js/basics/conditionals
+sidebar_position: 3
+description: JavaScript 条件与分支：if / else if / else、真值判断、三元运算符、switch 与 break，以及用逻辑运算组合条件。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 10 分钟" level="直观 + 动手" prereq="运算符与相等比较" tools="点一下运行" />
+
+<p className="lesson-lead">
+  程序要「分情况做事」：分数高就优秀、下雨就带伞。这一讲把 <code>if / else</code>、三元运算符、<code>switch</code> 过一遍，
+  顺带复习怎么用逻辑运算组合条件。
+</p>
+
+## 先猜：这段会打印哪一句
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="85 分，会落到哪个分支？"
+  code={`const score = 85;
+
+if (score >= 90) {
+  console.log('优秀');
+} else if (score >= 60) {
+  console.log('及格');
+} else {
+  console.log('不及格');
+}
+// 及格`}
+/>
+
+`if...else if...else` 从上往下判断，命中第一个为 `true` 的条件就执行对应分支，后面的不再看。
+
+## if / else if / else
+
+<CodeRunner
+  title="多个条件按顺序判断"
+  code={`const age = 20;
+
+if (age < 12) {
+  console.log('儿童');
+} else if (age < 18) {
+  console.log('未成年');
+} else {
+  console.log('成年人');
+}
+// 成年人`}
+/>
+
+## 条件其实就是「真值」
+
+`if (x)` 判断的是 `x` 的真假——上一讲列过，`''`、`0`、`null`、`undefined`、`NaN`、`false` 是假，其余为真：
+
+<CodeRunner
+  title="空字符串会被当成假"
+  code={`const name = '';
+
+if (name) {
+  console.log('你好，' + name);
+} else {
+  console.log('名字是空的');
+}
+// 名字是空的`}
+/>
+
+## 三元运算符：简单的二选一
+
+`条件 ? 值1 : 值2`——条件真取值 1，否则取值 2。适合短小的判断：
+
+<CodeRunner
+  title="三元运算符"
+  code={`const age = 16;
+const label = age >= 18 ? '成年' : '未成年';
+console.log(label); // 未成年
+
+const score = 59;
+console.log(score >= 60 ? '通过' : '不通过'); // 不通过`}
+/>
+
+<Callout variant="insight" title="别嵌套太深">
+  三元适合「二选一」。如果要三层以上，`if / else` 或 `switch` 更好读，别把三元写成一行天书。
+</Callout>
+
+## switch：按值分情况
+
+当你要根据「同一个值」走不同分支时，`switch` 比一长串 `else if` 更清楚：
+
+<CodeRunner
+  title="switch 匹配同一个值"
+  code={`const day = '周六';
+
+switch (day) {
+  case '周六':
+  case '周日':
+    console.log('周末');
+    break;
+  default:
+    console.log('工作日');
+}
+// 周末`}
+/>
+
+<Callout variant="pitfall" title="switch 的两个要点">
+  ① `switch` 用的是 `===` 严格比较，类型要一致。
+  ② 每个 `case` 末尾要写 `break`，否则会「贯穿」着继续执行下一个 `case` 的代码（有时这正是想要的效果，比如上面两个 case 合并）。
+</Callout>
+
+## 组合条件
+
+用 `&&`（并且）、`||`（或者）、`!`（取反）把条件拼起来：
+
+<CodeRunner
+  title="温度合适，且没下雨"
+  code={`const temp = 28;
+const raining = false;
+
+if (temp > 25 && !raining) {
+  console.log('适合出门');
+} else {
+  console.log('再等等');
+}
+// 适合出门`}
+/>
+
+## 小结
+
+| 写法 | 适合场景 |
+| --- | --- |
+| `if / else if / else` | 多种条件、按顺序判断 |
+| 三元 `? :` | 简单的二选一 |
+| `switch` | 按同一个值分多种情况（记得 `break`） |
+| `&&` / `||` / `!` | 组合条件 |
+
+<Quiz
+  questions={[
+    {
+      q: 'switch 语句里忘了写 break 会怎样？',
+      options: ['语法错误，跑不起来', '只执行匹配的那个 case', '从匹配的 case 开始，继续执行后面所有 case（贯穿）', '自动跳过所有 case'],
+      answer: 2,
+      explain: 'switch 匹配到某个 case 后会一直往下执行，直到遇到 break 或 switch 结束。忘写 break 就会「贯穿」执行后面的 case，往往不是预期行为。',
+    },
+    {
+      q: '判断一个可能为空的字符串 name 是否非空，下面最合适的是？',
+      options: ['if (name == true)', 'if (name)', 'if (name === true)', 'if (Boolean(name) === "true")'],
+      answer: 1,
+      explain: '空字符串会被当成假值，非空字符串为真值，所以直接 if (name) 就表示「非空才进入」。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Control flow and error handling](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling)、[switch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/basics/loops">
+    <span className="pd-next-kicker">下一讲 · 04</span>
+    <span className="pd-next-title">循环与迭代</span>
+    <span className="pd-next-desc">for、while、for...of、for...in 各管什么？怎么避免死循环？</span>
+  </Link>
+</div>

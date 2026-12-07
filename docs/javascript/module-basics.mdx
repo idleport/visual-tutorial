@@ -1,33 +1,35 @@
 ---
-title: 语言基础
-sidebar_label: ① 语言基础
+title: 语言基础（模块导览）
+sidebar_label: 模块导览
 slug: /js/basics
 sidebar_position: 2
-description: JavaScript 语言基础：变量与类型、运算符与流程控制、字符串与数字常用内建，内容待填充。
+description: JavaScript 语言基础模块：变量与数据类型、运算符与相等比较、条件与分支、循环与迭代、字符串数字与常用内建。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="无（零基础可读）" tools="待定" />
+<LessonMeta time="模块导览" level="零基础可读" prereq="无（零基础可读）" tools="点开各讲跟练" />
 
 <p className="lesson-lead">
-  这一模块把 JavaScript 的基本语法打牢：怎么申明变量、有哪些数据类型、怎么写条件和循环。
+  这是整门 JavaScript 的地基：怎么声明变量、有哪些数据类型、怎么写判断和循环、怎么处理字符串和数字。
+  这一模块的问题都不难，但每一个「想当然」的地方，后面都会变成 bug——建议每讲都动手跑一遍。
 </p>
 
-## 本模块要讲什么
+## 本模块五讲
 
-- 变量、类型与类型转换（`let` / `const`、原始类型与对象）
-- 运算符与流程控制（条件、循环）
-- 字符串、数字与常用内建方法
+| 讲 | 内容 | 你会搞清楚的问题 |
+| --- | --- | --- |
+| <Link to="/docs/js/basics/variables-types">01 变量与数据类型</Link> | let/const/var、七种原始类型、typeof、引用 | 为什么改一个对象，另一个也变了？ |
+| <Link to="/docs/js/basics/operators">02 运算符与相等比较</Link> | 算术与拼接、`==` 与 `===`、真值、短路 | 为什么 `1 == '1'` 是 true？ |
+| <Link to="/docs/js/basics/conditionals">03 条件与分支</Link> | if/else、三元、switch、组合条件 | 条件里的「真」到底指什么？ |
+| <Link to="/docs/js/basics/loops">04 循环与迭代</Link> | for、while、for...of、for...in、break/continue | 数组和对象该用哪个循环？ |
+| <Link to="/docs/js/basics/strings-numbers">05 字符串、数字与常用内建</Link> | 模板字符串、String/Number/Math、浮点精度 | 为什么 `0.1 + 0.2` 不等于 `0.3`？ |
 
-<Callout variant="insight" title="为什么先学这模块">
-  异步之前，先把「同步的代码」写熟——后面所有例子都建立在这些基础上。
-</Callout>
-
-<Callout variant="insight" title="内容即将上线">
-  本模块讲义正在整理，敬请期待。
+<Callout variant="insight" title="学习建议">
+  先在心里预测每段代码的输出，再点运行对答案。尤其「类型转换」和「真假值」这两块，
+  亲手跑一遍比看十遍文字印象更深。
 </Callout>
 
 <p>回到 <Link to="/docs/js/">JavaScript 导览</Link>。</p>

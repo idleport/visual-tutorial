@@ -8,6 +8,7 @@ sidebar_position: 2
 
 import Link from '@docusaurus/Link';
 import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
 import Fold from '@site/src/components/Fold';
 import Quiz from '@site/src/components/Quiz';
 import EventLoopLab from '@site/src/components/EventLoopLab';
@@ -16,8 +17,7 @@ import CodeRunner from '@site/src/components/CodeRunner';
 <LessonMeta time="20 分钟" level="核心概念" prereq="会读箭头函数" tools="拖拽式任务队列" />
 
 <p className="lesson-lead">
-  导览里那个谜题只用了 `setTimeout`。如果再混进 Promise，顺序会更绕。
-  先自己推一遍，再往下看。
+  先别急着看答案：把下面这段代码在脑子里跑一遍，写下 A、B、C、D 的打印顺序，再点运行对照。
 </p>
 
 ## 先猜：这四行怎么打印
@@ -60,6 +60,11 @@ console.log('D');`}
 同步代码进调用栈，执行完就出栈。
 Promise 的 `then` / `catch` / `finally` 回调进微任务队列。
 `setTimeout`、`setInterval`、点击事件、网络请求完成后的回调进宏任务队列。
+
+<Callout variant="pitfall" title="别把微任务和宏任务搞混">
+  `Promise.then` / `catch` / `finally`、`queueMicrotask`、以及 `await` 之后的代码都进**微任务**；
+  `setTimeout` / `setInterval`、事件回调、网络完成回调都进**宏任务**。记反了，顺序就全错。
+</Callout>
 
 <Fold summary="为什么分两个队列，一个不够吗？">
   这是历史形成的取舍。微任务主要用于"在当前任务结束后立刻要做的事"，
@@ -144,6 +149,9 @@ Promise 的 `then` / `catch` / `finally` 回调进微任务队列。
 
 现在你能解释开头那道题了。下一讲换个角度：既然"待会儿做"这么常见，
 总得有个统一的东西来表示它——这就是 Promise。
+
+## 参考来源
+- MDN：[Event loop](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop)、[In depth: Microtasks and the JavaScript runtime environment](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide)、[queueMicrotask](https://developer.mozilla.org/en-US/docs/Web/API/Window/queueMicrotask)
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/js/promise">

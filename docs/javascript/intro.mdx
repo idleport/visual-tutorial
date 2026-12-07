@@ -1,8 +1,8 @@
 ---
-title: JavaScript 导览：先猜一段代码的输出
-sidebar_label: 导览 · 从一道题开始
+title: JavaScript 导览：这套教程怎么学
+sidebar_label: 导览 · 这套教程怎么学
 slug: /js/
-description: 用一段反直觉的代码进入 JavaScript 的异步世界，讲清同步与异步的区别，并给出五讲的路线图。
+description: JavaScript 教程总览：这套教程适合谁、按哪七个模块循序渐进地学、推荐的动手学习方法。
 sidebar_position: 1
 ---
 
@@ -13,112 +13,99 @@ import Checklist from '@site/src/components/Checklist';
 import Quiz from '@site/src/components/Quiz';
 import CodeRunner from '@site/src/components/CodeRunner';
 
-<LessonMeta time="10 分钟" level="零基础可读" prereq="会任意一门语言的基础语法" tools="点一下运行" />
+<LessonMeta time="8 分钟" level="零基础可读" prereq="会任意一门语言的基础语法" tools="点一下运行" />
 
 <p className="lesson-lead">
-  先看一段很短的代码。在脑子里写下答案，再点运行对一下。
+  这是「可视化教程」里的 JavaScript 教程。它不堆术语，而是按「先猜一猜 → 动手跑 → 再看原理」的顺序，
+  把 JavaScript 从变量一路讲到异步与工程化。先用几分钟了解这套教程怎么安排，再开始第一讲。
 </p>
 
-## 先猜：这三行会打印什么
+## 先热个身：点一下运行
 
 <CodeRunner
-  title="先猜，再点运行"
-  caption="猜一下控制台里的顺序，然后亲手验证。"
-  code={`console.log('1');
-
-setTimeout(() => console.log('2'), 0);
-
-console.log('3');`}
+  title="先跑一眼，感受一下"
+  caption="这几行已经悄悄预告了整套教程的几条主线。"
+  code={`console.log(typeof 42);          // number
+console.log(typeof '你好');       // string
+console.log(typeof null);        // object（历史遗留的坑）
+console.log([1, 2, 3].map(n => n * 2)); // [2,4,6]`}
 />
 
-<Fold summary="为什么 2 排在最后？" tone="answer">
-  JavaScript 把"现在就做"和"待会儿再做"分成了两条路。
-  `console.log` 属于前者，`setTimeout` 的回调属于后者。
-  后者要排队，等当前代码全部跑完，才有机会轮到它。
+看不懂没关系——类型在「① 语言基础」讲，`map` 在「④ 数组与集合」讲。这套教程就是把这些一点点拆开。
 
-  写得最早的那句 `console.log('2')` 反而最后才跑。哪怕延迟写的是 0，它也没能插到 `3` 前面。
-  如果你猜的是 `1 → 2 → 3`，别担心——大多数人第一反应都是这样。
-</Fold>
-
-这就是**异步**。
-
-## 一个生活里的对照
-
-你去奶茶店点单，店员收了钱、给你一个小票，然后继续服务下一个人。
-饮品做好了再叫你的号。你不用站在柜台前干等，店员也没有因为你一个人停下整条队。
-
-JavaScript 处理耗时任务差不多是这个意思：
-
-- **同步**：一件事做完才做下一件。简单，但遇到慢任务就得干等。
-- **异步**：慢任务先挂起，程序继续往下跑，结果出来后再回头处理。
+## 这套教程适合谁
 
 <Checklist
-  title="开始之前"
+  title="适合这样的你"
   items={[
-    '会写函数、数组、对象，能读懂箭头函数',
-    '知道变量和作用域是怎么回事',
-    '没学过 Promise 也没关系 —— 这正是要从头讲的',
+    '会用电脑，能装好 Node.js（≥ 20），或直接在浏览器控制台里练习',
+    '学过任意一门语言的基本语法（哪怕只是 C / Python 的皮毛）',
+    '想真正搞懂 JS 那些「奇怪行为」——比如为什么 == 和 === 不一样',
   ]}
 />
 
-## 什么时候会碰到它
-
-| 场景 | 为什么不能干等 |
-| --- | --- |
-| 发网络请求 | 等服务器回应可能几百毫秒，页面不能卡住 |
-| 定时器 | 本来就是"到点再做" |
-| 读文件、查数据库 | 比 CPU 慢太多 |
-| 点击、输入 | 用户什么时候操作，程序就得什么时候响应 |
-
-<Fold summary="异步是不是多线程？">
-  不是。JavaScript 还是单线程，同一时刻只执行一段代码。
-  异步的意义是"不用一直等着"，而不是"同时干两件事"。
-  等后面讲事件循环时，你会看到这套机制具体是怎么安排的。
+<Fold summary="完全零基础能学吗？">
+  可以，但会稍吃力。模块 ① 语言基础默认你能理解「变量、循环、函数」这些概念；
+  如果完全没写过代码，建议先随便找一门语言的入门教程过一遍基础，再回来。
 </Fold>
 
-## 整门课怎么安排
+## 整套教程怎么安排
 
-下面按模块列出整门 JavaScript；其中「⑤ 异步」已上线，其余模块正在填充。
+下面按模块列出整个 JavaScript 教程；其中 ①②③④⑤ 已上线，⑥⑦ 正在填充。
 
 | 模块 | 讲什么 |
 | --- | --- |
-| <Link to="/docs/js/basics">① 语言基础</Link> | 变量与类型、流程控制、常用内建 |
-| <Link to="/docs/js/functions">② 函数与作用域</Link> | 函数、闭包、this |
-| <Link to="/docs/js/objects">③ 对象与原型</Link> | 对象、原型链、class |
-| <Link to="/docs/js/collections">④ 数组与集合</Link> | 高阶函数、Map / Set、迭代器 |
-| <Link to="/docs/js/event-loop">⑤ 异步（已上线）</Link> | 事件循环、Promise、async/await、并发、错误处理 |
+| <Link to="/docs/js/basics">① 语言基础（已上线）</Link> | 变量与类型、运算符、条件与循环、字符串数字 |
+| <Link to="/docs/js/functions">② 函数与作用域（已上线）</Link> | 函数、闭包、this |
+| <Link to="/docs/js/objects">③ 对象与原型（已上线）</Link> | 对象、原型链、class |
+| <Link to="/docs/js/collections">④ 数组与集合（已上线）</Link> | 高阶函数、Map / Set、迭代器 |
+| <Link to="/docs/js/async">⑤ 异步（已上线）</Link> | 事件循环、Promise、async/await、并发、错误处理 |
 | <Link to="/docs/js/browser">⑥ 浏览器与 DOM</Link> | DOM 操作、事件、表单 |
 | <Link to="/docs/js/engineering">⑦ 模块与工程化</Link> | ES 模块、构建、调试 |
+
+## 推荐的学习顺序
+
+按 ① → ② → ③ → ④ → ⑤ 一路走，**别跳**：
+
+- ①②③ 是地基——变量、函数、对象，几乎每行代码都在用它们；
+- ④ 让你能优雅地处理「一批数据」；
+- ⑤ 异步是最容易劝退、也最值钱的一块，等前面熟了再来；
+- ⑥⑦ 属于「把 JS 用在真实项目里」，装好基础后再看会顺很多。
+
+<Fold summary="可以只学异步那一块吗？">
+  不建议。异步的例子里会大量用到函数、回调、对象，基础不牢会处处卡壳。
+  如果时间紧，也至少先把 ② 函数与作用域过一遍，再来读 ⑤。
+</Fold>
+
+## 怎么学最有效
+
+1. **先猜再运行**：看到代码先在心里写答案，再点运行对照。猜错的地方，正是你要重点看的。
+2. **随手改一改**：把例子里的数字、变量改掉再跑，看输出怎么变——比被动阅读记得牢。
+3. **别怕报错**：报错信息（尤其 `TypeError` / `ReferenceError`）会告诉你哪一步错了，读它，而不是慌。
 
 <Quiz
   questions={[
     {
-      q: '开头那段代码的输出顺序是？',
-      options: ['1 2 3', '1 3 2', '3 1 2', '2 1 3'],
+      q: '热身代码里 typeof null 的结果是？',
+      options: ['"null"', '"object"', '"undefined"', '报错'],
       answer: 1,
-      explain: '同步代码先跑完，所以 1、3 先输出；setTimeout 的回调要排队，等同步代码结束后才执行，因此 2 最后。',
+      explain: 'typeof null 返回 "object"，这是 JavaScript 早期遗留的历史 bug。判断是否为 null 要用 x === null。',
     },
     {
-      q: '下面哪句话更接近异步的真正含义？',
-      options: [
-        'JavaScript 变成了多线程',
-        '代码不再按书写顺序执行',
-        '慢任务不必阻塞当前代码，结果稍后再通知',
-        'setTimeout(0) 会立刻执行',
-      ],
-      answer: 2,
-      explain: '异步的本质是不阻塞：把慢任务交出去，当前代码继续跑，结果稍后通过回调或 Promise 通知。JavaScript 仍是单线程。',
+      q: '这套教程推荐的学习顺序是？',
+      options: ['先啃异步，再补基础', '①→②→③→④→⑤ 顺次打基础', '只看 ⑥⑦ 项目部分', '随便挑感兴趣的看'],
+      answer: 1,
+      explain: '建议按模块顺次推进：①②③ 打地基，④ 学数据处理，⑤ 异步放在基础熟练之后，⑥⑦ 用于真实项目。',
     },
   ]}
 />
 
-到这里你只需要记住一件事：代码有"现在做"和"待会儿做"两种，
-开头的谜题就是这两种混在一起的结果。下一讲我们把"待会儿"的排队规则拆开看。
+<p>准备好了就从第一模块开始：</p>
 
 <div className="pd-next">
-  <Link className="pd-next-link" to="/docs/js/event-loop">
-    <span className="pd-next-kicker">下一讲 · 01</span>
-    <span className="pd-next-title">事件循环：排队规则到底是什么</span>
-    <span className="pd-next-desc">打开模拟器，亲手把任务放进三个队列，看它们谁先谁后。</span>
+  <Link className="pd-next-link" to="/docs/js/basics/variables-types">
+    <span className="pd-next-kicker">第一模块 · ①</span>
+    <span className="pd-next-title">语言基础：变量与数据类型</span>
+    <span className="pd-next-desc">从「把数据存起来」开始，弄清 let / const 和原始值、引用值的区别。</span>
   </Link>
 </div>

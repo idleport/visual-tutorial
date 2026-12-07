@@ -8,6 +8,7 @@ sidebar_position: 3
 
 import Link from '@docusaurus/Link';
 import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
 import Fold from '@site/src/components/Fold';
 import Quiz from '@site/src/components/Quiz';
 import PromiseLab from '@site/src/components/PromiseLab';
@@ -92,6 +93,11 @@ fetch('/api/user')
 - `catch` 接住失败的原因，而且会顺着链条往前抓——前面哪一步出错都能接住。
 - `finally` 不管结果怎样都执行，适合做收尾，比如关掉加载动画。
 
+<Callout variant="pitfall" title="new Promise 里的函数会「立刻」执行">
+  `new Promise(executor)` 里的 `executor` 是**同步**执行的——它只是决定「什么时候」调用 `resolve` / `reject`，不是「以后才跑」。
+  真正被推迟的是 `.then` 里的回调。所以别在 executor 里写又慢又同步的代码。
+</Callout>
+
 <Fold summary="then 其实也能接错误，为什么不用？">
   `then(onFulfilled, onRejected)` 确实能写两个回调，
   但那样每行都得重复一遍错误分支。把 `catch` 统一放到链条末尾，
@@ -148,6 +154,9 @@ Promise.resolve(2)
 
 Promise 让"待会儿做"有了统一的形状。下一讲看看怎么把这个形状写得更顺眼——
 答案是 async / await，它并没有新东西，只是换了个写法。
+
+## 参考来源
+- MDN：[Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)、[Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)、[Promise.prototype.then](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/js/async-await">

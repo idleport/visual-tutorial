@@ -1,0 +1,151 @@
+---
+title: map / filter / reduce 三件套
+sidebar_label: 02 map / filter / reduce 三件套
+slug: /js/collections/map-filter-reduce
+sidebar_position: 2
+description: JavaScript 数组高阶函数：用 map 做一对一变形、filter 按条件筛选、reduce 汇总成一个值，以及链式调用与常见坑。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="数组的创建与基本操作" tools="点一下运行" />
+
+<p className="lesson-lead">
+  上一讲的 <code>forEach</code> 只负责「对每个元素做点什么」，拿不到结果。
+  这一讲的 <code>map</code> / <code>filter</code> / <code>reduce</code> 会**返回**东西：一个变形后的新数组、一个筛出来的子数组、或一个汇总值。
+  把这三个吃透，很多循环都能一句话写完。
+</p>
+
+## 先猜：这三个结果分别是什么
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="同一个数组，三种不同的「加工」方式。"
+  code={`const nums = [1, 2, 3, 4];
+
+const doubled = nums.map(n => n * 2);
+const evens = nums.filter(n => n % 2 === 0);
+const sum = nums.reduce((acc, n) => acc + n, 0);
+
+console.log(doubled); // [2,4,6,8]
+console.log(evens);   // [2,4]
+console.log(sum);     // 10`}
+/>
+
+## map：一对一变形
+
+`map` 把每个元素交给回调，用**回调的返回值**组成一个新数组，长度和原数组一样：
+
+<CodeRunner
+  title="map：把每个元素都「加工」一下"
+  code={`const prices = [10, 20, 30];
+const withTax = prices.map(p => p * 1.1);
+console.log(withTax); // [11,22,33]（每件都乘 1.1）
+
+// 回调还能拿到下标
+const labels = prices.map((p, i) => '第' + (i + 1) + '件：' + p);
+console.log(labels); // ["第1件：10","第2件：20","第3件：30"]`}
+/>
+
+## filter：按条件筛选
+
+`filter` 的回调返回**真值**（truthy）就保留这个元素，返回假值就丢掉。新数组只包含通过条件的元素：
+
+<CodeRunner
+  title="filter：只留下满足条件的"
+  code={`const scores = [55, 90, 78, 40, 100];
+const passed = scores.filter(s => s >= 60);
+console.log(passed); // [90,78,100]
+
+const users = [{ name: '小明', vip: true }, { name: '小红', vip: false }];
+console.log(users.filter(u => u.vip).map(u => u.name)); // ["小明"]`}
+/>
+
+## reduce：把一堆压成一个
+
+`reduce` 是三个里最灵活的：它用一个**累积器**（accumulator）从头到尾把元素「收」起来，最后返回一个值。签名是：
+
+```js
+arr.reduce((acc, cur, index, array) => { /* 返回新的 acc */ }, 初始值)
+```
+
+<CodeRunner
+  title="reduce：求和，以及统计词频"
+  code={`const nums = [1, 2, 3, 4];
+const sum = nums.reduce((acc, n) => acc + n, 0);
+console.log(sum); // 10
+
+// 统计每个单词出现几次
+const words = ['a', 'b', 'a', 'c', 'a'];
+const count = words.reduce((acc, w) => {
+  acc[w] = (acc[w] || 0) + 1;
+  return acc;               // 一定要把累积器返回出去
+}, {});
+console.log(count); // {"a":3,"b":1,"c":1}`}
+/>
+
+<Callout variant="pitfall" title="reduce 两个最常见的坑">
+  ① 回调里必须 `return acc`（或返回新的累积值），忘了 return，下一轮 `acc` 就变成 `undefined`。
+  ② 空数组不给初始值会抛 `TypeError`：没有初始值时，`reduce` 拿第一个元素当初始累积值，空数组连第一个都没有。给个 `0` 或 `{}` 更安全。
+</Callout>
+
+## 链式调用
+
+这三个方法都返回数组（`reduce` 除外），所以可以像流水线一样接起来，从左往右读：
+
+<CodeRunner
+  title="先筛、再变形、最后汇总"
+  code={`const nums = [1, 2, 3, 4, 5, 6];
+
+const result = nums
+  .filter(n => n % 2 === 0) // 留偶数：[2,4,6]
+  .map(n => n * n)          // 平方：[4,16,36]
+  .reduce((acc, n) => acc + n, 0); // 求和：56
+
+console.log(result); // 56`}
+/>
+
+<Callout variant="insight" title="为什么说它更好读">
+  命令式的写法要盯着 `for` 循环里的临时变量，`i++`、`if`、`push` 一堆细节；
+  链式写法只描述「做什么」——筛偶数、平方、求和，意图一眼可见。这也是它叫「声明式」的原因。
+</Callout>
+
+## 三件套对比
+
+| 方法 | 一句话 | 返回值 | 长度变化 |
+| --- | --- | --- | --- |
+| `map` | 每个元素都变一下 | 新数组 | 不变 |
+| `filter` | 只留下符合条件的 | 新数组 | 变短（或不变） |
+| `reduce` | 从头到尾收成一个值 | 任意类型（数字/对象/数组…） | 变成单个值 |
+
+<Quiz
+  questions={[
+    {
+      q: '想把 [1,2,3] 变成 ["1","2","3"]，最合适的是？',
+      options: ['filter', 'map', 'reduce', 'forEach'],
+      answer: 1,
+      explain: '每个元素一对一变成字符串，长度不变，正是 map 的用途；filter 会改变长度，reduce 会把数组收成一个值。',
+    },
+    {
+      q: 'reduce 的回调里忘了 return acc，通常会发生什么？',
+      options: ['自动沿用上一轮的 acc', '下一轮 acc 变成 undefined，结果出错', '语法错误，代码跑不起来', '没有任何影响'],
+      answer: 1,
+      explain: 'reduce 用回调的返回值作为下一轮的累积器；忘了 return 就返回 undefined，下一轮 acc 变成 undefined，最后结果往往是 NaN 或报错。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Array.prototype.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)、[Array.prototype.filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)、[Array.prototype.reduce](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/collections/find-sort">
+    <span className="pd-next-kicker">下一讲 · 03</span>
+    <span className="pd-next-title">查找、判断与排序</span>
+    <span className="pd-next-desc">find / some / every 怎么用？sort 为什么把 [10,9,1] 排成 [1,10,9]？</span>
+  </Link>
+</div>

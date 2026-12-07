@@ -13,6 +13,8 @@
 
   function format(value) {
     if (typeof value === 'string') return value;
+    if (value === undefined) return 'undefined';
+    if (typeof value === 'function') return String(value);
     if (value instanceof Error) return value.name + ': ' + value.message;
     try {
       return JSON.stringify(value);
@@ -34,7 +36,14 @@
           return undefined;
         })
         .then(function () {
-          emit('done');
+          // Re-check: a microtask may have scheduled a new timer (e.g. several
+          // sequential `await`s). Only finish when nothing is pending anymore.
+          if (pending === 0 && mainDone) {
+            emit('done');
+          } else {
+            doneEmitted = false;
+            maybeDone();
+          }
         });
     }
   }

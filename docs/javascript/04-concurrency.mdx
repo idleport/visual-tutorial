@@ -8,6 +8,7 @@ sidebar_position: 5
 
 import Link from '@docusaurus/Link';
 import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
 import Fold from '@site/src/components/Fold';
 import Quiz from '@site/src/components/Quiz';
 import CodeRunner from '@site/src/components/CodeRunner';
@@ -129,6 +130,11 @@ const data = await Promise.any([
   只要有一个成功就行的用 `any`。
 </Fold>
 
+<Callout variant="pitfall" title="Promise.all 会「快速失败」">
+  任一任务拒绝，`Promise.all` 立刻以该错误拒绝；其余任务**不会**被取消，只是结果被丢弃。
+  需要「每个都拿到成败、最后统一统计」时，改用 `Promise.allSettled`。
+</Callout>
+
 ## 别一次发一万个
 
 并行虽好，但几百个请求一起发出去，浏览器和服务器都吃不消。分批是个够用的办法：
@@ -182,6 +188,9 @@ async function batchRun(tasks, size = 3) {
 
 知道怎么让任务一起跑之后，还有最后一件事：出错了怎么办。
 异步里的错误有点特别——你熟悉的 `try / catch` 有时候并不管用。
+
+## 参考来源
+- MDN：[Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)、[Promise.allSettled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled)、[Promise.race](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race)、[Promise.any](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any)
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/js/error-handling">

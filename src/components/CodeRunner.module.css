@@ -124,6 +124,40 @@
   font-size: 0.72rem;
 }
 
+.checkBtn {
+  background: var(--dsh-brand) !important;
+  border-color: var(--dsh-brand) !important;
+  color: #ffffff !important;
+}
+
+.checkBtn:disabled {
+  opacity: 0.6;
+}
+
+.verdict {
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  background: var(--dsh-surface-2);
+  color: var(--dsh-ink-soft);
+  border: 1px dashed var(--dsh-line-strong);
+}
+
+.pass {
+  background: #e9f8ef;
+  color: #15803d;
+  border: 1px solid #bfe3c9;
+}
+
+.fail {
+  background: #fdecec;
+  color: #b91c1c;
+  border: 1px solid #f3c2c2;
+}
+
 /* 执行过程时间线 */
 .flowWrap {
   margin-top: 1.1rem;

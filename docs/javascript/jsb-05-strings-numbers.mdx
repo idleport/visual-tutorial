@@ -1,0 +1,142 @@
+---
+title: 字符串、数字与常用内建
+sidebar_label: 05 字符串、数字与常用内建
+slug: /js/basics/strings-numbers
+sidebar_position: 5
+description: JavaScript 字符串与数字：模板字符串、常用 String 方法、Number/parseInt、Math 常用方法，以及浮点数精度与 NaN。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="循环与迭代" tools="点一下运行" />
+
+<p className="lesson-lead">
+  日常打交道最多的是文字和数字。这一讲把模板字符串、常用的 <code>String</code> / <code>Number</code> / <code>Math</code> 方法过一遍，
+  也顺手解释 <code>0.1 + 0.2</code> 为什么不等于 <code>0.3</code>。
+</p>
+
+## 先猜：这三行会打印什么
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="字符串拼接、模板字符串，还有一个奇怪的加法。"
+  code={`console.log('你好，' + '世界');   // 你好，世界
+
+const name = '小明';
+console.log(\`你好，\${name}！\`);     // 你好，小明！
+
+console.log(0.1 + 0.2);          // 0.30000000000000004`}
+/>
+
+## 模板字符串：用反引号拼字符串
+
+用反引号 `` ` `` 包起来，`${}` 里可以放任意表达式，比 `+` 拼接清楚得多：
+
+<CodeRunner
+  title="模板字符串里能算数、能换行"
+  code={`const price = 12.5;
+const qty = 3;
+console.log(\`总价：\${(price * qty).toFixed(2)} 元\`); // 总价：37.50 元
+
+const user = '小红';
+console.log(\`第 1 行
+第 2 行，你好 \${user}\`);`}
+/>
+
+## 常用字符串方法
+
+<CodeRunner
+  title="String 常用方法"
+  code={`const s = '  Hello, World  ';
+console.log(s.trim());               // Hello, World（去掉首尾空格）
+console.log(s.trim().toUpperCase());// HELLO, WORLD
+console.log('a,b,c'.split(','));    // ["a","b","c"]
+console.log('hello'.slice(1, 4));   // ell（含头不含尾）
+console.log('hello'.includes('ell'));// true
+console.log('abc'.replace('b', 'X'));// aXc
+console.log('5'.padStart(3, '0'));  // 005`}
+/>
+
+| 方法 | 作用 |
+| --- | --- |
+| `length` | 长度（是属性，不带括号） |
+| `toUpperCase()` / `toLowerCase()` | 转大 / 小写 |
+| `trim()` | 去掉首尾空格 |
+| `slice(start, end)` | 截取一段（含头不含尾） |
+| `includes(str)` | 是否包含某段 |
+| `split(sep)` | 按分隔符切成数组 |
+| `replace(a, b)` | 替换第一个匹配 |
+| `padStart(len, ch)` | 前面补字符到指定长度 |
+
+## 数字与 Math
+
+<CodeRunner
+  title="Number / parseInt / Math"
+  code={`console.log(Number('42'));        // 42
+console.log(parseInt('42px'));    // 42（能读出开头的数字）
+console.log((123.456).toFixed(2));// 123.46（返回字符串）
+console.log(Math.round(2.5));     // 3（四舍五入）
+console.log(Math.floor(2.9));     // 2（向下取整）
+console.log(Math.ceil(2.1));      // 3（向上取整）
+console.log(Math.max(1, 5, 3));   // 5
+console.log(2 ** 10);             // 1024`}
+/>
+
+## 浮点数精度与 NaN
+
+计算机用二进制存小数，有些小数存不「精确」，所以：
+
+<CodeRunner
+  title="0.1 + 0.2 的经典问题"
+  code={`console.log(0.1 + 0.2);          // 0.30000000000000004
+console.log(0.1 + 0.2 === 0.3);  // false
+console.log(Number((0.1 + 0.2).toFixed(2)) === 0.3); // true（先四舍五入）
+
+console.log(NaN === NaN);        // false（NaN 不等于自己）
+console.log(Number.isNaN(NaN));  // true（判断 NaN 用它）`}
+/>
+
+<Callout variant="pitfall" title="金额别直接拿浮点数比较">
+  `0.1 + 0.2 !== 0.3` 会带来对账错误。做金额计算时，通常把「元」换成「分」用整数算，或者用 `toFixed` 后再比较。
+  另外判断「是不是 NaN」要用 `Number.isNaN(x)`，不要写 `x === NaN`（永远是 `false`）。
+</Callout>
+
+## 小结
+
+- 拼字符串优先用**模板字符串** `` `${}` ``，比 `+` 清晰。
+- 常用 `String`：`trim` / `split` / `slice` / `includes` / `replace` / `padStart`。
+- 常用转换：`Number()`、`parseInt()`、一元加号 `+`；`toFixed(2)` 返回的是**字符串**。
+- `Math` 提供 `round` / `floor` / `ceil` / `max` / `min` 等；`**` 是幂运算。
+- 浮点数有精度误差；判 `NaN` 用 `Number.isNaN`。
+
+<Quiz
+  questions={[
+    {
+      q: '0.1 + 0.2 === 0.3 的结果是？',
+      options: ['true', 'false', 'NaN', '报错'],
+      answer: 1,
+      explain: '0.1 + 0.2 实际得到 0.30000000000000004，因为二进制浮点数存在精度误差，所以严格相等为 false。比较金额应先 toFixed 或换成整数。',
+    },
+    {
+      q: '判断一个值 x 是不是 NaN，正确写法是？',
+      options: ['x === NaN', 'x == NaN', 'Number.isNaN(x)', 'typeof x === "NaN"'],
+      answer: 2,
+      explain: 'NaN 不等于任何值（包括自己），x === NaN 永远 false；要用 Number.isNaN(x) 判断。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)、[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)、[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)、[Math](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)、[parseInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/functions">
+    <span className="pd-next-kicker">下一模块 · ②</span>
+    <span className="pd-next-title">函数与作用域</span>
+    <span className="pd-next-desc">把代码打包成可复用的函数：定义、参数、this、闭包与高阶函数。</span>
+  </Link>
+</div>

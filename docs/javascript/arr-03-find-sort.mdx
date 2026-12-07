@@ -1,0 +1,150 @@
+---
+title: 查找、判断与排序
+sidebar_label: 03 查找、判断与排序
+slug: /js/collections/find-sort
+sidebar_position: 3
+description: JavaScript 数组的查找与排序：find/findIndex/findLast、some/every、sort 的默认字符串比较坑与比较函数、toSorted，以及 flat/flatMap。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="map / filter / reduce 三件套" tools="点一下运行" />
+
+<p className="lesson-lead">
+  上一讲处理整批数据，这一讲处理「挑出某一个」「判断满不满足」「排个序」这些日常动作。
+  其中 <code>sort</code> 的默认行为有个经典大坑，务必看清。
+</p>
+
+## 先猜：find、some、every 各返回什么
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="从一个用户列表里找第一个人、判断有没有未成年人、判断是不是都成年。"
+  code={`const users = [
+  { name: '小明', age: 18 },
+  { name: '小红', age: 22 },
+  { name: '小刚', age: 17 },
+];
+
+console.log(users.find(u => u.age >= 18).name); // 小明（第一个满足的）
+console.log(users.some(u => u.age < 18));       // true（存在未成年）
+console.log(users.every(u => u.age >= 18));     // false（并非全都成年）`}
+/>
+
+## 查找：find / findIndex / findLast
+
+<CodeRunner
+  title="找到元素本身，还是它的位置？"
+  code={`const nums = [5, 12, 8, 130, 44];
+
+console.log(nums.find(n => n > 10));      // 12（返回元素）
+console.log(nums.findIndex(n => n > 10)); // 1（返回下标）
+console.log(nums.findLast(n => n > 10));  // 44（从后往前找）
+
+console.log(nums.find(n => n > 1000));      // undefined（没找到）
+console.log(nums.findIndex(n => n > 1000)); // -1（没找到）`}
+/>
+
+| 方法 | 返回什么 | 找不到时 |
+| --- | --- | --- |
+| `find` | 第一个满足条件的**元素** | `undefined` |
+| `findIndex` | 第一个满足条件的**下标** | `-1` |
+| `findLast` | 从后往前第一个满足的元素 | `undefined` |
+
+## 判断：some / every
+
+- `some`：只要**有一个**满足就返回 `true`（像「或」）
+- `every`：**全部**满足才返回 `true`（像「与」）
+
+<CodeRunner
+  title="some 像「或」，every 像「与」"
+  code={`const nums = [2, 4, 6, 8];
+console.log(nums.some(n => n > 5));   // true（6、8 满足）
+console.log(nums.every(n => n > 5));  // false（2、4 不满足）
+console.log(nums.every(n => n % 2 === 0)); // true（全是偶数）`}
+/>
+
+<Callout variant="pitfall" title="空数组的 every 是 true">
+  `[].every(...)` 返回 `true`——因为「没有一个元素不满足」。这在逻辑上成立，但写校验时容易意外放行，记得先确认数组非空。
+</Callout>
+
+## 排序：sort 的默认坑
+
+`sort()` 默认把元素**转成字符串**再按字典序比较。所以数字排序会得到一个「反直觉」的结果：
+
+<CodeRunner
+  title="先猜：[10, 9, 1, 2].sort() 会排成什么"
+  code={`const nums = [10, 9, 1, 2];
+console.log(nums.sort());              // [1,10,2,9] —— 按字符串排的！
+
+// 要按数值大小，得传比较函数
+const nums2 = [10, 9, 1, 2];
+console.log(nums2.sort((a, b) => a - b)); // [1,2,9,10]（升序）
+console.log(nums2.sort((a, b) => b - a)); // [10,9,2,1]（降序）`}
+/>
+
+<Callout variant="pitfall" title="sort 会改原数组">
+  `sort()` 直接改原数组并返回它，不会给你一份新的。想「排一份、保留原来」，用 `toSorted()`（ES2023，Node 20+ / 现代浏览器都支持），它返回排好序的新数组，原数组不动。
+</Callout>
+
+<CodeRunner
+  title="toSorted：排序但不动原数组"
+  code={`const nums = [3, 1, 2];
+const sorted = nums.toSorted((a, b) => a - b);
+console.log(sorted); // [1,2,3]
+console.log(nums);   // [3,1,2]（原数组没变）`}
+/>
+
+## 拍平：flat / flatMap
+
+`flat` 把嵌套数组「摊平」；`flatMap` 相当于先 `map` 再 `flat(1)`，常用来「一个元素展开成多个」：
+
+<CodeRunner
+  title="flat 摊平，flatMap 边映射边摊平"
+  code={`console.log([1, [2, 3], [4, [5]]].flat());    // [1,2,3,4,[5]]（只摊一层）
+console.log([1, [2, 3], [4, [5]]].flat(2));   // [1,2,3,4,5]（摊两层）
+
+const sentences = ['你好 世界', '你好 JS'];
+console.log(sentences.flatMap(s => s.split(' '))); // ["你好","世界","你好","JS"]`}
+/>
+
+## 小结
+
+| 需求 | 方法 |
+| --- | --- |
+| 找第一个满足的元素 / 下标 | `find` / `findIndex` |
+| 判断「有没有」/「是不是都」 | `some` / `every` |
+| 排序（改原数组 / 不改） | `sort` / `toSorted` |
+| 摊平嵌套 / 映射后摊平 | `flat` / `flatMap` |
+
+<Quiz
+  questions={[
+    {
+      q: '[10, 9, 1, 2].sort() 的结果是？',
+      options: ['[1,2,9,10]', '[1,10,2,9]', '[10,9,2,1]', '报错'],
+      answer: 1,
+      explain: 'sort 默认按字符串字典序比较："1" < "10" < "2" < "9"，所以结果是把元素转字符串后排序得到的 [1,10,2,9]。要数值排序得传 (a,b)=>a-b。',
+    },
+    {
+      q: '想找数组里第一个满足条件的元素（找不到返回 undefined），用哪个？',
+      options: ['filter', 'find', 'findIndex', 'some'],
+      answer: 1,
+      explain: 'find 返回第一个满足条件的元素，找不到返回 undefined；filter 返回所有满足条件的子数组，findIndex 返回下标，some 只返回布尔值。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Array.prototype.find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find)、[Array.prototype.some](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some)、[Array.prototype.sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)、[Array.prototype.toSorted](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted)、[Array.prototype.flat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/collections/map-set">
+    <span className="pd-next-kicker">下一讲 · 04</span>
+    <span className="pd-next-title">Map 与 Set</span>
+    <span className="pd-next-desc">对象只能拿字符串当键？Map 能用任何值当键，Set 自动去重。</span>
+  </Link>
+</div>

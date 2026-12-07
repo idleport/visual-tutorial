@@ -1,0 +1,180 @@
+---
+title: Map 与 Set
+sidebar_label: 04 Map 与 Set
+slug: /js/collections/map-set
+sidebar_position: 4
+description: JavaScript 的 Map 与 Set：Map 用任意值当键并记住插入顺序，Set 存放不重复的值；set/get/has/delete/size、遍历、Map 与 Object 的区别、数组去重。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="查找、判断与排序" tools="点一下运行" />
+
+<p className="lesson-lead">
+  对象只能拿「字符串 / Symbol」当键，而且不一定按你放进去的顺序遍历。
+  <code>Map</code> 解决了这两点：**什么值都能当键**，还**记住插入顺序**；<code>Set</code> 则是「不重复的集合」，去重、判重特别好用。
+</p>
+
+## 先猜：重复的键和重复的值会怎样
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="Map 重复设置同一个键、Set 里塞重复的值。"
+  code={`const m = new Map();
+m.set('a', 1);
+m.set('b', 2);
+m.set('a', 3);          // 同一个键再设一次 → 覆盖
+console.log(m.get('a')); // 3
+console.log(m.size);     // 2
+
+const s = new Set([1, 2, 2, 3, 3]);
+console.log([...s]);     // [1,2,3]（重复的被吃掉）`}
+/>
+
+## Map 的基本操作
+
+<CodeRunner
+  title="set / get / has / delete / size"
+  code={`const m = new Map();
+m.set('name', '小明');
+m.set('age', 18);
+
+console.log(m.get('name')); // 小明
+console.log(m.has('age'));  // true（判断键是否存在）
+console.log(m.size);        // 2
+
+m.delete('age');
+console.log(m.size);        // 1
+m.clear();                  // 全部清空
+console.log(m.size);        // 0`}
+/>
+
+| 操作 | 方法 |
+| --- | --- |
+| 设置 / 覆盖 | `m.set(key, value)` |
+| 读取 | `m.get(key)`（没有则 `undefined`） |
+| 是否存在 | `m.has(key)` |
+| 删除 | `m.delete(key)` |
+| 清空 | `m.clear()` |
+| 数量 | `m.size`（注意是属性，不带括号） |
+
+## 键可以是任何值（包括对象）
+
+这是 Map 比普通对象强的地方。但要注意：**对象键是按「引用」比较的**，两个长得一样但不是同一个对象，算不同的键：
+
+<CodeRunner
+  title="对象当键：要的是同一个对象"
+  code={`const m = new Map();
+const k = { id: 1 };
+m.set(k, '找到了');
+
+console.log(m.get(k));          // 找到了（同一个对象）
+console.log(m.get({ id: 1 }));  // undefined（长得像，但不是同一个引用）`}
+/>
+
+<Callout variant="insight" title="为什么对象做不到">
+  普通对象的键会被强制转成字符串，`obj[{...}]` 实际用的是 `"[object Object]"`。
+  Map 直接保存键的引用，所以对象、函数、数字、布尔都能当键，各归各的。
+</Callout>
+
+## 遍历 Map
+
+Map 天然可迭代，用 `for...of` 拿到的是 `[键, 值]` 数组，且**按插入顺序**：
+
+<CodeRunner
+  title="按插入顺序遍历"
+  code={`const m = new Map([['a', 1], ['b', 2]]);
+
+for (const [key, value] of m) {
+  console.log(key + ' = ' + value);
+}
+// a = 1
+// b = 2
+
+console.log([...m.keys()]);   // ["a","b"]
+console.log([...m.values()]); // [1,2]`}
+/>
+
+<Callout variant="insight" title="用二维数组直接初始化 Map">
+  `new Map([['a', 1], ['b', 2]])` 里每个子数组就是一对 `[键, 值]`。
+  反过来，`[...m]` 又能把 Map 变回二维数组，两者互转很方便。
+</Callout>
+
+## Map 与 Object 怎么选
+
+| 对比点 | Map | Object |
+| --- | --- | --- |
+| 键的类型 | 任意值（对象/函数/数字…） | 只能是字符串 / Symbol |
+| 键顺序 | 严格按插入顺序遍历 | 顺序规则较复杂，别依赖 |
+| 数量 | `size` 直接读 | 得用 `Object.keys(obj).length` |
+| 直接迭代 | 可迭代，能 `for...of` | 默认不能直接 `for...of` |
+| 频繁增删 | 表现更好 | 不是为频繁增删优化的 |
+
+<Callout variant="pitfall" title="别用 map['key'] 存数据">
+  给 Map 用方括号赋值（`m['x'] = 1`）只是往这个**对象本身**挂了个普通属性，并没有进 Map 的数据结构：`m.get('x')` 拿不到、`m.has('x')` 是 `false`。存数据一律用 `m.set()`。
+</Callout>
+
+## Set：不重复的集合
+
+Set 只存值、不存键，而且自动去重。常用它来给数组去重、或判断「有没有出现过」：
+
+<CodeRunner
+  title="Set 的 add / has / size 与去重"
+  code={`const s = new Set();
+s.add(1);
+s.add(2);
+s.add(2);            // 重复，加不进去
+console.log(s.size); // 2
+console.log(s.has(1)); // true
+
+// 一行给数组去重
+const arr = [1, 2, 2, 3, 3, 3];
+const unique = [...new Set(arr)];
+console.log(unique); // [1,2,3]`}
+/>
+
+| 操作 | 方法 |
+| --- | --- |
+| 添加 | `s.add(value)` |
+| 判断存在 | `s.has(value)` |
+| 删除 | `s.delete(value)` |
+| 数量 | `s.size` |
+| 遍历 | `for (const v of s)` 或 `[...s]` |
+
+## 小结
+
+- `Map`：键值对集合，**键可以是任意值**、**记住插入顺序**、用 `set/get/has/delete/size`。
+- `Set`：值的集合，**自动去重**，用 `add/has/delete/size`；`[...new Set(arr)]` 是数组去重的常用写法。
+- 两者都可迭代，都能和数组互相转换（`new Map(...)` / `[...m]`、`new Set(arr)` / `[...s]`）。
+
+<Quiz
+  questions={[
+    {
+      q: 'const k = {id:1}; m.set(k, "ok"); 之后 m.get({id:1}) 返回什么？',
+      options: ['"ok"', 'undefined', '报错', 'null'],
+      answer: 1,
+      explain: 'Map 的键按引用比较。m.get({id:1}) 里的 {id:1} 是新对象，和 k 不是同一个引用，所以取不到，返回 undefined。',
+    },
+    {
+      q: '把数组 [1,2,2,3] 去重，下面哪个写法可行？',
+      options: ['[...new Set([1,2,2,3])]', 'new Map([1,2,2,3])', '[1,2,2,3].sort()', 'Object.keys([1,2,2,3])'],
+      answer: 0,
+      explain: 'Set 自动去重，展开回数组即可得到 [1,2,3]；其余写法都不能给数组去重。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)、[Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/collections/iterators">
+    <span className="pd-next-kicker">下一讲 · 05</span>
+    <span className="pd-next-title">迭代器与生成器</span>
+    <span className="pd-next-desc">for...of 背后是怎么「一个一个取」的？function* 和 yield 能做什么？</span>
+  </Link>
+</div>

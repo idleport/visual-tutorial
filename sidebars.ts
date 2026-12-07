@@ -6,7 +6,53 @@ import {catalogCourses} from './src/data/course';
 
 const mathSidebar: SidebarsConfig['math'] = [
   {type: 'doc', id: 'partial-derivatives/intro', label: '教程导览'},
-  {type: 'doc', id: 'partial-derivatives/c01-functions-limits', label: '第 1 章 · 函数与极限'},
+  {
+    type: 'category',
+    label: '第 1 章 · 函数与极限',
+    collapsed: true,
+    items: [
+      {
+        type: 'doc',
+        id: 'partial-derivatives/c01-functions-limits',
+        label: '本章导览',
+      },
+      {
+        type: 'category',
+        label: '① 函数：把关系变成机器',
+        collapsed: true,
+        items: [
+          'partial-derivatives/functions-limits/function',
+          'partial-derivatives/functions-limits/elementary-functions',
+        ],
+      },
+      {
+        type: 'category',
+        label: '② 极限：无限靠近',
+        collapsed: true,
+        items: [
+          'partial-derivatives/functions-limits/sequence-limit',
+          'partial-derivatives/functions-limits/function-limit',
+          'partial-derivatives/functions-limits/limit-laws',
+          'partial-derivatives/functions-limits/two-important-limits',
+        ],
+      },
+      {
+        type: 'category',
+        label: '③ 连续：极限等于函数值',
+        collapsed: true,
+        items: [
+          'partial-derivatives/functions-limits/continuity',
+          'partial-derivatives/functions-limits/closed-interval',
+        ],
+      },
+      {
+        type: 'category',
+        label: '④ 检验与拓展',
+        collapsed: true,
+        items: ['partial-derivatives/functions-limits/limits-review'],
+      },
+    ],
+  },
   {type: 'doc', id: 'partial-derivatives/c02-derivative-differential', label: '第 2 章 · 导数与微分'},
   {type: 'doc', id: 'partial-derivatives/c03-mean-value', label: '第 3 章 · 微分中值定理与导数应用'},
   {type: 'doc', id: 'partial-derivatives/c04-indefinite-integral', label: '第 4 章 · 不定积分'},
@@ -20,7 +66,7 @@ const mathSidebar: SidebarsConfig['math'] = [
     items: [
       {
         type: 'category',
-        label: '① 先建立直觉',
+        label: '① 偏导数的直觉',
         collapsed: true,
         items: ['partial-derivatives/slice', 'partial-derivatives/definition'],
       },
@@ -36,34 +82,33 @@ const mathSidebar: SidebarsConfig['math'] = [
       },
       {
         type: 'category',
-        label: '③ 从局部到整体',
+        label: '③ 全微分与可微',
         collapsed: true,
-        items: [
-          'partial-derivatives/differentiability',
-          'partial-derivatives/gradient',
-        ],
+        items: ['partial-derivatives/total-def', 'partial-derivatives/differentiability'],
       },
       {
         type: 'category',
-        label: '④ 应用与检验',
+        label: '④ 复合函数求导与全微分计算',
         collapsed: true,
-        items: [
-          'partial-derivatives/applications',
-          'partial-derivatives/pitfalls',
-          'partial-derivatives/lab',
-        ],
+        items: ['partial-derivatives/chain-rule', 'partial-derivatives/total-computation'],
       },
       {
         type: 'category',
-        label: '⑤ 全微分',
+        label: '⑤ 全微分的应用与自测',
         collapsed: true,
-        items: [
-          'partial-derivatives/total-intro',
-          'partial-derivatives/total-def',
-          'partial-derivatives/total-computation',
-          'partial-derivatives/total-approx',
-          'partial-derivatives/total-review',
-        ],
+        items: ['partial-derivatives/total-approx', 'partial-derivatives/total-review'],
+      },
+      {
+        type: 'category',
+        label: '⑥ 方向导数、梯度与极值',
+        collapsed: true,
+        items: ['partial-derivatives/gradient', 'partial-derivatives/applications'],
+      },
+      {
+        type: 'category',
+        label: '⑦ 检验与拓展',
+        collapsed: true,
+        items: ['partial-derivatives/pitfalls', 'partial-derivatives/lab'],
       },
     ],
   },
@@ -139,7 +184,19 @@ const csarchSidebar: SidebarsConfig['csarch'] = [
 
 const jsSidebar: SidebarsConfig['js'] = [
   'javascript/intro',
-  'javascript/module-basics',
+  {
+    type: 'category',
+    label: '① 语言基础',
+    collapsed: true,
+    items: [
+      'javascript/module-basics',
+      'javascript/jsb-01-variables-types',
+      'javascript/jsb-02-operators-equality',
+      'javascript/jsb-03-conditionals',
+      'javascript/jsb-04-loops',
+      'javascript/jsb-05-strings-numbers',
+    ],
+  },
   {
     type: 'category',
     label: '② 函数与作用域',
@@ -166,12 +223,25 @@ const jsSidebar: SidebarsConfig['js'] = [
       'javascript/obj-05-json-object',
     ],
   },
-  'javascript/module-collections',
+  {
+    type: 'category',
+    label: '④ 数组与集合',
+    collapsed: true,
+    items: [
+      'javascript/module-collections',
+      'javascript/arr-01-basics',
+      'javascript/arr-02-map-filter-reduce',
+      'javascript/arr-03-find-sort',
+      'javascript/arr-04-map-set',
+      'javascript/arr-05-iterators',
+    ],
+  },
   {
     type: 'category',
     label: '⑤ 异步',
     collapsed: true,
     items: [
+      'javascript/module-async',
       'javascript/event-loop',
       'javascript/promise',
       'javascript/async-await',

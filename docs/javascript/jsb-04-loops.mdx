@@ -1,0 +1,165 @@
+---
+title: 循环与迭代
+sidebar_label: 04 循环与迭代
+slug: /js/basics/loops
+sidebar_position: 4
+description: JavaScript 循环与迭代：for、while、do...while、for...of 遍历数组、for...in 遍历对象键、break 与 continue，以及如何避免死循环。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="条件与分支" tools="点一下运行" />
+
+<p className="lesson-lead">
+  重复做同一件事就靠循环。<code>for</code>、<code>while</code>、<code>for...of</code>、<code>for...in</code> 各有各的用法，
+  这一讲分清它们分别适合什么场景，以及怎么不写出死循环。
+</p>
+
+## 先猜：这段算出来是多少
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="从 1 加到 5，sum 最后是多少？"
+  code={`let sum = 0;
+for (let i = 1; i <= 5; i++) {
+  sum += i;
+}
+console.log(sum); // 15`}
+/>
+
+## for 循环：最通用
+
+`for (初始化; 条件; 更新)` 三个部分写在一行：先初始化，再每次循环前检查条件，每轮结束做更新。
+
+<CodeRunner
+  title="for 跑三轮"
+  code={`for (let i = 0; i < 3; i++) {
+  console.log('第 ' + i + ' 轮');
+}
+// 第 0 轮
+// 第 1 轮
+// 第 2 轮`}
+/>
+
+## while 与 do...while
+
+- `while (条件)`：条件为真就一直循环，**先判断再执行**。
+- `do...while`：**先执行一次**，再判断要不要继续。
+
+<CodeRunner
+  title="while 倒计时，do...while 至少跑一次"
+  code={`let n = 3;
+while (n > 0) {
+  console.log('倒计时 ' + n);
+  n--;
+}
+// 倒计时 3 / 2 / 1
+
+let k = 0;
+do {
+  console.log('至少执行一次');
+  k++;
+} while (k < 0);`}
+/>
+
+## for...of：遍历「值」
+
+数组、字符串、Set、Map 这些**可迭代对象**，用 `for...of` 直接拿到每一个元素：
+
+<CodeRunner
+  title="for...of 拿的是元素本身"
+  code={`const fruits = ['苹果', '香蕉', '橙子'];
+for (const fruit of fruits) {
+  console.log(fruit);
+}
+// 苹果 / 香蕉 / 橙子
+
+for (const ch of 'abc') {
+  console.log(ch); // a b c
+}`}
+/>
+
+## for...in：遍历对象的「键」
+
+`for...in` 拿到的是对象的**属性名（键）**，适合遍历对象：
+
+<CodeRunner
+  title="for...in 拿的是键"
+  code={`const user = { name: '小明', age: 18 };
+for (const key in user) {
+  console.log(key + ': ' + user[key]);
+}
+// name: 小明
+// age: 18`}
+/>
+
+<Callout variant="pitfall" title="数组别用 for...in">
+  `for...in` 会拿到「字符串下标」，还可能把原型链上的可枚举属性也带出来。
+  遍历数组、字符串用 `for...of`；`for...in` 留给普通对象。
+</Callout>
+
+## break 与 continue
+
+- `break`：立刻跳出整个循环。
+- `continue`：跳过本轮剩下的代码，直接进入下一轮。
+
+<CodeRunner
+  title="跳过 3，到 5 就停"
+  code={`for (let i = 1; i <= 5; i++) {
+  if (i === 3) continue; // 跳过本轮
+  if (i === 5) break;    // 结束整个循环
+  console.log(i);
+}
+// 1
+// 2
+// 4`}
+/>
+
+## 别写出死循环
+
+<Callout variant="pitfall" title="while 一定要有能变成假的出口">
+  `while (true) { ... }` 里如果没有 `break`，或者循环变量忘了更新（比如忘了 `i++`），就会一直转下去。
+  本页的代码运行器有 3 秒超时保护，但真实程序里死循环会直接卡死页面或进程。
+</Callout>
+
+## 小结
+
+| 循环 | 适合 |
+| --- | --- |
+| `for` | 次数明确、需要下标 |
+| `while` | 次数不定、满足条件就继续 |
+| `do...while` | 至少要执行一次 |
+| `for...of` | 遍历数组 / 字符串 / Set / Map 等**值** |
+| `for...in` | 遍历对象的**键** |
+
+<Quiz
+  questions={[
+    {
+      q: '想遍历数组 ["a","b","c"] 拿到每个元素，最合适的是？',
+      options: ['for...in', 'for...of', 'for (const i in arr)', 'while'],
+      answer: 1,
+      explain: 'for...of 直接拿到每个元素的值，最适合数组；for...in 拿到的是字符串下标，还可能带出额外属性，不适合数组。',
+    },
+    {
+      q: '循环里 continue 的作用是？',
+      options: ['结束整个循环', '跳过本轮剩余代码，进入下一轮', '重新从头开始循环', '什么都不做'],
+      answer: 1,
+      explain: 'continue 只跳过当前这一轮剩下的语句，接着下一轮；break 才是直接跳出整个循环。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Loops and iteration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration)、[for...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of)、[for...in](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/basics/strings-numbers">
+    <span className="pd-next-kicker">下一讲 · 05</span>
+    <span className="pd-next-title">字符串、数字与常用内建</span>
+    <span className="pd-next-desc">模板字符串、常用 String / Number / Math 方法，还有 0.1+0.2 为什么不等于 0.3。</span>
+  </Link>
+</div>

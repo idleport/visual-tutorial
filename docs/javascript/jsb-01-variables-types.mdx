@@ -1,0 +1,188 @@
+---
+title: 变量与数据类型
+sidebar_label: 01 变量与数据类型
+slug: /js/basics/variables-types
+sidebar_position: 1
+description: JavaScript 变量与数据类型：let/const/var 的区别、块级作用域与暂时性死区、七种原始类型与对象、typeof，以及原始值与引用值的区别。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="无（零基础可读）" tools="点一下运行" />
+
+<p className="lesson-lead">
+  写程序的第一件事，是「把数据存起来、起个名字」。这一讲说清楚 JS 里怎么声明变量、有哪些数据类型，
+  以及一个会一直影响你的概念——**原始值复制、对象共享引用**。
+</p>
+
+## 先猜：改 b 之后，a 会变吗
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="原始值复制一份，对象却是共享的——两者结果不一样。"
+  code={`let a = 10;
+let b = a;
+b = 20;
+console.log(a);   // 10（原始值复制，互不影响）
+
+const obj1 = { n: 1 };
+const obj2 = obj1;
+obj2.n = 99;
+console.log(obj1.n); // 99（两个变量指向同一个对象）`}
+/>
+
+第一段打印 `10`：`b = a` 把一个数字复制了一份。第二段打印 `99`：`obj2 = obj1` 没有复制对象，只是让两个名字指向**同一块内存**，改 `obj2` 等于改 `obj1`。
+
+## 三种声明：let / const / var
+
+<CodeRunner
+  title="let 能改，const 不能改（但对象内容能改）"
+  code={`let count = 0;
+count = 1;              // let 可以重新赋值
+console.log(count);     // 1
+
+const PI = 3.14;
+const user = { name: '小明' };
+user.name = '小红';      // const 只是不能「换一个对象」，改内容没问题
+console.log(PI, user.name); // 3.14 小红`}
+/>
+
+试着改 `const` 会直接报错：
+
+<CodeRunner
+  title="重新赋值 const 会报 TypeError"
+  code={`try {
+  const PI = 3.14;
+  PI = 3;               // 不允许
+} catch (e) {
+  console.log(e.name);  // TypeError
+}`}
+/>
+
+| 关键字 | 作用域 | 能否重新赋值 | 说明 |
+| --- | --- | --- | --- |
+| `const` | 块级 | ❌ 不可以 | 声明时必须给初始值；最常用 |
+| `let` | 块级 | ✅ 可以 | 需要改变量时才用 |
+| `var` | 函数级 | ✅ 可以 | 旧写法，有提升与作用域坑，尽量别用 |
+
+<Callout variant="insight" title="怎么选">
+  默认用 `const`；确实需要重新赋值时才用 `let`；`var` 了解即可，新代码不要再用它。
+</Callout>
+
+## 块级作用域：花括号里声明的，出不来
+
+`let` / `const` 声明在 `{ }` 里，就只在大括号内部有效：
+
+<CodeRunner
+  title="let 被关在块里，var 会漏出去"
+  code={`{
+  let inner = '只在块里';
+  console.log(inner);   // 只在块里
+}
+
+if (true) {
+  var leaked = '泄漏到外面';
+}
+console.log(leaked);    // 泄漏到外面（var 不受块限制）`}
+/>
+
+<Callout variant="pitfall" title="暂时性死区（TDZ）">
+  `let` / `const` 声明的变量，在「声明那一行之前」访问会抛 `ReferenceError`，这段区间叫暂时性死区。
+  所以务必**先声明、再使用**。
+</Callout>
+
+## 数据类型：七种原始类型 + 对象
+
+JS 的类型很少，记住这张表就够用：
+
+| 类型 | 例子 | `typeof` 结果 |
+| --- | --- | --- |
+| string 字符串 | `'hi'`、`"文本"` | `"string"` |
+| number 数字 | `42`、`3.14` | `"number"` |
+| boolean 布尔 | `true` / `false` | `"boolean"` |
+| undefined 未定义 | `undefined` | `"undefined"` |
+| null 空值 | `null` | `"object"` ⚠️ |
+| symbol 符号 | `Symbol('id')` | `"symbol"` |
+| bigint 大整数 | `10n` | `"bigint"` |
+| object 对象 | `{}`、`[]`、函数 | `"object"`（函数是 `"function"`） |
+
+<CodeRunner
+  title="用 typeof 看类型"
+  code={`console.log(typeof 'hi');        // string
+console.log(typeof 42);          // number
+console.log(typeof true);        // boolean
+console.log(typeof undefined);   // undefined
+console.log(typeof null);        // object  ← 历史遗留的坑
+console.log(typeof Symbol());    // symbol
+console.log(typeof 10n);         // bigint
+console.log(typeof {});          // object
+console.log(typeof []);          // object
+console.log(typeof function () {}); // function`}
+/>
+
+<Callout variant="pitfall" title="typeof 的两个坑">
+  ① `typeof null` 返回 `"object"`，这是 JS 早期就留下的 bug。判断 `null` 要用 `x === null`。
+  ② `typeof []` 也是 `"object"`，想知道是不是数组，用 `Array.isArray(x)`。
+</Callout>
+
+## 原始值 vs 引用值
+
+- **原始值**（string / number / boolean / null / undefined / symbol / bigint）：赋值时是**复制**，各自独立。
+- **引用值**（对象、数组、函数）：赋值时复制的是**地址**，多个变量指向同一个对象。
+
+这个差别在函数传参时同样成立：
+
+<CodeRunner
+  title="传原始值 vs 传对象"
+  code={`function changeNum(x) { x = 100; }
+let num = 1;
+changeNum(num);
+console.log(num);        // 1（函数里改的是副本）
+
+function changeObj(o) { o.n = 100; }
+const obj = { n: 1 };
+changeObj(obj);
+console.log(obj.n);      // 100（改的是同一个对象）`}
+/>
+
+## 小结
+
+| 概念 | 要点 |
+| --- | --- |
+| `const` / `let` / `var` | 默认 `const`；要改才用 `let`；别用 `var` |
+| 作用域 | `let`/`const` 是块级；`var` 是函数级 |
+| 类型 | 七种原始类型 + 对象 |
+| `typeof` | 能看大部分类型；但 `typeof null` 是 `"object"` |
+| 赋值 | 原始值复制，对象共享引用 |
+
+<Quiz
+  questions={[
+    {
+      q: 'const obj = { n: 1 }; 执行 obj.n = 2 会怎样？',
+      options: ['报错，const 不能改', '正常执行，obj.n 变成 2', 'obj 变成 null', '没有任何效果'],
+      answer: 1,
+      explain: 'const 只禁止「重新赋值整个变量」（obj = {...} 会报错），不禁止修改对象内部的属性，所以 obj.n = 2 正常生效。',
+    },
+    {
+      q: 'typeof null 的结果是？',
+      options: ['"null"', '"object"', '"undefined"', '报错'],
+      answer: 1,
+      explain: 'typeof null 返回 "object"，是 JS 历史遗留的 bug。判断是否为 null 要用 x === null。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Grammar and types](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types)、[typeof](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/basics/operators">
+    <span className="pd-next-kicker">下一讲 · 02</span>
+    <span className="pd-next-title">运算符与相等比较</span>
+    <span className="pd-next-desc">为什么 1 == '1' 是 true、1 === '1' 是 false？== 到底偷偷做了什么？</span>
+  </Link>
+</div>

@@ -1,0 +1,39 @@
+---
+title: 异步（模块导览）
+sidebar_label: 模块导览
+slug: /js/async
+sidebar_position: 6
+description: JavaScript 异步模块：事件循环、Promise、async/await、并发组合、错误处理五讲总览。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="模块导览" level="较进阶（建议先学完前四个模块）" prereq="函数、对象、数组与集合" tools="点开各讲跟练" />
+
+<p className="lesson-lead">
+  异步是 JavaScript 最容易劝退、也最值钱的一块：网络请求、定时器、读文件、用户点击，全都绕不开它。
+  这个模块从「一段代码到底按什么顺序执行」讲起，一路到 Promise、async/await、并发组合和错误处理。
+</p>
+
+## 本模块五讲
+
+| 讲 | 内容 | 你会搞清楚的问题 |
+| --- | --- | --- |
+| <Link to="/docs/js/event-loop">01 事件循环</Link> | 调用栈、微任务、宏任务 | 为什么写在后面的代码反而先执行？ |
+| <Link to="/docs/js/promise">02 Promise</Link> | 三种状态、then / catch / finally | 一层套一层的回调怎么摊平？ |
+| <Link to="/docs/js/async-await">03 async / await</Link> | async 返回什么、await 暂停谁 | await 会卡住整个页面吗？ |
+| <Link to="/docs/js/concurrency">04 并发与组合</Link> | all / allSettled / race / any | 几件事怎么一起做才不浪费时间？ |
+| <Link to="/docs/js/error-handling">05 错误处理</Link> | 错误冒泡、catch 位置、未处理拒绝 | 为什么 try / catch 有时接不住？ |
+
+<Callout variant="insight" title="学习建议">
+  这一模块的每一讲都建议先「在脑子里推一遍输出」，再点运行对答案。事件循环的题尤其这样——
+  猜错一次，比看十遍文字印象都深。
+</Callout>
+
+<Callout variant="insight" title="先别急">
+  异步会用到大量函数、回调和对象。如果前面的 ② 函数与作用域、③ 对象与原型还没学，建议先回去补一补，再来读这一模块会顺很多。
+</Callout>
+
+<p>回到 <Link to="/docs/js/">JavaScript 导览</Link>。</p>

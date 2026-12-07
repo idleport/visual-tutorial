@@ -1,0 +1,165 @@
+---
+title: 迭代器与生成器
+sidebar_label: 05 迭代器与生成器
+slug: /js/collections/iterators
+sidebar_position: 5
+description: JavaScript 迭代器与生成器：可迭代协议与迭代器协议（Symbol.iterator、next 返回 {value,done}）、for...of 的底层，以及 function* 与 yield 的用法。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="较抽象 + 动手" prereq="Map 与 Set" tools="点一下运行" />
+
+<p className="lesson-lead">
+  前面 <code>for...of</code>、展开运算符 <code>...</code>、<code>Array.from</code> 都能「逐个取出」一个集合里的元素。
+  这背后是一套统一的**迭代协议**。理解了它，你也能用**生成器**（<code>function*</code> + <code>yield</code>）按需产出一串值。
+</p>
+
+## 先猜：生成器函数调用后会立刻执行吗
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="count() 是个生成器，里面有三次 yield。"
+  code={`function* count() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+console.log([...count()]); // [1,2,3]
+
+for (const n of count()) {
+  console.log(n);
+}
+// 1
+// 2
+// 3`}
+/>
+
+`count` 后面多了个 `*`，它就成了**生成器函数**：调用它不会立刻跑里面的代码，而是返回一个「迭代器」，每次要一个值才往下走一步。
+
+## 迭代协议：for...of 到底在做什么
+
+这套机制由两个角色组成：
+
+- **可迭代对象（iterable）**：有 `[Symbol.iterator]()` 方法，调用后返回一个迭代器。数组、字符串、Map、Set 都是可迭代的。
+- **迭代器（iterator）**：有 `next()` 方法，每次调用返回 `{ value, done }`。`done` 为 `true` 表示取完了。
+
+`for...of`、`[...x]`、`Array.from(x)`，本质都是「拿到迭代器，反复调 `next()`，直到 `done`」。
+
+<CodeRunner
+  title="手动走一遍数组的迭代器"
+  code={`const arr = ['a', 'b'];
+const it = arr[Symbol.iterator]();
+
+console.log(it.next()); // {"value":"a","done":false}
+console.log(it.next()); // {"value":"b","done":false}
+console.log(it.next()); // {"done":true}（value 为 undefined）`}
+/>
+
+## 生成器：用 function* 写出迭代器
+
+自己实现 `next()` 很啰嗦。生成器让你用普通函数的写法，靠 `yield` 一步步「交出」值：
+
+- 每次调用 `next()`，就跑到下一个 `yield` 处暂停，并把这个 `yield` 的值返回；
+- 函数体里的状态（局部变量）会自动保存，下次 `next()` 从暂停处继续。
+
+<CodeRunner
+  title="生成器就是一个「能暂停的函数」"
+  code={`function* fib() {
+  let [a, b] = [0, 1];
+  while (true) {
+    yield a;              // 交出当前值，暂停
+    [a, b] = [b, a + b];  // 恢复时执行下一轮
+  }
+}
+
+const it = fib();
+console.log(it.next().value); // 0
+console.log(it.next().value); // 1
+console.log(it.next().value); // 1
+console.log(it.next().value); // 2`}
+/>
+
+<Callout variant="insight" title="惰性：要多少给多少">
+  `fib()` 里是 `while (true)`，但不会死循环——因为生成器是**惰性**的：你不 `next()`，它就停在原地不动。
+  这让「无限序列」成为可能：想要前 5 个就取 5 个。
+</Callout>
+
+## 实际用法：自定义可迭代的序列
+
+生成器常用来描述「一段有规律的数」，配合 `for...of` 或展开非常自然：
+
+<CodeRunner
+  title="用生成器表示一个范围"
+  code={`function* range(start, end, step = 1) {
+  for (let i = start; i < end; i += step) {
+    yield i;
+  }
+}
+
+console.log([...range(1, 6)]);      // [1,2,3,4,5]
+console.log([...range(0, 10, 3)]);  // [0,3,6,9]
+
+for (const n of range(1, 4)) {
+  console.log('第 ' + n + ' 个');
+}`}
+/>
+
+## 很多内建对象都是可迭代的
+
+同一套 `for...of` 能遍历数组、字符串、Set、Map，正是因为它们都实现了迭代协议：
+
+<CodeRunner
+  title="for...of 通吃各种可迭代对象"
+  code={`for (const ch of 'abc') console.log(ch);      // a b c
+for (const v of new Set([1, 2])) console.log(v); // 1 2
+for (const [k, val] of new Map([['x', 9]])) console.log(k, val); // x 9`}
+/>
+
+<Callout variant="pitfall" title="普通对象不是可迭代的">
+  `for (const x of {a: 1})` 会报错，因为普通对象没实现迭代协议。
+  要遍历对象的键值，用 `Object.keys / values / entries` 先转成数组：`for (const [k, v] of Object.entries(obj))`。
+</Callout>
+
+## 小结
+
+| 概念 | 关键点 |
+| --- | --- |
+| 可迭代对象 | 有 `[Symbol.iterator]()`，如数组、字符串、Map、Set |
+| 迭代器 | 有 `next()`，返回 `{ value, done }` |
+| `for...of` / `...` / `Array.from` | 都基于迭代协议逐个取值 |
+| 生成器 `function*` | 返回迭代器，`yield` 交出值并暂停 |
+| 特点 | 惰性求值，可以表示无限序列 |
+
+<Quiz
+  questions={[
+    {
+      q: '调用一个生成器函数（function*）会发生什么？',
+      options: ['立刻执行完整个函数体', '返回一个迭代器，第一次 next() 才开始执行', '返回 undefined', '报错'],
+      answer: 1,
+      explain: '生成器函数调用不执行函数体，而是返回一个迭代器；只有调用它的 next() 才会开始执行，直到遇到第一个 yield 暂停。',
+    },
+    {
+      q: '迭代器的 next() 每次返回的对象长什么样？',
+      options: ['直接返回元素本身', '{ value, done }', '{ key, value }', '一个 Promise'],
+      answer: 1,
+      explain: 'next() 返回 { value, done }：value 是本次取到的值，done 为 true 表示已经取完。for...of 就是靠读取 done 的值来决定何时停止。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Iterators and generators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators)、[Iteration protocols](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)、[function*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/event-loop">
+    <span className="pd-next-kicker">下一模块 · ⑤</span>
+    <span className="pd-next-title">异步：事件循环</span>
+    <span className="pd-next-desc">从「先猜一段代码的输出」开始，拆开 JavaScript 的排队规则。</span>
+  </Link>
+</div>

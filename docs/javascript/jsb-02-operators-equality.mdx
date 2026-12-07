@@ -1,0 +1,157 @@
+---
+title: 运算符与相等比较
+sidebar_label: 02 运算符与相等比较
+slug: /js/basics/operators
+sidebar_position: 2
+description: JavaScript 运算符与相等比较：算术与字符串拼接、== 与 === 的区别、隐式类型转换、真值与假值、&& || ?? 的短路行为。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="变量与数据类型" tools="点一下运行" />
+
+<p className="lesson-lead">
+  JS 里的 <code>==</code> 会在比较前偷偷做类型转换，是无数 bug 的源头。
+  这一讲把常用运算符、<code>==</code> 与 <code>===</code>、真假值、逻辑短路一次性讲清。
+</p>
+
+## 先猜：这些相等成立吗
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="看起来都不像相等，结果却出人意料。"
+  code={`console.log(1 == '1');            // true？false？
+console.log(1 === '1');           // ?
+console.log(null == undefined);   // ?
+console.log(0 == false);          // ?
+console.log('' == 0);             // ?
+console.log([] == false);         // ?`}
+/>
+
+依次是 `true`、`false`、`true`、`true`、`true`、`true`。前几个 `==` 的结果几乎都「反直觉」——因为它会先转类型再比较。
+
+## 算术与字符串运算符
+
+常用的是 `+ - * / %`（取余）和 `**`（幂）。其中 `+` 有歧义：只要有一边是字符串，它就变成**拼接**。
+
+<CodeRunner
+  title="加号是拼接，减号是算数"
+  code={`console.log(1 + 2);      // 3
+console.log('1' + 2);    // 12（字符串拼接）
+console.log('5' - 2);    // 3（减号会把字符串转成数字）
+console.log(2 ** 10);    // 1024
+console.log(7 % 3);      // 1`}
+/>
+
+<Callout variant="pitfall" title="'5' + 2 不等于 7">
+  `'5' + 2` 得到字符串 `"52"`，而 `'5' - 2` 得到数字 `3`。
+  因为 `+` 遇到字符串会拼接，而 `- * /` 会先把字符串转成数字。这种不一致是隐式转换最容易坑人的地方。
+</Callout>
+
+## == 与 ===：一个转类型，一个不转
+
+- `==`（相等）：比较前会做**类型转换**，「值相等」就算相等。
+- `===`（严格相等）：**类型和值都必须相同**，不做转换。
+
+<CodeRunner
+  title="同一个值，== 和 === 结果不同"
+  code={`console.log(1 == '1');   // true（'1' 被转成数字 1）
+console.log(1 === '1');  // false（一个是 number，一个是 string）
+
+console.log(null == undefined);  // true
+console.log(null === undefined); // false`}
+/>
+
+<Callout variant="insight" title="建议：永远用 ===">
+  `===` 行为可预测，不用猜它偷偷转了什么。只有在判断 `x == null`（同时命中 `null` 和 `undefined`）时，才偶尔用 `==`。
+</Callout>
+
+## 显式转换：把类型说清楚
+
+与其让 JS 猜，不如自己转：
+
+<CodeRunner
+  title="Number / parseInt / 一元加号"
+  code={`console.log(Number('42'));      // 42
+console.log(Number(''));        // 0
+console.log(Number('42px'));    // NaN（整串不是合法数字）
+console.log(parseInt('42px'));  // 42（能读出开头的数字）
+console.log(+"3.14");           // 3.14（一元加号：转成数字）
+console.log(String(123));       // 123（数字转字符串）`}
+/>
+
+## 真值与假值：if 眼里的「真/假」
+
+下面这些值会被当成**假**：`false`、`0`、`-0`、`0n`、`''`（空字符串）、`null`、`undefined`、`NaN`。**其余都是真**。
+
+<CodeRunner
+  title="小心：'0' 和 [] 都是真值"
+  code={`console.log(Boolean('0'));  // true（非空字符串）
+console.log(Boolean(0));    // false
+console.log(Boolean([]));   // true（空数组也是真值）
+console.log(Boolean({}));   // true（空对象也是真值）
+console.log(Boolean(''));   // false`}
+/>
+
+## 逻辑运算符与「短路」
+
+`&&`、`||`、`??` 不只是返回 `true` / `false`，而是返回**参与运算的那个值**，并且会「短路」（能确定结果就不再往下算）：
+
+<CodeRunner
+  title="&& 取首个假值，|| 取首个真值，?? 只认 null/undefined"
+  code={`console.log(0 || 5);          // 5（0 是假，取后面）
+console.log('' || '默认');    // 默认
+console.log(1 && 'ok');       // ok（1 是真，取后面）
+console.log(null ?? '默认');  // 默认
+console.log(0 ?? 5);          // 0（?? 只把 null/undefined 当空）`}
+/>
+
+| 运算符 | 规则 | 常见用途 |
+| --- | --- | --- |
+| `&&` | 返回第一个假值，全真则返回最后一个 | 条件都满足才继续 |
+| 「或」 | 返回第一个真值，全假则返回最后一个 | 给默认值（但会把 `0`、`''` 也当空） |
+| `??` | 左侧是 `null`/`undefined` 才取右侧 | 给默认值，且保留 `0`、`''` |
+
+<Callout variant="pitfall" title="|| 和 ?? 的差别">
+  想给「数字 0」或「空字符串」也保留时，用 `??` 而不是 `||`。
+  例如 `count || 10` 在 `count` 为 `0` 时会错误地变成 `10`，而 `count ?? 10` 会保留 `0`。
+</Callout>
+
+## 小结
+
+- `+` 遇字符串变拼接；`- * / % **` 会把字符串转数字。
+- 比较一律用 `===`，别用 `==`。
+- 只有 8 个假值，其余都是真；`'0'`、`[]`、`{}` 都是真值。
+- `&&` / `||` / `??` 返回的是值，不只是布尔。
+
+<Quiz
+  questions={[
+    {
+      q: '1 === "1" 的结果是？',
+      options: ['true', 'false', 'NaN', '报错'],
+      answer: 1,
+      explain: '=== 是严格相等，类型不同直接返回 false。1 是 number，"1" 是 string，所以 false；换成 == 才是 true。',
+    },
+    {
+      q: 'count 为 0 时，想保留 0、只在 null/undefined 时才用 10，应该写？',
+      options: ['count || 10', 'count ?? 10', 'count && 10', 'count == 10'],
+      answer: 1,
+      explain: '?? 只在左侧是 null 或 undefined 时取右侧，0 会被保留；|| 会把 0 当假值而错误地取 10。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Expressions and operators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators)、[Equality comparisons and sameness](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness)、[Nullish coalescing operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/basics/conditionals">
+    <span className="pd-next-kicker">下一讲 · 03</span>
+    <span className="pd-next-title">条件与分支</span>
+    <span className="pd-next-desc">if / else、三元运算符、switch，让代码「分情况做事」。</span>
+  </Link>
+</div>

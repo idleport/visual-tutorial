@@ -14,21 +14,41 @@ type CodeRunnerProps = {
   code: string;
   title?: string;
   caption?: string;
+  /** 期望的控制台输出（按顺序）。提供后会显示「检查答案」按钮并自动判对错。 */
+  expected?: string[];
+  checkLabel?: string;
 };
 
+type Verdict = {pass: boolean; detail?: string} | null;
+
 const LIMIT_MS = 3000;
+
+function normalize(lines: string[]): string[] {
+  const out = lines.map((s) => s.replace(/\s+$/, ''));
+  while (out.length > 0 && out[out.length - 1] === '') out.pop();
+  return out;
+}
+
+function sameLines(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
 
 export default function CodeRunner({
   code,
   title = '点运行，看控制台',
   caption,
+  expected,
+  checkLabel = '检查答案',
 }: CodeRunnerProps) {
   const [source, setSource] = useState(code);
   const [lines, setLines] = useState<OutputLine[]>([]);
   const [running, setRunning] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
+  const [verdict, setVerdict] = useState<Verdict>(null);
   const workerRef = useRef<Worker | null>(null);
   const timerRef = useRef<number | null>(null);
+  const collectedRef = useRef<string[]>([]);
+  const intentRef = useRef<'run' | 'check'>('run');
   const workerUrl = useBaseUrl('/js/code-runner-worker.js');
 
   const stop = () => {
@@ -44,11 +64,14 @@ export default function CodeRunner({
 
   useEffect(() => stop, []);
 
-  const run = () => {
+  const run = (intent: 'run' | 'check' = 'run') => {
     stop();
     setLines([]);
     setTimedOut(false);
     setRunning(true);
+    setVerdict(null);
+    collectedRef.current = [];
+    intentRef.current = intent;
 
     const worker = new Worker(workerUrl);
     workerRef.current = worker;
@@ -58,12 +81,30 @@ export default function CodeRunner({
       if (msg.type === 'done') {
         setRunning(false);
         stop();
+        if (intentRef.current === 'check' && expected) {
+          const got = normalize(collectedRef.current);
+          const want = normalize(expected);
+          const pass = sameLines(got, want);
+          let detail: string | undefined;
+          if (!pass) {
+            const n = Math.max(got.length, want.length);
+            for (let i = 0; i < n; i++) {
+              if ((got[i] ?? '') !== (want[i] ?? '')) {
+                detail = `第 ${i + 1} 行：期望「${want[i] ?? '（无）'}」，你的输出「${got[i] ?? '（无）'}」`;
+                break;
+              }
+            }
+          }
+          setVerdict({pass, detail});
+        }
         return;
       }
+      const text = msg.text ?? '';
+      collectedRef.current.push(text);
       setLines((prev) => [
         ...prev,
         {
-          text: msg.text ?? '',
+          text,
           time: msg.time ?? 0,
           kind: msg.type === 'error' ? 'error' : 'log',
           step: prev.length + 1,
@@ -82,6 +123,9 @@ export default function CodeRunner({
     timerRef.current = window.setTimeout(() => {
       setRunning(false);
       setTimedOut(true);
+      if (intentRef.current === 'check' && expected) {
+        setVerdict({pass: false, detail: '运行超过 3 秒仍未结束，检查是不是写了死循环或漏了 await。'});
+      }
       stop();
     }, LIMIT_MS);
   };
@@ -91,8 +135,9 @@ export default function CodeRunner({
     setLines([]);
     setTimedOut(false);
     setRunning(false);
+    setVerdict(null);
+    collectedRef.current = [];
   };
-
 
   return (
     <section className={shell.lab} aria-label={title}>
@@ -154,9 +199,18 @@ export default function CodeRunner({
         </div>
 
         <div className={shell.buttonRow}>
-          <button type="button" className={shell.button} onClick={run} disabled={running}>
+          <button type="button" className={shell.button} onClick={() => run('run')} disabled={running}>
             {running ? '运行中…' : lines.length > 0 ? '再运行一次' : '运行'}
           </button>
+          {expected ? (
+            <button
+              type="button"
+              className={`${shell.button} ${styles.checkBtn}`}
+              onClick={() => run('check')}
+              disabled={running}>
+              {running ? '运行中…' : checkLabel}
+            </button>
+          ) : null}
           {lines.length > 0 && !running ? (
             <button type="button" className={shell.ghost} onClick={clear}>
               清空
@@ -164,6 +218,20 @@ export default function CodeRunner({
           ) : null}
           <span className={styles.sandboxNote}>代码在自己的浏览器里运行，不会上传</span>
         </div>
+
+        {expected ? (
+          <div
+            className={`${styles.verdict} ${
+              verdict ? (verdict.pass ? styles.pass : styles.fail) : ''
+            }`}
+            aria-live="polite">
+            {!verdict
+              ? `写完点「${checkLabel}」自动判对错。`
+              : verdict.pass
+                ? '✅ 通过！输出与预期一致。'
+                : `❌ 还不完全对。${verdict.detail ?? '再核对一下输出的顺序和内容。'}`}
+          </div>
+        ) : null}
 
         {lines.length > 0 ? (
           <div className={styles.flowWrap}>

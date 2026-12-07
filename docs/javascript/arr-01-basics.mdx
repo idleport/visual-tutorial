@@ -1,0 +1,182 @@
+---
+title: 数组的创建与基本操作
+sidebar_label: 01 数组的创建与基本操作
+slug: /js/collections/basics
+sidebar_position: 1
+description: JavaScript 数组的创建与增删改查：字面量、length、索引与 at、push/pop/shift/unshift、slice/splice、indexOf/includes/join，以及引用与浅拷贝。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import CodeRunner from '@site/src/components/CodeRunner';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="约 12 分钟" level="直观 + 动手" prereq="函数与作用域" tools="点一下运行" />
+
+<p className="lesson-lead">
+  数组是 JavaScript 里最常用的「有序列表」：一列数据按顺序排好，用下标去取。
+  这一讲先把「怎么建、怎么增删、怎么查、怎么切片」过一遍，最后讲一个新手最容易踩的坑——数组到底是「值」还是「引用」。
+</p>
+
+## 先猜：改 b 之后 a 会变吗
+
+<CodeRunner
+  title="先猜，再点运行"
+  caption="b 只是 a 的另一个名字，还是 a 的复制品？"
+  code={`const a = [1, 2, 3];
+const b = a;
+b.push(4);
+console.log(a);         // 会打印什么？
+console.log(a === b);   // true 还是 false？`}
+/>
+
+会打印 `[1,2,3,4]`，并且 `a === b` 是 `true`。`b = a` 并没有复制数组，只是又给同一个数组起了个名字（两个变量指向**同一份内存**）。所以改 `b` 就是改 `a`。
+
+## 创建数组
+
+```js
+const nums = [1, 2, 3];            // 字面量，最常用
+const empty = [];                  // 空数组
+const made = Array.of(3);          // [3]（只有一个元素 3）
+const fromStr = Array.from('abc'); // ['a', 'b', 'c']（把可迭代的东西转成数组）
+```
+
+<Callout variant="pitfall" title="new Array(3) 不是 [3]">
+  `new Array(3)` 会创建一个**长度为 3 的空数组**（三个空槽，值都是 `undefined`），而不是装着一个 `3` 的数组。
+  想要「装一个 3」，用字面量 `[3]` 或 `Array.of(3)`。
+</Callout>
+
+## length 与下标访问
+
+<CodeRunner
+  title="下标、at() 与越界"
+  code={`const arr = ['a', 'b', 'c'];
+console.log(arr.length);  // 3
+console.log(arr[0]);      // a（下标从 0 开始）
+console.log(arr.at(-1));  // c（at 支持负数，从末尾数）
+console.log(arr[9]);      // undefined（越界访问不报错，只是拿不到）`}
+/>
+
+| 写法 | 含义 |
+| --- | --- |
+| `arr[0]` | 第一个元素（下标从 `0` 开始） |
+| `arr[arr.length - 1]` | 最后一个元素（传统写法） |
+| `arr.at(-1)` | 最后一个元素（负数从末尾数，更直观） |
+| `arr[100]` | 越界，返回 `undefined`，不报错 |
+
+## 增删：push / pop / shift / unshift
+
+这四个方法都会**直接改动原数组**：
+
+<CodeRunner
+  title="从头尾两头增删"
+  code={`const arr = ['b', 'c'];
+arr.push('d');      // 末尾加 → ['b','c','d']
+arr.unshift('a');   // 开头加 → ['a','b','c','d']
+console.log(arr);   // ["a","b","c","d"]
+
+console.log(arr.pop());    // d（删末尾并返回它）
+console.log(arr.shift());  // a（删开头并返回它）
+console.log(arr);          // ["b","c"]`}
+/>
+
+| 方法 | 做什么 | 返回值 |
+| --- | --- | --- |
+| `push(...items)` | 末尾添加 | 新长度 |
+| `pop()` | 删末尾 | 被删的元素 |
+| `unshift(...items)` | 开头添加 | 新长度 |
+| `shift()` | 删开头 | 被删的元素 |
+
+## 切片：slice 与 splice（最容易混）
+
+名字只差一个字母，行为差别很大：
+
+- `slice(start, end)`：**不碰原数组**，切一份新数组出来（含 `start`，不含 `end`）
+- `splice(start, deleteCount, ...items)`：**直接改动原数组**，返回值是被删掉的元素
+
+<CodeRunner
+  title="slice 不动原数组，splice 动原数组"
+  code={`const arr = ['a', 'b', 'c', 'd'];
+console.log(arr.slice(1, 3)); // ["b","c"]（原数组不变）
+
+const removed = arr.splice(1, 2); // 从下标 1 删 2 个
+console.log(removed);        // ["b","c"]（被删掉的）
+console.log(arr);            // ["a","d"]（原数组被改了）
+
+arr.splice(1, 0, 'x', 'y');  // 在位置 1 插入，不删
+console.log(arr);            // ["a","x","y","d"]`}
+/>
+
+<Callout variant="pitfall" title="slice 是「切一份」，splice 是「动手术」">
+  记法：`slice` 里没有 `p`，所以它只「切一份」，**不碰**原数组；`splice` 会改原数组。
+  需要「复制一段」用 `slice`，需要「从中间删/插」用 `splice`。
+</Callout>
+
+## 查找与拼接：indexOf / includes / join
+
+<CodeRunner
+  title="找一个元素、判断有没有、拼成字符串"
+  code={`const arr = ['红色', '绿色', '蓝色'];
+console.log(arr.indexOf('绿色'));   // 1（没找到返回 -1）
+console.log(arr.includes('蓝色'));  // true
+console.log(arr.join(' / '));       // 红色 / 绿色 / 蓝色`}
+/>
+
+## 遍历：forEach
+
+`forEach` 把每个元素依次交给回调函数，它**没有返回值**（返回 `undefined`），只负责「对每个元素做点什么」：
+
+<CodeRunner
+  title="forEach：对每个元素执行一遍"
+  code={`const nums = [10, 20, 30];
+nums.forEach((item, index) => {
+  console.log(index + ' 号元素是 ' + item);
+});
+// 0 号元素是 10
+// 1 号元素是 20
+// 2 号元素是 30`}
+/>
+
+<Callout variant="insight" title="forEach 只适合「做副作用」">
+  想根据原数组**得到一个新数组**（比如每个元素乘 2），不要用 `forEach` 手动 push，下一讲的 `map` / `filter` 更合适。
+</Callout>
+
+## 小结
+
+| 需求 | 方法 | 是否改原数组 |
+| --- | --- | --- |
+| 末尾增删 | `push` / `pop` | ✅ 改 |
+| 开头增删 | `unshift` / `shift` | ✅ 改 |
+| 切一段出来 | `slice` | ❌ 不改，返回新数组 |
+| 中间删/插 | `splice` | ✅ 改 |
+| 找位置 / 是否存在 | `indexOf` / `includes` | ❌ 不改 |
+| 逐个遍历 | `forEach` | ❌ 不改（但回调里可以自己改） |
+
+<Quiz
+  questions={[
+    {
+      q: '执行 const b = a; b.push(4) 之后，原数组 a 会怎样？',
+      options: ['保持不变', '也多了 4（a、b 指向同一个数组）', '变成空数组', '报错'],
+      answer: 1,
+      explain: 'b = a 只是赋值了一份引用，两个变量指向同一个数组，所以通过 b 改动会同时反映在 a 上。要得到独立的副本，得用 [...a] 或 a.slice()。',
+    },
+    {
+      q: '下面哪个方法「不改原数组」？',
+      options: ['splice', 'push', 'slice', 'shift'],
+      answer: 2,
+      explain: 'slice 返回一份新数组，原数组不变；splice、push、shift 都会直接修改原数组。',
+    },
+  ]}
+/>
+
+## 参考来源
+- MDN：[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)、[Array.prototype.at](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at)、[Array.prototype.slice](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice)、[Array.prototype.splice](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice)
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/js/collections/map-filter-reduce">
+    <span className="pd-next-kicker">下一讲 · 02</span>
+    <span className="pd-next-title">map / filter / reduce 三件套</span>
+    <span className="pd-next-desc">把一个数组「变形」「筛掉」「汇总」，一句话就能说清你想干什么。</span>
+  </Link>
+</div>

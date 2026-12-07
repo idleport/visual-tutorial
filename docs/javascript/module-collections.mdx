@@ -1,33 +1,34 @@
 ---
-title: 数组与集合
-sidebar_label: ④ 数组与集合
+title: 数组与集合（模块导览）
+sidebar_label: 模块导览
 slug: /js/collections
 sidebar_position: 5
-description: JavaScript 数组与集合：高阶函数、Map/Set、迭代器与生成器，内容待填充。
+description: JavaScript 数组与集合模块：数组的创建与基本操作、map/filter/reduce 三件套、查找判断与排序、Map 与 Set、迭代器与生成器。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="函数与作用域" tools="待定" />
+<LessonMeta time="模块导览" level="零基础可读（先看对象与原型）" prereq="对象与原型" tools="点开各讲跟练" />
 
 <p className="lesson-lead">
-  处理一批数据，靠的是数组方法和集合类型；这一模块把 `map` / `filter` / `reduce` 和 `Map` / `Set` 讲透。
+  处理「一批数据」是写代码的日常：一列订单、一组用户、一批数值。
+  这个模块从数组怎么用讲起，到 <code>map</code> / <code>filter</code> / <code>reduce</code> 这组高阶函数，再到 <code>Map</code> / <code>Set</code> 和迭代器——把「集合类数据」的工具箱一次配齐。
 </p>
 
-## 本模块要讲什么
+## 本模块五讲
 
-- 数组与高阶函数（`map` / `filter` / `reduce`）
-- `Map` / `Set`
-- 迭代器与生成器
+| 讲 | 内容 | 你会搞清楚的问题 |
+| --- | --- | --- |
+| <Link to="/docs/js/collections/basics">01 数组的创建与基本操作</Link> | 字面量、length、at、push/pop、slice/splice | 数组到底是「值」还是「引用」？ |
+| <Link to="/docs/js/collections/map-filter-reduce">02 map / filter / reduce</Link> | 映射、筛选、汇总、链式调用 | 怎么不写 for 循环就处理整批数据？ |
+| <Link to="/docs/js/collections/find-sort">03 查找、判断与排序</Link> | find/some/every、sort、flat | sort 为什么把 [10,9,1] 排成 [1,10,9]？ |
+| <Link to="/docs/js/collections/map-set">04 Map 与 Set</Link> | set/get/has、去重、遍历 | 对象当键为什么取不到？怎么给数组去重？ |
+| <Link to="/docs/js/collections/iterators">05 迭代器与生成器</Link> | Symbol.iterator、next、function*/yield | for...of 背后是怎么「逐个取」的？ |
 
-<Callout variant="insight" title="为什么学这模块">
-  高阶函数能替你写出又短又清楚的循环，是日常打交道最多的一组工具。
-</Callout>
-
-<Callout variant="insight" title="内容即将上线">
-  本模块讲义正在整理，敬请期待。
+<Callout variant="insight" title="学习建议">
+  这一模块的例子都能直接跑。尤其 `sort` 和 `map` / `reduce`，强烈建议先在心里猜输出再点运行——很多「想当然」的地方，跑一遍就记住了。
 </Callout>
 
 <p>回到 <Link to="/docs/js/">JavaScript 导览</Link>。</p>

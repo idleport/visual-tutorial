@@ -66,8 +66,8 @@ function Hero() {
             每一讲都从直觉开始，再用可交互实验验证。
           </p>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryBtn} to="/docs/slice">
-              从偏导数第一课开始
+            <Link className={styles.primaryBtn} to="/docs/functions-limits">
+              从第 1 章开始
             </Link>
             <a className={styles.ghostBtn} href="#available">
               查看已上线教程
