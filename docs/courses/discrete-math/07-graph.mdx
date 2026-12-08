@@ -1,0 +1,42 @@
+---
+title: 图论与树
+sidebar_label: 07 图论与树
+slug: /courses/discrete-math/graph
+sidebar_position: 7
+description: 离散数学第 7 章：图模型与术语、连通性、欧拉与哈密顿通路、最短通路、平面图与图着色、树的性质与应用、生成树与最小生成树。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="关系与偏序、组合计数" tools="待定" />
+
+<p className="lesson-lead">
+  图把「关系」画成点和线，是网络、路线、依赖关系最自然的建模工具。
+  而树是图里最规矩的一种——规整到可以拿来做搜索、编码和压缩。
+</p>
+
+## 本章要讲什么
+
+- 图模型与基本术语：顶点、边、度、有向 / 无向；握手定理
+- 特殊图：完全图、二分图与匹配
+- 图的表示（邻接矩阵、关联矩阵）与图的同构
+- 连通性：通路、回路、割点与连通度
+- 欧拉通路 / 回路与哈密顿通路 / 回路
+- 最短通路：Dijkstra 算法
+- 平面图与欧拉公式；图着色
+- 树：有根树、树的性质；树的遍历（前序 / 中序 / 后序）
+- 树的应用：二叉搜索树、决策树、前缀码、博弈树
+- 生成树、深度优先与广度优先搜索、最小生成树
+
+<Callout variant="insight" title="为什么学这章">
+  社交网络、地图导航、任务调度、文件系统都能抽象成图或树；懂了它，很多「看起来不同」的问题
+  其实是同一个问题。这一章放在最后，是因为它同时要用到关系（图就是二元关系）和计数（握手定理）。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与习题正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/discrete-math">离散数学导览</Link>。</p>

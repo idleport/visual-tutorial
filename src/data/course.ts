@@ -631,7 +631,7 @@ export const catalogCourses: CatalogCourse[] = [
   // 数理基础
   {key: 'calculus', title: '高等数学', subtitle: '从函数极限到多元微积分', href: '/docs/', group: 'foundation', prereq: ['高中数学'], status: 'available', desc: '按整门高等数学的顺序补齐：从函数极限到多元微积分。'},
   {key: 'linear-algebra', title: '线性代数', subtitle: '向量、矩阵与线性变换', href: '/docs/courses/linear-algebra', group: 'foundation', prereq: ['高中数学'], status: 'coming-soon', desc: '矩阵运算、行列式、特征值——机器学习与图形的数学地基。'},
-  {key: 'discrete-math', title: '离散数学', subtitle: '集合、逻辑与图论', href: '/docs/courses/discrete-math', group: 'foundation', prereq: ['高中数学'], status: 'coming-soon', desc: '集合、命题逻辑、关系和图——计算机科学的理论基石。'},
+  {key: 'discrete-math', title: '离散数学', subtitle: '逻辑、数论与图论', href: '/docs/courses/discrete-math', group: 'foundation', prereq: ['高中数学'], status: 'coming-soon', desc: '从逻辑与证明，到数论、计数、关系，最后落到图与树——计算机科学的理论基石。'},
   {key: 'probability', title: '概率论与数理统计', subtitle: '随机性与数据的规律', href: '/docs/courses/probability', group: 'foundation', prereq: ['高等数学'], status: 'coming-soon', desc: '随机变量、常见分布、期望方差与统计推断。'},
   // 编程入门
   {key: 'c-language', title: 'C 语言', subtitle: '贴近硬件的编程入门', href: '/docs/courses/c-language', group: 'programming', prereq: ['计算机组成原理'], status: 'coming-soon', desc: '变量、指针、内存管理——理解程序与硬件的桥梁。'},

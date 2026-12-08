@@ -437,6 +437,14 @@ h3[class^='anchor'] {
   width: 100%;
   height: auto;
 }
+.pd-figure-hint {
+  display: none;
+}
+@media (max-width: 640px) {
+  .pd-figure-hint {
+    display: inline;
+  }
+}
 .pd-figure figcaption {
   margin-top: 0.55rem;
   font-size: 0.86rem;
@@ -451,15 +459,6 @@ h3[class^='anchor'] {
   }
   .pd-figure-wide svg {
     min-width: 620px;
-  }
-  .pd-figure-wide::after {
-    content: '← 左右滑动查看完整图 →';
-    display: block;
-    margin-top: 0.35rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.02em;
-    color: var(--dsh-muted);
-    text-align: center;
   }
 }
 .pd-answer {

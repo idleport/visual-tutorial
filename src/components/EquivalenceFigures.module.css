@@ -1,0 +1,361 @@
+/* 第 1 章 1.3「命题等价式」静态图样式（4 张共用） */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rowLabel {
+  fill: var(--dsh-ink-soft);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.microNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+  text-anchor: middle;
+}
+
+/* 画布底部整行说明：必须左对齐，middle 会让长句向左溢出被裁掉 */
+.noteLeft {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+  text-anchor: start;
+}
+
+.captionLine {
+  fill: var(--dsh-ink-soft);
+  font-size: 12.5px;
+}
+
+/* ---------- 图 1：三类公式 ---------- */
+.headOk {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-brand) 45%, var(--dsh-line));
+  stroke-width: 1.2;
+}
+
+.headOkText {
+  fill: var(--dsh-brand);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.headBad {
+  fill: color-mix(in srgb, var(--dsh-x) 12%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-x) 45%, var(--dsh-line));
+  stroke-width: 1.2;
+}
+
+.headBadText {
+  fill: var(--dsh-x);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.headNeutral {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.headNeutralText {
+  fill: var(--dsh-ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.formulaBox {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.formulaText {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.cellOk {
+  fill: color-mix(in srgb, var(--dsh-brand) 8%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-brand) 30%, var(--dsh-line));
+  stroke-width: 1;
+}
+
+.cellBad {
+  fill: color-mix(in srgb, var(--dsh-x) 7%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-x) 30%, var(--dsh-line));
+  stroke-width: 1;
+}
+
+.cellLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.cellOkText {
+  fill: var(--dsh-brand);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.cellBadText {
+  fill: var(--dsh-x);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* ---------- 图 2：德摩根 ---------- */
+.panelTitle {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.universe {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.shadeWhole {
+  fill: color-mix(in srgb, var(--dsh-brand) 26%, transparent);
+}
+
+.holeFill {
+  fill: var(--dsh-surface);
+}
+
+.shadeNotP {
+  fill: color-mix(in srgb, var(--dsh-brand) 30%, transparent);
+}
+
+.shadeNotQ {
+  fill: color-mix(in srgb, var(--dsh-amber) 28%, transparent);
+}
+
+.ring {
+  fill: none;
+  stroke: var(--dsh-ink-soft);
+  stroke-width: 1.6;
+}
+
+.setLabel {
+  fill: var(--dsh-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.eqSign {
+  fill: var(--dsh-brand);
+  font-size: 30px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+/* ---------- 图 3：推导链 ---------- */
+.box {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.boxText {
+  fill: var(--dsh-ink);
+  font-size: 17px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+
+.boxFinal {
+  fill: color-mix(in srgb, var(--dsh-brand) 12%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.8;
+}
+
+.boxFinalText {
+  fill: var(--dsh-brand);
+  font-size: 17px;
+  font-weight: 750;
+  text-anchor: middle;
+}
+
+.lawChip {
+  fill: color-mix(in srgb, var(--dsh-amber) 14%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-amber) 40%, var(--dsh-line));
+  stroke-width: 1.2;
+}
+
+.lawText {
+  fill: var(--dsh-ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flow {
+  stroke: var(--dsh-brand);
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.flowBad {
+  stroke: var(--dsh-x);
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.flowMuted {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.flowBadMuted {
+  stroke: color-mix(in srgb, var(--dsh-x) 45%, var(--dsh-line));
+  stroke-width: 1.6;
+  fill: none;
+}
+
+/* ---------- 图 4：搜索树 ---------- */
+.node {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.nodeText {
+  fill: var(--dsh-ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+
+.nodeDim {
+  fill: color-mix(in srgb, var(--dsh-muted) 10%, var(--dsh-surface));
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.nodeDimText {
+  fill: var(--dsh-muted);
+  font-size: 14px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+
+.prune {
+  fill: color-mix(in srgb, var(--dsh-muted) 12%, var(--dsh-surface));
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+.pruneText {
+  fill: var(--dsh-muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.pruneNote {
+  fill: var(--dsh-muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.leafOk {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.8;
+}
+
+.leafOkText {
+  fill: var(--dsh-brand);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.leafOkNote {
+  fill: var(--dsh-brand);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.leafBad {
+  fill: color-mix(in srgb, var(--dsh-x) 8%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-x) 40%, var(--dsh-line));
+  stroke-width: 1.2;
+}
+
+.leafBadText {
+  fill: var(--dsh-x);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.leafBadNote {
+  fill: var(--dsh-x);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.edgeLabel {
+  fill: var(--dsh-brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.edgeLabelBad {
+  fill: var(--dsh-x);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.edgeMuted {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 表头与变量列 */
+.thCell {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1;
+}
+
+.thText {
+  fill: var(--dsh-ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.varCell {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.varText {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}

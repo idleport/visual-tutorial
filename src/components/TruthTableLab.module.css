@@ -1,0 +1,232 @@
+/* 联结词实验台 */
+
+.truth {
+  /* 容器本身由 shell.lab 提供背景与圆角 */
+}
+
+.toggleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.6rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.toggleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.toggleLabel {
+  margin-right: 0.15rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.toggle {
+  padding: 0.3rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  border-radius: 999px;
+  border: 1px solid var(--dsh-line-strong);
+  background: var(--dsh-surface);
+  color: var(--dsh-ink-soft);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.toggle:hover {
+  border-color: var(--dsh-brand);
+  color: var(--dsh-brand);
+}
+
+.toggleOn {
+  background: var(--dsh-brand);
+  border-color: var(--dsh-brand);
+  color: #fff;
+}
+
+.toggleOn:hover {
+  background: var(--dsh-brand);
+  color: #fff;
+}
+
+.toggleOff {
+  /* 未选中即默认样式 */
+}
+
+/* ---------- 六个联结词卡片 ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 720px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 400px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  padding: 0.55rem 0.4rem 0.5rem;
+  text-align: center;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface);
+}
+
+.cardTrue {
+  border-color: color-mix(in srgb, var(--dsh-brand) 45%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-brand) 7%, var(--dsh-surface));
+}
+
+.cardFalse {
+  border-color: color-mix(in srgb, var(--dsh-x) 40%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-x) 6%, var(--dsh-surface));
+}
+
+.cardName {
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--dsh-muted);
+}
+
+.cardTex {
+  margin: 0.25rem 0 0.3rem;
+  font-size: 0.95rem;
+  color: var(--dsh-ink);
+}
+
+.cardVal {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.cardTrue .cardVal {
+  color: var(--dsh-brand);
+}
+
+.cardFalse .cardVal {
+  color: var(--dsh-x);
+}
+
+/* ---------- 真值表 ---------- */
+.tableWrap {
+  overflow-x: auto;
+  margin-bottom: 0.9rem;
+}
+
+/* 窄屏上 8 列真值表放不下：横向可滑，并给一行提示（提示必须在滚动容器外，否则会被滚出可视区） */
+.tableHint {
+  display: none;
+  margin: -0.55rem 0 0.85rem;
+  font-size: 0.72rem;
+  color: var(--dsh-muted);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .tableHint {
+    display: block;
+  }
+}
+
+.table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.caption {
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+  caption-side: top;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.36rem 0.4rem;
+  border: 1px solid var(--dsh-line);
+  font-weight: 600;
+}
+
+.table thead th {
+  background: var(--dsh-surface-2);
+  color: var(--dsh-ink-soft);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  background: var(--dsh-surface-2);
+}
+
+.rowActive td,
+.rowActive th {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: -2px;
+}
+
+.rowActive td {
+  background: color-mix(in srgb, var(--dsh-brand) 10%, var(--dsh-surface));
+}
+
+.cellTrue {
+  color: var(--dsh-brand);
+}
+
+.cellFalse {
+  color: var(--dsh-x);
+}
+
+/* ---------- 蕴含情景 ---------- */
+.story {
+  margin-bottom: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--dsh-line);
+  border-left: 3px solid var(--dsh-amber);
+  border-radius: 12px;
+  background: var(--dsh-amber-soft);
+}
+
+.storyHead {
+  margin-bottom: 0.3rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.storyText {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--dsh-ink-soft);
+}
+
+.storyText strong {
+  color: var(--dsh-ink);
+}
+
+/* 说明文字：不能用 shell.hint（那是给「多个短提示」准备的 flex 列表，
+   每个 span 会自动加一个「·」前缀，正文里会把行内公式拆坏） */
+.hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--dsh-muted);
+}

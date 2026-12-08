@@ -1,0 +1,275 @@
+---
+title: 命题等价式
+sidebar_label: 1.3 命题等价式
+slug: /courses/discrete-math/equivalences
+sidebar_position: 3
+description: 离散数学 1.3：重言式与逻辑等价、常用等价律、德摩根律、用等价式推导化简、可满足性与 SAT。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import EquivalenceLab from '@site/src/components/EquivalenceLab';
+import {
+  FormulaClassesFigure,
+  DeMorganFigure,
+  RewriteChainFigure,
+  SatisfiabilityTreeFigure,
+} from '@site/src/components/EquivalenceFigures';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="26 分钟" level="入门" prereq="1.1 命题与联结词" tools="点选 + 观察" />
+
+<p className="lesson-lead">
+  1.1 教的是「给一组真值，算出公式的结果」。这一节换一个问法：
+  <strong>两个长得完全不一样的公式，会不会永远算出同样的结果？</strong>
+  如果是，它们在逻辑上就是同一个东西，可以互相替换。
+</p>
+
+## 从一个问题开始
+
+这两条式子看起来毫无关系：
+
+$$\lnot(p\land q) \qquad\text{和}\qquad \lnot p\lor\lnot q$$
+
+随手试一组：$p=T,\ q=F$。
+
+- 左：$\lnot(T\land F)=\lnot F=T$
+- 右：$\lnot T\lor\lnot F=F\lor T=T$
+
+一样。再试 $p=T,\ q=T$：左 $=\lnot T=F$，右 $=F\lor F=F$，还是一样。
+
+但试两行不算证明——**必须把所有取值都试完**，才有资格说「永远相同」。两个变量只有 $4$ 行，手算得完；可一旦变成 $10$ 个变量，就是 $2^{10}=1024$ 行。所以我们需要两样东西：**一张等价式清单**，和**一套不用枚举的推导办法**。
+
+## 重言式与逻辑等价
+
+<Callout variant="define" title="重言式与逻辑等价">
+  **重言式**（永真式）：不管变量取什么值，公式的真值**恒为真**。
+  若 $p\leftrightarrow q$ 是重言式，就说 $p$ 与 $q$ **逻辑等价**，记作
+  $$p\equiv q.$$
+</Callout>
+
+按真值把公式分成三类：
+
+<figure className="pd-figure pd-figure-wide">
+  <FormulaClassesFigure />
+  <figcaption>
+    读图：左边一列全「真」就是重言式，中间一列全「假」是矛盾式，右边有真有假的是普通可满足式。
+    判定「$p\equiv q$」的办法，就是把两条式子的真值列竖着摆在一起，看是不是逐行相同。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+<Callout variant="pitfall" title="≡ 和 ↔ 不是一回事">
+  $p\leftrightarrow q$ 是一个**公式**，它自己也有真值，可以继续参与运算。
+  $p\equiv q$ 是一句**关于两个公式的断言**，意思是「它们是同一个东西」，它本身没有真值表。
+  混着用的典型后果：把 $p\equiv q$ 当成一个可以放进括号里的联结词。
+</Callout>
+
+## 用真值表判定等价
+
+方法只有三步：
+
+1. 列出所有变量的全部取值组合（$n$ 个变量就有 $2^n$ 行）；
+2. 分别算出两条式子在每一行的真值；
+3. **逐行比对**——全部相同才是等价，只要有一行不同就不是。
+
+不等价往往第一处差异就出现了。比如 $p\to q$ 与 $q\to p$：取 $p=T,\ q=F$ 时前者为假、后者为真，一行就否掉了。
+
+<Callout variant="insight" title="真值表的作用是「证伪」">
+  想说明两个式子**等价**，真值表要写全（$n$ 个变量 $2^n$ 行）；
+  想说明**不等价**，只要指出一行反例。这也是为什么后面更愿意用等价式推导——它不用枚举。
+</Callout>
+
+## 常用等价律
+
+下面这张表是后面所有化简和证明的家底。不用死记，但要熟到「看到形状就想起它」。
+
+| 名称 | 等价式 |
+| --- | --- |
+| 幂等律 | $p\lor p\equiv p$，$p\land p\equiv p$ |
+| 交换律 | $p\lor q\equiv q\lor p$，$p\land q\equiv q\land p$ |
+| 结合律 | $(p\lor q)\lor r\equiv p\lor(q\lor r)$ |
+| 分配律 | $p\land(q\lor r)\equiv(p\land q)\lor(p\land r)$ |
+| 德摩根律 | $\lnot(p\land q)\equiv\lnot p\lor\lnot q$，$\lnot(p\lor q)\equiv\lnot p\land\lnot q$ |
+| 双重否定 | $\lnot(\lnot p)\equiv p$ |
+| 吸收律 | $p\lor(p\land q)\equiv p$ |
+| 蕴含改写 | $p\to q\equiv\lnot p\lor q$ |
+| 逆否 | $p\to q\equiv\lnot q\to\lnot p$ |
+| 双条件 | $p\leftrightarrow q\equiv(p\to q)\land(q\to p)$ |
+| 同一律 | $p\lor F\equiv p$，$p\land T\equiv p$ |
+| 支配律 | $p\lor T\equiv T$，$p\land F\equiv F$ |
+
+用得最多的三条是：**蕴含改写**（把箭头消灭掉）、**德摩根律**（把否定推进括号）、**分配律**（把式子摊开或收拢）。记住这三条，大部分化简都能动起来。
+
+## 德摩根律：否定怎么「推」进括号
+
+两条式子是：
+
+$$\lnot(p\land q)\equiv\lnot p\lor\lnot q,\qquad \lnot(p\lor q)\equiv\lnot p\land\lnot q.$$
+
+一句话记：**否定穿过括号时，联结词要翻转**——「且」变「或」，「或」变「且」。
+
+<figure className="pd-figure pd-figure-wide">
+  <DeMorganFigure />
+  <figcaption>
+    读图：两张图的阴影形状一模一样——除了两块圆的交集，其余区域全被涂上。左图是 $\lnot(p\land q)$
+    （不在交集里就算真），右图是 $\lnot p\lor\lnot q$（不在 $p$ 里、或者不在 $q$ 里，就算真）。
+    两条式子圈出的是同一块区域，这就是「等价」的几何含义。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+它可以推广到任意多项：$\lnot(p_1\land p_2\land\cdots\land p_n)\equiv\lnot p_1\lor\lnot p_2\lor\cdots\lor\lnot p_n$。
+
+<Callout variant="pitfall" title="最容易手滑的地方">
+  只把否定分配进去、**忘了翻转联结词**：写成 $\lnot(p\land q)\equiv\lnot p\land\lnot q$ 就错了。
+  验一下：$p=T,\ q=F$ 时左边为真、右边为假，一行就能推翻。
+</Callout>
+
+## 用等价式推导
+
+真值表要枚举，等价式推导不用。做法是：**每一步只改一处，并注明用了哪条律**。
+
+<figure className="pd-figure pd-figure-wide">
+  <RewriteChainFigure />
+  <figcaption>
+    读图：从 $\lnot(p\to q)$ 出发，先按「蕴含改写」把箭头换成「非、或」，再用德摩根把否定推进去，
+    最后用双重否定收尾，得到 $p\land\lnot q$。每一步都只动一个地方，链条才查得清。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+这条结论也符合直觉：「如果 $p$ 就 $q$」不成立，意思正是「$p$ 成立，而 $q$ 没成立」。
+
+<Callout variant="insight" title="为什么要一步步写">
+  等价式推导是给人和机器看的**证明**：每一步都可核对，错了能立刻定位到哪一步。
+  如果只写「化简得」，别人无法验证你中间有没有跳错。
+</Callout>
+
+## 实验台：并排比对真值列
+
+下面这个实验台把八组公式对放在一起。选一组，看两条式子的真值列逐行对比，判定列会告诉你哪一行开始不同。
+
+<EquivalenceLab />
+
+<Callout variant="try" title="动手任务（约 3 分钟）">
+  1. 切到「逆命题（不等价）」，看第几行就开始不同？两边分别是真还是假？
+  2. 切到「德摩根 · 析取」，确认「或」被否定后确实变成了「且」。
+  3. 切到「分配律（三变量）」，数一下表格有几行——为什么不是 4 行？
+  4. 在等价的那几组里，任挑两组，说明它们各自主要用到了表里的哪一条律。
+</Callout>
+
+<details className="pd-answer">
+  <summary>任务参考答案</summary>
+
+  1. 第 2 行（$p$ 真、$q$ 假）就不同：左边 $p\to q$ 为假，右边 $q\to p$ 为真。
+  2. 左边 $\lnot(p\lor q)$ 与右边 $\lnot p\land\lnot q$ 四行全同——否定进括号后，$\lor$ 变成 $\land$。
+  3. 8 行。三个变量每个都有真假两种取法，$2^3=8$。
+  4. 例如「蕴含改写」用到 $p\to q\equiv\lnot p\lor q$；「双条件拆解」用到
+     $p\leftrightarrow q\equiv(p\to q)\land(q\to p)$。
+</details>
+
+## 可满足性：至少有一组取值能让它为真
+
+<Callout variant="define" title="可满足与不可满足">
+  如果存在**至少一组**变量取值，使公式为真，就称它是**可满足的**；
+  如果**没有任何**取值能让它为真，就称它是**不可满足的**（这时它一定是矛盾式）。
+</Callout>
+
+三类公式与可满足性的关系：
+
+- **重言式**：可满足，而且极强——所有取值都真；
+- **矛盾式**：不可满足；
+- **普通可满足式**：可满足，但不是重言式（有真也有假）。
+
+判定可满足性，本质上就是「找一组赋值」，而找的过程可以剪枝：
+
+<figure className="pd-figure pd-figure-wide">
+  <SatisfiabilityTreeFigure />
+  <figcaption>
+    读图：求 $(p\lor q)\land\lnot p$ 的满足赋值。先试 $p$ 真，$\lnot p$ 立刻为假，整个合取必假，
+    这一整支就不必再看（剪枝）；改成 $p$ 假再试 $q$，$q$ 真时整式为真，就找到了。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+<Callout variant="insight" title="这件事在计算机里叫 SAT">
+  给一堆命题公式、问「有没有一组取值让它们同时为真」，就是 **SAT 问题**。
+  它是第一个被证明的 NP 完全问题，也是芯片验证、排课、依赖求解、程序分析里的常规工具。
+  真实求解器用的技巧比「画树」高明得多，但底层仍然是这一句：找一组赋值，或者证明找不到。
+</Callout>
+
+<Fold summary="例：判断 (p ∨ q) ∧ ¬p 是不是可满足的，并给出一组满足赋值。">
+
+  **方法一（试值 + 化简）**：把 $\lnot p$ 与 $p$ 放在一起看，式子要求 $p$ 既假、$p\lor q$ 又真。
+
+  由 $\lnot p$ 得 $p=F$。代入 $(p\lor q)$ 得 $(F\lor q)\equiv q$，于是整式化为 $q\land T\equiv q$。
+  所以只要 $q=T$，整式就为真。
+
+  **一组满足赋值**：$p=F,\ q=T$。代回去验算：$(F\lor T)\land\lnot F=T\land T=T$，成立。
+
+  **它是不是重言式？** 不是。$p=F,\ q=F$ 时 $(F\lor F)\land T=F\land T=F$。
+  所以它是「可满足但非重言」，属于第三类。
+</Fold>
+
+<Callout variant="pitfall" title="三个常见误解">
+  1. **「$\equiv$ 就是 $\leftrightarrow$」**：一个是关于公式的断言，一个是公式本身，层级不同。
+  2. **「德摩根只把否定发进去」**：必须同时**翻转联结词**，$\land\mapsto\lor$、$\lor\mapsto\land$。
+  3. **「可满足 = 恒真」**：可满足只要求**有一组**取值为真；重言式才要求全部为真。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '下列哪条式子与 ¬(p ∧ q) 等价？',
+      options: ['¬p ∧ ¬q', '¬p ∨ ¬q', 'p ∨ q', '¬p ∧ q'],
+      answer: 1,
+      explain: '德摩根律：¬(p ∧ q) ≡ ¬p ∨ ¬q。否定穿过括号时联结词要翻转，所以不是 ¬p ∧ ¬q。代 p 真、q 假验证：左边真，¬p ∧ ¬q 为假，¬p ∨ ¬q 为真。',
+    },
+    {
+      q: '要判断两个公式是否逻辑等价，下列说法正确的是？',
+      options: [
+        '只要有一组取值下真值相同就够了',
+        '必须对所有取值逐行比对，全部相同才算等价',
+        '只要它们都含 p 和 q 就等价',
+        '必须先用等价律化简，不能看真值表',
+      ],
+      answer: 1,
+      explain: '等价要求「永远相同」，所以正面的结论必须覆盖全部 2ⁿ 行；反面的结论只需要一行反例。等价律化简是更省事的替代方法，不是唯一方法。',
+    },
+    {
+      q: 'p → q 与下列哪条式子等价？',
+      options: ['q → p', '¬p ∨ q', '¬p ∧ q', 'p ∧ ¬q'],
+      answer: 1,
+      explain: '蕴含改写：p → q ≡ ¬p ∨ q。q → p 是逆命题（不等价），p ∧ ¬q 恰好是 p → q 为假的那唯一情形，与它相反。',
+    },
+    {
+      q: '关于「可满足」，下列说法正确的是？',
+      options: [
+        '所有重言式都不可满足',
+        '只要有一组赋值使公式为真，就叫可满足',
+        '矛盾式也是可满足的',
+        '可满足的公式一定是重言式',
+      ],
+      answer: 1,
+      explain: '可满足的定义就是「存在至少一组赋值为真」。重言式当然可满足（而且更强），矛盾式则不可满足；可满足不等于恒真。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- **重言式**恒真、**矛盾式**恒假；$p\equiv q$ 当且仅当 $p\leftrightarrow q$ 是重言式。
+- 判等价有两种办法：**真值表逐行比对**（正面要写全，反面一行就够）和**等价律推导**（不用枚举）。
+- 最常用的三条律：**蕴含改写** $\lnot p\lor q$、**德摩根**（否定进括号、联结词翻转）、**分配律**。
+- 推导时**每步只改一处**并注明用了哪条律，链条才可核对。
+- **可满足**＝存在一组赋值为真；重言式可满足、矛盾式不可满足；找赋值的过程可以剪枝。
+
+<Callout variant="insight" title="下一节">
+  到这里我们说的还都是「命题」——一句一句能判真假的话。1.4 会引入**量词**：
+  「所有」「存在」怎么写，以及为什么「每个人的妈妈都爱他」和「有一个人，所有人都爱他妈」是完全不同的两句话。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/discrete-math">离散数学导览</Link>。</p>

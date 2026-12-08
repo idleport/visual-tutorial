@@ -396,6 +396,89 @@ def _js_eventloop():
     return out.split() == ['A', 'D', 'C', 'B']
 chk("javascript-eventloop", "事件循环顺序 A→D→C→B", _js_eventloop)
 
+# ===================== 离散数学 · 第 1 章 1.1 命题与联结词 =====================
+TF = [True, False]
+
+
+def _impl(p, q):
+    """蕴含 p→q 的定义：只有 p 真 q 假时为假。"""
+    return (not p) or q
+
+
+def _dm_11_implication():
+    rows = [(p, q, _impl(p, q)) for p in TF for q in TF]
+    return [r for r in rows if not r[2]] == [(True, False, False)]
+
+
+def _dm_11_contrapositive():
+    contra = all(_impl(p, q) == _impl(not q, not p) for p in TF for q in TF)
+    converse_diff = any(_impl(p, q) != _impl(q, p) for p in TF for q in TF)
+    return contra and converse_diff
+
+
+def _dm_11_biconditional():
+    return all(
+        (p == q) == (_impl(p, q) and _impl(q, p)) and (p == q) == (not (p != q))
+        for p in TF
+        for q in TF
+    )
+
+
+def _dm_11_unless():
+    """「除非 p，否则 q」读作 ¬p→q，它等价于 p∨q。"""
+    return all(_impl(not p, q) == (p or q) for p in TF for q in TF)
+
+
+def _dm_11_precedence():
+    """¬p∧q 与 ¬(p∧q) 不等价：p 真 q 假时前者为假、后者为真。"""
+    return ((not True) and False) is False and (not (True and False)) is True
+
+
+chk("dm-1.1-蕴含", "p→q 只在 (p=T, q=F) 为假", _dm_11_implication)
+chk("dm-1.1-逆否", "p→q ≡ ¬q→¬p，且与逆命题 q→p 不等价", _dm_11_contrapositive)
+chk("dm-1.1-双条件", "p↔q ≡ (p→q)∧(q→p) ≡ ¬(p⊕q)", _dm_11_biconditional)
+chk("dm-1.1-除非", "「除非 p，否则 q」= ¬p→q ≡ p∨q", _dm_11_unless)
+chk("dm-1.1-优先级", "¬p∧q 与 ¬(p∧q) 不等价（p=T,q=F 时前假后真）", _dm_11_precedence)
+
+
+# ---- 1.3 命题等价式 ----
+def _pairs2():
+    return [(p, q) for p in TF for q in TF]
+
+
+def _triples3():
+    return [(p, q, r) for p in TF for q in TF for r in TF]
+
+
+def _imp(p, q):
+    return (not p) or q
+
+
+def _eq(f, g, universe):
+    return all(f(*a) == g(*a) for a in universe)
+
+
+chk("dm-1.3-德摩根1", "¬(p∧q) ≡ ¬p∨¬q", lambda: _eq(
+    lambda p, q: not (p and q), lambda p, q: (not p) or (not q), _pairs2()))
+chk("dm-1.3-德摩根2", "¬(p∨q) ≡ ¬p∧¬q", lambda: _eq(
+    lambda p, q: not (p or q), lambda p, q: (not p) and (not q), _pairs2()))
+chk("dm-1.3-蕴含改写", "p→q ≡ ¬p∨q", lambda: _eq(
+    lambda p, q: _imp(p, q), lambda p, q: (not p) or q, _pairs2()))
+chk("dm-1.3-逆否", "p→q ≡ ¬q→¬p", lambda: _eq(
+    lambda p, q: _imp(p, q), lambda p, q: _imp(not q, not p), _pairs2()))
+chk("dm-1.3-双条件", "p↔q ≡ (p→q)∧(q→p)", lambda: _eq(
+    lambda p, q: p == q, lambda p, q: _imp(p, q) and _imp(q, p), _pairs2()))
+chk("dm-1.3-分配律", "p∧(q∨r) ≡ (p∧q)∨(p∧r)（8 行全同）", lambda: _eq(
+    lambda p, q, r: p and (q or r),
+    lambda p, q, r: (p and q) or (p and r),
+    _triples3()))
+chk("dm-1.3-吸收律", "p∨(p∧q) ≡ p", lambda: _eq(
+    lambda p, q: p or (p and q), lambda p, q: p, _pairs2()))
+chk("dm-1.3-三类公式", "p∨¬p 恒真、p∧¬p 恒假；p→q 与 q→p 不等价",
+    lambda: all((p or (not p)) for p in TF)
+    and not any((p and (not p)) for p in TF)
+    and any(_imp(p, q) != _imp(q, p) for p in TF for q in TF))
+
 
 def main():
     results = []

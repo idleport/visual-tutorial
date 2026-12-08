@@ -1,0 +1,322 @@
+---
+title: 命题与联结词
+sidebar_label: 1.1 命题与联结词
+slug: /courses/discrete-math/propositions
+sidebar_position: 1
+description: 离散数学 1.1：什么是命题、五个基本联结词（否定、合取、析取、蕴含、双条件）、真值表与运算优先级。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import TruthTableLab from '@site/src/components/TruthTableLab';
+import {
+  PropositionGateFigure,
+  ConnectivesFigure,
+  ImplicationGateFigure,
+  ImplicationCasesFigure,
+  ImplicationPhrasesFigure,
+  PrecedenceLadderFigure,
+} from '@site/src/components/LogicFigures';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="24 分钟" level="入门" prereq="高中数学" tools="点选 + 观察" />
+
+<p className="lesson-lead">
+  逻辑要做的第一件事，是把「一句话」变成「一个可以算真假的符号」。
+  这一节就干这件事：什么算命题，以及怎么用五个联结词把命题拼成更复杂的命题。
+</p>
+
+## 命题：能判断真假的一句话
+
+<Callout variant="define" title="命题">
+  **命题**是一个陈述句，它要么为真、要么为假，不能既真又假，也不能无法判断。
+  我们用 $T$（true，真）和 $F$（false，假）表示它的**真值**。
+</Callout>
+
+判断一句话是不是命题，要过**两道闸门**：先看它是不是陈述句，再看它的真假是否确定。两道都过，才是命题。
+
+<figure className="pd-figure pd-figure-wide">
+  <PropositionGateFigure />
+  <figcaption>
+    读图：两道闸门是串联的。疑问句、祈使句卡在第一道；带自由变量的句子卡在第二道——它形式上是陈述句，
+    但 $x$ 取不同值真假就变了，所以本身没有确定真值。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+是命题的例子：
+
+- $2+2=4$ —— 真
+- 北京是中国的首都 —— 真
+- $7$ 是偶数 —— 假
+
+不是命题的例子：
+
+- 「$x+1=3$ 吗？」—— 疑问句，卡在第一道闸门
+- 「请把门关上。」—— 祈使句，卡在第一道闸门
+- 「$x+1=3$」—— 含自由变量 $x$，卡在第二道闸门
+
+<Callout variant="insight" title="一个容易误判的情况">
+  「哥德巴赫猜想成立」——目前没人证明也没人推翻，但我们**仍然**说它是命题：
+  它客观上非真即假，只是我们暂时不知道答案。
+  「不知道真假」和「没有真假」是两件事，命题只要求后者。
+</Callout>
+
+知道了真假之后，就可以给命题起名字。用小写字母 $p,q,r,\dots$ 表示命题，叫**命题变量**；
+$p=T$ 表示「$p$ 为真」，$p=F$ 表示「$p$ 为假」。
+
+## 否定：¬p
+
+**否定**把真值翻过来：
+
+| $p$ | $\lnot p$ |
+| --- | --- |
+| $T$ | $F$ |
+| $F$ | $T$ |
+
+自然语言里对应「并非……」「……不成立」。
+
+- $p$：今天是周六　　$\lnot p$：今天**不**是周六
+- 注意双重否定：$\lnot(\lnot p)$ 与 $p$ 真值完全一致，所以「不是不是周六」等于「周六」。
+
+## 合取：p ∧ q
+
+**合取**读作「$p$ 且 $q$」，只有两个都为真时才为真：
+
+| $p$ | $q$ | $p\land q$ |
+| --- | --- | --- |
+| $T$ | $T$ | $T$ |
+| $T$ | $F$ | $F$ |
+| $F$ | $T$ | $F$ |
+| $F$ | $F$ | $F$ |
+
+- 「今天是周六**且**学校放假」—— 两部分都真，整体为真
+- 「今天是周六**且**学校上课」—— 后半句假，整体为假
+
+## 析取：p ∨ q，以及异或 p ⊕ q
+
+**析取**读作「$p$ 或 $q$」，只要有一个为真就为真：
+
+| $p$ | $q$ | $p\lor q$ | $p\oplus q$ |
+| --- | --- | --- | --- |
+| $T$ | $T$ | $T$ | $F$ |
+| $T$ | $F$ | $T$ | $T$ |
+| $F$ | $T$ | $T$ | $T$ |
+| $F$ | $F$ | $F$ | $F$ |
+
+注意最后两列的区别：$\lor$ 是**相容或**——两个都真时也算真；$\oplus$ 是**异或**——两个都真时反而是假。
+
+<Callout variant="pitfall" title="日常语言的「或」是歧义的">
+  「今晚吃面或吃饭」通常暗示二选一（异或），但数学里的 $p\lor q$ 默认是相容或：
+  「$2$ 是偶数或 $3$ 是奇数」为真，尽管两句话都对。
+  写逻辑时如果真想表达「恰好一个」，必须写 $p\oplus q$。
+</Callout>
+
+到这里我们已经攒了三个联结词。它们看起来是三套真值表，其实可以换一种看法：
+**用集合看，用电路看，是同一件事**。
+
+<figure className="pd-figure pd-figure-wide">
+  <ConnectivesFigure />
+  <figcaption>
+    读图：上面一行把命题当成「真值区域」——否定就是取圆外，合取就是两块阴影的交集，析取就是并集；
+    下面一行是它们在数字电路里的标准符号。同一个定义，两种画法：集合视角方便推理，
+    电路视角方便看出「与门 / 或门 / 非门」不是新东西。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+## 蕴含：p → q
+
+这是整节最容易出错、也最重要的一个。记作 $p\to q$，读作「如果 $p$，那么 $q$」：
+
+- $p$ 叫**前件**（前提、条件）
+- $q$ 叫**后件**（结论）
+
+<Callout variant="define" title="蕴含的真值">
+  $p\to q$ **只在 $p$ 为真、$q$ 为假时为假**，其余三种情形一律为真。
+</Callout>
+
+为什么只有那一格是假？因为它说的是「$p$ 成立时 $q$ 也成立」——**只有在 $p$ 真的成立时，这句话才被检验**。
+
+<figure className="pd-figure pd-figure-wide">
+  <ImplicationGateFigure />
+  <figcaption>
+    读图：顺着箭头走。$p$ 不成立时，流程根本到不了「$q$ 也成立吗」这一步——这句话没被触发，
+    没有可拦的场合，所以判真；只有走进右边的分支、又发现 $q$ 也不成立，才构成唯一一次反例。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+把这条规则摊成四格，就是下面这张图。用「如果今天是周六，学生们就放假」当例子：
+
+<figure className="pd-figure pd-figure-wide">
+  <ImplicationCasesFigure />
+  <figcaption>
+    读图：四格里只有 ② 是反例——周六却在上课（补课、调休）。③ 特别值得看：不是周六学校也放假
+    （寒暑假、国庆），这不推翻原话，因为那句话从没说过「只有周六才放假」。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+所以「前件为假时整个蕴含算真」不是宽容，是这句话**没有被反驳的场合**。
+这条约定让 $p\to q$ 等价于 $\lnot p\lor q$，后面推导等价式时会一直用到。
+
+### 同一个蕴含的各种说法
+
+中文里表达 $p\to q$ 的方式很多，翻译时要认清谁在前件、谁在后件：
+
+| 说法 | 对应 |
+| --- | --- |
+| 如果 $p$，那么 $q$ | $p\to q$ |
+| 只要 $p$，就 $q$ | $p\to q$ |
+| $p$ 蕴含 $q$ | $p\to q$ |
+| $q$ 仅当 $p$ | $q\to p$ |
+| $p$ 是 $q$ 的充分条件 | $p\to q$ |
+| $q$ 是 $p$ 的必要条件 | $p\to q$ |
+| 除非 $p$，否则 $q$ | $\lnot p\to q$ |
+
+表看完，再用箭头看一次方向——七个说法里，只有一个箭头是反的：
+
+<figure className="pd-figure pd-figure-wide">
+  <ImplicationPhrasesFigure />
+  <figcaption>
+    读图：$p$ 在左、$q$ 在右，箭头一律从左指向右表示「条件 → 结论」。前五个都是 $p\to q$；
+    第六个「$q$ 仅当 $p$」的箭头是从 $q$ 指向 $p$——它说的是「$q$ 成立的前提是 $p$」，
+    所以写成 $q\to p$。第七个把条件换成了 $\lnot p$。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+<Callout variant="pitfall" title="三个高频错误">
+  1. **把 $p\to q$ 当成 $q\to p$**：「如果周六就放假」不等于「放假了就一定是周六」——寒暑假也放假。
+  2. **以为 $p\to q$ 表示因果**：它只描述真值关系。「若 $1+1=3$，则月亮是奶酪」为真，因为前件是假。
+  3. **把「仅当」看反**：「$q$ 仅当 $p$」是 $q\to p$，不是 $p\to q$。
+</Callout>
+
+有一个变形是安全的：$p\to q$ 与它的**逆否** $\lnot q\to\lnot p$ 真值完全相同。
+「如果周六就放假」等价于「如果没放假，那就不是周六」。
+
+## 双条件：p ↔ q
+
+**双条件**读作「$p$ 当且仅当 $q$」，两个同真同假时为真：
+
+| $p$ | $q$ | $p\leftrightarrow q$ |
+| --- | --- | --- |
+| $T$ | $T$ | $T$ |
+| $T$ | $F$ | $F$ |
+| $F$ | $T$ | $F$ |
+| $F$ | $F$ | $T$ |
+
+它可以拆成两个方向同时成立：$p\leftrightarrow q$ 等价于 $(p\to q)\land(q\to p)$。
+数学里的「等价」「充要条件」都是它。
+
+## 运算优先级
+
+一个式子里出现多个联结词时，按下面的顺序结合，**同一优先级从左到右**：
+
+<figure className="pd-figure pd-figure-wide">
+  <PrecedenceLadderFigure />
+  <figcaption>
+    读图：条越长优先级越高。否定最先算，双条件最后算。所以 $\lnot p\land q$ 要读成 $(\lnot p)\land q$，
+    不是 $\lnot(p\land q)$——这两个式子在 $p$ 真、$q$ 假时结果正好相反。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+<Callout variant="insight" title="建议：拿不准就加括号">
+  优先级表好背，但 $\lnot p\land q$ 和 $\lnot(p\land q)$ 长得太像，读代码和读论文时都有人看错。
+  自己写的时候直接加括号，比争论优先级划算。
+</Callout>
+
+## 实验台：定真值，看结果
+
+下面这个实验台把六个联结词摆在一起。先设 $p$、$q$ 的真假，再看每个联结词算出什么，
+真值表会同步高亮当前这一行。
+
+<TruthTableLab />
+
+<Callout variant="try" title="动手任务（约 3 分钟）">
+  1. 设 $p$ 为真、$q$ 为假，看哪几个联结词是假？
+  2. 保持 $q$ 为假，把 $p$ 改成假，蕴含的值变了吗？为什么？
+  3. 让 $p$、$q$ 同真，异或和双条件分别是真还是假？
+  4. 找出「六个联结词里，只有蕴含在一种情形下为假」这件事——是哪一种？
+</Callout>
+
+<details className="pd-answer">
+  <summary>任务参考答案</summary>
+
+  1. 合取为假、蕴含为假，异或为真；否定只由 $p$ 决定（假），析取和双条件也都为真。
+  2. 变了：从假变成真。因为蕴含只在「前件真、后件假」时为假，前件一假，这句话就没被触发。
+  3. 同真时异或为**假**（它要求「恰好一个」），双条件为**真**（同真同假即为真）。
+  4. 就是「前件真、后件假」这一种，其余三种情形蕴含都为真。
+</details>
+
+## 例题：把中文翻成逻辑
+
+<Fold summary="例：把下面两句话翻译成逻辑表达式。① 除非下雨，否则我骑车上班。② 只有做完作业，才能打游戏。">
+
+  设 $p$：下雨，$q$：我骑车上班，$r$：做完作业，$s$：打游戏。
+
+  **①「除非 $p$，否则 $q$」** 的标准写法是 $\lnot p\to q$：不下雨就骑车。
+  它等价于 $p\lor q$——要么下雨，要么骑车，两者至少一个成立。
+
+  **②「只有 $r$，才 $s$」** 表达的是「$r$ 是 $s$ 的必要条件」，也就是
+  $$s\to r.$$
+  注意方向：打游戏的前提是作业做完，所以是「打游戏 ⇒ 做完作业」，而不是反过来。
+  逆过来写成 $r\to s$ 就成了「做完作业就一定去打游戏」，原句并没有这个意思。
+
+  对照前面那张表：「只有……才……」与「……仅当……」都是把结论放在前面、条件放在后面。
+</Fold>
+
+<Callout variant="pitfall" title="三个常见误解">
+  1. **「$p\to q$ 和 $q\to p$ 是一回事」**：不一样。前者与 $\lnot q\to\lnot p$（逆否）等价，与后者无关。
+  2. **「$p\lor q$ 表示二选一」**：数学里的 $\lor$ 是相容或，二选一要写 $p\oplus q$。
+  3. **「$\lnot p\land q$ 就是 $\lnot(p\land q)$」**：前者是「$p$ 假**且** $q$ 真」，后者是「并非两者都真」，
+     在 $p$ 真 $q$ 假时前者为假、后者为真，两者不同。
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '下列哪一句不是命题？',
+      options: ['2 是有理数', '请关闭窗户', '√2 是无理数', '哥德巴赫猜想成立'],
+      answer: 1,
+      explain: '「请关闭窗户」是祈使句，卡在第一道闸门，没有真假可言，所以不是命题。另外三项都是陈述句，且真假确定——哥德巴赫猜想虽然还没被证明，但它客观上非真即假。',
+    },
+    {
+      q: '设 p 为真、q 为假，则 p → q 的真值是？',
+      options: ['真', '假', '无法确定', '取决于上下文'],
+      answer: 1,
+      explain: '蕴含只在「前件真、后件假」时为假，这正好就是当前情形，所以 p → q 为假。',
+    },
+    {
+      q: '「q 仅当 p」翻译成逻辑表达式是？',
+      options: ['p → q', 'q → p', 'p ↔ q', '¬p → q'],
+      answer: 1,
+      explain: '「q 仅当 p」的意思是「q 成立的前提是 p」，也就是 q ⇒ p，即 q → p。方向最容易看反：它等价于「如果 q，那么 p」。',
+    },
+    {
+      q: '与 p → q 真值完全相同的是？',
+      options: ['q → p', '¬p → ¬q', '¬q → ¬p', 'p ∧ ¬q'],
+      answer: 2,
+      explain: '¬q → ¬p 是 p → q 的逆否命题，两者真值永远相同。q → p 是逆命题、¬p → ¬q 是否命题，都不等价；p ∧ ¬q 恰好是 p → q 为假的那一种情形。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- **命题**是能判断真假的陈述句，要过「是陈述句」和「真假确定」两道闸门；含自由变量过不了第二道。
+- 五个基本联结词：否定 $\lnot p$、合取 $p\land q$、析取 $p\lor q$、蕴含 $p\to q$、双条件 $p\leftrightarrow q$。
+- **蕴含只在「前件真、后件假」时为假**——因为只有那时这句话才被检验，其余情形它没被触发。
+- $p\to q$ 与逆否 $\lnot q\to\lnot p$ 等价；与逆命题 $q\to p$ 不等价。
+- 优先级 $\lnot > \land > \lor > \to > \leftrightarrow$，拿不准就加括号。
+
+<Callout variant="insight" title="下一节">
+  到这里我们还只会「算」复合命题的真值。1.2 会问一个更难的问题：两个看起来不同的公式，
+  是不是**永远**真值相同？那就是逻辑等价，也是后面化简、证明与电路设计的起点。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/discrete-math">离散数学导览</Link>。</p>

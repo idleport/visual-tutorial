@@ -1,0 +1,40 @@
+---
+title: 归纳与递归
+sidebar_label: 04 归纳与递归
+slug: /courses/discrete-math/induction
+sidebar_position: 4
+description: 离散数学第 4 章：数学归纳法、强归纳法与良序性、递归定义与结构归纳法、递归算法、用循环不变式证明程序正确性。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="命题逻辑与证明方法" tools="待定" />
+
+<p className="lesson-lead">
+  归纳法是离散世界里的「多米诺骨牌」：推倒第一块，再保证每一块都能推倒下一块，
+  整排就都倒了。这一章讲清它为什么成立、什么时候会写错，以及递归如何和它配对。
+</p>
+
+## 本章要讲什么
+
+- 数学归纳法：基础步骤、归纳步骤，以及「为什么有效」
+- 常见错误：漏掉基础步骤、归纳假设用错、把结论当前提
+- 强归纳法与良序性原理
+- 递归定义：递归地定义函数、集合与结构
+- 结构归纳法（对语法树、字符串这类递归结构做证明）
+- 递归算法与递归树；以归并排序为例
+- 程序正确性：前置条件、后置条件与循环不变式
+
+<Callout variant="insight" title="为什么单独成章">
+  证明方法（直接证明、反证、归谬）已经在第 1 章讲过，但归纳法是另一套机器：
+  它不是「从前提推到结论」，而是「用一个无穷的过程覆盖无穷多个情形」，
+  初学者最容易在这里出错，值得独立一章。后面计数的递推、图论的树、数论的算法正确性都要用它。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与习题正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/discrete-math">离散数学导览</Link>。</p>

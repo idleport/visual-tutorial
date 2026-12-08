@@ -3,14 +3,14 @@ title: 组合计数
 sidebar_label: 05 组合计数
 slug: /courses/discrete-math/combinatorics
 sidebar_position: 5
-description: 离散数学第 5 章：加法与乘法原理、排列组合、容斥原理、鸽巢原理、递推与生成函数初步。
+description: 离散数学第 5 章：加法与乘法原理、排列组合、容斥原理、鸽巢原理、二项式系数、递推与生成函数初步。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="集合与函数" tools="待定" />
+<LessonMeta time="规划中" level="内容待填充" prereq="集合与函数、归纳与递归" tools="待定" />
 
 <p className="lesson-lead">
   这一章回答「一共有多少种可能」——从排队、抽牌到算法复杂度，都靠计数。
@@ -18,14 +18,17 @@ import Link from '@docusaurus/Link';
 
 ## 本章要讲什么
 
-- 加法原理与乘法原理
-- 排列与组合（含允许重复的情形）
-- 容斥原理
-- 鸽巢原理
+- 加法原理与乘法原理；减法法则（两集合的容斥）
+- 排列与组合，含允许重复的情形
+- 容斥原理的一般形式
+- 鸽巢原理（含广义形式）
+- 二项式定理、帕斯卡恒等式与杨辉三角
 - 递推关系与生成函数初步
+- 计数在算法分析中的用法（下一步就是「这算法要跑多少步」）
 
 <Callout variant="insight" title="为什么学这章">
-  计数是概率、算法分析、密码学的前置工具；很多「算复杂度」的问题本质就是组合计数。
+  计数是概率、算法分析、密码学的前置工具。它只依赖集合与函数，
+  所以可以排在关系与图论之前；而图论里的握手定理、树有 n−1 条边，反过来都要用它。
 </Callout>
 
 <Callout variant="insight" title="内容即将上线">

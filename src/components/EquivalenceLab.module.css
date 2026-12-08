@@ -1,0 +1,168 @@
+/* 1.3 等价判定台 */
+
+.lab {
+  /* 容器由 shell.lab 提供 */
+}
+
+.formulas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin: 0.2rem 0 0.9rem;
+}
+
+.formulaCard {
+  min-width: 140px;
+  padding: 0.55rem 0.9rem 0.6rem;
+  text-align: center;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface);
+}
+
+.cardTag {
+  margin-bottom: 0.15rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--dsh-muted);
+}
+
+.formulaText {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.eqMark {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--dsh-brand);
+}
+
+.neqMark {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--dsh-x);
+}
+
+/* ---------- 真值表 ---------- */
+.tableWrap {
+  overflow-x: auto;
+  margin-bottom: 0.2rem;
+}
+
+.table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.caption {
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+  caption-side: top;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.34rem 0.45rem;
+  border: 1px solid var(--dsh-line);
+  font-weight: 600;
+  color: var(--dsh-ink-soft);
+}
+
+.table thead th {
+  background: var(--dsh-surface-2);
+  color: var(--dsh-ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.idx {
+  background: var(--dsh-surface-2);
+  color: var(--dsh-muted);
+  font-weight: 600;
+}
+
+.val {
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.same {
+  color: var(--dsh-brand);
+  font-weight: 700;
+}
+
+.diff {
+  color: var(--dsh-x);
+  font-weight: 800;
+}
+
+.rowDiff td,
+.rowDiff th {
+  background: color-mix(in srgb, var(--dsh-x) 7%, var(--dsh-surface));
+}
+
+.rowDiff td:not(.diff):not(.val) {
+  color: var(--dsh-ink);
+}
+
+.tableHint {
+  display: none;
+  margin: 0.15rem 0 0.6rem;
+  font-size: 0.72rem;
+  color: var(--dsh-muted);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .tableHint {
+    display: block;
+  }
+}
+
+/* ---------- 结论 ---------- */
+.verdictOk,
+.verdictBad {
+  margin: 0.6rem 0 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.verdictOk {
+  border: 1px solid color-mix(in srgb, var(--dsh-brand) 40%, var(--dsh-line));
+  border-left: 3px solid var(--dsh-brand);
+  background: color-mix(in srgb, var(--dsh-brand) 8%, var(--dsh-surface));
+  color: var(--dsh-ink-soft);
+}
+
+.verdictBad {
+  border: 1px solid color-mix(in srgb, var(--dsh-x) 35%, var(--dsh-line));
+  border-left: 3px solid var(--dsh-x);
+  background: color-mix(in srgb, var(--dsh-x) 7%, var(--dsh-surface));
+  color: var(--dsh-ink-soft);
+}
+
+.verdictOk strong {
+  color: var(--dsh-brand);
+}
+
+.verdictBad strong {
+  color: var(--dsh-x);
+}
+
+.note {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--dsh-muted);
+}

@@ -52,6 +52,12 @@ jobs:
       - name: Verify math rendering
         run: pnpm verify:math
 
+      - name: Verify figure density
+        run: pnpm verify:figures
+
+      - name: Verify figure data against semantics
+        run: pnpm verify:figure-facts
+
       - name: Setup uv
         uses: astral-sh/setup-uv@v5
 

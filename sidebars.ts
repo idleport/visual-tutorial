@@ -253,15 +253,26 @@ const jsSidebar: SidebarsConfig['js'] = [
   'javascript/module-engineering',
 ];
 
-// 离散数学：6 个章节各是一篇独立文档，与「教程导览」平级列出，不再多套一层分类。
+// 离散数学：7 个章节各是一篇独立文档，与「教程导览」平级列出，不再多套一层分类。
+// 章序对齐 Rosen《离散数学及其应用》第 8 版的相对次序（逻辑 → 集合 → 数论 → 归纳 → 计数 → 关系 → 图/树）。
 const discreteMathSidebar: SidebarsConfig['discrete-math'] = [
   {type: 'doc', id: 'courses/discrete-math', label: '教程导览'},
+  {
+    type: 'category',
+    label: '第 1 章 · 命题逻辑与证明方法',
+    collapsed: true,
+    items: [
+      {type: 'doc', id: 'courses/discrete-math/logic', label: '本章导览'},
+      'courses/discrete-math/logic/propositions',
+      'courses/discrete-math/logic/equivalences',
+    ],
+  },
   'courses/discrete-math/sets',
-  'courses/discrete-math/logic',
+  'courses/discrete-math/number-theory',
+  'courses/discrete-math/induction',
+  'courses/discrete-math/combinatorics',
   'courses/discrete-math/relations',
   'courses/discrete-math/graph',
-  'courses/discrete-math/combinatorics',
-  'courses/discrete-math/number-theory',
 ];
 
 // 规划中的教程：每套一个独立侧边栏，只放它自己，不与其它教程混在一起。

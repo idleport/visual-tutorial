@@ -2,7 +2,7 @@
 title: 离散数学（教程导览）
 sidebar_label: 离散数学
 slug: /courses/discrete-math
-description: 离散数学教程大纲与先修要求：集合、命题逻辑、关系、图论与组合，内容待填充。
+description: 离散数学教程大纲与先修要求：逻辑与证明、集合与函数、数论与密码、归纳与递归、组合计数、关系与偏序、图论与树，内容待填充。
 sidebar_position: 2
 ---
 
@@ -13,19 +13,20 @@ import Link from '@docusaurus/Link';
 <LessonMeta time="规划中" level="内容待填充" prereq="高中数学（集合、基础逻辑）" tools="待定" />
 
 <p className="lesson-lead">
-  离散数学研究<strong>离散而非连续</strong>的对象：集合、逻辑、关系、图。
+  离散数学研究<strong>离散而非连续</strong>的对象：逻辑、集合、整数、关系、图。
   它是计算机科学的理论基石——算法、数据库、编译原理都建立在它之上。
 </p>
 
-## **这套教程讲什么**
+## 这套教程讲什么
 
-从集合与命题逻辑讲起，经过关系和函数、图论，到组合计数与初等数论。
-你会学到怎样把"问题"翻译成严格的形式，再一步步证明它。
+从命题逻辑与证明方法讲起，经过集合与函数、数论与密码、归纳与递归，
+再到组合计数、关系与偏序，最后落到图论与树。
+你会学到怎样把「问题」翻译成严格的形式，再一步步证明它。
 
 ## 先修要求
 
 - **高中数学**：了解集合的基本概念、会做简单的逻辑判断。
-- 强调"证明"的思维，与高数的"计算"思维互补。
+- 强调「证明」的思维，与高数的「计算」思维互补。
 
 <Callout variant="insight" title="为什么放在这里">
   离散数学是数据结构、算法、数据库三门教程的共同基础。想深入计算机方向，建议在学数据库、算法之前先过一遍。
@@ -35,12 +36,21 @@ import Link from '@docusaurus/Link';
 
 | 章 | 主题 | 状态 |
 | --- | --- | --- |
-| 01 | <Link to="/docs/courses/discrete-math/sets">集合与函数</Link> | 待填充 |
-| 02 | <Link to="/docs/courses/discrete-math/logic">命题逻辑与谓词逻辑</Link> | 待填充 |
-| 03 | <Link to="/docs/courses/discrete-math/relations">关系与等价关系</Link> | 待填充 |
-| 04 | <Link to="/docs/courses/discrete-math/graph">图论基础</Link> | 待填充 |
+| 01 | <Link to="/docs/courses/discrete-math/logic">命题逻辑与证明方法</Link> | 待填充 |
+| 02 | <Link to="/docs/courses/discrete-math/sets">集合与函数</Link> | 待填充 |
+| 03 | <Link to="/docs/courses/discrete-math/number-theory">初等数论与密码</Link> | 待填充 |
+| 04 | <Link to="/docs/courses/discrete-math/induction">归纳与递归</Link> | 待填充 |
 | 05 | <Link to="/docs/courses/discrete-math/combinatorics">组合计数</Link> | 待填充 |
-| 06 | <Link to="/docs/courses/discrete-math/number-theory">初等数论</Link> | 待填充 |
+| 06 | <Link to="/docs/courses/discrete-math/relations">关系：等价与偏序</Link> | 待填充 |
+| 07 | <Link to="/docs/courses/discrete-math/graph">图论与树</Link> | 待填充 |
+
+<Callout variant="tip" title="为什么是这个顺序">
+  章序参考 Kenneth H. Rosen《离散数学及其应用》第 8 版的相对次序，只做了裁剪（去掉算法、离散概率、
+  高级计数、布尔代数、计算模型五章）。两条关键依赖是这么来的：**逻辑必须在集合之前**，
+  因为集合的描述法本身就要用逻辑；**计数必须在关系与图之前**，因为它只依赖集合与函数，
+  而图论里的握手定理、树有 n−1 条边反过来都要用它。数论放在第 3 章，是因为它题材短、结论硬，
+  是最适合练「证明」的第一块场地。
+</Callout>
 
 <Callout variant="tip" title="内容即将上线">
   这一页目前只是教程大纲，讲义和习题会陆续补上，敬请期待。

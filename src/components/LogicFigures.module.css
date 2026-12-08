@@ -1,0 +1,304 @@
+/* 第 1 章 1.1「命题与联结词」的静态图样式（6 张共用） */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 箭头 ---------- */
+.headOk {
+  fill: var(--dsh-brand);
+}
+
+.headBad {
+  fill: var(--dsh-x);
+}
+
+.flow {
+  stroke: var(--dsh-brand);
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.flowBad {
+  stroke: var(--dsh-x);
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.edgeLabel {
+  fill: var(--dsh-brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.edgeLabelBad {
+  fill: var(--dsh-x);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- 节点与闸门 ---------- */
+.node {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.nodeSoft {
+  fill: color-mix(in srgb, var(--dsh-muted) 10%, var(--dsh-surface));
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.nodeText {
+  fill: var(--dsh-ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+
+.gate {
+  fill: color-mix(in srgb, var(--dsh-y) 8%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-y) 45%, var(--dsh-line));
+  stroke-width: 1.4;
+}
+
+.gateText {
+  fill: var(--dsh-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.resultOk {
+  fill: color-mix(in srgb, var(--dsh-brand) 10%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-brand) 50%, var(--dsh-line));
+  stroke-width: 1.4;
+}
+
+.resultOkText {
+  fill: var(--dsh-brand);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.resultBad {
+  fill: color-mix(in srgb, var(--dsh-x) 8%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-x) 45%, var(--dsh-line));
+  stroke-width: 1.4;
+}
+
+.resultBadText {
+  fill: var(--dsh-x);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.resultBadStrong {
+  fill: color-mix(in srgb, var(--dsh-x) 16%, var(--dsh-surface));
+  stroke: var(--dsh-x);
+  stroke-width: 2;
+}
+
+.resultBadStrongText {
+  fill: var(--dsh-x);
+  font-size: 13px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+/* ---------- 文字 ---------- */
+.colTitle {
+  fill: var(--dsh-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.rowLabel {
+  fill: var(--dsh-ink-soft);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.microCaption {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+  text-anchor: middle;
+}
+
+.captionLine {
+  fill: var(--dsh-ink-soft);
+  font-size: 13px;
+}
+
+.phraseText {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+}
+
+.levelName {
+  fill: var(--dsh-ink-soft);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.symText {
+  fill: var(--dsh-ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* ---------- 集合图 ---------- */
+.panel {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.panelShade {
+  fill: color-mix(in srgb, var(--dsh-brand) 20%, var(--dsh-surface));
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.panelHole {
+  fill: var(--dsh-surface);
+}
+
+.setRing {
+  fill: none;
+  stroke: var(--dsh-ink-soft);
+  stroke-width: 1.6;
+}
+
+.setFill {
+  fill: color-mix(in srgb, var(--dsh-brand) 34%, transparent);
+  stroke: none;
+}
+
+.setLabel {
+  fill: var(--dsh-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* ---------- 逻辑门 ---------- */
+.gateShape {
+  fill: color-mix(in srgb, var(--dsh-y) 12%, var(--dsh-surface));
+  stroke: var(--dsh-y);
+  stroke-width: 1.8;
+}
+
+.gateCaption {
+  fill: var(--dsh-ink-soft);
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+/* ---------- 四格矩阵 ---------- */
+.panelOk {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.panelBad {
+  fill: color-mix(in srgb, var(--dsh-x) 7%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-x) 55%, var(--dsh-line));
+  stroke-width: 1.8;
+}
+
+.caseId {
+  fill: var(--dsh-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.caseTitle {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.caseMeta {
+  fill: var(--dsh-ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.formula {
+  fill: var(--dsh-ink-soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.verdictOk {
+  fill: var(--dsh-brand);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.verdictBad {
+  fill: var(--dsh-x);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.caseNote {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+}
+
+.caseWarn {
+  fill: var(--dsh-x);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* ---------- 说法箭头图 ---------- */
+.chip {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.chipWarn {
+  fill: color-mix(in srgb, var(--dsh-amber) 16%, var(--dsh-surface));
+  stroke: var(--dsh-amber);
+  stroke-width: 1.4;
+}
+
+.chipText {
+  fill: var(--dsh-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.reverseTag {
+  fill: var(--dsh-x);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* ---------- 优先级条 ---------- */
+.bar {
+  fill: color-mix(in srgb, var(--dsh-brand) 22%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-brand) 45%, var(--dsh-line));
+  stroke-width: 1.2;
+}
+
+.divider {
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
