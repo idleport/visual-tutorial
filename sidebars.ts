@@ -265,6 +265,8 @@ const discreteMathSidebar: SidebarsConfig['discrete-math'] = [
       {type: 'doc', id: 'courses/discrete-math/logic', label: '本章导览'},
       'courses/discrete-math/logic/propositions',
       'courses/discrete-math/logic/equivalences',
+      'courses/discrete-math/logic/predicates',
+      'courses/discrete-math/logic/nested-quantifiers',
     ],
   },
   'courses/discrete-math/sets',

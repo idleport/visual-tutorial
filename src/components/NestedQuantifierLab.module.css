@@ -1,0 +1,213 @@
+/* 1.5 嵌套量词实验台 */
+
+.lab {
+  /* 容器外壳由 shell.lab 提供 */
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: 1rem 1.4rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(38px, 52px));
+  gap: 0.32rem;
+  justify-content: start;
+}
+
+.corner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--dsh-muted);
+}
+
+.colHead,
+.rowHead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--dsh-muted);
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  min-height: 38px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+
+.cell:active {
+  transform: scale(0.94);
+}
+
+.cellTrue {
+  border: 1px solid color-mix(in srgb, var(--dsh-brand) 55%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-brand) 22%, var(--dsh-surface));
+  color: color-mix(in srgb, var(--dsh-brand) 82%, var(--dsh-ink));
+}
+
+.cellFalse {
+  border: 1px dashed var(--dsh-line-strong);
+  background: var(--dsh-surface-2);
+  color: var(--dsh-muted);
+}
+
+.cell:hover {
+  border-style: solid;
+  border-color: var(--dsh-brand);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: 2px;
+}
+
+/* ---------- 右侧说明 ---------- */
+.legend {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface-2);
+}
+
+.legendHead {
+  margin: 0 0 0.25rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dsh-muted);
+}
+
+.legendName {
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.legendNote {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--dsh-ink-soft);
+}
+
+.tapHint {
+  margin: 0.6rem 0 1rem;
+  font-size: 0.74rem;
+  color: var(--dsh-muted);
+  text-align: center;
+}
+
+/* ---------- 五个判定 ---------- */
+.verdicts {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.verdictRow {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 2rem;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.42rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--dsh-line);
+  background: var(--dsh-surface);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .verdictRow {
+    grid-template-columns: minmax(0, 1fr) 2rem;
+  }
+
+  .verdictNote {
+    display: none;
+  }
+}
+
+.ok {
+  border-color: color-mix(in srgb, var(--dsh-brand) 40%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-brand) 6%, var(--dsh-surface));
+}
+
+.bad {
+  border-color: color-mix(in srgb, var(--dsh-x) 34%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-x) 5%, var(--dsh-surface));
+}
+
+.verdictLabel {
+  font-weight: 700;
+  color: var(--dsh-ink);
+  white-space: nowrap;
+}
+
+.verdictNote {
+  font-size: 0.79rem;
+  color: var(--dsh-muted);
+}
+
+.verdictVal {
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.ok .verdictVal {
+  color: var(--dsh-brand);
+}
+
+.bad .verdictVal {
+  color: var(--dsh-x);
+}
+
+/* ---------- 蕴含检查 ---------- */
+.check {
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--dsh-line);
+  font-size: 0.83rem;
+  line-height: 1.75;
+  color: var(--dsh-ink-soft);
+}
+
+.checkOk {
+  border-left: 3px solid var(--dsh-brand);
+  background: color-mix(in srgb, var(--dsh-brand) 6%, var(--dsh-surface));
+}
+
+.checkWarn {
+  border-left: 3px solid var(--dsh-amber);
+  background: var(--dsh-amber-soft);
+}
+
+.check strong {
+  color: var(--dsh-ink);
+}
+
+.hint {
+  margin: 0.8rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--dsh-muted);
+}

@@ -480,6 +480,91 @@ chk("dm-1.3-三类公式", "p∨¬p 恒真、p∧¬p 恒假；p→q 与 q→p �
     and any(_imp(p, q) != _imp(q, p) for p in TF for q in TF))
 
 
+
+# ===================== 第一章 · 1.4 谓词与量词 =====================
+_PEOPLE = [("苏格拉底", True, True), ("柏拉图", True, False), ("石碑", False, False)]
+_DOM6 = list(range(1, 7))
+_PREDS = [
+    ("x 是偶数", lambda a: a % 2 == 0),
+    ("x > 3", lambda a: a > 3),
+    ("x > 0", lambda a: a > 0),
+    ("x > 6", lambda a: a > 6),
+]
+
+
+def _forall(pred, domain):
+    return all(pred(a) for a in domain)
+
+
+def _exists(pred, domain):
+    return any(pred(a) for a in domain)
+
+
+chk("dm-1.4-否定1", "¬∀x P(x) ≡ ∃x ¬P(x)：论域 1..6，四个谓词逐一枚举",
+    lambda: all(
+        (not _forall(p, _DOM6)) == _exists(lambda a, p=p: not p(a), _DOM6)
+        for _, p in _PREDS
+    ))
+chk("dm-1.4-否定2", "¬∃x P(x) ≡ ∀x ¬P(x)：同上",
+    lambda: all(
+        (not _exists(p, _DOM6)) == _forall(lambda a, p=p: not p(a), _DOM6)
+        for _, p in _PREDS
+    ))
+chk("dm-1.4-展开", "有限论域上 ∀ = 大合取、∃ = 大析取（同一批谓词逐一对照）",
+    lambda: all(
+        _forall(p, _DOM6) == all(p(a) for a in _DOM6)
+        and _exists(p, _DOM6) == any(p(a) for a in _DOM6)
+        for _, p in _PREDS
+    ))
+chk("dm-1.4-空论域", "空论域上 ∀ 为真（空合取）、∃ 为假（空析取）",
+    lambda: _forall(lambda a: False, []) and not _exists(lambda a: True, []))
+chk("dm-1.4-模板", "演示论域：∀x(S→C) 假、∃x(S∧C) 真、∃x(S→C) 真（被非学生蒙真）",
+    lambda: (not all((not st) or c for _, st, c in _PEOPLE))
+    and any(st and c for _, st, c in _PEOPLE)
+    and any((not st) or c for _, st, c in _PEOPLE))
+
+
+# ===================== 第一章 · 1.5 嵌套量词 =====================
+import itertools as _it
+
+
+def _matrix_quant(m):
+    n, w = len(m), len(m[0])
+    rows_all = [all(m[i]) for i in range(n)]
+    cols_all = [all(m[i][j] for i in range(n)) for j in range(w)]
+    return {
+        "aa": all(rows_all),        # ∀x∀y
+        "ea": any(rows_all),        # ∃x∀y（某一行全真）
+        "ae": all(any(m[i]) for i in range(n)),  # ∀x∃y（每行有真）
+        "ce": any(cols_all),        # ∃y∀x（某列全真）
+        "ee": any(any(r) for r in m),
+    }
+
+
+def _all_matrices(n, w):
+    for bits in _it.product([True, False], repeat=n * w):
+        yield [list(bits[i * w:(i + 1) * w]) for i in range(n)]
+
+
+chk("dm-1.5-单向", "∃y∀x P ⇒ ∀x∃y P：枚举全部 4×4 布尔矩阵（65536 个）",
+    lambda: all(
+        (not _matrix_quant(m)["ce"]) or _matrix_quant(m)["ae"]
+        for m in _all_matrices(4, 4)
+    ))
+chk("dm-1.5-反向", "∀x∃y P 推不出 ∃y∀x P：对角线矩阵为反例",
+    lambda: (lambda q: q["ae"] and not q["ce"])(_matrix_quant([
+        [True, False, False, False],
+        [False, True, False, False],
+        [False, False, True, False],
+        [False, False, False, True],
+    ])))
+chk("dm-1.5-同种可换", "∀x∀y P ≡ ∀y∀x P：枚举全部 3×3 布尔矩阵（512 个）",
+    lambda: all(
+        all(all(r) for r in m) == all(all(m[i][j] for i in range(3)) for j in range(3))
+        for m in _all_matrices(3, 3)
+    ))
+
+
 def main():
     results = []
     for cid, desc, fn in CHECKS:

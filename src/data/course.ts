@@ -610,6 +610,34 @@ export const labs: Lab[] = [
     color: 'amber',
     symbol: 'P',
   },
+  {
+    name: '联结词实验台',
+    desc: '设 p、q 的真假，六个联结词同步算出结果，真值表高亮当前行。',
+    href: '/docs/courses/discrete-math/propositions',
+    color: 'teal',
+    symbol: '⊤',
+  },
+  {
+    name: '等价判定台',
+    desc: '八组公式对并排摆真值列，逐行判定两个式子是否逻辑等价。',
+    href: '/docs/courses/discrete-math/equivalences',
+    color: 'y',
+    symbol: '≡',
+  },
+  {
+    name: '量词实验台',
+    desc: '换一个谓词，看论域里谁满足它，∀ 与 ∃ 的真值和反例、见证一起变。',
+    href: '/docs/courses/discrete-math/predicates',
+    color: 'x',
+    symbol: '∀',
+  },
+  {
+    name: '量词顺序实验台',
+    desc: '点 4×4 格子改 P(x,y)，五个嵌套量词判定即时重算，看顺序为何不能换。',
+    href: '/docs/courses/discrete-math/nested-quantifiers',
+    color: 'amber',
+    symbol: '∃',
+  },
 ];
 
 // ===== 教程目录（按用途场景分组）=====

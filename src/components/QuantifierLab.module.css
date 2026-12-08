@@ -1,0 +1,171 @@
+/* 1.4 量词实验台 */
+
+.lab {
+  /* 容器外壳由 shell.lab 提供 */
+}
+
+.predBar {
+  margin-bottom: 0.7rem;
+  font-size: 0.86rem;
+  color: var(--dsh-ink-soft);
+}
+
+.predBar strong {
+  color: var(--dsh-ink);
+}
+
+/* ---------- 论域六个元素 ---------- */
+.domainRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+@media (max-width: 560px) {
+  .domainRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.2rem 0.45rem;
+  border-radius: 10px;
+  border: 1px solid var(--dsh-line);
+  background: var(--dsh-surface);
+}
+
+.tileOn {
+  border-color: color-mix(in srgb, var(--dsh-brand) 50%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-brand) 10%, var(--dsh-surface));
+}
+
+.tileOff {
+  border-style: dashed;
+  border-color: var(--dsh-line-strong);
+}
+
+.tileNum {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--dsh-ink);
+}
+
+.tileVal {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.tileOn .tileVal {
+  color: var(--dsh-brand);
+}
+
+.tileOff .tileVal {
+  color: var(--dsh-muted);
+}
+
+.axisHint {
+  margin: 0.45rem 0 1rem;
+  font-size: 0.74rem;
+  color: var(--dsh-muted);
+  text-align: center;
+}
+
+/* ---------- 两条判定 ---------- */
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 560px) {
+  .verdicts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.verdict {
+  padding: 0.65rem 0.8rem 0.6rem;
+  border-radius: 12px;
+  border: 1px solid var(--dsh-line);
+  background: var(--dsh-surface);
+}
+
+.verdictOk {
+  border-color: color-mix(in srgb, var(--dsh-brand) 45%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-brand) 7%, var(--dsh-surface));
+}
+
+.verdictBad {
+  border-color: color-mix(in srgb, var(--dsh-x) 40%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-x) 6%, var(--dsh-surface));
+}
+
+.verdictTitle {
+  font-size: 0.95rem;
+  color: var(--dsh-ink);
+}
+
+.verdictValue {
+  margin: 0.2rem 0 0.3rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.verdictOk .verdictValue {
+  color: var(--dsh-brand);
+}
+
+.verdictBad .verdictValue {
+  color: var(--dsh-x);
+}
+
+.verdictNote {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--dsh-ink-soft);
+}
+
+/* ---------- 对偶说明 ---------- */
+.dual {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--dsh-line);
+  border-left: 3px solid var(--dsh-y);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--dsh-y) 6%, var(--dsh-surface));
+  font-size: 0.83rem;
+  line-height: 1.7;
+  color: var(--dsh-ink-soft);
+}
+
+.dualTag {
+  flex: none;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--dsh-ink);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dsh-y) 22%, var(--dsh-surface));
+}
+
+.dual strong {
+  color: var(--dsh-ink);
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--dsh-muted);
+}

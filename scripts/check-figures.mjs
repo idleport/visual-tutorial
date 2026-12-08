@@ -10,6 +10,11 @@
  *   - **新增**一篇 0 图的讲义 → FAIL，挡住回退；
  *   - 低于建议阈值的 → 只提示，不阻塞。
  *
+ * 另含一项源码级硬检查（2026-12-09 事故后加）：SVG 图元上的
+ * `className={cond ? styles.x : undefined}`（或 `&&` 写法）会退回浏览器默认
+ * `fill: black`，把整块画成黑片。脚本扫 src/components 下所有 .tsx，命中 SVG 图元就 FAIL。
+ * 确实要留空的，在该行（或上一行）写 `// svg-fill-ok` 说明理由即可放行。
+ *
  * 用法：
  *   node scripts/check-figures.mjs            # 检查
  *   node scripts/check-figures.mjs --update   # 把当前 0 图清单写回基线（只应在「存量确实无法立刻补齐」时用）
@@ -34,6 +39,70 @@ function walk(dir, out = []) {
 }
 
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
+
+/* ---------- 源码级检查：SVG 图元的条件类名不能落到 undefined ---------- */
+const SVG_SHAPES = new Set([
+  'rect', 'circle', 'ellipse', 'line', 'path', 'polygon', 'polyline',
+  'g', 'text', 'tspan', 'marker', 'clipPath', 'mask', 'use', 'image',
+]);
+/** 按扩展名递归收集文件（walk 只收 .mdx，这里要 .tsx）。 */
+function walkExt(dir, ext, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const name of fs.readdirSync(dir)) {
+    const p = path.join(dir, name);
+    if (fs.statSync(p).isDirectory()) walkExt(p, ext, out);
+    else if (p.endsWith(ext)) out.push(p);
+  }
+  return out;
+}
+
+const RISKY = [
+  /:\s*undefined\b/,          // cond ? styles.x : undefined
+  /className=\{\s*undefined\s*\}/, // 直接写 undefined
+  /&&\s*styles\./,             // cond && styles.x（false 时整个属性消失）
+];
+
+/** 取出 `<Tag ...>` 这个开标签的属性文本（跨行、跳过 {} 内的 >）。 */
+function openingTagAt(src, from) {
+  let depth = 0;
+  for (let i = from; i < src.length; i += 1) {
+    const ch = src[i];
+    if (ch === '{') depth += 1;
+    else if (ch === '}') depth -= 1;
+    else if (ch === '>' && depth === 0) return src.slice(from, i);
+  }
+  return src.slice(from, from + 800);
+}
+
+const usesSvgFillOk = (src, from, to) => /svg-fill-ok/.test(src.slice(Math.max(0, from - 120), to));
+
+function lintSvgFill(onError) {
+  const dir = path.join(ROOT, 'src', 'components');
+  for (const file of walkExt(dir, '.tsx')) {
+    const src = fs.readFileSync(file, 'utf8');
+    const re = new RegExp(`<(${[...SVG_SHAPES].join('|')})\\b`, 'g');
+    let m;
+    while ((m = re.exec(src))) {
+      const start = m.index;
+      const tag = openingTagAt(src, start);
+      if (!/className|style=/.test(tag)) continue;
+      if (usesSvgFillOk(src, start, start + tag.length)) continue;
+      if (!RISKY.some((r) => r.test(tag))) continue;
+      const line = src.slice(0, start).split('\n').length;
+      const snippet = tag.replace(/\s+/g, ' ').slice(0, 100);
+      onError(`${rel(file)}:${line}  <${m[1]}> 的条件类名可能落到 undefined/false，SVG 会画成黑块：${snippet}`);
+    }
+  }
+}
+
+const fillErrors = [];
+lintSvgFill((msg) => fillErrors.push(msg));
+if (fillErrors.length > 0) {
+  console.error('❌ SVG 图元的条件类名有落空风险（会让图元退回默认 fill:black）：');
+  for (const e of fillErrors) console.error(`   - ${e}`);
+  console.error('\n修法：else 分支给真实类（如 styles.rowBg），或显式 fill="none"；确有需要就在该行加 // svg-fill-ok。');
+  process.exit(1);
+}
 
 const rows = [];
 for (const file of walk(DOCS)) {

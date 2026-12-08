@@ -1,0 +1,355 @@
+---
+title: 谓词与量词
+sidebar_label: 1.4 谓词与量词
+slug: /courses/discrete-math/predicates
+sidebar_position: 4
+description: 离散数学 1.4：命题逻辑的天花板、谓词与论域、全称量词与存在量词、唯一性量词、量词的否定、有限论域展开成合取与析取。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import QuantifierLab from '@site/src/components/QuantifierLab';
+import {
+  SyllogismFigure,
+  DomainFigure,
+  ExpansionFigure,
+  QuantifierNegationFigure,
+  QuantifierTemplateFigure,
+} from '@site/src/components/QuantifierFigures';
+
+<LessonMeta time="28 分钟" level="入门" prereq="1.1 命题与联结词、1.3 命题等价式" tools="点选 + 观察" />
+
+<p className="lesson-lead">
+  1.1 到 1.3 我们一直在处理「一句话」。可数学里真正要紧的句子几乎都带「所有」或「存在」——
+  <strong>每个</strong>实数都有相反数，<strong>存在</strong>一个素数大于 $100$。
+  这一节补上这两个词，命题逻辑才算能写字。
+</p>
+
+## 命题逻辑的天花板
+
+先看一个从亚里士多德时代就成立的推理：
+
+> 所有人都会死。苏格拉底是人。所以苏格拉底会死。
+
+命题逻辑能不能直接证明它？把三句话当作三个原子命题：
+
+- $p$：所有人都会死
+- $q$：苏格拉底是人
+- $r$：苏格拉底会死
+
+整个推理写成 $(p\land q)\to r$。它是不是重言式？把真值表摊开：
+
+<figure className="pd-figure pd-figure-wide">
+  <SyllogismFigure />
+  <figcaption>
+    读图：三个原子命题一共 $2^3=8$ 行取值，其中「$p$ 真、$q$ 真、$r$ 假」这一行让整式为假。
+    一行反例就足以说明它不是重言式。问题不在推理错，而在命题逻辑**看不见**这些句子内部的结构。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+失败的原因是「粒度」：命题逻辑把每句话当成不可再分的整体，$p$ 取真取假完全自由。
+它不知道 $p$ 里说的「所有人」包含了苏格拉底，也不知道 $r$ 说的正是把 $p$ 用在苏格拉底身上的结果。
+**这些关系藏在句子内部，原子命题看不见。**
+
+要往下走，就得把句子拆开。
+
+## 谓词：句子内部的「可填空处」
+
+把「$x>3$」里的 $x$ 留空，就得到一个**谓词**：
+
+$$P(x):\quad x>3.$$
+
+它还不是命题——$x=5$ 时真，$x=2$ 时假，本身没有确定真值。这种能变的字母叫**变量**。
+
+<Callout variant="define" title="谓词（predicate）">
+  谓词是关于一个或多个变量的陈述，写法像函数：$P(x)$、$R(x,y)$、$S(x,y,z)$。
+  它把变元送进一个**能判断真假**的句子里。填进具体值，它才变成命题；
+  加上量词，它也变成命题。
+
+</Callout>
+
+对比一下三者的区别：
+
+| 写法 | 是什么 | 有真值吗 |
+| --- | --- | --- |
+| $P(5)$ | 命题：$5>3$ | 有，真 |
+| $P(x)$ | 谓词，含自由变量 | 没有，取决于 $x$ |
+| $\forall x\,P(x)$ | 量词句 | 有，取决于论域 |
+
+谓词的元数（几元）对应它填几个东西：$P(x)$ 是一元，$R(x,y)$ 是二元。
+「$x$ 是 $y$ 的老师」「$x<y$」都是二元谓词。
+
+### 论域：不写清楚，句子就没有真假
+
+$P(x): x>3$ 只说了谓词，还没说 $x$ 能取什么。这个范围叫**论域**（domain of discourse，也叫全集）。
+
+量词句的真值**几乎完全由论域决定**。同一个式子换论域，答案就翻：
+
+| 式子 | 在整数 $\mathbb{Z}$ 上 | 在实数 $\mathbb{R}$ 上 |
+| --- | --- | --- |
+| $\forall x\,(x^2\ge x)$ | 真 | 假（$x=\frac12$ 时不成立） |
+| $\exists x\,(x^2=2)$ | 假 | 真（$x=\sqrt2$） |
+
+所以写量词句的第一件事永远是**声明论域**。「对所有 $x$」这种说法在数学里是不合格的——
+必须说「对所有实数 $x$」。
+
+<Callout variant="pitfall" title="这是最常见的扣分点">
+  论域写在句子外面（比如「设论域为全体实数」），但读者看不见。
+  考试和论文里都要显式写出来，或者把限定条件塞进句子里：
+  $\forall x\in\mathbb{R}\,(x^2\ge x)$，或用蕴含 $\forall x(x\in\mathbb{R}\to x^2\ge x)$。
+
+</Callout>
+
+## 两个量词
+
+有了谓词和论域，就能说「对谁成立」了。
+
+<Callout variant="define" title="全称量词与存在量词">
+  **全称量词** $\forall x\,P(x)$：论域里的**每一个** $x$ 都使 $P(x)$ 为真。
+  **存在量词** $\exists x\,P(x)$：论域里**至少有一个** $x$ 使 $P(x)$ 为真。
+
+</Callout>
+
+两者不对称，而且不对称得非常要命：
+
+- 证 $\forall$ 为真，要覆盖**全部**元素，一个都不能漏；
+- 证 $\forall$ 为假，只需要**一个反例**；
+- 证 $\exists$ 为真，只需要**一个见证**；
+- 证 $\exists$ 为假，要跑完全部元素，一个都不剩。
+
+这就是「全称句难证、存在句难否」的根源——不是技巧问题，是逻辑本身的不对称。
+
+<figure className="pd-figure pd-figure-wide">
+  <DomainFigure />
+  <figcaption>
+    读图：论域固定为 $1$ 到 $6$，谓词是「$x$ 是偶数」。涂色的 $2,4,6$ 满足 $P$；虚线空心的 $1,3,5$ 不满足。
+    全称句被一个 $1$ 就推翻了，存在句被一个 $2$ 就证实了——同一张图，两个量词给出相反结论。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+### 中文里怎么说
+
+| 中文 | 符号 | 注意 |
+| --- | --- | --- |
+| 所有、每个、任意、每一个 | $\forall x$ | 「任意」在数学语境里等于「所有」 |
+| 有些、存在、至少一个、某个 | $\exists x$ | 「有些」**不排除**全部，只保证至少一个 |
+| 没有、不存在 | $\lnot\exists x$ | 等价于 $\forall x\lnot$ |
+| 恰好一个 | $\exists!x$ | 存在且唯一 |
+
+<Callout variant="define" title="唯一性量词">
+  $\exists!x\,P(x)$ 读作「存在**恰好一个** $x$ 使 $P(x)$ 成立」，它是两个条件的合写：
+  $$\exists x\bigl(P(x)\land\forall y(P(y)\to y=x)\bigr).$$
+
+</Callout>
+
+「有些」这个词的坑值得单独说：日常说「有些同学及格了」常常暗示「不是全部」，但
+数学里的 $\exists$ 只保证「至少一个」，**完全允许全部及格**。
+想表达「有些但不满」，必须额外写 $\lnot\forall x$。
+
+## 量词怎么否定
+
+这是 1.4 最该背下来的一条，因为它和 1.3 的德摩根律是同一个动作：
+
+$$\lnot\forall x\,P(x)\equiv\exists x\,\lnot P(x),\qquad \lnot\exists x\,P(x)\equiv\forall x\,\lnot P(x).$$
+
+一句话记：**否定穿过量词，$\forall$ 与 $\exists$ 互换。**
+
+<figure className="pd-figure pd-figure-wide">
+  <QuantifierNegationFigure />
+  <figcaption>
+    读图：「并非所有元素都满足」和「存在一个元素不满足」说的是同一件事；
+    「一个满足的都没有」和「所有元素都不满足」也是同一件事。左边是否定在外面，
+    右边是否定被推进到最里面，量词同时翻面。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+用中文验一遍：
+
+- 「并非每个学生都及格」= 「有学生没及格」
+- 「没有学生及格」= 「每个学生都没及格」
+
+注意第二句：中文的「没有学生」很容易被读成「并不存在学生」，
+但它真正的意思是否定整个「存在学生及格」，等价于「所有学生都没及格」。
+如果有学生但全都没及格，这句话照样为真——它没在说有没有学生。
+
+## 有限论域：量词就是合取与析取
+
+如果论域是有限集合 $U=\{a_1,a_2,\dots,a_n\}$，两个量词根本不需要新机器：
+
+$$\forall x\,P(x)\equiv P(a_1)\land P(a_2)\land\cdots\land P(a_n),$$
+$$\exists x\,P(x)\equiv P(a_1)\lor P(a_2)\lor\cdots\lor P(a_n).$$
+
+<figure className="pd-figure pd-figure-wide">
+  <ExpansionFigure />
+  <figcaption>
+    读图：论域只有 $a,b,c$ 三个元素，$P(a)$ 真、$P(b)$ 假、$P(c)$ 真。
+    全称句展开成三个合取项，只要有一项为假（这里是 $P(b)$）整串就塌；
+    存在句展开成三个析取项，只要有一项为真（$P(a)$）整串就成立。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+这条展开解释了两件事：
+
+1. **为什么有限论域的难题是「算」，无限论域才是「证」**。有 $n$ 个元素时，两个量词都能化成
+   1.1 的真值表运算；元素一多或无限，就只能回到推理。
+2. **为什么空论域上全称句为真**。空合取按约定等于真（没有一项为假），空析取等于假
+   （没有一项为真）。所以论域为空时，$\forall x\,P(x)$ 恒真、$\exists x\,P(x)$ 恒假。
+   这叫**空真**（vacuously true），听起来别扭，但和上面的展开完全一致。
+
+<Callout variant="insight" title="把量词当循环读">
+  $\forall x$ 像「遍历全部元素，只要有一个不满足就返回假」；
+  $\exists x$ 像「遍历到第一个满足的就返回真」。
+  这个类比能帮你记住「反例 / 见证」的说法，也能解释为什么短路求值在这里天然成立。
+  （这是比喻，不是定义。）
+
+</Callout>
+
+## 从中文到量词：两张模板
+
+翻译是这部分最容易出错的地方，因为中文里的「所有」和「有些」不一定对应
+$\forall$ 和 $\exists$，真正决定结构的是**句子在说什么**。用两个模板就够覆盖大部分情况：
+
+| 中文句式 | 模板 | 为什么 |
+| --- | --- | --- |
+| 所有 A 都 B | $\forall x\,(A(x)\to B(x))$ | 不是 A 的不该被冤枉 |
+| 有些 A 是 B | $\exists x\,(A(x)\land B(x))$ | 必须真的是「A 且 B」 |
+| 没有 A 是 B | $\forall x\,(A(x)\to\lnot B(x))$ | 等价于 $\lnot\exists x(A(x)\land B(x))$ |
+
+关键在于：**全称句配蕴含，存在句配合取**。这个配对不能反。
+
+<figure className="pd-figure pd-figure-wide">
+  <QuantifierTemplateFigure />
+  <figcaption>
+    读图：论域里有苏格拉底、柏拉图、一块石碑。若把「有些学生学过微积分」错写成
+    $\exists x(S(x)\to C(x))$，石碑就跳出来当「见证」了——它不是学生，蕴含自动为真。
+    合取版本要求同一个人既「是学生」又「学过」，石碑两样都不占，蒙不进来。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+反过来，全称句若错写成 $\forall x(S(x)\land C(x))$ 也不对：它要求**每个元素都是学生并且学过**，
+把石碑也算了进去，比原句强得多。所以全称配蕴含是为了「只检验学生」。
+
+## 实验台：换谓词，看反例与见证
+
+下面这个实验台把论域固定成 $1$ 到 $6$。选一个谓词，看哪些元素满足它，
+$\forall$ 和 $\exists$ 的真值会同步算出，并给出反例或见证。
+
+<QuantifierLab />
+
+<Callout variant="try" title="动手任务（约 3 分钟）">
+  1. 选「x 是偶数」：$\forall$ 为假、$\exists$ 为真。反例是谁？见证是谁？
+  2. 换成 $x>0$：为什么 $\forall$ 第一次为真？它需要检查几个元素？
+  3. 换成 $x>6$：$\exists$ 为什么为假？这时要证明它假，得跑完几个元素？
+  4. 停留在「x 是偶数」，看底部「对偶」那一行：$\lnot\forall x P(x)$ 与 $\exists x\lnot P(x)$
+     的真值是否始终相同？
+
+</Callout>
+
+<details className="pd-answer">
+  <summary>任务参考答案</summary>
+
+  1. $\forall$ 的反例是 $1$（还有 $3,5$），只要一个就够；$\exists$ 的见证是 $2$（或 $4,6$），也只要一个就够。
+  2. 论域六个元素全都大于 $0$，所以 $\forall$ 为真。它必须逐个检查完 $6$ 个，缺一个都不能断言全真。
+  3. 论域里没有元素大于 $6$，所以 $\exists$ 为假。要下这个结论必须把 $6$ 个都跑完，一个都不能漏。
+  4. 始终相同。这是量词否定的对偶式，不是巧合：$\lnot\forall x P(x)\equiv\exists x\lnot P(x)$ 对任何谓词都成立。
+
+</details>
+
+## 例题
+
+<Fold summary="例：论域为全体整数。把「所有素数都大于 1」和「存在一个偶数不是合数」写成量词句，并否定第二句。">
+
+  设一元谓词 $P(x)$：$x$ 是素数，$E(x)$：$x$ 是偶数，$C(x)$：$x$ 是合数。
+
+  **①「所有素数都大于 1」**
+  $$\forall x\,\bigl(P(x)\to x>1\bigr).$$
+  注意不能写成 $\forall x(P(x)\land x>1)$——那会变成「每个整数都是素数并且都大于 $1$」，显然荒谬。
+
+  **②「存在一个偶数不是合数」**
+  $$\exists x\,\bigl(E(x)\land\lnot C(x)\bigr).$$
+  见证是 $x=2$：它偶数、且不是合数。存在句配的是合取。
+
+  **③ 否定第二句**。先把最外层的量词翻面：
+  $$\lnot\exists x\,\bigl(E(x)\land\lnot C(x)\bigr)\equiv\forall x\,\lnot\bigl(E(x)\land\lnot C(x)\bigr).$$
+  再用德摩根把否定推进括号：
+  $$\forall x\,\lnot\bigl(E(x)\land\lnot C(x)\bigr)\equiv\forall x\,\bigl(\lnot E(x)\lor C(x)\bigr).$$
+  用中文说：「每个整数要么不是偶数，要么是合数」——也就是「凡是偶数，都是合数」。
+  两步分别用了量词否定律和德摩根律，正好把 1.3 和本节串起来。
+
+</Fold>
+
+<Callout variant="pitfall" title="四个高频错误">
+  1. **忘写论域**：只写 $\forall x(x^2\ge x)$，没说 $x$ 是整数还是实数，句子没法判真假。
+  2. **全称句配成合取**：$\forall x(A(x)\land B(x))$ 要求论域里每个元素都同时是 $A$ 和 $B$，
+     比想要表达的「所有 $A$ 都 $B$」强得多。
+  3. **存在句配成蕴含**：$\exists x(A(x)\to B(x))$ 几乎总是被非 $A$ 的元素自动满足，
+     于是这个式子什么都说明不了。
+  4. **把「有些」当「不是全部」**：$\exists x\,P(x)$ 允许全部元素都满足 $P$，
+     要排除全部必须额外加 $\lnot\forall x$。
+
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: '论域为全体整数，∀x(x² ≥ x) 的真值是？',
+      options: ['真', '假', '无法判断', '取决于 x 的取值'],
+      answer: 0,
+      explain: '对整数：0²=0≥0，1²=1≥1，2²=4≥2 都成立；负数的平方非负而自身为负，也成立。逐个验证后确实对所有整数成立。注意换成实数就不真了：x=1/2 时 1/4 ≥ 1/2 不成立。',
+    },
+    {
+      q: '「有些学生学过微积分」在论域为全体人时，正确的写法是？',
+      options: [
+        '$\\exists x(S(x)\\to C(x))$',
+        '$\\exists x(S(x)\\land C(x))$',
+        '$\\forall x(S(x)\\to C(x))$',
+        '$\\forall x(S(x)\\land C(x))$',
+      ],
+      answer: 1,
+      explain: '存在句配的是合取：必须找得到一个「既是学生又学过微积分」的人。若写成蕴含 ∃x(S(x)→C(x))，任何不是学生的人都会让蕴含自动为真，式子被非学生蒙成真。',
+    },
+    {
+      q: '¬∀x P(x) 等价于下面哪一条？',
+      options: ['∀x ¬P(x)', '∃x ¬P(x)', '¬∃x P(x)', '∃x P(x)'],
+      answer: 1,
+      explain: '「并非所有元素都满足 P」就是说「存在至少一个元素不满足 P」，即 ∃x¬P(x)。否定穿过量词时 ∀ 要翻成 ∃；选 ∀x¬P(x) 是忘了翻面，那是最强的那种否定，和原句不等价。',
+    },
+    {
+      q: '论域为空集时，下列哪一条为真？',
+      options: [
+        '∃x P(x)',
+        '∀x P(x)',
+        '两者都为真',
+        '两者都为假',
+      ],
+      answer: 1,
+      explain: '空论域上全称句为真（空合取，没有一项为假），存在句为假（空析取，没有一项为真）。这就是「空真」。用有限论域的展开式看最清楚。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 命题逻辑把句子当整体，因此**看不见「所有」**，推不出三段论；要往下走必须拆到谓词。
+- **谓词** $P(x)$ 是可填空的陈述，填值或加量词后才成为命题。
+- **论域**决定量词句的真值，写量词句必须声明论域。
+- $\forall$ 为假只要一个**反例**；$\exists$ 为真只要一个**见证**——全称难证、存在难否。
+- 否定穿过量词：$\lnot\forall x P(x)\equiv\exists x\lnot P(x)$，$\lnot\exists x P(x)\equiv\forall x\lnot P(x)$。
+- 有限论域上 $\forall$ 是大合取、$\exists$ 是大析取；空论域因此有「空真」。
+- 翻译模板：**所有 A 都 B** 配 $\to$，**有些 A 是 B** 配 $\land$，两者不能互换。
+
+<Callout variant="insight" title="下一节">
+  1.4 只用了**一个**量词。可数学里的句子常常要叠好几个：「每个 $\varepsilon$ 都存在一个 $\delta$」。
+  1.5 就讲量词叠起来以后会发生什么——重点是那句「顺序不能换」，以及为什么换一下意思就完全不同。
+
+</Callout>
+
+<p>回到 <Link to="/docs/courses/discrete-math">离散数学导览</Link>。</p>
