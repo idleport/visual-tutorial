@@ -20,7 +20,8 @@
     "verify:interactive": "node --experimental-strip-types scripts/check_interactive_math.mjs",
     "verify:facts": "sh -c 'if command -v uv >/dev/null 2>&1; then export UV_CACHE_DIR=\"${UV_CACHE_DIR:-$PWD/.uv-cache}\"; exec uv run scripts/check_math_facts.py; elif [ -x .venv-sympy/bin/python ]; then exec .venv-sympy/bin/python scripts/check_math_facts.py; else exec python3 scripts/check_math_facts.py; fi'",
     "verify:figures": "node scripts/check-figures.mjs",
-    "verify:figure-facts": "node --experimental-strip-types scripts/check-figure-facts.mjs"
+    "verify:figure-facts": "node --experimental-strip-types scripts/check-figure-facts.mjs",
+    "shoot": "node scripts/shoot.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

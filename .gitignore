@@ -38,3 +38,6 @@ pnpm-debug.log*
 # local tooling for math verification (not committed)
 /.venv-sympy/
 /.uv-cache/
+
+# 视觉验收截图（scripts/shoot.mjs 生成，勿入库）
+/.shoot/
