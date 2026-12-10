@@ -565,6 +565,61 @@ chk("dm-1.5-同种可换", "∀x∀y P ≡ ∀y∀x P：枚举全部 3×3 布尔
     ))
 
 
+
+# ===================== 第一章 · 1.7 证明导论 =====================
+_k = sp.Symbol('k', integer=True)
+
+
+def _is_odd(e):
+    """表达式是奇数：等于 2*(整数)+1 的形式。"""
+    return sp.simplify((e - 1) / 2).is_integer
+
+
+chk("dm-1.7-奇平方", "n=2k+1 ⇒ n²=2(2k²+2k)+1，仍是奇数（直接证明的核心变形）",
+    lambda: sp.expand((2 * _k + 1) ** 2) == sp.expand(2 * (2 * _k ** 2 + 2 * _k) + 1)
+    and _is_odd(sp.expand((2 * _k + 1) ** 2)))
+chk("dm-1.7-逆否", "n=2k ⇒ 3n+2=2(3k+1) 是偶数（逆否证明的关键一步）",
+    lambda: sp.expand(3 * (2 * _k) + 2) == sp.expand(2 * (3 * _k + 1))
+    and sp.simplify((3 * (2 * _k) + 2) / 2).is_integer)
+chk("dm-1.7-根号2", "不存在正整数 p、q 使 p²=2q²（枚举到 500），且 p² 偶 ⇒ p 偶",
+    lambda: not any(p * p == 2 * q * q for p in range(1, 501) for q in range(1, 501))
+    and all(((p * p) % 2 == 0) == (p % 2 == 0) for p in range(1, 501)))
+chk("dm-1.7-最大素数", "N!+1 不被任何 ≤N 的素数整除（枚举 N=2..9）",
+    lambda: all(
+        all((sp.factorial(N) + 1) % p != 0 for p in sp.primerange(2, N + 1))
+        for N in range(2, 10)
+    ))
+
+
+# ===================== 第一章 · 1.8 证明策略 =====================
+chk("dm-1.8-n3-n", "n³−n 对 n=−50..50 全部被 6 整除（分情形证明的结论）",
+    lambda: all((n ** 3 - n) % 6 == 0 for n in range(-50, 51)))
+chk("dm-1.8-n3-n-因式", "n³−n = n(n−1)(n+1)（三个连续整数）",
+    lambda: sp.expand(ni * (ni - 1) * (ni + 1) - (ni ** 3 - ni)) == 0)
+chk("dm-1.8-n2-ge-n", "n² ≥ n 对 n=−200..200 成立，且 n=1/2 时反例（论域是整数很关键）",
+    lambda: all(n ** 2 >= n for n in range(-200, 201)) and (sp.Rational(1, 2) ** 2 < sp.Rational(1, 2)))
+chk("dm-1.8-构造存在", "n=2 满足 n²=n+2（构造性存在证明的见证）",
+    lambda: 2 ** 2 == 2 + 2)
+chk("dm-1.8-反例", "2 是素数且是偶数（推翻「所有素数都是奇数」）",
+    lambda: sp.isprime(2) and 2 % 2 == 0)
+_z0 = sp.Symbol('z0', real=True)
+
+
+def _unique_inverse():
+    """x+y=0 且 x+z0=0 ⇒ y=z0：解出两者并比较。"""
+    sol = sp.solve([sp.Eq(x + y, 0), sp.Eq(x + _z0, 0)], [y, _z0], dict=True)
+    if len(sol) != 1:
+        return False
+    yv, zv = sol[0][y], sol[0][_z0]
+    return sp.simplify(yv - zv) == 0 and sp.simplify(yv + x) == 0
+
+
+chk("dm-1.8-唯一相反数", "x+y=0 与 x+z=0 ⇒ y=z 且都等于 −x（唯一性证明的核心一步）",
+    _unique_inverse)
+chk("dm-1.8-平方差", "n²−n = n(n−1) 恒为偶数（穷举例题的结论）",
+    lambda: all((n ** 2 - n) % 2 == 0 for n in range(-100, 101))
+    and sp.expand(ni * (ni - 1) - (ni ** 2 - ni)) == 0)
+
 def main():
     results = []
     for cid, desc, fn in CHECKS:

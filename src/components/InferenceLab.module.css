@@ -1,0 +1,239 @@
+/* 1.6 有效性判定台 */
+
+.lab {
+  /* 外壳由 shell.lab 提供 */
+}
+
+/* ---------- 变量开关 ---------- */
+.toggleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.3rem;
+  align-items: center;
+  margin: 0.9rem 0;
+}
+
+.toggleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.toggleLabel {
+  margin-right: 0.1rem;
+  font-family: var(--dsh-serif, serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.toggle {
+  padding: 0.25rem 0.62rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  border-radius: 999px;
+  border: 1px solid var(--dsh-line-strong);
+  background: var(--dsh-surface);
+  color: var(--dsh-ink-soft);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.toggle:hover {
+  border-color: var(--dsh-brand);
+  color: var(--dsh-brand);
+}
+
+.on {
+  background: var(--dsh-brand);
+  border-color: var(--dsh-brand);
+  color: #fff;
+}
+
+.on:hover {
+  color: #fff;
+}
+
+/* ---------- 前提 / 结论 ---------- */
+.lineGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.arrow {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--dsh-muted);
+}
+
+.lineCard {
+  flex: 1 1 8rem;
+  min-width: 7rem;
+  padding: 0.45rem 0.6rem 0.5rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 10px;
+  background: var(--dsh-surface);
+  text-align: center;
+}
+
+.lineTrue {
+  border-color: color-mix(in srgb, var(--dsh-brand) 45%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-brand) 7%, var(--dsh-surface));
+}
+
+.lineFalse {
+  border-color: color-mix(in srgb, var(--dsh-x) 40%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-x) 6%, var(--dsh-surface));
+}
+
+.lineBad {
+  outline: 2px solid var(--dsh-x);
+  outline-offset: 1px;
+}
+
+.lineTag {
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--dsh-muted);
+}
+
+.lineFormula {
+  margin: 0.15rem 0;
+  font-family: var(--dsh-serif, serif);
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--dsh-ink);
+}
+
+.lineVal {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.lineTrue .lineVal {
+  color: var(--dsh-brand);
+}
+
+.lineFalse .lineVal {
+  color: var(--dsh-x);
+}
+
+/* ---------- 真值表 ---------- */
+.tableWrap {
+  overflow-x: auto;
+  margin-bottom: 0.4rem;
+}
+
+.tableHint {
+  display: none;
+  margin: -0.2rem 0 0.8rem;
+  font-size: 0.72rem;
+  color: var(--dsh-muted);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .tableHint {
+    display: block;
+  }
+}
+
+.table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+.caption {
+  margin-bottom: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--dsh-muted);
+  caption-side: top;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.32rem 0.4rem;
+  border: 1px solid var(--dsh-line);
+  font-weight: 600;
+}
+
+.table thead th {
+  background: var(--dsh-surface-2);
+  color: var(--dsh-ink-soft);
+  font-weight: 700;
+}
+
+.table tbody th {
+  background: var(--dsh-surface-2);
+}
+
+.idx {
+  color: var(--dsh-muted);
+}
+
+.rowActive td,
+.rowActive th {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: -2px;
+}
+
+.rowCe td {
+  background: color-mix(in srgb, var(--dsh-x) 9%, var(--dsh-surface));
+}
+
+.true {
+  color: var(--dsh-brand);
+}
+
+.false {
+  color: var(--dsh-x);
+}
+
+.ce {
+  color: var(--dsh-x);
+  font-weight: 800;
+}
+
+.dash {
+  color: var(--dsh-muted);
+}
+
+/* ---------- 结论条 ---------- */
+.verdict {
+  margin: 0.6rem 0 0.5rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--dsh-line);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--dsh-ink-soft);
+}
+
+.verdictOk {
+  border-left: 3px solid var(--dsh-brand);
+  background: color-mix(in srgb, var(--dsh-brand) 6%, var(--dsh-surface));
+}
+
+.verdictBad {
+  border-left: 3px solid var(--dsh-x);
+  background: color-mix(in srgb, var(--dsh-x) 6%, var(--dsh-surface));
+}
+
+.verdict strong {
+  color: var(--dsh-ink);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--dsh-muted);
+}

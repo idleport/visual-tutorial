@@ -1,0 +1,178 @@
+/* 1.8 策略选择台 */
+
+.lab {
+  /* 外壳由 shell.lab 提供 */
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+  font-size: 0.77rem;
+  color: var(--dsh-muted);
+}
+
+.counter {
+  font-weight: 650;
+}
+
+.score {
+  color: var(--dsh-muted);
+}
+
+/* ---------- 命题 ---------- */
+.claimBox {
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--dsh-line);
+  border-left: 3px solid var(--dsh-y);
+  border-radius: 12px;
+  background: var(--dsh-surface-2);
+}
+
+.claimTag {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--dsh-muted);
+}
+
+.claim {
+  margin: 0.2rem 0 0;
+  font-family: var(--dsh-serif, serif);
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.6;
+  color: var(--dsh-ink);
+}
+
+/* ---------- 策略按钮 ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.opt {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem 0.65rem;
+  font-family: inherit;
+  text-align: left;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 10px;
+  background: var(--dsh-surface);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.opt:hover:not(:disabled) {
+  border-color: var(--dsh-brand);
+  background: color-mix(in srgb, var(--dsh-brand) 6%, var(--dsh-surface));
+}
+
+.opt:focus-visible {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: 2px;
+}
+
+.optName {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.optWhen {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--dsh-muted);
+}
+
+.optWrong {
+  border-color: color-mix(in srgb, var(--dsh-x) 55%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-x) 7%, var(--dsh-surface));
+  cursor: not-allowed;
+}
+
+.optWrong .optName {
+  color: var(--dsh-x);
+  text-decoration: line-through;
+}
+
+.optRight {
+  border-color: var(--dsh-brand);
+  border-width: 2px;
+  background: color-mix(in srgb, var(--dsh-brand) 10%, var(--dsh-surface));
+}
+
+/* ---------- 反馈 ---------- */
+.feedbackOk,
+.feedbackReveal,
+.feedbackBad {
+  margin-bottom: 0.8rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--dsh-line);
+  font-size: 0.83rem;
+  line-height: 1.75;
+  color: var(--dsh-ink-soft);
+}
+
+.feedbackOk {
+  border-left: 3px solid var(--dsh-brand);
+  background: color-mix(in srgb, var(--dsh-brand) 7%, var(--dsh-surface));
+}
+
+.feedbackReveal {
+  border-left: 3px solid var(--dsh-y);
+  background: color-mix(in srgb, var(--dsh-y) 7%, var(--dsh-surface));
+}
+
+.feedbackBad {
+  border-left: 3px solid var(--dsh-amber);
+  background: var(--dsh-amber-soft);
+}
+
+.feedbackOk strong,
+.feedbackReveal strong,
+.feedbackBad strong {
+  color: var(--dsh-ink);
+}
+
+.tries {
+  display: inline-block;
+  margin-left: 0.3rem;
+  color: var(--dsh-muted);
+}
+
+/* ---------- 按钮 ---------- */
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ghost {
+  padding: 0.32rem 0.72rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 999px;
+  background: var(--dsh-surface);
+  color: var(--dsh-ink-soft);
+  cursor: pointer;
+}
+
+.ghost:hover {
+  border-color: var(--dsh-brand);
+  color: var(--dsh-brand);
+}

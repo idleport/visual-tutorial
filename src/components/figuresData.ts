@@ -332,3 +332,444 @@ export function verdictLine(m: BoolMatrix): string {
   );
 }
 
+
+/* ==================================================================
+ * 1.6 推理规则
+ * ================================================================== */
+
+export type InferenceRule = {
+  key: string;
+  /** 中文名 */
+  name: string;
+  /** 拉丁/英文名，方便查英文教材 */
+  latin: string;
+  premises: readonly string[];
+  conclusion: string;
+  vars: readonly string[];
+  /** 前提的真值谓词；与 premises 一一对应 */
+  premiseFns: ReadonlyArray<(e: Env) => boolean>;
+  conclusionFn: (e: Env) => boolean;
+  /** true = 有效推理（前提全真必推出结论真）；false = 谬误（存在反例） */
+  valid: boolean;
+  note: string;
+};
+
+/**
+ * 九条有效推理 + 两条典型谬误。
+ * 有效性不靠人记：`counterexamples()` 会把全部赋值穷举一遍，
+ * 有效规则应当一行反例都没有，谬误必须至少有一行。
+ */
+export const INFERENCE_RULES: readonly InferenceRule[] = [
+  {
+    key: 'mp',
+    name: '肯定前件',
+    latin: 'Modus ponens',
+    premises: ['p', 'p → q'],
+    conclusion: 'q',
+    vars: ['p', 'q'],
+    premiseFns: [(e) => e.p, (e) => !e.p || e.q],
+    conclusionFn: (e) => e.q,
+    valid: true,
+    note: '最常见的一条：已知条件成立，又已知「条件蕴含结论」，就能拿到结论。',
+  },
+  {
+    key: 'mt',
+    name: '否定后件',
+    latin: 'Modus tollens',
+    premises: ['¬q', 'p → q'],
+    conclusion: '¬p',
+    vars: ['p', 'q'],
+    premiseFns: [(e) => !e.q, (e) => !e.p || e.q],
+    conclusionFn: (e) => !e.p,
+    valid: true,
+    note: '结论不成立，就说明条件也不成立——这是逆否的另一副面孔。',
+  },
+  {
+    key: 'hs',
+    name: '假言三段论',
+    latin: 'Hypothetical syllogism',
+    premises: ['p → q', 'q → r'],
+    conclusion: 'p → r',
+    vars: ['p', 'q', 'r'],
+    premiseFns: [(e) => !e.p || e.q, (e) => !e.q || e.r],
+    conclusionFn: (e) => !e.p || e.r,
+    valid: true,
+    note: '蕴含可以首尾相接，这正是后面「链式推导」能成立的原因。',
+  },
+  {
+    key: 'ds',
+    name: '析取三段论',
+    latin: 'Disjunctive syllogism',
+    premises: ['p ∨ q', '¬p'],
+    conclusion: 'q',
+    vars: ['p', 'q'],
+    premiseFns: [(e) => e.p || e.q, (e) => !e.p],
+    conclusionFn: (e) => e.q,
+    valid: true,
+    note: '两个里头必有一个，排掉一个，剩下的那个就成立。',
+  },
+  {
+    key: 'add',
+    name: '附加律',
+    latin: 'Addition',
+    premises: ['p'],
+    conclusion: 'p ∨ q',
+    vars: ['p', 'q'],
+    premiseFns: [(e) => e.p],
+    conclusionFn: (e) => e.p || e.q,
+    valid: true,
+    note: '析取只要一边真就算真，所以可以从 p 推出 p ∨ q，哪怕 q 是假的。',
+  },
+  {
+    key: 'simp',
+    name: '化简律',
+    latin: 'Simplification',
+    premises: ['p ∧ q'],
+    conclusion: 'p',
+    vars: ['p', 'q'],
+    premiseFns: [(e) => e.p && e.q],
+    conclusionFn: (e) => e.p,
+    valid: true,
+    note: '合取成立，两边各取其一都成立。',
+  },
+  {
+    key: 'conj',
+    name: '合取律',
+    latin: 'Conjunction',
+    premises: ['p', 'q'],
+    conclusion: 'p ∧ q',
+    vars: ['p', 'q'],
+    premiseFns: [(e) => e.p, (e) => e.q],
+    conclusionFn: (e) => e.p && e.q,
+    valid: true,
+    note: '两条都拿到了，就可以把它们打包成一条。',
+  },
+  {
+    key: 'cd',
+    name: '构造性二难',
+    latin: 'Constructive dilemma',
+    premises: ['p → q', 'r → s', 'p ∨ r'],
+    conclusion: 'q ∨ s',
+    vars: ['p', 'q', 'r', 's'],
+    premiseFns: [(e) => !e.p || e.q, (e) => !e.r || e.s, (e) => e.p || e.r],
+    conclusionFn: (e) => e.q || e.s,
+    valid: true,
+    note: '两条路各有一个后果，且至少走一条路，那么至少有一个后果成立。',
+  },
+  {
+    key: 'res',
+    name: '消解律',
+    latin: 'Resolution',
+    premises: ['p ∨ q', '¬p ∨ r'],
+    conclusion: 'q ∨ r',
+    vars: ['p', 'q', 'r'],
+    premiseFns: [(e) => e.p || e.q, (e) => !e.p || e.r],
+    conclusionFn: (e) => e.q || e.r,
+    valid: true,
+    note: '两句话里 p 一正一反，可以把它「消掉」，剩下的拼起来。这是自动定理证明器的核心一步。',
+  },
+  {
+    key: 'ac',
+    name: '肯定后件（谬误）',
+    latin: 'Affirming the consequent',
+    premises: ['q', 'p → q'],
+    conclusion: 'p',
+    vars: ['p', 'q'],
+    premiseFns: [(e) => e.q, (e) => !e.p || e.q],
+    conclusionFn: (e) => e.p,
+    valid: false,
+    note: '「放假 ⇒ 不上课」加上「今天不上课」，推不出「今天放假」——寒暑假也不上课。',
+  },
+  {
+    key: 'da',
+    name: '否定前件（谬误）',
+    latin: 'Denying the antecedent',
+    premises: ['¬p', 'p → q'],
+    conclusion: '¬q',
+    vars: ['p', 'q'],
+    premiseFns: [(e) => !e.p, (e) => !e.p || e.q],
+    conclusionFn: (e) => !e.q,
+    valid: false,
+    note: '前提不成立时整句蕴含已经为真，它什么都没说，自然推不出结论的否定。',
+  },
+];
+
+/** 让结论为假、前提全真的那些行（有效规则应当为空）。 */
+export function counterexamples(rule: InferenceRule): boolean[][] {
+  return allAssignments(rule.vars).filter((values) => {
+    const env: Env = {};
+    rule.vars.forEach((name, i) => {
+      env[name] = values[i];
+    });
+    return rule.premiseFns.every((f) => f(env)) && !rule.conclusionFn(env);
+  });
+}
+
+/** 图注用：有效 → 「N 行赋值，无一行反例」；谬误 → 「第 k 行是反例」。 */
+export function ruleVerdictText(rule: InferenceRule): string {
+  const total = 1 << rule.vars.length;
+  const bad = counterexamples(rule);
+  if (rule.valid) {
+    return `${total} 行赋值全部检查，无一行「前提全真而结论为假」`;
+  }
+  const idx = allAssignments(rule.vars).findIndex((values) => {
+    const env: Env = {};
+    rule.vars.forEach((name, i) => {
+      env[name] = values[i];
+    });
+    return rule.premiseFns.every((f) => f(env)) && !rule.conclusionFn(env);
+  });
+  return `${total} 行赋值里有 ${bad.length} 行是反例，第 ${idx + 1} 行即可推翻`;
+}
+
+/** 卡片用的短判定：两行，宽度受控（长句在 SVG 里不会自动换行）。 */
+export function ruleShortLines(rule: InferenceRule): [string, string] {
+  const total = 1 << rule.vars.length;
+  const bad = counterexamples(rule);
+  if (rule.valid) return [`${total} 行赋值全查完`, '无反例'];
+  const idx = allAssignments(rule.vars).findIndex((values) => {
+    const env: Env = {};
+    rule.vars.forEach((name, i) => {
+      env[name] = values[i];
+    });
+    return rule.premiseFns.every((f) => f(env)) && !rule.conclusionFn(env);
+  });
+  return [`${total} 行里有 ${bad.length} 行反例`, `第 ${idx + 1} 行即可推翻`];
+}
+
+/* ---------- 量词的推理规则 ---------- */
+
+export type QuantRule = {
+  key: string;
+  from: string;
+  to: string;
+  name: string;
+  /** 关键条件，图里高亮 */
+  guard: string;
+  note: string;
+};
+
+export const QUANTIFIER_RULES: readonly QuantRule[] = [
+  {
+    key: 'ui',
+    from: '∀x P(x)',
+    to: 'P(c)',
+    name: '全称实例化',
+    guard: 'c 可以是论域里任意一个元素',
+    note: '全称说了「每一个」，所以随便挑一个都成立——这是最安全的规则。',
+  },
+  {
+    key: 'ug',
+    from: 'P(c)（c 任意）',
+    to: '∀x P(x)',
+    name: '全称泛化',
+    guard: 'c 必须是任意的，不能带任何额外假设',
+    note: '要证「对所有」，就得让 c 保持「随便谁」的身份；一旦偷偷加了大前提就失效。',
+  },
+  {
+    key: 'ei',
+    from: '∃x P(x)',
+    to: 'P(c)',
+    name: '存在实例化',
+    guard: 'c 必须是全新的名字，之前没出现过',
+    note: '「存在一个」只保证有一个，不许假定它就是之前的某个特定元素。',
+  },
+  {
+    key: 'eg',
+    from: 'P(c)',
+    to: '∃x P(x)',
+    name: '存在泛化',
+    guard: '找到谁就用谁，不需要新名',
+    note: '有一个见证就够了，所以这条最省事——也正因为省事，它最容易掩盖漏洞。',
+  },
+];
+
+/* ==================================================================
+ * 1.7 证明导论
+ * ================================================================== */
+
+export type ProofPart = {
+  key: string;
+  name: string;
+  role: string;
+  note: string;
+};
+
+/** 定理家族：角色不同，地位也不同。 */
+export const THEOREM_PARTS: readonly ProofPart[] = [
+  { key: 'axiom', name: '公理', role: '不加证明就接受', note: '整套理论的起点，例如实数完备性。' },
+  { key: 'lemma', name: '引理', role: '为证大结论而先证的小结论', note: '名字小，作用不小；很多引理后来比主定理还有名。' },
+  { key: 'theorem', name: '定理', role: '要证明的重要命题', note: '通常一句陈述加一段证明，是正文的主角。' },
+  { key: 'corollary', name: '推论', role: '由定理直接得到', note: '几乎不用再证，顺着定理推一步就行。' },
+  { key: 'conjecture', name: '猜想', role: '尚未证明也未被推翻', note: '有大量证据但还没有证明，例如哥德巴赫猜想。' },
+];
+
+/** 三种基本证明法的路径：谁做起点、走哪条路、终点是什么。 */
+export type ProofRoute = {
+  key: string;
+  name: string;
+  assume: string;
+  derive: string;
+  goal: string;
+  note: string;
+};
+
+export const PROOF_ROUTES: readonly ProofRoute[] = [
+  {
+    key: 'direct',
+    name: '直接证明',
+    assume: '假设 p 成立',
+    derive: '用定义与已知定理往下推',
+    goal: '推得 q 成立',
+    note: '最自然也最优先的做法：从条件出发，一步步走到结论。',
+  },
+  {
+    key: 'contra',
+    name: '逆否证明（反证的前身）',
+    assume: '假设 ¬q 成立',
+    derive: '推出 ¬p',
+    goal: '这等于证明了 p → q',
+    note: '只用了逆否等价，没有引入矛盾——比归谬更「干净」。',
+  },
+  {
+    key: 'contraD',
+    name: '归谬法',
+    assume: '假设 p 且 ¬q 同时成立',
+    derive: '推出一个矛盾（r ∧ ¬r）',
+    goal: '于是 p → q 成立',
+    note: '和逆否不同：它假设的是「前提真而结论假」，推出来的矛盾可以是任何东西。',
+  },
+];
+
+/** 直接证明的样板链：n 为奇数 ⇒ n² 为奇数。 */
+export const ODD_PROOF_STEPS: readonly { step: string; reason: string }[] = [
+  { step: '设 n 是奇数', reason: '证明的起点（假设前件）' },
+  { step: '存在整数 k 使 n = 2k + 1', reason: '奇数的定义' },
+  { step: 'n² = (2k + 1)² = 4k² + 4k + 1', reason: '展开平方' },
+  { step: '4k² + 4k + 1 = 2(2k² + 2k) + 1', reason: '提出公因子 2' },
+  { step: '2k² + 2k 是整数', reason: '整数对加法乘法封闭' },
+  { step: '所以 n² 也是奇数', reason: '回到奇数的定义' },
+];
+
+/* ==================================================================
+ * 1.8 证明的方法和策略
+ * ================================================================== */
+
+export type Strategy = {
+  key: string;
+  name: string;
+  /** 什么时候该用它 */
+  when: string;
+  /** 一句话配方 */
+  recipe: string;
+};
+
+export const STRATEGIES: readonly Strategy[] = [
+  {
+    key: 'direct',
+    name: '直接证明',
+    when: '前提和结论之间有清楚的代数或定义通道',
+    recipe: '假设 p → 改写 → 用已知结论 → 得到 q',
+  },
+  {
+    key: 'contra',
+    name: '逆否证明',
+    when: '结论是否定的，或「不是……就……不……」读起来更顺',
+    recipe: '改证 ¬q → ¬p',
+  },
+  {
+    key: 'contradiction',
+    name: '归谬法',
+    when: '结论是「不存在」「无理数」「无限多」这类否定性断言',
+    recipe: '假设结论不成立 → 推出矛盾',
+  },
+  {
+    key: 'cases',
+    name: '分情形证明',
+    when: '定义本身按情形分裂（正负、奇偶、大小关系）',
+    recipe: '把论域切成覆盖全部、互不重叠的几块，逐块证',
+  },
+  {
+    key: 'exhaustive',
+    name: '穷举证明',
+    when: '论域有限且很小',
+    recipe: '一个一个验完',
+  },
+  {
+    key: 'constructive',
+    name: '构造性存在证明',
+    when: '结论是「存在一个 x 使 P(x)」且能给出 x',
+    recipe: '直接把 x 造出来，验证它满足 P',
+  },
+  {
+    key: 'nonconstructive',
+    name: '非构造性存在证明',
+    when: '知道一定有，但说不出具体是哪个',
+    recipe: '用排中律或计数/极限论证断言存在性',
+  },
+  {
+    key: 'counterexample',
+    name: '反例证伪',
+    when: '命题是全称句，且你怀疑它不对',
+    recipe: '只找一个反例，全称句立刻倒',
+  },
+];
+
+export type StrategyCase = {
+  key: string;
+  claim: string;
+  answer: string;
+  why: string;
+};
+
+/** 策略选择实验台用的题库：声明 + 标准答案 + 理由。 */
+export const STRATEGY_CASES: readonly StrategyCase[] = [
+  {
+    key: 'sqrt2',
+    claim: '√2 不是有理数',
+    answer: 'contradiction',
+    why: '结论是否定性的（「不是有理数」），没有可用的正向结构；假设它是有理数 p/q 并推出矛盾最直接。',
+  },
+  {
+    key: 'odd-square',
+    claim: '若 n 是奇数，则 n² 是奇数',
+    answer: 'direct',
+    why: '「奇数」有现成的代数形式 n = 2k+1，代进去算一步就到，不需要绕。',
+  },
+  {
+    key: 'three-n',
+    claim: '若 3n + 2 是奇数，则 n 是奇数',
+    answer: 'contra',
+    why: '条件里那个 3n+2 不好直接拆；反过来设 n 是偶数，3n+2 立刻变成偶数，一步到位。',
+  },
+  {
+    key: 'n3-n',
+    claim: '对所有整数 n，n³ − n 能被 6 整除',
+    answer: 'cases',
+    why: '6 = 2 × 3，整除性按模 2 与模 3 分裂，分情形（n 的奇偶 / n 模 3 的余数）逐块验证最清楚。',
+  },
+  {
+    key: 'small-domain',
+    claim: '对所有小于 4 的正整数 n，n² − n 是偶数',
+    answer: 'exhaustive',
+    why: '论域只有 1、2、3 三个元素，逐个算一遍就完了，没必要上技巧。',
+  },
+  {
+    key: 'two-parity',
+    claim: '存在整数 n，使 n² = n + 2',
+    answer: 'constructive',
+    why: '能直接把 n = 2 造出来（4 = 2 + 2），构造性证明最省事。',
+  },
+  {
+    key: 'inf-prime',
+    claim: '素数有无穷多个',
+    answer: 'contradiction',
+    why: '结论是「无限多」，没有具体对象可构造；假设只有有限个并造出新的素数来制造矛盾是经典做法。',
+  },
+  {
+    key: 'all-primes-odd',
+    claim: '所有素数都是奇数',
+    answer: 'counterexample',
+    why: '这是个假全称句：2 是素数但是偶数，一个反例就推翻了。',
+  },
+];

@@ -44,6 +44,15 @@ import {
   columns,
   matrixSize,
   verdictLine,
+  INFERENCE_RULES,
+  counterexamples,
+  ruleVerdictText,
+  QUANTIFIER_RULES,
+  THEOREM_PARTS,
+  PROOF_ROUTES,
+  ODD_PROOF_STEPS,
+  STRATEGIES,
+  STRATEGY_CASES,
 } from '../src/components/figuresData.ts';
 
 const errors = [];
@@ -232,6 +241,107 @@ for (const sample of NESTED_SAMPLES) {
     if (vc.forAllExists) {
       fail('样本 C：应有整行全假，从而 ∀x∃y 为假');
     }
+  }
+}
+
+
+/* ==================================================================
+ * 1.6 推理规则 / 1.7 证明导论 / 1.8 证明策略
+ * ================================================================== */
+
+// 每条规则的有效性必须与穷举结果一致：有效 ⇒ 0 反例；谬误 ⇒ 至少 1 反例。
+{
+  const seen = new Set();
+  for (const rule of INFERENCE_RULES) {
+    if (seen.has(rule.key)) fail(`推理规则：key 重复（${rule.key}）`);
+    seen.add(rule.key);
+
+    if (rule.premises.length !== rule.premiseFns.length) {
+      fail(`推理规则「${rule.name}」：前提文字 ${rule.premises.length} 条，谓词 ${rule.premiseFns.length} 个，对不上`);
+    }
+    if (rule.vars.length === 0) {
+      fail(`推理规则「${rule.name}」：没有声明变量，无法穷举`);
+    }
+
+    const bad = counterexamples(rule).length;
+    if (rule.valid && bad > 0) {
+      fail(`推理规则「${rule.name}」：标为有效，却存在 ${bad} 行反例`);
+    }
+    if (!rule.valid && bad === 0) {
+      fail(`推理规则「${rule.name}」：标为谬误，却找不到任何反例——它其实是有效的`);
+    }
+    // 图注文案与穷举结果一致
+    const text = ruleVerdictText(rule);
+    if (rule.valid && !text.includes('无一行')) {
+      fail(`推理规则「${rule.name}」：图注「${text}」与「有效」不一致`);
+    }
+    if (!rule.valid && !text.includes('反例')) {
+      fail(`推理规则「${rule.name}」：图注「${text}」没有指出反例`);
+    }
+  }
+
+  // 题库里的规则名必须唯一（图上按名字渲染卡片）
+  const names = INFERENCE_RULES.map((r) => r.name);
+  if (new Set(names).size !== names.length) {
+    fail('推理规则：名称有重复，图上会出现两张同名卡片');
+  }
+
+  // 有效与谬误都要有，否则图 1 的对照失去意义
+  if (!INFERENCE_RULES.some((r) => r.valid)) fail('推理规则：缺少有效规则');
+  if (!INFERENCE_RULES.some((r) => !r.valid)) fail('推理规则：缺少谬误');
+}
+
+// 量词规则：四条，且 EI / UG 必须带「条件」说明（它们是唯一两条有守卫的）
+{
+  const keys = QUANTIFIER_RULES.map((r) => r.key);
+  for (const k of ['ui', 'ug', 'ei', 'eg']) {
+    if (!keys.includes(k)) fail(`量词规则：缺少 ${k}`);
+  }
+  for (const r of QUANTIFIER_RULES) {
+    if (!r.guard || !r.from || !r.to || !r.note) {
+      fail(`量词规则「${r.name}」：字段不完整`);
+    }
+  }
+}
+
+// 1.7：定理家族与证明路径
+{
+  if (THEOREM_PARTS.length !== 5) fail(`定理家族：应有 5 类（公理/引理/定理/推论/猜想），实际 ${THEOREM_PARTS.length}`);
+  if (!THEOREM_PARTS.some((p) => p.key === 'axiom') || !THEOREM_PARTS.some((p) => p.key === 'conjecture')) {
+    fail('定理家族：必须同时包含「公理」和「猜想」两个极端');
+  }
+  if (PROOF_ROUTES.length !== 3) fail(`证明路径：应 3 条，实际 ${PROOF_ROUTES.length}`);
+  const routeKeys = PROOF_ROUTES.map((r) => r.key);
+  for (const k of ['direct', 'contra', 'contraD']) {
+    if (!routeKeys.includes(k)) fail(`证明路径：缺少 ${k}`);
+  }
+  if (ODD_PROOF_STEPS.length < 4) fail('奇数平方证明：步骤太少，画不成链条');
+  // 链条最后一步必须落在「奇数」这个结论上
+  const lastStep = ODD_PROOF_STEPS[ODD_PROOF_STEPS.length - 1].step;
+  if (!lastStep.includes('奇数')) {
+    fail(`奇数平方证明：最后一步应回到「奇数」的定义，实际是「${lastStep}」`);
+  }
+}
+
+// 1.8：策略与题库
+{
+  const strategyKeys = new Set(STRATEGIES.map((s) => s.key));
+  if (strategyKeys.size !== STRATEGIES.length) fail('策略：key 有重复');
+  const caseKeys = new Set();
+  for (const c of STRATEGY_CASES) {
+    if (caseKeys.has(c.key)) fail(`策略题库：key 重复（${c.key}）`);
+    caseKeys.add(c.key);
+    if (!strategyKeys.has(c.answer)) {
+      fail(`策略题库「${c.claim}」：答案 ${c.answer} 不在策略表里`);
+    }
+    if (!c.why || c.why.length < 10) {
+      fail(`策略题库「${c.claim}」：缺少解释`);
+    }
+  }
+  // 题库不能只覆盖一种策略，否则实验台没有区分度
+  const used = new Set(STRATEGY_CASES.map((c) => c.answer));
+  if (used.size < 4) {
+    fail(`策略题库：只覆盖了 ${used.size} 种策略，至少应有 4 种`);
   }
 }
 

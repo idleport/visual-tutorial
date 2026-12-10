@@ -638,6 +638,27 @@ export const labs: Lab[] = [
     color: 'amber',
     symbol: '∃',
   },
+  {
+    name: '有效性判定台',
+    desc: '选一条推理规则、拨动变量，看这一行是不是反例；全部反例行标红。',
+    href: '/docs/courses/discrete-math/rules-of-inference',
+    color: 'teal',
+    symbol: '⊢',
+  },
+  {
+    name: '证明推演台',
+    desc: '从 p→q、q→r、p 出发，每步只从合法动作里挑，亲手推出 r。',
+    href: '/docs/courses/discrete-math/proof-intro',
+    color: 'x',
+    symbol: '∴',
+  },
+  {
+    name: '策略选择台',
+    desc: '给八条命题挑证明策略，选错提示、连错揭晓，练「看形状挑工具」。',
+    href: '/docs/courses/discrete-math/proof-strategies',
+    color: 'y',
+    symbol: '?',
+  },
 ];
 
 // ===== 教程目录（按用途场景分组）=====
