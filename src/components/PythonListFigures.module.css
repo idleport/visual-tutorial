@@ -1,0 +1,124 @@
+/* Python 编程 2.1「列表」的静态图样式 */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 文字 ---------- */
+.leadLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.panelTitle {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.rowLabel {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.caseNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.footNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.caseWarn {
+  fill: color-mix(in srgb, var(--dsh-amber) 76%, var(--dsh-ink));
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.caseOk {
+  fill: var(--dsh-brand);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.resultLine {
+  fill: var(--dsh-ink-soft);
+  font-size: 12.5px;
+  font-weight: 650;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 元素框 ---------- */
+.box {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.boxHot {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.8;
+}
+
+.legend {
+  fill: var(--dsh-teal);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.valueText {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 下标 ---------- */
+.indexPos {
+  fill: var(--dsh-teal);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.indexNeg {
+  fill: var(--dsh-x);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* ---------- 缝 / 箭头 ---------- */
+.seam {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.flowSoft {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.3;
+  fill: none;
+}
+
+/* 覆盖 textAnchor 属性：CSS 里的 text-anchor 优先级更高，要对齐只能用类 */
+.textStart {
+  text-anchor: start;
+}
+
+.textEnd {
+  text-anchor: end;
+}

@@ -1,0 +1,306 @@
+---
+title: 列表
+sidebar_label: 2.1 列表
+slug: /courses/python/lists
+sidebar_position: 1
+description: Python 列表：下标与负下标、切片「停在下标之前」的规则、append/insert/pop/remove 的原地修改与返回值、sort 与 sorted 的区别、别名与副本、列表推导式，附可直接点选的操作台。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import PythonListLab from '@site/src/components/PythonListLab';
+import {
+  IndexRulerFigure,
+  SliceFigure,
+  MutationFigure,
+  AliasFigure,
+} from '@site/src/components/PythonListFigures';
+
+<LessonMeta time="35 分钟" level="入门" prereq="变量与数据类型" tools="REPL / 操作台" />
+
+<p className="lesson-lead">
+  列表是 Python 里最常用的容器，也是后面字典、集合、Pandas 的底子。
+  这一节只抓一件事：<strong>列表是「按位置排队的格子」，下标决定你动的是哪一个格子</strong>。
+  下面的操作台可以一个个点过去，看谁被删、谁在移动、方法又返回了什么。
+</p>
+
+## 列表是什么
+
+```python
+fruits = ['apple', 'banana', 'cherry']
+```
+
+三个关键词要拆开看：
+
+- **有序**：每个元素有固定位置（下标），`fruits[0]` 永远是 `'apple'`，直到你改动它。
+- **可变**：可以原地加、删、替换——列表这个对象不变，里面的内容变。
+- **允许重复**：`['a', 'a']` 完全合法，位置不同就是两个元素。
+
+和另外两个常见序列比一下：
+
+| 类型 | 写法 | 可变 | 常见用途 |
+| --- | --- | --- | --- |
+| 列表 `list` | `[1, 2, 3]` | 是 | 一排同类数据，要增删 |
+| 元组 `tuple` | `(1, 2, 3)` | 否 | 固定组合、当字典的键 |
+| 字符串 `str` | `'abc'` | 否 | 文本 |
+
+<Callout variant="define" title="列表不是数组">
+  C 语言的数组要求元素同类型、长度固定；Python 的 `list` 是**动态数组**：
+  长度随时可改，元素类型也不限（`[1, 'a', True]` 合法）。
+  代价是每个元素都带类型信息，内存比 C 数组大得多。
+</Callout>
+
+## 下标从 0 开始
+
+Python 从 0 数起，所以长度 5 的列表合法下标是 0 到 4。负下标从右边数：
+
+<figure className="pd-figure pd-figure-wide">
+  <IndexRulerFigure />
+  <figcaption>
+    读图：同一排格子上面是正下标、下面是负下标。<code>a[0]</code> 与 <code>a[-5]</code>
+    指的是同一个格子——负下标只是「从右往左数」的另一种写法。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+fruits = ['apple', 'banana', 'cherry', 'date', 'elderberry']
+fruits[0]    # 'apple'
+fruits[-1]   # 'elderberry'
+fruits[5]    # IndexError: list index out of range
+```
+
+<Callout variant="pitfall" title="负下标不是「倒数第 0 个」">
+  `-1` 是最后一个，`-2` 是倒数第二个，`-len(a)` 是第一个。**`-0` 就是 `0`**，
+  所以「倒数第 0 个」这种说法不存在。长度 5 的列表，`a[-6]` 同样越界报错。
+</Callout>
+
+## 切片：停在下标之前
+
+切片一次取一段：`a[start:stop:step]`，从 `start` 开始，每隔 `step` 取一个，**取到 `stop` 之前停下**。
+
+<figure className="pd-figure pd-figure-wide">
+  <SliceFigure />
+  <figcaption>
+    读图：虚线画在元素之间的「缝」上。下标 1 是第 1 条缝，`a[1:3]` 从缝 1 走到缝 3 之前，
+    取到 B、C 两个元素。第二行把步长设成 −1，方向反过来，整条列表倒着取。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+a = ['A', 'B', 'C', 'D', 'E']
+a[1:3]    # ['B', 'C']      停在下标 3，不含 D
+a[:2]     # ['A', 'B']      start 缺省 = 0
+a[3:]     # ['D', 'E']      stop 缺省 = 长度
+a[::2]    # ['A', 'C', 'E'] 每隔一个取
+a[::-1]   # ['E', 'D', 'C', 'B', 'A']
+a[3:1]    # []              步长为正，从 3 走不到 1
+```
+
+三句话记住切片：
+
+1. **`stop` 是缝，不是元素**。写成 `a[1:3]` 才是「下标 1、2」这两个。
+2. **越界不报错**：`a[1:99]` 只是取到末尾，`a[-99:]` 从开头取。这与 `a[99]` 报 `IndexError` 不同。
+3. **切片总是新建一个列表**（浅拷贝），改切片不影响原列表——这是下一节「副本」的关键。
+
+<Fold summary="为什么 a[3:1] 是空列表，而 a[1:3] 有元素？">
+  切片的步长默认是 `+1`：从 `start` 开始**往右**走，只在下标小于 `stop` 时取。
+  `a[3:1]` 起点 3 已经不小于终点 1，一步都走不了，所以是空列表。
+  想要从右往左，必须显式给负步长：`a[3:1:-1]` 得到 `['D', 'C']`。
+  也就是说，方向由步长的符号决定，不由两个下标的大小决定。
+</Fold>
+
+## 增删改：谁在移动
+
+列表是「排队」的结构，中间插一个，后面所有元素的下标都要变。
+
+<figure className="pd-figure pd-figure-wide">
+  <MutationFigure />
+  <figcaption>
+    读图：`insert(1, 'X')` 把 X 塞进下标 1，原来的 B、C、D、E 整体右移，下标各加 1；
+    `pop(2)` 删掉下标 2 的 C，后面的 D、E 各前移一位。**动的从来不是那一个格子，而是它后面的全部。**
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+| 操作 | 写法 | 返回什么 | 长度变化 |
+| --- | --- | --- | --- |
+| 尾部加一个 | `a.append(x)` | `None` | +1 |
+| 尾部接一批 | `a.extend(iterable)` | `None` | +k |
+| 指定位置插入 | `a.insert(i, x)` | `None` | +1 |
+| 按下标删并返回 | `a.pop(i=-1)` | 被删的元素 | −1 |
+| 按值删第一个 | `a.remove(x)` | `None` | −1 |
+| 清空 | `a.clear()` | `None` | 变 0 |
+| 原地排序 | `a.sort()` | `None` | 不变 |
+| 原地反转 | `a.reverse()` | `None` | 不变 |
+
+<Callout variant="pitfall" title="这些方法返回 None，不是列表本身">
+  ```python
+  nums = [3, 1, 2]
+  nums = nums.sort()      # ✗ nums 变成 None，原列表还在但名字丢了
+  nums = sorted(nums)     # ✓ sorted 返回新列表
+  ```
+  Python 的设计原则：**会修改自身的可变方法一律返回 `None`**，逼你分清「改原对象」和「造新对象」，
+  不给你写出 `d.insert("a").remove("b").sort()` 这种链式调用的机会。
+</Callout>
+
+`insert` 的位置规则值得单独记：`a.insert(i, x)` 插在**原下标 i 的元素之前**。
+`a.insert(0, x)` 等于插到最前面，`a.insert(len(a), x)` 等于 `a.append(x)`；`i` 越界则自动夹到两端，不报错。
+
+## 查找与统计
+
+```python
+fruits = ['apple', 'banana', 'apple', 'cherry']
+'banana' in fruits      # True
+fruits.index('apple')   # 0        第一个匹配的下标
+fruits.index('apple', 1)# 2        从下标 1 开始找下一个
+fruits.count('apple')   # 2
+len(fruits)             # 4
+```
+
+<Callout variant="tip" title="找不到会抛异常">
+  `index` 与 `remove` 找不到目标时抛 `ValueError`，不会返回 `-1`（那是 C 的 `strchr` 风格）。
+  不确定就先 `if x in a:`，或者用第 5 章的 `try / except`。
+</Callout>
+
+## 排序：sort 与 sorted
+
+| 写法 | 改原列表吗 | 返回 | 什么时候用 |
+| --- | --- | --- | --- |
+| `a.sort()` | 改 | `None` | 原列表不再需要保持原顺序 |
+| `sorted(a)` | 不改 | 新列表 | 要保留原顺序，或对别的可迭代对象排序 |
+
+```python
+nums = [3, 1, 2]
+nums.sort()                  # nums 变成 [1, 2, 3]
+nums.sort(reverse=True)      # [3, 2, 1]
+words = ['bb', 'a', 'ccc']
+sorted(words, key=len)       # ['a', 'bb', 'ccc']，words 本身不变
+```
+
+<Callout variant="pitfall" title="混合类型排不了">
+  `[None, 'hello', 10]` 不能排序：整数与字符串之间没有定义大小关系，会抛 `TypeError`。
+  排序的前提是元素之间能互相比较。
+</Callout>
+
+## 别名与副本
+
+这是列表最容易出事的地方：`=` 不会复制列表，只是给同一个列表再起一个名字。
+
+<figure className="pd-figure pd-figure-wide">
+  <AliasFigure />
+  <figcaption>
+    读图：`b = a` 之后两行指向同一份数据，用 b 改内容 a 也会变；
+    `b = a[:]` 复制出一份新列表，各改各的。判断标准不是「变量名不同」，而是「是不是同一个对象」。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+a = ['A', 'B', 'C']
+b = a            # 同一个列表
+b[0] = 'Z'
+print(a)         # ['Z', 'B', 'C']
+
+c = a[:]         # 新列表（浅拷贝）
+c[0] = 'Q'
+print(a)         # ['Z', 'B', 'C'] 没变
+```
+
+<Fold summary="浅拷贝的坑：[[0] * 3] * 2 为什么两行一起变？">
+  `[[0] * 3] * 2` 只创建了**一个**内层列表，然后把这个引用重复两次。所以改 `a[0][0]`，两行都变。
+  正确写法是用推导式让每行各自新建：`[[0] * 3 for _ in range(2)]`。
+  同理，`a[:]`、`list(a)`、`a.copy()` 都只复制**一层**；内层还是共享的，需要 `copy.deepcopy`。
+</Fold>
+
+## 列表推导式
+
+推导式是「用一行造一个新列表」的标准写法：
+
+```python
+squares = [x ** 2 for x in range(6)]          # [0, 1, 4, 9, 16, 25]
+evens = [x for x in range(10) if x % 2 == 0]  # [0, 2, 4, 6, 8]
+pairs = [(x, y) for x in [1, 2] for y in ['a', 'b'] if x != 1]
+# [(2, 'a'), (2, 'b')]
+```
+
+它和下面这段 `for` 循环等价，只是更短：
+
+```python
+squares = []
+for x in range(6):
+    squares.append(x ** 2)
+```
+
+<Callout variant="insight" title="推导式造新列表，不修改旧列表">
+  想「就地改」，写 `for i in range(len(a)): a[i] = ...` 或 `a[:] = [新值...]`。
+  想「过滤出新的一批」，用推导式。混着用是 bug 的常见来源。
+</Callout>
+
+## 动手：列表操作台
+
+<PythonListLab />
+
+## 常见坑速查
+
+1. **`a[len(a)]` 越界**：合法下标最大是 `len(a) - 1`；`a[-1]` 才是最后一个。
+2. **`a[1:3]` 只有两个元素**：`stop` 不含。写 `a[1:4]` 才是下标 1、2、3。
+3. **`b = a.append(x)`**：`b` 是 `None`，不是列表。
+4. **`a.sort()` 当返回值用**：同样得到 `None`；要新列表用 `sorted(a)`。
+5. **`b = a` 之后改 b**：a 一起变，因为它们是同一个对象。
+6. **一边遍历一边删**：`for x in a: a.remove(x)` 会跳元素，先造新列表更安全。
+
+<Quiz
+  questions={[
+    {
+      q: 'a = [1, 2, 3] 之后执行 a.insert(0, 9)，a 是？',
+      options: ['[1, 2, 3, 9]', '[9, 1, 2, 3]', '[1, 9, 2, 3]', 'None'],
+      answer: 1,
+      explain: 'insert(0, x) 插在「原下标 0 的元素之前」，也就是最前面；原来的 1、2、3 整体右移。insert 的返回值是 None，所以 D 描述的是返回值而不是列表。',
+    },
+    {
+      q: "a = ['A','B','C','D','E']，a[1:4:2] 是？",
+      options: ["['B', 'C', 'D']", "['B', 'D']", "['B', 'C']", "['A', 'C', 'E']"],
+      answer: 1,
+      explain: '从下标 1 开始，步长 2：取 1、3，停在下标 4 之前，所以是 B、D。B 项的 [B, C] 是不带步长的 a[1:3]。',
+    },
+    {
+      q: 'a = [3, 1, 2]，执行 b = a.sort() 之后 b 是？',
+      options: ['[1, 2, 3]', 'None', '[3, 1, 2]', '报错'],
+      answer: 1,
+      explain: 'sort 原地排序、返回 None。排序确实发生了，a 变成 [1, 2, 3]，但 b 拿到的是 None。要新列表用 b = sorted(a)。',
+    },
+    {
+      q: 'a = [1, 2]，b = a，b.append(3)，此时 len(a) 是？',
+      options: ['2', '3', '0', '报错'],
+      answer: 1,
+      explain: 'b = a 没复制，两个名字指向同一个列表；用 b 追加等于改 a 本身，所以 len(a) 也是 3。要独立副本得写 b = a[:]。',
+    },
+    {
+      q: "a = ['A','B','C']，a[::-1][0] 是？",
+      options: ["'A'", "'C'", "['C', 'B', 'A']", '报错'],
+      answer: 1,
+      explain: 'a[::-1] 先造出副本 [C, B, A]，再取它的第 0 个元素，得到 C。切片先执行，下标访问作用在切片结果上。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 列表**有序、可变、可重复**；下标从 0 起，负下标从 −1 起。
+- 切片 `a[start:stop:step]` **停在下标之前**；越界夹边界；切片总是新建列表。
+- `append / insert / pop / remove / sort` 都**原地修改**，改自身的方法返回 `None`。
+- `sort()` 改原列表，`sorted()` 造新列表——两者不能混着用。
+- `b = a` 是**别名**，`b = a[:]` 才是**副本**；浅拷贝只复制一层。
+- 推导式用来**造新列表**：`[f(x) for x in xs if cond]`。
+
+<Callout variant="insight" title="下一节">
+  列表解决「一排同类数据」，但按键找值、去重、判断成员还差点意思。
+  2.2 讲字典与集合：键值映射、集合运算，以及它们为什么能 O(1) 查找。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>，或回到 <Link to="/docs/courses/python/collections">第 2 章导览</Link>。</p>

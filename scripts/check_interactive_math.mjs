@@ -9,6 +9,7 @@
  */
 import assert from 'node:assert/strict';
 import {firstN, deltaFor, sampleWorst, bisectionStep} from '../src/components/lab/limitMath.ts';
+import {applyOps, probeSlice, summarizeSet, subsetLabel} from '../src/components/figuresData.ts';
 
 const cases = [];
 function check(name, fn) {
@@ -100,6 +101,105 @@ check('跳跃函数没有可用的 δ', () => {
   const worst = sampleWorst((t) => (Math.abs(t) < 1e-12 ? NaN : Math.abs(t) / t), 0, 0, NaN);
   assert.equal(worst.checked, 0);
   assert.equal(worst.worst, Infinity);
+});
+
+/* ---------------- Python 列表操作台 ---------------- */
+const L = ['A', 'B', 'C', 'D', 'E'];
+
+check("insert(1,'X') 插在下标 1，后面整体后移", () => {
+  const out = applyOps(L, ['insert']);
+  assert.deepEqual(out.items, ['A', 'X', 'B', 'C', 'D', 'E']);
+  assert.equal(out.log[0].result, 'None');
+});
+check("append('F') 加在末尾", () => {
+  const out = applyOps(L, ['append']);
+  assert.deepEqual(out.items, ['A', 'B', 'C', 'D', 'E', 'F']);
+});
+check('pop() 弹出末尾并返回它', () => {
+  const out = applyOps(L, ['pop']);
+  assert.deepEqual(out.items, ['A', 'B', 'C', 'D']);
+  assert.equal(out.log[0].result, "'E'");
+});
+check('pop(2) 弹出下标 2 的 C', () => {
+  const out = applyOps(L, ['pop2']);
+  assert.deepEqual(out.items, ['A', 'B', 'D', 'E']);
+  assert.equal(out.log[0].result, "'C'");
+});
+check("remove('C') 按值删第一个", () => {
+  const out = applyOps(L, ['remove']);
+  assert.deepEqual(out.items, ['A', 'B', 'D', 'E']);
+  assert.equal(out.log[0].result, 'None');
+});
+check("remove('Z') 不存在时报 ValueError", () => {
+  const out = applyOps(['A', 'B'], ['remove']);
+  assert.equal(out.log[0].result, 'ValueError');
+  assert.deepEqual(out.items, ['A', 'B']);
+});
+check('sort(reverse=True) 原地降序', () => {
+  const out = applyOps(L, ['sort']);
+  assert.deepEqual(out.items, ['E', 'D', 'C', 'B', 'A']);
+});
+check('append 后 pop() 回到原列表', () => {
+  const out = applyOps(L, ['append', 'pop']);
+  assert.deepEqual(out.items, L);
+});
+check('a[1:3] = B、C，不含 D', () => {
+  assert.deepEqual(probeSlice(L, {start: 1, stop: 3}).values, ['B', 'C']);
+});
+check('a[::-1] 整条倒过来', () => {
+  assert.deepEqual(probeSlice(L, {step: -1}).values, ['E', 'D', 'C', 'B', 'A']);
+});
+check('a[3:1] 步长为正走不到，结果为空', () => {
+  const probe = probeSlice(L, {start: 3, stop: 1});
+  assert.equal(probe.ok, true);
+  assert.deepEqual(probe.values, []);
+});
+check('a[-2:] 负下标从倒数第二个取到末尾', () => {
+  assert.deepEqual(probeSlice(L, {start: -2}).values, ['D', 'E']);
+});
+check('a[1:99] 越界夹到末尾，不报错', () => {
+  assert.deepEqual(probeSlice(L, {start: 1, stop: 99}).values, ['B', 'C', 'D', 'E']);
+});
+check('步长 0 无法切片', () => {
+  const probe = probeSlice(L, {start: 1, stop: 3, step: 0});
+  assert.equal(probe.ok, false);
+  assert.ok(probe.error);
+});
+
+/* ---------------- 子集与幂集台 ---------------- */
+check('|P(A)| 等于 2^|A|（0..5 个元素）', () => {
+  const universe = ['a', 'b', 'c', 'd', 'e'];
+  for (let n = 0; n <= universe.length; n += 1) {
+    const summary = summarizeSet(universe.slice(0, n), ['a']);
+    assert.equal(summary.powerCount, summary.powerExpected);
+    assert.equal(summary.powerCount, 1 << n);
+  }
+});
+check('P({a,b}) 按基数分行是 1、2、1', () => {
+  const summary = summarizeSet(['a', 'b'], ['a', 'b', 'c']);
+  assert.deepEqual(summary.powerRows.map((r) => r.subsets.length), [1, 2, 1]);
+  assert.equal(subsetLabel(summary.powerRows[0].subsets[0]), '∅');
+});
+check('A={a,b} ⊆ B={a,b,c} 成立', () => {
+  const summary = summarizeSet(['a', 'b'], ['a', 'b', 'c']);
+  assert.equal(summary.subset.holds, true);
+  assert.deepEqual(summary.subset.witness, []);
+});
+check('A={a,d} ⊄ B={a,b,c}，见证元素是 d', () => {
+  const summary = summarizeSet(['a', 'd'], ['a', 'b', 'c']);
+  assert.equal(summary.subset.holds, false);
+  assert.deepEqual(summary.subset.witness, ['d']);
+});
+check('|A × B| = |A| · |B|', () => {
+  const summary = summarizeSet(['a', 'b'], ['a', 'b', 'c']);
+  assert.equal(summary.cartesianCount, 2 * 3);
+  assert.equal(summary.cartesian.length, summary.cartesianCount);
+});
+check('空集 A 的幂集只有 ∅，A × B 为空', () => {
+  const summary = summarizeSet([], ['a', 'b']);
+  assert.equal(summary.powerCount, 1);
+  assert.equal(summary.cartesianCount, 0);
+  assert.equal(summary.subset.holds, true);
 });
 
 const failed = cases.filter((item) => !item.ok);

@@ -1,0 +1,277 @@
+---
+title: 集合的概念与表示
+sidebar_label: 2.1 集合的概念与表示
+slug: /courses/discrete-math/set-basics
+sidebar_position: 1
+description: 离散数学 2.1：集合的确定性、无序性与互异性，列举法与描述法与区间，空集与全集，∈ 与 ⊆ 的区别，集合相等与真子集的双包含证法，幂集与 2^n 计数，笛卡尔积与有序对，文氏图的边界。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import SetLab from '@site/src/components/SetLab';
+import {
+  VennBasicsFigure,
+  MembershipFigure,
+  SubsetVennFigure,
+  PowerSetFigure,
+  CartesianFigure,
+} from '@site/src/components/SetFigures';
+
+<LessonMeta time="35 分钟" level="入门" prereq="1.4 谓词与量词、1.5 嵌套量词" tools="画图 + 点选" />
+
+<p className="lesson-lead">
+  第 1 章把「一句话」变成了能算真假的符号，这一章把「一堆东西」变成能算的对象。
+  集合只有三条规矩，但每一条都直接决定后面怎么证——尤其是
+  <strong>「属于」和「包含」长得像、意思完全不同</strong>这一对。
+</p>
+
+## 集合是什么
+
+集合（set）是把一些对象放在一起看成一个整体。它只有三条规矩：
+
+- **确定性**：任何对象，要么在集合里，要么不在，没有「大概是」。所以「所有高个子」不是集合，「身高超过 180 cm 的人」才是。
+- **无序性**：$\{a,b\}$ 与 $\{b,a\}$ 是同一个集合，写的时候谁前谁后无所谓。
+- **互异性**：重复写不影响结果，$\{a,a,b\}$ 就是 $\{a,b\}$，元素只算一次。
+
+<Callout variant="define" title="属于">
+  如果对象 $x$ 在集合 $A$ 里，记作 $x \in A$，读作「$x$ 属于 $A$」；
+  不在就写 $x \notin A$。$A$ 里元素的个数记作 $\vert A \vert$，叫 $A$ 的**基数**。
+</Callout>
+
+和两个容易混的东西对比一下：
+
+| 对象 | 允许重复吗 | 有顺序吗 | 例子 |
+| --- | --- | --- | --- |
+| 集合 set | 不允许，重复自动合并 | 无 | $\{a, b, c\}$ |
+| 多重集 multiset | 允许，每个元素带重数 | 无 | $\{a, a, b\}$ |
+| 序列 sequence | 允许 | 有 | $(a, b, a)$ |
+
+<Callout variant="insight" title="元素本身也可以是集合">
+  $\{\{1,2\}, \{3\}\}$ 是合法集合，它有两个元素，每个元素又是一个集合。
+  这不算怪事，反而很有用——幂集就是「元素全是集合」的集合。
+</Callout>
+
+## 三种写法
+
+**1. 列举法**：把元素一个个写出来。
+
+$$A = \{1, 2, 3, 5, 8\}$$
+
+元素多的时候可以配合省略号，但**省略号必须让读者能唯一补全**：$\{1,2,\dots,100\}$ 谁都懂，
+$\{2,4,\dots\}$ 就要靠上下文补「全体正偶数」。考试里说不清就别用省略号。
+
+**2. 描述法**：写「从哪儿挑」加「满足什么」。
+
+$$\{x \in \mathbb{Z} \mid x > 0 \text{ 且 } x < 5\}$$
+
+竖线前面是**论域**（从哪个集合里挑），后面是**谓词**（挑哪些）。这正是 1.4 讲的谓词——
+集合的描述法其实就是把一个谓词的解集写出来。
+
+**3. 区间**：只对实数有效，是描述法的简写。
+
+| 写法 | 含义 | 等价描述 |
+| --- | --- | --- |
+| $(0, 1)$ | 大于 0 小于 1 | $\{x \in \mathbb{R} \mid 0 < x < 1\}$ |
+| $[0, 1]$ | 两端都含 | $\{x \in \mathbb{R} \mid 0 \le x \le 1\}$ |
+| $(0, 1]$ | 左开右闭 | $\{x \in \mathbb{R} \mid 0 < x \le 1\}$ |
+
+<Callout variant="pitfall" title="描述法漏写论域，答案就变了">
+  $\{x \mid x^2 = 4\}$ 在实数里是 $\{-2, 2\}$，在自然数里只剩 $\{2\}$。
+  同一个谓词换论域，解集就换。第 1 章说「量词要交代论域」，这里是同一件事。
+</Callout>
+
+## 文氏图：看得见的关系
+
+<figure className="pd-figure pd-figure-wide">
+  <VennBasicsFigure />
+  <figcaption>
+    读图：外面的矩形是全集 $U$，两个圆是两个集合。$a$ 只在 $A$ 里，$b$ 在重叠处（同时属于两个集合），
+    $c$ 只在 $B$ 里，$d$ 在矩形内但在两个圆外——它在全集里，但不属于 $A$ 也不属于 $B$。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+<Callout variant="pitfall" title="文氏图能说明，不能证明">
+  画个图看着「显然」，不构成证明。文氏图的作用是**帮你猜**关系、**帮你找反例**；
+  真要证明，还是回到定义与第 1 章的逻辑。后面 2.2 的集合恒等式全部要用双包含或元素法来证。
+</Callout>
+
+## 空集与单元素集
+
+**空集** $\varnothing$ 是不含任何元素的集合，$\vert \varnothing \vert = 0$。
+**单元素集**是只含一个元素的集合，如 $\{a\}$。
+
+三条必背：
+
+1. $\varnothing \ne \{\varnothing\}$。前者一个元素都没有；后者**有一个**元素，那个元素是空集。所以 $\vert \varnothing \vert = 0$，而 $\vert \{\varnothing\} \vert = 1$。
+2. $\varnothing$ 是**任何**集合的子集，包括它自己。因为「$\varnothing$ 里有元素漏在 $A$ 外面」这件事永远找不到反例——空集没有元素可以漏。
+3. 全集 $U$ 是讨论范围内所有对象的集合，任何集合都是 $U$ 的子集。全集的选取依赖问题，不是绝对概念。
+
+## 属于与包含：最容易混的一对
+
+<figure className="pd-figure pd-figure-wide">
+  <MembershipFigure />
+  <figcaption>
+    读图：左边写 $\in$ 的是**元素**，左边写 $\subseteq$ 的是**集合**。
+    六行里真正容易错的是第 3 行与第 6 行：把元素和集合的位置写反，句子就没有意义或不成立。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+形式化地写清楚（这是 1.5 嵌套量词的第一次实战）：
+
+$$A \subseteq B \iff \forall x\,(x \in A \to x \in B)$$
+
+读成大白话：**$A$ 里的每一个元素，都必须是 $B$ 的元素**。注意箭头方向是「在 $A$ 里 → 在 $B$ 里」，
+不是反的。若 $A \not\subseteq B$，就存在一个 $x$ 使 $x \in A$ 且 $x \notin B$——
+这个 $x$ 就是反例，通常叫**见证元素**。
+
+<Callout variant="tip" title="三个等价说法，随手换用">
+  $a \in A$、$\{a\} \subseteq A$、$A$ 含元素 $a$ 说的是同一件事。
+  但 $a \subseteq A$ 一般不成立也没意义——除非 $a$ 本身恰好是个集合。
+</Callout>
+
+## 相等与真子集
+
+**两个集合相等**，当且仅当它们元素完全一样。实际操作靠双包含：
+
+$$A = B \iff (A \subseteq B) \text{ 且 } (B \subseteq A)$$
+
+这就是后面证集合恒等式的标准套路：**先证左边是右边的子集，再证右边是左边的子集**。
+两步都成立，集合就相等；缺一步只证明了包含，不能下相等的结论。
+
+**真子集** $A \subsetneq B$：$A \subseteq B$ 且 $A \ne B$，也就是 $B$ 至少多一个元素。
+
+<figure className="pd-figure pd-figure-wide">
+  <SubsetVennFigure />
+  <figcaption>
+    读图：左图 $A$ 的每个元素都在 $B$ 里，$A \subseteq B$ 成立；右图 $A$ 里有个 $d$ 落在 $B$ 外面，
+    一个见证元素就足以否定整条包含关系。**子集判定只有「一个都不能漏」这一条标准。**
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+## 幂集：全部子集装成一个集合
+
+**幂集** $\mathcal{P}(A)$ 是 $A$ 的全体子集组成的集合（有的书写作 $2^A$）。
+
+$$\mathcal{P}(\{a, b\}) = \{\varnothing, \{a\}, \{b\}, \{a,b\}\}$$
+
+<figure className="pd-figure pd-figure-wide">
+  <PowerSetFigure />
+  <figcaption>
+    读图：按「挑了几个元素」分组，$\{a,b,c\}$ 的幂集是 1 + 3 + 3 + 1 = 8 项，
+    正好是 2³。分组不是摆设——它把「为什么是 2 的幂」摆成了可以数的一排。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+**为什么是 $2^n$**：对每个元素独立做一次二选一——「放进子集」或「不放进子集」，两种选择。
+$n$ 个元素就是 $2 \times 2 \times \cdots \times 2 = 2^n$ 种组合，每种组合恰好对应一个子集。
+
+两条边界情形值得单独记：
+
+- $\vert A \vert = 0$ 时，$\mathcal{P}(\varnothing) = \{\varnothing\}$，$\vert \mathcal{P}(\varnothing) \vert = 1 = 2^0$。空集也有幂集，且它的幂集不是空集。
+- $A \subseteq B$ 时 $\mathcal{P}(A) \subseteq \mathcal{P}(B)$：子集关系会传给幂集。
+
+<Callout variant="pitfall" title="别把幂集当成「元素个数翻倍」">
+  $\vert A \vert = 3$ 时 $\vert \mathcal{P}(A) \vert = 8$，不是 6、也不是 9。
+  幂集是**指数级**的：$n = 20$ 就有约一百万个子集，所以枚举幂集的算法一律慢在这一点上。
+</Callout>
+
+## 笛卡尔积：把两个集合配成有序对
+
+**有序对** $(a,b)$ 是「有顺序的两个东西」。关键性质：
+
+$$(a,b) = (c,d) \iff a = c \text{ 且 } b = d$$
+
+所以 $(1,a) \ne (a,1)$——这是它和 $\{1,a\}$ 最大的区别（后者无序，换位置还是同一个集合）。
+
+**笛卡尔积** $A \times B$ 是「从 $A$ 取第一个、从 $B$ 取第二个」的全部搭配：
+
+$$A \times B = \{(a,b) \mid a \in A,\ b \in B\}$$
+
+<figure className="pd-figure pd-figure-wide">
+  <CartesianFigure />
+  <figcaption>
+    读图：每个格子是一个有序对，行数乘列数就是总个数。$A = \{1,2,3\}$、$B = \{a,b\}$ 时有 6 个，
+    正好 $\vert A \vert \cdot \vert B \vert$。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+$$\vert A \times B \vert = \vert A \vert \cdot \vert B \vert$$
+
+三条容易踩的：
+
+1. $A \times B$ 一般**不等于** $B \times A$：左右换了，有序对就换了。
+2. 有一个是空集，乘积就是空集：$A \times \varnothing = \varnothing$。
+3. $A \times (B \times C)$ 一般**不等于** $(A \times B) \times C$：前者元素是「一个元素 + 一个有序对」，后者是「一个有序对 + 一个元素」，形状都不同。
+
+## 动手：子集与幂集台
+
+<SetLab />
+
+## 常见坑速查
+
+1. **$\in$ 与 $\subseteq$ 互换**：左边是元素用 $\in$，左边是集合用 $\subseteq$。
+2. **$\varnothing$ 与 $\{\varnothing\}$ 混用**：前者 0 个元素，后者 1 个元素。
+3. **忘记证第二个方向**：$A \subseteq B$ 只能说明「$A$ 不比 $B$ 大」，不能说明相等。
+4. **描述法不写论域**：换论域换答案。
+5. **用文氏图代替证明**：图可以帮你猜，不能替你证。
+6. **以为幂集是线性增长**：$\vert \mathcal{P}(A) \vert = 2^{\vert A \vert}$，指数级。
+
+<Quiz
+  questions={[
+    {
+      q: '下面哪个写法与 {a, b} 是同一个集合？',
+      options: ['{b, a}', '{a, b, a}', '(a, b)', '{a}'],
+      answer: 0,
+      explain: '集合无序，{b, a} 与 {a, b} 完全一样。C 项的 (a, b) 是有序对，属于笛卡尔积的元素，不是集合；D 项少一个元素。',
+    },
+    {
+      q: 'A = {1, 2, 3}，|P(A)| 是多少？',
+      options: ['3', '6', '8', '9'],
+      answer: 2,
+      explain: '幂集的元素是子集。每个元素独立「进 / 不进」，3 个元素就是 2³ = 8 个子集：空集 1 个、单元素 3 个、双元素 3 个、全集 1 个。',
+    },
+    {
+      q: '关于 ∅ 和 {∅}，下列哪个说法正确？',
+      options: ['两者相等', '∅ ∈ {∅} 成立，且 ∅ ⊆ {∅} 成立', '∅ ∈ {∅} 不成立', '|{∅}| = 0'],
+      answer: 1,
+      explain: '∅ 不含元素，{∅} 含一个元素（那个元素是空集），所以 |{∅}| = 1。于是 ∅ 作为元素属于 {∅}，同时 ∅ 作为集合是任何集合的子集，两条都成立。',
+    },
+    {
+      q: '要证明 A = B，最标准的做法是？',
+      options: ['各举一个元素说明相同', '证 A ⊆ B 且 B ⊆ A', '画一个文氏图', '证 |A| = |B|'],
+      answer: 1,
+      explain: '集合相等等价于互相包含：每个 A 的元素都在 B 里，每个 B 的元素也都在 A 里。基数相等不够——{1,2} 与 {3,4} 基数相同但不相等。',
+    },
+    {
+      q: 'A = {1, 2}，B = {x, y, z}，|A × B| 是多少？',
+      options: ['2', '3', '5', '6'],
+      answer: 3,
+      explain: '笛卡尔积的个数是 |A| · |B| = 2 × 3 = 6。每个 A 的元素都能和 B 的 3 个元素各配一次，配出 6 个有序对。',
+    },
+  ]}
+/>
+
+## 本讲小结
+
+- 集合三规矩：**确定、无序、互异**。
+- 三种写法：列举法、描述法（论域 + 谓词）、区间；描述法必须交代论域。
+- $\varnothing$ 是任何集合的子集；$\varnothing \ne \{\varnothing\}$。
+- $A \subseteq B$ 是 $\forall x(x \in A \to x \in B)$；否定的样子是「存在一个见证元素」。
+- $A = B$ 靠**双包含**：两个方向都证。
+- $\vert \mathcal{P}(A) \vert = 2^{\vert A \vert}$，按基数分组可以数出来。
+- 有序对认顺序，$\vert A \times B \vert = \vert A \vert \cdot \vert B \vert$。
+
+<Callout variant="insight" title="下一节">
+  2.2 把集合当运算对象：交、并、差、补，以及德摩根律这样的集合恒等式。
+  证法就是这一节刚学的双包含——到时候你会发现，工具早就备好了。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/discrete-math">离散数学导览</Link>，或回到 <Link to="/docs/courses/discrete-math/sets">第 2 章导览</Link>。</p>

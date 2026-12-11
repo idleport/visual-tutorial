@@ -2,43 +2,51 @@
 title: Python 编程（教程导览）
 sidebar_label: Python 编程
 slug: /courses/python
-description: Python 编程教程大纲与先修要求：语法、数据结构、函数与模块，内容待填充。
+description: Python 编程教程目录与路线：语法基础、列表字典集合、条件循环函数、模块与文件、异常调试、综合项目。第 2 章 2.1 列表已上线。
 sidebar_position: 4
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="编程基础" tools="待定" />
+<LessonMeta time="建设中" level="教程导览" prereq="编程基础" tools="Python 3.12+" />
 
 <p className="lesson-lead">
   Python 语法干净、上手快，是很多人写的第一门语言，也是数据科学与自动化的主力工具。
   <strong>这个教程讲通用 Python 编程</strong>，和只讲数据三件套的《Python 数据科学工具》互为补充。
+  目录按「一个值 → 一堆值 → 控制流程 → 复用与文件 → 出错怎么办 → 拼成项目」排列。
 </p>
 
 ## 这套教程讲什么
 
-从变量和数据类型讲起，经过列表字典、函数与模块、文件读写与异常，最后落到一个小项目。
+| 章 | 主题 | 解决什么 | 状态 |
+| --- | --- | --- | --- |
+| 01 | <Link to="/docs/courses/python/basics">变量、数据类型与运算</Link> | 一个值怎么存、类型怎么算？ | 待填充 |
+| 02 | <Link to="/docs/courses/python/collections">列表、字典与集合</Link> | 一堆值怎么存、怎么取？ | **2.1 已上线** |
+| 03 | <Link to="/docs/courses/python/control-flow">条件、循环与函数</Link> | 怎么让代码按条件走、重复跑、可复用？ | 待填充 |
+| 04 | <Link to="/docs/courses/python/modules-files">模块、包与文件读写</Link> | 怎么用别人的库、怎么读文件？ | 待填充 |
+| 05 | <Link to="/docs/courses/python/errors">异常处理与调试</Link> | 出错时怎么接住、怎么定位？ | 待填充 |
+| 06 | <Link to="/docs/courses/python/project">综合小项目</Link> | 前五章怎么拼成一个能跑的工具？ | 待填充 |
+
+第 2 章已经拆成小节：2.1 列表已上线，2.2 字典与集合在整理中。
 
 ## 先修要求
 
 - **编程基础**：知道变量、循环、函数这些概念（用别的语言学过也行）。
+- 不需要数学基础，但第 6 章会用到一点点统计（平均、计数）。
 
 <Callout variant="insight" title="和「Python 数据科学工具」怎么区分">
   那一门只讲 NumPy / Pandas / Matplotlib；这一门讲 Python 语言本身，先把语言学熟，再去做数据。
+  两门课都从列表讲起，但那门课关心「向量化」，这门课关心「下标与对象」。
 </Callout>
 
-## 章节目录（内容待填充）
+## 怎么学
 
-| 章 | 主题 | 状态 |
-| --- | --- | --- |
-| 01 | 变量、数据类型与运算 | 待填充 |
-| 02 | 列表、字典与集合 | 待填充 |
-| 03 | 条件、循环与函数 | 待填充 |
-| 04 | 模块、包与文件读写 | 待填充 |
-| 05 | 异常处理与调试 | 待填充 |
-| 06 | 综合小项目 | 待填充 |
+1. **每节都在 REPL 里敲一遍**：Python 的交互式解释器是最好的练习场，`>>> 1 + 1` 就能开始。
+2. **先跑通再理解**：抄一遍示例、改几个数、看输出怎么变，比读三遍正文有用。
+3. **每章末尾有实验台**：能点的图别只看，点几下再往下读。
 
-<Callout variant="insight" title="内容即将上线">
-  这一页目前只是教程大纲，讲义和练习会陆续补上，敬请期待。
+<Callout variant="insight" title="内容陆续上线">
+  除第 2 章 2.1 外，其余章节目前是目录页，讲义与练习会陆续补上。
 </Callout>

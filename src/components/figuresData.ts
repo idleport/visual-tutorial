@@ -773,3 +773,347 @@ export const STRATEGY_CASES: readonly StrategyCase[] = [
     why: '这是个假全称句：2 是素数但是偶数，一个反例就推翻了。',
   },
 ];
+
+/* ==================================================================
+ * Python 编程 · 第 2 章 列表
+ *
+ * 列表图的共同原则：索引、切片结果、操作后的列表全部由这里的函数算出来，
+ * 图上不出现手打的索引数字，check-figure-facts.mjs 断言的就是同一份数据。
+ * ================================================================== */
+
+/** 讲义里贯穿使用的示例列表。 */
+export const LIST_SAMPLE: readonly string[] = ['A', 'B', 'C', 'D', 'E'];
+
+export type IndexPair = {
+  /** 非负下标 0..n-1 */
+  index: number;
+  /** 负下标 -n..-1 */
+  negative: number;
+  value: string;
+};
+
+/** 同一个元素的两个下标写法：a[i] 与 a[i-n] 指向同一个坑。 */
+export function indexPairs(items: readonly string[]): IndexPair[] {
+  return items.map((value, index) => ({
+    index,
+    negative: index - items.length,
+    value,
+  }));
+}
+
+export type SliceSpec = {
+  start?: number;
+  stop?: number;
+  step?: number;
+};
+
+/**
+ * 与 Python 切片语义一致地算出下标序列：
+ *   - 缺省 start/stop 随步长方向变化；
+ *   - 负下标先加长度；
+ *   - 越界一律夹到边界，不报错；
+ *   - step = 0 才报错（Python: ValueError）。
+ */
+export function sliceIndices(len: number, spec: SliceSpec = {}): number[] {
+  const step = spec.step ?? 1;
+  if (step === 0) throw new Error('步长不能为 0');
+  const out: number[] = [];
+  if (step > 0) {
+    const norm = (v: number) => (v < 0 ? v + len : v);
+    const start = Math.max(0, Math.min(len, spec.start === undefined ? 0 : norm(spec.start)));
+    const stop = Math.max(0, Math.min(len, spec.stop === undefined ? len : norm(spec.stop)));
+    for (let i = start; i < stop; i += step) out.push(i);
+    return out;
+  }
+  const norm = (v: number) => (v < 0 ? v + len : v);
+  const start = Math.max(-1, Math.min(len - 1, spec.start === undefined ? len - 1 : norm(spec.start)));
+  const stop = Math.max(-1, Math.min(len - 1, spec.stop === undefined ? -1 : norm(spec.stop)));
+  for (let i = start; i > stop; i += step) out.push(i);
+  return out;
+}
+
+export function sliceValue<T>(items: readonly T[], spec: SliceSpec = {}): T[] {
+  return sliceIndices(items.length, spec).map((i) => items[i]);
+}
+
+export type ListOpResult = {
+  next: string[];
+  /** 这一步「返回」了什么（None 也要写出来，这是常见误解） */
+  result: string;
+  note: string;
+};
+
+export type ListOp = {
+  key: string;
+  code: string;
+  desc: string;
+  apply: (items: readonly string[]) => ListOpResult;
+};
+
+const pyRepr = (items: readonly string[]) => `[${items.map((v) => `'${v}'`).join(', ')}]`;
+
+/** 列表方法的语义沙盘：append / insert / pop / remove / sort。 */
+export const LIST_OPS: readonly ListOp[] = [
+  {
+    key: 'append',
+    code: "a.append('F')",
+    desc: '在末尾加一个元素',
+    apply: (items) => ({
+      next: [...items, 'F'],
+      result: 'None',
+      note: 'append 原地修改列表，返回 None——所以 b = a.append(x) 会把 b 变成 None。',
+    }),
+  },
+  {
+    key: 'insert',
+    code: "a.insert(1, 'X')",
+    desc: '在下标 1 的位置插入，原来自 1 起的元素整体后移',
+    apply: (items) => {
+      const next = [...items];
+      next.splice(Math.min(1, next.length), 0, 'X');
+      return {
+        next,
+        result: 'None',
+        note: 'insert(i, x) 插在「原下标 i 的元素之前」；i 越界则加在两端。长度加 1，后面的元素下标全部 +1。',
+      };
+    },
+  },
+  {
+    key: 'pop',
+    code: 'a.pop()',
+    desc: '弹出末尾元素',
+    apply: (items) => {
+      if (items.length === 0) {
+        return {next: [], result: 'IndexError', note: '空列表再 pop() 会抛 IndexError。'};
+      }
+      const next = [...items];
+      const last = next.pop() as string;
+      return {next, result: `'${last}'`, note: 'pop() 既删又返回；末尾弹出不需要移动任何元素。'};
+    },
+  },
+  {
+    key: 'pop2',
+    code: 'a.pop(2)',
+    desc: '弹出下标 2 的元素',
+    apply: (items) => {
+      if (items.length <= 2) {
+        return {next: [...items], result: 'IndexError', note: '下标超出范围会抛 IndexError。'};
+      }
+      const next = [...items];
+      const [gone] = next.splice(2, 1);
+      return {
+        next,
+        result: `'${gone}'`,
+        note: '中间弹出后，后面的元素整体前移一位：原下标 3 的元素变成 2。',
+      };
+    },
+  },
+  {
+    key: 'remove',
+    code: "a.remove('C')",
+    desc: '按值删掉第一个 C',
+    apply: (items) => {
+      const at = items.indexOf('C');
+      if (at < 0) {
+        return {next: [...items], result: 'ValueError', note: 'remove 找不到这个值会抛 ValueError。'};
+      }
+      const next = [...items];
+      next.splice(at, 1);
+      return {
+        next,
+        result: 'None',
+        note: `按值删除只删第一个（下标 ${at}），后面的元素前移；返回 None，不是被删的值。`,
+      };
+    },
+  },
+  {
+    key: 'sort',
+    code: 'a.sort(reverse=True)',
+    desc: '原地按降序排',
+    apply: (items) => ({
+      next: [...items].sort((p, q) => (p < q ? 1 : p > q ? -1 : 0)),
+      result: 'None',
+      note: 'sort 原地排序、返回 None；要拿新列表用 sorted(a)——两者别混。',
+    }),
+  },
+];
+
+/** 图 4 用：别名与副本的区别。 */
+export const LIST_ALIAS = {
+  base: LIST_SAMPLE,
+  /** b = a 时，b 与 a 是同一个对象 */
+  aliasBefore: LIST_SAMPLE,
+  aliasAfter: ['Z', ...LIST_SAMPLE.slice(1)],
+  /** b = a[:] 时，各改各的 */
+  copyBefore: LIST_SAMPLE,
+  copyBAfter: ['Z', ...LIST_SAMPLE.slice(1)],
+  copyAAfter: LIST_SAMPLE,
+} as const;
+
+/* ==================================================================
+ * 离散数学 · 第 2 章 2.1 集合的概念与表示
+ * ================================================================== */
+
+/** 幂集：用位掩码枚举全部子集。 */
+export function powerSet<T>(items: readonly T[]): T[][] {
+  const out: T[][] = [];
+  const total = 1 << items.length;
+  for (let mask = 0; mask < total; mask += 1) {
+    const subset: T[] = [];
+    items.forEach((value, i) => {
+      if ((mask >> i) & 1) subset.push(value);
+    });
+    out.push(subset);
+  }
+  return out;
+}
+
+export type SubsetRow = {size: number; subsets: string[][]};
+
+/** 按基数分行：0 个的、1 个的、……，行内是全部子集。 */
+export function subsetsBySize(base: readonly string[]): SubsetRow[] {
+  const groups: SubsetRow[] = [];
+  for (let size = 0; size <= base.length; size += 1) groups.push({size, subsets: []});
+  for (const subset of powerSet(base)) groups[subset.length].subsets.push(subset);
+  return groups;
+}
+
+/** 图里展示幂集的基准集合。 */
+export const POWER_SET_BASE: readonly string[] = ['a', 'b', 'c'];
+
+export function cartesian<A, B>(a: readonly A[], b: readonly B[]): [A, B][] {
+  const out: [A, B][] = [];
+  for (const x of a) for (const y of b) out.push([x, y]);
+  return out;
+}
+
+/** 笛卡尔积图用：A = {1,2,3}，B = {a,b}，|A×B| = 6。 */
+export const CARTESIAN_A: readonly number[] = [1, 2, 3];
+export const CARTESIAN_B: readonly string[] = ['a', 'b'];
+export const CARTESIAN_PAIRS = cartesian(CARTESIAN_A, CARTESIAN_B);
+
+/** 子集判定图用。 */
+export function isSubset(a: readonly string[], b: readonly string[]): boolean {
+  return a.every((v) => b.includes(v));
+}
+
+/** 找出「在 A 但不在 B」的元素，也就是 A ⊆ B 不成立的反例。 */
+export function subsetWitness(a: readonly string[], b: readonly string[]): string[] {
+  return a.filter((v) => !b.includes(v));
+}
+
+/** 图 2 用：A ⊆ B 成立与不成立两个样本。 */
+export const SUBSET_DEMO = {
+  ok: {a: ['a', 'c'], b: ['a', 'b', 'c']},
+  bad: {a: ['a', 'd'], b: ['a', 'b', 'c']},
+} as const;
+
+/** 集合与元素最常混的三组对照（图 3）。 */
+export type MembershipCase = {
+  expr: string;
+  verdict: boolean;
+  text: string;
+};
+
+export const MEMBERSHIP_CASES: readonly MembershipCase[] = [
+  {expr: 'a ∈ {a, b}', verdict: true, text: 'a 是集合里列出的一个元素，成立。'},
+  {expr: '{a} ⊆ {a, b}', verdict: true, text: '{a} 的每个元素都在右边，成立。'},
+  {expr: 'a ⊆ {a, b}', verdict: false, text: 'a 不是集合，∈ 与 ⊆ 两侧不是一类东西。'},
+  {expr: '∅ ⊆ {a}', verdict: true, text: '空集是任何集合的子集，它没有元素可以「漏掉」。'},
+  {expr: '∅ ∈ {∅, a}', verdict: true, text: '∅ 也可以被当作一个元素列进集合，此时它是元素。'},
+  {expr: '{a} ∈ {a, b}', verdict: false, text: '{a} 是个集合，而右边列的元素是 a 和 b，没有 {a} 这一项。'},
+];
+
+/* ==================================================================
+ * 列表操作台 / 子集与幂集台的纯逻辑
+ *
+ * 放在这里而不是 src/components/lab/*：校验脚本用 Node 的 strip-types 直接加载，
+ * 而 Node ESM 要求显式 .ts 扩展名，tsc 又不允许 .ts 扩展名。
+ * 统一收进这份**零依赖**的数据模块，组件与 scripts/check_interactive_math.mjs 都从它导入。
+ * ================================================================== */
+
+export type OpLogEntry = {
+  code: string;
+  result: string;
+  note: string;
+};
+
+/** 依次执行若干列表操作，返回最终列表与每一步的日志。 */
+export function applyOps(
+  items: readonly string[],
+  keys: readonly string[],
+): {items: string[]; log: OpLogEntry[]} {
+  let current = [...items];
+  const log: OpLogEntry[] = [];
+  for (const key of keys) {
+    const op = LIST_OPS.find((o) => o.key === key);
+    if (!op) throw new Error(`未知的列表操作：${key}`);
+    const out = op.apply(current);
+    log.push({code: op.code, result: out.result, note: out.note});
+    current = out.next;
+  }
+  return {items: current, log};
+}
+
+export type SliceProbe = {
+  indices: number[];
+  values: string[];
+  ok: boolean;
+  error: string | null;
+  expr: string;
+};
+
+/** 把切片探针的三个数字变成一次真实切片（步长 0 返回 ok: false）。 */
+export function probeSlice(items: readonly string[], spec: SliceSpec): SliceProbe {
+  const {start, stop, step} = spec;
+  const expr = `a[${start === undefined ? '' : start}:${stop === undefined ? '' : stop}${
+    step === undefined || step === 1 ? '' : `:${step}`
+  }]`;
+  try {
+    const indices = sliceIndices(items.length, spec);
+    return {indices, values: indices.map((i) => items[i]), ok: true, error: null, expr};
+  } catch (error) {
+    return {
+      indices: [],
+      values: [],
+      ok: false,
+      error: error instanceof Error ? error.message : '无法切片',
+      expr,
+    };
+  }
+}
+
+export type SetSummary = {
+  size: number;
+  powerRows: SubsetRow[];
+  powerCount: number;
+  /** 2^|A|，与 powerCount 交叉验证 */
+  powerExpected: number;
+  subset: {holds: boolean; witness: string[]};
+  cartesian: [string, string][];
+  cartesianCount: number;
+};
+
+/** 从一个集合出发，把 2.1 的四个量一次算清。 */
+export function summarizeSet(a: readonly string[], b: readonly string[]): SetSummary {
+  const all = powerSet(a);
+  const powerRows: SubsetRow[] = [];
+  for (let size = 0; size <= a.length; size += 1) powerRows.push({size, subsets: []});
+  for (const subset of all) powerRows[subset.length].subsets.push(subset);
+
+  const pairs = cartesian(a, b);
+  return {
+    size: a.length,
+    powerRows,
+    powerCount: all.length,
+    powerExpected: 1 << a.length,
+    subset: {holds: isSubset(a, b), witness: subsetWitness(a, b)},
+    cartesian: pairs,
+    cartesianCount: pairs.length,
+  };
+}
+
+/** 幂集里子集的写法：∅ 与 {a, b}。 */
+export function subsetLabel(subset: readonly string[]): string {
+  return subset.length === 0 ? '∅' : `{${subset.join(', ')}}`;
+}

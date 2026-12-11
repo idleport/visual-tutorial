@@ -272,7 +272,15 @@ const discreteMathSidebar: SidebarsConfig['discrete-math'] = [
       'courses/discrete-math/logic/proof-strategies',
     ],
   },
-  'courses/discrete-math/sets',
+  {
+    type: 'category',
+    label: '第 2 章 · 集合与函数',
+    collapsed: true,
+    items: [
+      {type: 'doc', id: 'courses/discrete-math/sets', label: '本章导览'},
+      'courses/discrete-math/sets/set-basics',
+    ],
+  },
   'courses/discrete-math/number-theory',
   'courses/discrete-math/induction',
   'courses/discrete-math/combinatorics',
@@ -280,11 +288,32 @@ const discreteMathSidebar: SidebarsConfig['discrete-math'] = [
   'courses/discrete-math/graph',
 ];
 
+// Python 编程：第 2 章已拆出小节（2.1 列表），其余章暂为单页。
+const pythonSidebar: SidebarsConfig['python'] = [
+  {type: 'doc', id: 'courses/python', label: '教程导览'},
+  {type: 'doc', id: 'courses/python/basics', label: '第 1 章 · 变量、数据类型与运算'},
+  {
+    type: 'category',
+    label: '第 2 章 · 列表、字典与集合',
+    collapsed: true,
+    items: [
+      {type: 'doc', id: 'courses/python/collections', label: '本章导览'},
+      'courses/python/collections/lists',
+    ],
+  },
+  {type: 'doc', id: 'courses/python/control-flow', label: '第 3 章 · 条件、循环与函数'},
+  {type: 'doc', id: 'courses/python/modules-files', label: '第 4 章 · 模块、包与文件读写'},
+  {type: 'doc', id: 'courses/python/errors', label: '第 5 章 · 异常处理与调试'},
+  {type: 'doc', id: 'courses/python/project', label: '第 6 章 · 综合小项目'},
+];
+
 // 规划中的教程：每套一个独立侧边栏，只放它自己，不与其它教程混在一起。
 // 侧边栏 id 取 course.key；将来补齐章节时，把对应 doc id 加进该教程这一条即可。
 const plannedSidebars = Object.fromEntries(
   catalogCourses
-    .filter((course) => course.status === 'coming-soon' && course.key !== 'discrete-math')
+    .filter((course) => course.status === 'coming-soon' &&
+      course.key !== 'discrete-math' &&
+      course.key !== 'python')
     .map((course) => [
       course.key,
       [{type: 'doc' as const, id: course.href.replace(/^\/docs\//, '')}],
@@ -298,6 +327,7 @@ const sidebars: SidebarsConfig = {
   csarch: csarchSidebar,
   js: jsSidebar,
   'discrete-math': discreteMathSidebar,
+  python: pythonSidebar,
   ...plannedSidebars,
 };
 

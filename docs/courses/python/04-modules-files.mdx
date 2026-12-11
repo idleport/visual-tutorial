@@ -1,0 +1,32 @@
+---
+title: 模块、包与文件读写
+sidebar_label: 04 模块、包与文件读写
+slug: /courses/python/modules-files
+sidebar_position: 4
+description: Python 第 4 章：import 的几种写法、标准库常用模块、虚拟环境、路径处理与文本文件读写，内容待填充。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="第 3 章 函数" tools="Python 3.12+、venv" />
+
+<p className="lesson-lead">
+  函数让你复用自己写的代码，模块让你复用别人写的代码。
+  这一章把「库怎么装、怎么引、文件怎么读进来」讲清楚。
+</p>
+
+## 本章要讲什么
+
+- `import x`、`from x import y`、`import x as y` 的区别与 `if __name__ == '__main__'`
+- 标准库速览：`os.path` / `pathlib`、`json`、`csv`、`datetime`、`random`
+- 虚拟环境与依赖：`python -m venv`、`pip install`、`requirements.txt`
+- 路径处理：`pathlib.Path` 优于字符串拼接；相对路径相对谁
+- 文本文件读写：`open(..., encoding='utf-8')`、`with` 语句、逐行读大文件
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>。</p>

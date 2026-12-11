@@ -124,7 +124,7 @@ function AvailableCourses() {
         <SectionHead
           id="available-title"
           title="现在开始"
-          desc="五套教程已上线，按用途分成四组。从第一讲顺序学习，或按兴趣直接进入；先修要求写在每张卡片底部。"
+          desc={`${availableCourses.length} 套教程已上线，按用途分成 ${availableGroups.length} 组。从第一讲顺序学习，或按兴趣直接进入；先修要求写在每张卡片底部。`}
         />
         {availableGroups.map(({group, items}) => (
           <div key={group.key} className={styles.groupBlock}>

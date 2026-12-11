@@ -1,0 +1,217 @@
+/* 离散数学 2.1「集合的概念与表示」的静态图样式 */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 文字 ---------- */
+.leadLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.panelTitle {
+  fill: var(--dsh-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.caseNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.fact {
+  fill: var(--dsh-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.verdictOk {
+  fill: var(--dsh-brand);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.verdictBad {
+  fill: var(--dsh-x);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.supCount {
+  fill: var(--dsh-teal);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+/* ---------- 文氏图 ---------- */
+.universe {
+  fill: color-mix(in srgb, var(--dsh-surface-2) 70%, transparent);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.4;
+  stroke-dasharray: 7 5;
+}
+
+.universeLabel {
+  fill: var(--dsh-muted);
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.setCircle {
+  fill: color-mix(in srgb, var(--dsh-brand) 9%, transparent);
+  stroke: var(--dsh-brand);
+  stroke-width: 1.6;
+}
+
+.setCircleA {
+  fill: color-mix(in srgb, var(--dsh-brand) 11%, transparent);
+  stroke: var(--dsh-brand);
+  stroke-width: 1.6;
+}
+
+.setCircleB {
+  fill: color-mix(in srgb, var(--dsh-teal) 10%, transparent);
+  stroke: var(--dsh-teal);
+  stroke-width: 1.6;
+}
+
+.setLabel {
+  fill: var(--dsh-ink);
+  font-size: 14px;
+  font-weight: 800;
+  font-style: italic;
+  text-anchor: middle;
+}
+
+.dot {
+  fill: var(--dsh-ink-soft);
+}
+
+.dotBoth {
+  fill: var(--dsh-teal);
+}
+
+.dotOut {
+  fill: var(--dsh-muted);
+}
+
+.dotOk {
+  fill: var(--dsh-brand);
+}
+
+.dotBad {
+  fill: var(--dsh-x);
+}
+
+.dotPt {
+  fill: var(--dsh-brand);
+}
+
+.dotLabel {
+  fill: var(--dsh-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 对照表 ---------- */
+.thCell {
+  fill: var(--dsh-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: start;
+}
+
+.rowBg {
+  fill: var(--dsh-surface-2);
+}
+
+.rowBgAlt {
+  fill: transparent;
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.expr {
+  fill: var(--dsh-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-anchor: start;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.okCell {
+  fill: var(--dsh-brand);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-anchor: start;
+}
+
+.badCell {
+  fill: var(--dsh-x);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-anchor: start;
+}
+
+.whyCell {
+  fill: var(--dsh-ink-soft);
+  font-size: 11.5px;
+  text-anchor: start;
+}
+
+/* ---------- 幂集 ---------- */
+.sizeLabel {
+  fill: var(--dsh-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.countLabel {
+  fill: var(--dsh-muted);
+  font-size: 11px;
+}
+
+.chip {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.chipText {
+  fill: var(--dsh-ink);
+  font-size: 12px;
+  font-weight: 650;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 笛卡尔积 ---------- */
+.axisLabel {
+  fill: var(--dsh-ink);
+  font-size: 14px;
+  font-weight: 800;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.gridLine {
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.pairLabel {
+  fill: var(--dsh-ink-soft);
+  font-size: 11.5px;
+  font-family: var(--dsh-mono, monospace);
+}

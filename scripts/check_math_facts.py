@@ -620,6 +620,88 @@ chk("dm-1.8-平方差", "n²−n = n(n−1) 恒为偶数（穷举例题的结论
     lambda: all((n ** 2 - n) % 2 == 0 for n in range(-100, 101))
     and sp.expand(ni * (ni - 1) - (ni ** 2 - ni)) == 0)
 
+# ===================== 离散数学 2.1 · 集合的概念与表示 =====================
+
+def _powerset(items):
+    from itertools import combinations
+    out = [()]
+    for k in range(1, len(items) + 1):
+        out.extend(combinations(items, k))
+    return out
+
+
+def _subset(a, b):
+    return set(a).issubset(set(b))
+
+
+chk("dm-2.1-幂集计数", "|P(A)| = 2^|A|，|A| = 0..6 穷举核对",
+    lambda: all(len(_powerset(list(range(n)))) == 2 ** n for n in range(7)))
+chk("dm-2.1-幂集分组", "按基数分组后，k 个元素的子集恰有 C(n,k) 个（n = 0..6）",
+    lambda: all(
+        sum(1 for s in _powerset(list(range(n))) if len(s) == k) == sp.binomial(n, k)
+        for n in range(7) for k in range(n + 1)
+    ))
+chk("dm-2.1-幂集到二项式和的恒等", "Σ_{k=0..n} C(n,k) = 2^n（n = 0..10）",
+    lambda: all(sum(sp.binomial(n, k) for k in range(n + 1)) == 2 ** n for n in range(11)))
+chk("dm-2.1-空集", "∅ 是任意集合的子集；P(∅) 只有 ∅ 一个元素",
+    lambda: all(_subset([], s) for s in ([], ['a'], ['a', 'b'], list(range(5))))
+    and len(_powerset([])) == 1 and _powerset([])[0] == ())
+chk("dm-2.1-空真蕴含", "∀x(x∈∅ → x∈A) 对任意 A 为真（唯一赋值下无见证）",
+    lambda: all(not any(x in [] and x not in a for x in a) for a in ([], ['a'], ['a', 'b'])))
+chk("dm-2.1-双包含", "A⊆B 且 B⊆A ⟺ A=B（样本空间穷举）",
+    lambda: all(
+        (_subset(a, b) and _subset(b, a)) == (set(a) == set(b))
+        for a in _powerset(['a', 'b', 'c']) for b in _powerset(['a', 'b', 'c'])
+    ))
+chk("dm-2.1-子集反例", "A⊄B 时见证元素个数 ≥ 1，且 A 的元素总数 = 进 B 的 + 没进的",
+    lambda: all(
+        (len(set(a) - set(b)) >= 1) == (not _subset(a, b))
+        and len(a) == len(set(a) & set(b)) + len(set(a) - set(b))
+        for a in _powerset(['a', 'b', 'c']) for b in _powerset(['a', 'b', 'c'])
+    ))
+chk("dm-2.1-笛卡尔积计数", "|A×B| = |A|·|B|，两侧 0..5 个元素",
+    lambda: all(
+        len([(p, q) for p in range(na) for q in range(nb)]) == na * nb
+        for na in range(6) for nb in range(6)
+    ))
+chk("dm-2.1-有序对相等", "(a,b)=(c,d) 当且仅当分量分别相等；A×B ≠ B×A（样本）",
+    lambda: ((1, 'a') == (1, 'a')) and ((1, 'a') != ('a', 1))
+    and {('1', 'a')} != {(p, q) for p in ['a'] for q in [1]}
+    and sorted([(p, q) for p in [1, 2] for q in ['a']]) != sorted([(p, q) for p in ['a'] for q in [1, 2]]))
+
+# ===================== Python 编程 2.1 · 列表 =====================
+
+PY_A = ['A', 'B', 'C', 'D', 'E']
+
+
+chk("py-2.1-切片端点", "a[1:3] = [B, C]；stop 不含，切片新建列表",
+    lambda: PY_A[1:3] == ['B', 'C'] and PY_A[1:4] == ['B', 'C', 'D']
+    and (lambda s: (s is not PY_A, PY_A[0] == 'A'))(PY_A[1:3]) == (True, True))
+chk("py-2.1-步长", "a[1:4:2] = [B, D]；a[::2] = [A, C, E]；a[::-1] 反向",
+    lambda: PY_A[1:4:2] == ['B', 'D'] and PY_A[::2] == ['A', 'C', 'E']
+    and PY_A[::-1] == ['E', 'D', 'C', 'B', 'A'])
+chk("py-2.1-反向切片", "a[3:1] 为空；a[3:1:-1] = [D, C]",
+    lambda: PY_A[3:1] == [] and PY_A[3:1:-1] == ['D', 'C'])
+chk("py-2.1-越界夹边界", "a[1:99] = [B, C, D, E]；a[-99:] 从头取",
+    lambda: PY_A[1:99] == ['B', 'C', 'D', 'E'] and PY_A[-99:] == PY_A)
+chk("py-2.1-负下标", "a[-1] 是最后一个；a[-2:] = [D, E]；a[-len(a)] = a[0]",
+    lambda: PY_A[-1] == 'E' and PY_A[-2:] == ['D', 'E']
+    and PY_A[-len(PY_A)] == PY_A[0])
+chk("py-2.1-改自身返回 None", "append / insert / sort / remove 返回 None，pop 返回被删元素",
+    lambda: (lambda a: (a.append('F') is None, a.insert(0, 'X') is None, a.pop() == 'F'))([]) == (True, True, True))
+chk("py-2.1-插入位移", "insert(1,'X') 后，原下标 i≥1 的元素移到 i+1",
+    lambda: (lambda a: (a.insert(1, 'X'), a)[1])(['A', 'B', 'C', 'D', 'E'])
+    == ['A', 'X', 'B', 'C', 'D', 'E'])
+chk("py-2.1-弹出位移", "pop(2) 删掉 C，后面元素下标 -1",
+    lambda: (lambda a: (a.pop(2), a)[1])(['A', 'B', 'C', 'D', 'E']) == ['A', 'B', 'D', 'E'])
+chk("py-2.1-别名与副本", "b = a 共享数据；b = a[:] 独立",
+    lambda: (lambda a: ((lambda b: (b.append('F'), len(a))[1])(a) == 6))([1, 2, 3, 4, 5])
+    and (lambda a: ((lambda b: (b.append('F'), len(a))[1])(a[:]) == 5))([1, 2, 3, 4, 5]))
+chk("py-2.1-浅拷贝陷阱", "[[0]*3]*2 两行共享；推导式建表各行独立",
+    lambda: (lambda a: (a[0].__setitem__(0, 9), a[1][0])[1])([[0] * 3] * 2) == 9
+    and (lambda a: (a[0].__setitem__(0, 9), a[1][0])[1])([[0] * 3 for _ in range(2)]) == 0)
+
+
 def main():
     results = []
     for cid, desc, fn in CHECKS:

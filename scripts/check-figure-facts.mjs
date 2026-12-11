@@ -53,6 +53,19 @@ import {
   ODD_PROOF_STEPS,
   STRATEGIES,
   STRATEGY_CASES,
+  LIST_SAMPLE,
+  indexPairs,
+  sliceValue,
+  LIST_OPS,
+  subsetsBySize,
+  POWER_SET_BASE,
+  CARTESIAN_A,
+  CARTESIAN_B,
+  CARTESIAN_PAIRS,
+  SUBSET_DEMO,
+  isSubset,
+  subsetWitness,
+  MEMBERSHIP_CASES,
 } from '../src/components/figuresData.ts';
 
 const errors = [];
@@ -343,6 +356,96 @@ for (const sample of NESTED_SAMPLES) {
   if (used.size < 4) {
     fail(`策略题库：只覆盖了 ${used.size} 种策略，至少应有 4 种`);
   }
+}
+
+// 2.1（Python 列表）：索引尺与切片
+{
+  const pairs = indexPairs(LIST_SAMPLE);
+  if (pairs.length !== LIST_SAMPLE.length) fail('列表索引：正负下标对数与元素个数不一致');
+  for (const p of pairs) {
+    if (p.negative !== p.index - LIST_SAMPLE.length) {
+      fail(`列表索引：${p.value} 的负下标 ${p.negative} 应为 ${p.index - LIST_SAMPLE.length}`);
+    }
+  }
+  const a = ['A', 'B', 'C', 'D', 'E'];
+  const cases = [
+    [{start: 1, stop: 3}, ['B', 'C']],
+    [{start: 1, stop: 4, step: 2}, ['B', 'D']],
+    [{step: -1}, ['E', 'D', 'C', 'B', 'A']],
+    [{start: 3, stop: 1}, []],
+    [{start: -2}, ['D', 'E']],
+    [{stop: 2}, ['A', 'B']],
+  ];
+  for (const [spec, want] of cases) {
+    const got = sliceValue(a, spec);
+    if (JSON.stringify(got) !== JSON.stringify(want)) {
+      fail(`列表切片 a[${JSON.stringify(spec)}] 得到 ${JSON.stringify(got)}，应为 ${JSON.stringify(want)}`);
+    }
+  }
+  if (sliceValue(a, {start: 3, stop: 1, step: -1}).length !== 2) {
+    fail('列表切片：a[3:1:-1] 应取到 2 个元素');
+  }
+  // 图上画的下标必须与实际长度一致：insert 后长度 +1、pop 后 -1
+  for (const op of LIST_OPS) {
+    const out = op.apply(LIST_SAMPLE);
+    const delta = out.next.length - LIST_SAMPLE.length;
+    const expected = op.key === 'append' || op.key === 'insert' ? 1 : op.key === 'sort' ? 0 : -1;
+    if (delta !== expected) fail(`列表操作 ${op.code}：长度变化 ${delta}，应为 ${expected}`);
+    if (!out.result) fail(`列表操作 ${op.code}：缺少返回值说明`);
+  }
+}
+
+// 2.1（集合）：幂集、子集判定、笛卡尔积
+{
+  const n = POWER_SET_BASE.length;
+  const rows = subsetsBySize(POWER_SET_BASE);
+  if (rows.length !== n + 1) fail(`幂集：分组数应为 n+1=${n + 1}，实际 ${rows.length}`);
+  const total = rows.reduce((sum, r) => sum + r.subsets.length, 0);
+  if (total !== 1 << n) fail(`幂集：子集总数 ${total}，应为 2^${n}=${1 << n}`);
+  // 二项式系数：第 k 组应有 C(n,k) 个
+  const choose = (m, k) => {
+    let v = 1;
+    for (let i = 1; i <= k; i += 1) v = (v * (m - k + i)) / i;
+    return Math.round(v);
+  };
+  rows.forEach((r) => {
+    const want = choose(n, r.size);
+    if (r.subsets.length !== want) {
+      fail(`幂集：${r.size} 个元素的子集应 ${want} 个，实际 ${r.subsets.length}`);
+    }
+  });
+  // 同一个基数里两行不能重复
+  for (const r of rows) {
+    const keys = r.subsets.map((s) => s.join(','));
+    if (new Set(keys).size !== keys.length) fail(`幂集：${r.size} 个元素的分组里有重复子集`);
+  }
+
+  if (isSubset(SUBSET_DEMO.ok.a, SUBSET_DEMO.ok.b) !== true) fail('子集：示例① 应为成立');
+  if (isSubset(SUBSET_DEMO.bad.a, SUBSET_DEMO.bad.b) !== false) fail('子集：示例② 应不成立');
+  if (subsetWitness(SUBSET_DEMO.bad.a, SUBSET_DEMO.bad.b).join('') !== 'd') {
+    fail('子集：示例② 的见证元素应为 d');
+  }
+
+  if (CARTESIAN_A.length * CARTESIAN_B.length !== CARTESIAN_PAIRS.length) {
+    fail(`笛卡尔积：${CARTESIAN_A.length}×${CARTESIAN_B.length} 应得 ${CARTESIAN_A.length * CARTESIAN_B.length} 个有序对`);
+  }
+  const pairKeys = CARTESIAN_PAIRS.map(([x, y]) => `${x}|${y}`);
+  if (new Set(pairKeys).size !== pairKeys.length) fail('笛卡尔积：有序对有重复');
+
+  // ∈ / ⊆ 六组对照的判定必须与集合语义一致
+  const truth = {
+    'a ∈ {a, b}': true,
+    '{a} ⊆ {a, b}': true,
+    'a ⊆ {a, b}': false,
+    '∅ ⊆ {a}': true,
+    '∅ ∈ {∅, a}': true,
+    '{a} ∈ {a, b}': false,
+  };
+  for (const c of MEMBERSHIP_CASES) {
+    if (!(c.expr in truth)) fail(`属于/包含：未登记的写法 ${c.expr}`);
+    else if (c.verdict !== truth[c.expr]) fail(`属于/包含：${c.expr} 判定写错`);
+  }
+  if (MEMBERSHIP_CASES.length !== Object.keys(truth).length) fail('属于/包含：对照行数与会话不一致');
 }
 
 if (errors.length > 0) {

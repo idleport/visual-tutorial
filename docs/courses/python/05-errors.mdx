@@ -1,0 +1,32 @@
+---
+title: 异常处理与调试
+sidebar_label: 05 异常处理与调试
+slug: /courses/python/errors
+sidebar_position: 5
+description: Python 第 5 章：异常传播、try/except/else/finally、常见异常类型、raise 与断言、断点与 print 调试，内容待填充。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="第 3–4 章" tools="Python 3.12+、pdb" />
+
+<p className="lesson-lead">
+  程序出错不可怕，可怕的是不知道错在哪。这一章讲异常是怎么传上来的、
+  该在哪里接住、以及怎么用最少的工具把 bug 定位出来。
+</p>
+
+## 本章要讲什么
+
+- 异常是什么：`IndexError`、`KeyError`、`ValueError`、`TypeError` 的典型触发
+- `try / except / else / finally` 四段各管什么
+- 捕获要具体：`except Exception:` 吞掉一切为什么危险
+- `raise` 重抛与自定义异常；`assert` 只用于内部不变量
+- 调试手段：`print` 打点、`breakpoint()`、`pdb` 常用命令、读 traceback 的顺序
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>。</p>

@@ -20,7 +20,7 @@ export const courseGroups: CourseGroup[] = [
   {key: 'tooling', title: '工具与工程化', desc: 'Git、Docker、Linux——把代码管起来、跑起来、部署出去的基本功。', accent: 'emerald'},
 ];
 
-export type ModuleKey = 'math' | 'ml' | 'pydata' | 'csarch' | 'js';
+export type ModuleKey = 'math' | 'ml' | 'pydata' | 'csarch' | 'js' | 'python';
 
 export type Module = {
   key: ModuleKey;
@@ -107,6 +107,20 @@ export const modules: Module[] = [
     accent: 'sky',
     symbol: 'JS',
     tags: ['语言基础', '异步', 'DOM', '工程化'],
+  },
+  {
+    key: 'python',
+    group: 'programming',
+    no: '06',
+    title: 'Python 编程',
+    subtitle: '从语法到数据结构',
+    desc: '从变量与类型起步，先把最常用的容器讲透：列表的下标与切片、字典的键值、集合的去重，最后拼成一个能跑的小项目。',
+    href: '/docs/courses/python',
+    count: 3,
+    unit: '讲',
+    accent: 'sky',
+    symbol: 'Py',
+    tags: ['数据类型', '列表', '字典', '函数与模块'],
   },
 ];
 
@@ -659,6 +673,20 @@ export const labs: Lab[] = [
     color: 'y',
     symbol: '?',
   },
+  {
+    name: '列表操作台',
+    desc: '点 append / insert / pop / remove 看下标怎么动；切片探针拨三个数就高亮。',
+    href: '/docs/courses/python/lists',
+    color: 'teal',
+    symbol: '[ ]',
+  },
+  {
+    name: '子集与幂集台',
+    desc: '点元素改集合，幂集逐项列出、包含关系给出见证元素、笛卡尔积数得清。',
+    href: '/docs/courses/discrete-math/set-basics',
+    color: 'amber',
+    symbol: '⊆',
+  },
 ];
 
 // ===== 教程目录（按用途场景分组）=====
@@ -696,7 +724,7 @@ export const catalogCourses: CatalogCourse[] = [
   {key: 'network', title: '计算机网络', subtitle: '数据怎样在网络上跑', href: '/docs/courses/network', group: 'systems', prereq: ['计算机组成原理'], status: 'coming-soon', desc: '分层模型、IP 与 TCP、HTTP、DNS 与路由。'},
   {key: 'database', title: '数据库', subtitle: '结构化地存取数据', href: '/docs/courses/database', group: 'systems', prereq: ['编程基础'], status: 'coming-soon', desc: '关系模型、SQL、索引、事务与设计范式。'},
   {key: 'postgresql', title: 'PostgreSQL', subtitle: '开源关系型数据库', href: '/docs/courses/postgresql', group: 'systems', prereq: ['数据库'], status: 'coming-soon', desc: '安装配置、SQL 实操、索引与事务，把 PostgreSQL 用起来。'},
-  {key: 'python', title: 'Python 编程', subtitle: '从语法到实战', href: '/docs/courses/python', group: 'programming', prereq: ['编程基础'], status: 'coming-soon', desc: '语法、数据结构、函数与模块，用 Python 把想法写成程序。'},
+  {key: 'python', title: 'Python 编程', subtitle: '从语法到数据结构', href: '/docs/courses/python', group: 'programming', prereq: ['编程基础'], status: 'available', desc: '变量与类型、列表与切片已上线；字典与集合、函数、模块与文件、异常与项目在陆续补齐。'},
   {key: 'java', title: 'Java', subtitle: '面向对象的编程入门', href: '/docs/courses/java', group: 'programming', prereq: ['编程基础'], status: 'coming-soon', desc: '类与对象、继承与接口、集合与异常，打好面向对象的地基。'},
   {key: 'deep-learning', title: '深度学习', subtitle: '神经网络的原理与实践', href: '/docs/courses/deep-learning', group: 'data-ai', prereq: ['机器学习', '线性代数', '高等数学'], status: 'coming-soon', desc: '从感知机到 CNN、RNN，理解神经网络怎样从数据里学习。'},
   // 工具与工程化

@@ -1,38 +1,57 @@
 ---
 title: 集合与函数
-sidebar_label: 02 集合与函数
+sidebar_label: 本章导览
 slug: /courses/discrete-math/sets
 sidebar_position: 2
-description: 离散数学第 2 章：集合的表示与运算、函数与映射、单射满射双射、序列与求和、基数初步。
+description: 离散数学第 2 章导览：集合这套语言怎么讲、6 个小节各解决什么、为什么先读 2.1、和函数与映射的关系。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="命题逻辑与证明方法" tools="待定" />
+<LessonMeta time="5 分钟" level="章节导览" prereq="第 1 章 命题逻辑与证明方法" tools="先读后算" />
 
 <p className="lesson-lead">
-  这一章把「集合」这套语言讲清楚——怎样表示集合、怎样做交并差补，
-  以及函数如何把元素从一个集合映射到另一个集合。
+  第 1 章学会了「一句话怎么算真假」，这一章换到「一堆东西怎么当一个整体」。
+  集合是离散数学的通用货币：数论讲整除用集合说话，关系是笛卡尔积的子集，图是顶点集加边集。
+  所以这一章不是背景知识，是后面五章的地基。
 </p>
 
-## 本章要讲什么
+## 为什么排在逻辑之后、数论之前
 
-- 集合的表示：列举法、描述法；文氏图、子集与幂集、笛卡尔积
-- 集合运算：交、并、差、补，以及集合恒等式（含德摩根律）
-- 函数与映射：定义域、值域、像与原像
-- 单射、满射、双射；反函数与函数复合
-- 序列与求和（Σ 记号、常见求和公式）
-- 基数初步：可数集合与不可数集合
+- **逻辑先行**：$A \subseteq B$ 本身就是个量词句 $\forall x(x\in A \to x\in B)$，
+  没有第 1 章的谓词与量词，连子集都定义不清楚。
+- **集合打底**：2.5 的求和、第 6 章的关系（$R \subseteq A \times B$）、第 7 章的图（$G=(V,E)$）
+  全部以集合为零件。
+- **函数是集合的一种**：到了 2.3，函数会被定义成「笛卡尔积的特定子集」——
+  这句话第一次听起来很怪，学过 2.1 的笛卡尔积之后就顺了。
 
-<Callout variant="insight" title="为什么学这章">
-  后面的关系、图、计数都建立在「集合」这套语言之上。有了第 1 章的逻辑，
-  这一章终于可以把「子集」「双射」写成严格的量词句子。
+## 本章地图
+
+| 节 | 主题 | 解决什么 | 状态 |
+| --- | --- | --- | --- |
+| 2.1 | <Link to="/docs/courses/discrete-math/set-basics">集合的概念与表示</Link> | 一堆东西怎么写成集合？∈ 与 ⊆ 差在哪？ | **已上线** |
+| 2.2 | 集合运算与恒等式 | 交、并、差、补怎么算？德摩根律怎么证？ | 待填充 |
+| 2.3 | 函数与映射 | 定义域、值域、像与原像怎么写？ | 待填充 |
+| 2.4 | 单射、满射与双射 | 怎样判断「不重不漏」？反函数什么时候存在？ | 待填充 |
+| 2.5 | 序列与求和 | Σ 记号怎么算？常见求和公式怎么来？ | 待填充 |
+| 2.6 | 基数初步 | 无穷集合怎么比大小？可数是什么意思？ | 待填充 |
+
+<Callout variant="tip" title="2.1 值得慢一点">
+  2.1 只有三条定义（确定、无序、互异）加一堆写法，看着最简单，但
+  「$\in$ 与 $\subseteq$ 混用」「$\varnothing$ 与 $\{\varnothing\}$ 混用」这两个错误会一路上升到图论。
+  这一节的实验台能把幂集一个个列出来，建议点两遍再往下走。
 </Callout>
 
-<Callout variant="insight" title="内容即将上线">
-  本章讲义、例题与习题正在整理，敬请期待。
-</Callout>
+## 怎么学
 
-<p>回到 <Link to="/docs/courses/discrete-math">离散数学导览</Link>。</p>
+1. **先画图再写符号**：遇到集合题先画两个圆，猜完结论再回到定义去证。
+2. **把每句话翻成量词句**：$A \subseteq B$、$A = B$、$A \cap B = \varnothing$ 都能写成 $\forall$ 或 $\exists$，
+   写出来就知道该证什么、该怎么举反例。
+3. **幂集与笛卡尔积别背数字**：$2^n$ 与 $\vert A \vert\cdot\vert B \vert$ 都能现场推出来，背反而容易记错。
+
+---
+
+<p>回到 <Link to="/docs/courses/discrete-math">离散数学导览</Link>，或直接开始
+<Link to="/docs/courses/discrete-math/set-basics">2.1 集合的概念与表示</Link>。</p>
