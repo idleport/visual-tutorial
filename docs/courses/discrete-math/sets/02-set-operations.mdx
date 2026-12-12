@@ -1,0 +1,213 @@
+---
+title: 集合运算与恒等式
+sidebar_label: 2.2 集合运算与恒等式
+slug: /courses/discrete-math/set-operations
+sidebar_position: 2
+description: 离散数学 2.2：交、并、差、补怎样用「且」「或」「不」写出来，运算律与德摩根律为什么成立，双包含法怎么证恒等式，容斥原理为什么会多算一次。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import SetAlgebraLab from '@site/src/components/SetAlgebraLab';
+import {SetOpsFigure, SurveyBarsFigure} from '@site/src/components/SetFigures';
+
+<LessonMeta time="30 分钟" level="入门 + 动手" prereq="2.1 集合的概念与表示、1.3 命题等价式" tools="点选 + 看图" />
+
+<p className="lesson-lead">
+  一次体检，全班 45 人：34 人近视，26 人牙齿不齐，其中 18 人两项都有。
+  问「至少有一项的有几人」，很多人脱口而出 <strong>60</strong>——正好等于 34 + 26。
+  可这个数比全班人数还多：那 18 个人被数了两遍，真实答案是 <strong>42</strong>。
+  这一讲就把「为什么会多算一次、怎么减回来」变成一套能算、能证的规则。
+</p>
+
+## 先把这道题算清楚
+
+设 $A$ 是近视的人，$B$ 是牙齿不齐的人。直接相加 $34 + 26 = 60$ 看起来天衣无缝，
+可它比全班 45 人还多——那 18 个两项都有的人同时属于 $A$ 和 $B$，在加法里被数了两遍。
+
+<figure className="pd-figure pd-figure-wide">
+<SurveyBarsFigure />
+<figcaption>
+  图 1：把两项都算上（34 + 26 = 60），再减掉重复数的 18 人，才是「至少有一项」的人数。<span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+</figcaption>
+</figure>
+
+$$
+\vert A \cup B \vert \;=\; \vert A \vert + \vert B \vert - \vert A \cap B \vert
+\;=\; 34 + 26 - 18 \;=\; 42
+$$
+
+剩下 $45 - 42 = 3$ 人两项都没有。这 3 和「两项都有」的 18 不是一回事：
+一个在并集外面，一个在交集里面——**别看数字，看它落在哪块区域**。
+
+<Callout variant="insight" title="这条式子不需要背">
+  它只是在说：**先把两块并排放，再把重叠的那块减一次**。
+  三个集合时减两次、加回来一次，也是同一个道理（这一节末尾会提一句）。
+</Callout>
+
+## 四个运算：把「且」「或」「不」翻译成集合
+
+集合运算没那么神秘，它只是把第 1 章学过的那三个联结词换成图形的说法：
+
+| 运算 | 记号 | 一句话 | 量词写法 |
+| --- | --- | --- | --- |
+| 并集 | $A \cup B$ | 至少在其中一个里 | $x \in A \lor x \in B$ |
+| 交集 | $A \cap B$ | 同时在两个里 | $x \in A \land x \in B$ |
+| 差集 | $A - B$ | 在 $A$ 里但不在 $B$ 里 | $x \in A \land x \notin B$ |
+| 补集 | $\overline{A}$ | 在全集中但不在 $A$ 里 | $x \in U \land x \notin A$ |
+
+<figure className="pd-figure pd-figure-wide">
+<SetOpsFigure />
+<figcaption>
+  图 2：阴影是「被这个运算选中的元素」。把四个格子连起来看，就是一张「且 / 或 / 不」的字典。<span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+</figcaption>
+</figure>
+
+补集三种写法都有人用：$\overline{A}$（上划线，多数中文教材）、$A^{c}$（上标 c）、$A'$。
+本站统一用上划线，实验台里为了排版写成 $U - A$，三种写法是同一件事。
+
+注意**差集是有方向的**：$A - B$ 是「A 里挖掉 B」，$B - A$ 是「B 里挖掉 A」，
+两者一般不同。而补集离不开全集 $U$——不指定全集谈「补」没有意义，
+这一点和「不指定论域谈量词」是同一类问题。
+
+## 先动手：自己拨一组集合
+
+下面这个实验台在全集 $\{1,2,3,4,5,6\}$ 上工作。你可以把任意元素放进或拿出 $A$、$B$、$C$，
+再挑一条恒等式，看左右两边各自算出什么。
+
+<SetAlgebraLab />
+
+<Callout variant="try" title="动手任务（约 5 分钟）">
+  1. 先停在「德摩根 1」上，随便点几个元素，确认两边**永远**相等。
+  2. 切到「分配律」，把 $C$ 清空（六个都不选），看两边同时变成 $\varnothing$ 或同时变成 $A \cap B$。
+  3. 切到「反例：交换律」，把 $A$、$B$ 拨成不一样的两组，看左右两边的「≠」。
+  4. 最后一问：为什么「反例」这一条在你的几十次点击里从没相等过？
+</Callout>
+
+## 运算律：一张表就够
+
+| 名字 | 式子 |
+| --- | --- |
+| 交换律 | $A \cup B = B \cup A$，$A \cap B = B \cap A$ |
+| 结合律 | $(A \cup B) \cup C = A \cup (B \cup C)$，交也一样 |
+| 分配律 | $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$，$A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ |
+| 幂等律 | $A \cup A = A$，$A \cap A = A$ |
+| 吸收律 | $A \cup (A \cap B) = A$，$A \cap (A \cup B) = A$ |
+| 德摩根律 | $\overline{A \cup B} = \overline{A} \cap \overline{B}$，$\overline{A \cap B} = \overline{A} \cup \overline{B}$ |
+| 补律 | $A \cup \overline{A} = U$，$A \cap \overline{A} = \varnothing$ |
+| 零元与单位元 | $A \cup \varnothing = A$，$A \cap U = A$，$A \cup U = U$，$A \cap \varnothing = \varnothing$ |
+
+这张表里除了分配律，其余都能用一句话解释。分配律值得多看一眼：
+它和 $a \times (b + c) = ab + ac$ 长得几乎一样，但集合里**交对并可分配、并对交也可分配**，
+而数的乘法对加法只有一个方向可分配（$a + bc$ 不能拆）。这一点不同，是集合与数的本质差别之一。
+
+## 德摩根律为什么成立
+
+它其实就是 1.3 那条命题等价式的换装：
+
+$$
+\lnot (p \lor q) \;\equiv\; \lnot p \land \lnot q
+$$
+
+「不在 $A \cup B$ 里」翻译成命题是「不（在 A 或 在 B）」，
+按等价式变成「不在 A **且** 不在 B」，也就是「在 $\overline{A}$ **且** 在 $\overline{B}$」，即 $\overline{A} \cap \overline{B}$。
+
+<Callout variant="define" title="所以集合运算是什么">
+  集合运算是**命题逻辑的图形版**：并 ↔ 或，交 ↔ 且，补 ↔ 否定。
+  第 1 章学过的等价式，逐条都能翻译成集合恒等式；反过来也算。这也是为什么
+  「逻辑必须在集合之前」——先把符号练熟，这里就只是换皮。
+</Callout>
+
+## 怎么证一个恒等式：双包含
+
+画图能帮你猜，但**图不能替你证**。标准做法是「任取一个元素，两边都推一遍」：
+
+设要证 $A - (B \cup C) = (A - B) \cap (A - C)$。
+
+**第一段：左边 $\subseteq$ 右边。** 任取 $x \in A - (B \cup C)$。
+按差集定义，$x \in A$ 且 $x \notin B \cup C$。
+「不在并集里」等价于「既不在 $B$ 也不在 $C$」（这就是德摩根）。
+于是 $x \in A$ 且 $x \notin B$，得 $x \in A - B$；同理 $x \in A - C$。
+两条同时成立，所以 $x \in (A - B) \cap (A - C)$。
+
+**第二段：右边 $\subseteq$ 左边。** 任取 $x \in (A - B) \cap (A - C)$。
+则 $x \in A - B$ 且 $x \in A - C$，即 $x \in A$ 且 $x \notin B$ 且 $x \notin C$。
+既然既不在 $B$ 也不在 $C$，就有 $x \notin B \cup C$，于是 $x \in A - (B \cup C)$。
+
+两段合起来，由双包含得两边相等。**每一段都只用定义，没有一步是「看图看出」的。**
+
+<Fold summary="为什么不能只画一张图就完事？">
+
+图只能覆盖你画出来的那一种情形。两个圆怎么摆、三个圆怎么叠，是有限几种；
+可集合的元素可以是任意对象，靠「图形位置」证明等于把结论预设在了画法里。
+
+更要紧的是：考试和工程里遇到的恒等式往往有 **4 个以上集合**，画不出来。
+双包含法不看图形，只看「$x$ 属不属于」，对多少个集合都一样走。
+
+</Fold>
+
+## 三个最容易出错的地方
+
+1. **差集不能交换**：$A - B$ 与 $B - A$ 一般不同。实验台最后那条「反例」就是给你踩一次的。
+2. **括号不能省**：$A \cup (B \cap C)$ 与 $(A \cup B) \cap C$ 是两回事，前者一般更大。
+3. **补集依赖全集**：同一个 $A$，在全集是「整数」和「实数」时补集完全不同。
+
+## 三个集合时，多算了几次
+
+回到开头那次体检。如果再加第三项（比如听力），直接写
+$\vert A \vert + \vert B \vert + \vert C \vert$ 会乱得多——两两重叠的被算两次，
+三项都重叠的被算三次又减三次，最后要加回来一次：
+
+$$
+\vert A \cup B \cup C \vert = \vert A \vert + \vert B \vert + \vert C \vert - \vert A \cap B \vert - \vert A \cap C \vert - \vert B \cap C \vert + \vert A \cap B \cap C \vert
+$$
+
+不用背符号，只要记住一句话：**加一次、减两次、加回三次**。
+数到第几层，就按那一层的重叠次数反复修。
+
+## 读完这一讲，你应该能
+
+- 把「且 / 或 / 不 / 但不在」四句话各自翻译成一个集合运算；
+- 看出 $A \cup (B \cap C)$ 与 $(A \cup B) \cap C$ 不是一回事，并举出反例；
+- 用双包含法写出 $A - (B \cup C) = (A - B) \cap (A - C)$ 的完整证明；
+- 算两个、三个集合的容斥，并说清每一步为什么加、为什么减。
+
+<Quiz
+  id="discrete-set-operations"
+  title="随堂检验"
+  questions={[
+    {
+      q: '全集是 {1,…,6}，A = {1,2}，B = {2,3}。A − B 与 B − A 分别是？',
+      options: ['{1} 与 {3}', '{3} 与 {1}', '{1,3} 与 ∅', '∅ 与 ∅'],
+      answer: 0,
+      explain:
+        'A − B 是从 A 里挖掉 B：{1,2} 去掉 2 得 {1}；B − A 是从 B 里挖掉 A：{2,3} 去掉 2 得 {3}。方向不同，结果就不同。',
+    },
+    {
+      q: '「不在 A 也不在 B」应该写成？',
+      options: [
+        '$\\overline{A \\cup B}$',
+        '$\\overline{A \\cap B}$',
+        '$\\overline{A} \\cup \\overline{B}$',
+        'A − B',
+      ],
+      answer: 0,
+      explain:
+        '「不在 A 也不在 B」= 两个都不在 = 不在并集里 = $\\overline{A \\cup B}$，也等于 $\\overline{A} \\cap \\overline{B}$。选项 C 的 $\\overline{A} \\cup \\overline{B}$ 表示「至少有一个不在」，范围更大。',
+    },
+    {
+      q: '某班 50 人，32 人会 Python，21 人会 JS，12 人两门都会。至少会一门的有几人？',
+      options: ['41', '53', '38', '44'],
+      answer: 0,
+      explain: '32 + 21 − 12 = 41。直接加得 53，比全班还多，多出来的正是被数两次的那 12 人。',
+    },
+  ]}
+/>
+
+下一讲换一个方向：集合与集合之间还能建立「对应关系」——把 $A$ 的每个元素配上 $B$ 的一个元素，
+这就是函数。它会用上这一讲的笛卡尔积，也会让「不重不漏」这句话第一次变得精确。
+
+<p>回到 <Link to="/docs/courses/discrete-math/sets">第 2 章 · 集合与函数</Link>。</p>

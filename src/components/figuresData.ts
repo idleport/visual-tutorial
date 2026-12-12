@@ -1117,3 +1117,36 @@ export function summarizeSet(a: readonly string[], b: readonly string[]): SetSum
 export function subsetLabel(subset: readonly string[]): string {
   return subset.length === 0 ? '∅' : `{${subset.join(', ')}}`;
 }
+
+/* ==================================================================
+ * 离散数学 2.2：容斥原理的体检数据
+ * 三条数字（全班、近视、牙齿不齐、两项都有）是图与讲义共用的唯一来源，
+ * 并集与「两项都没有」全部由它们算出来，不手写。
+ * ================================================================== */
+
+export const SET_SURVEY = {
+  total: 45,
+  myopic: 34,
+  teeth: 26,
+  both: 18,
+} as const;
+
+/** 至少一项 = |A| + |B| − |A∩B| */
+export const SET_SURVEY_UNION =
+  SET_SURVEY.myopic + SET_SURVEY.teeth - SET_SURVEY.both;
+
+/** 两项都没有 = 总数 − 至少一项 */
+export const SET_SURVEY_NEITHER = SET_SURVEY.total - SET_SURVEY_UNION;
+
+export type SurveyBar = {key: string; label: string; n: number};
+
+export const SET_SURVEY_BARS: readonly SurveyBar[] = [
+  {key: 'myopic', label: '近视', n: SET_SURVEY.myopic},
+  {key: 'teeth', label: '牙齿不齐', n: SET_SURVEY.teeth},
+  {key: 'both', label: '两项都有', n: SET_SURVEY.both},
+  {key: 'union', label: '至少有一项', n: SET_SURVEY_UNION},
+  {key: 'neither', label: '两项都没有', n: SET_SURVEY_NEITHER},
+];
+
+/** 条形图最长的条：用来把像素宽度按比例分配 */
+export const SET_SURVEY_MAX = Math.max(...SET_SURVEY_BARS.map((bar) => bar.n));

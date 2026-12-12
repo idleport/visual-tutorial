@@ -1,30 +1,239 @@
 ---
-title: 补码加减与溢出判定
+title: 一台只会加法的机器，怎么算减法
 sidebar_label: 2.1 补码加减与溢出判定
 slug: /csarch/arithmetic/add-sub
 sidebar_position: 21
-description: 减法怎样变成加法、符号位为什么能一起参与运算、溢出与进位是两件事。
+description: 用 4 位加法器实验台看懂补码加减：全加器怎样进位、减法为什么变成加法、进位与溢出为什么是两件事。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import AdderLab from '@site/src/components/AdderLab';
 import Link from '@docusaurus/Link';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="1.1 二进制与补码" tools="待定" />
+<LessonMeta time="18 分钟" level="原理 + 动手" prereq="1.1 二进制与补码" tools="点开关 + 看读数" />
 
 <p className="lesson-lead">
-  硬件里其实没有减法器。<strong>补码把减法变成加法</strong>，这一节讲清「怎样变」和「变完怎么判断结果错了」。
+  先出一道口算题：<strong>5 + 3</strong>。两个正数，小学生都会。
+  可你把下面实验台的开关拨到这一组，它会告诉你答案是 <strong>−8</strong>，旁边还亮着一个红字：溢出。
+  这不是 bug。这一讲就回答三件事：机器为什么没有减法器也能算减法、进位是怎么一位一位传过去的、
+  以及<strong>什么时候结果已经不可信</strong>。
 </p>
 
-## 本节要讲什么
+## 先玩：把两个数加给你看
 
-- 补码加减：a − b 就是 a + (−b)，符号位与数值位一起算
-- 进位与溢出：最高位进位不等于溢出，两者必须分开看
-- 溢出判定：正加正得负、负加负得正；也可以用最高位进位异或次高位进位
-- 减法器的实现：被减数各位取反、末位加 1，复用同一套加法器
+实验台里有两个 4 位数，每一位都能点。下面那排小方块是**四级全加器**，它们串成一条链——
+右边的进位交给左边，左边算完再把进位交出去。进位链就是这个样子。
 
-<Callout variant="insight" title="内容即将上线">
-  本节讲义、例题与练习正在整理，敬请期待。
+<AdderLab />
+
+<Callout variant="try" title="动手任务（约 4 分钟）">
+  1. 先看默认那组 **5 + 3**：结果位是 1000，按补码读出来是 −8。记住这个奇怪的答案，后面会解释。
+  2. 点 A 的开关，把它拨成 **0111（7）**，B 也拨成 7。看结果和 c₄、c₃ 两个进位分别是什么。
+  3. 切到 **减法 A − B**，观察 B 那排数字**自己全部翻了个面**，同时进位链最右边的 c₀ 变成了 1。
+  4. 把 A 拨成 1111（−1），B 也拨成 1111，切回加法：结果是 −2，c₄ = 1，但**没有溢出**。这一条最容易被记反。
 </Callout>
+
+## 一位加法器：三个输入，两个输出
+
+机器做加法，靠的是一个叫**全加器**的小电路。它只处理一位，但要想清楚三个输入：
+
+- 这一位的两个加数 $a$、$b$；
+- **从右边传过来的进位** $c$。
+
+输出也是两个：这一位的结果 $s$，以及**要交给左边的进位** $c'$。
+
+<figure className="pd-figure pd-figure-wide">
+<svg viewBox="0 0 580 250" width="100%" role="img" aria-label="一位全加器的输入与输出">
+  <rect x="196" y="46" width="196" height="124" rx="18" fill="none" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.8" />
+  <text x="294" y="104" textAnchor="middle" fontSize="22" fill="currentColor">一位全加器</text>
+  <text x="294" y="134" textAnchor="middle" fontSize="15" fill="currentColor" fillOpacity="0.72">3 个输入 · 2 个输出</text>
+  <text x="112" y="72" textAnchor="end" fontSize="21" fill="currentColor">a</text>
+  <line x1="122" y1="66" x2="190" y2="66" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.8" />
+  <text x="112" y="106" textAnchor="end" fontSize="21" fill="currentColor">b</text>
+  <line x1="122" y1="100" x2="190" y2="100" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.8" />
+  <text x="112" y="140" textAnchor="end" fontSize="21" fill="currentColor">c（进位）</text>
+  <line x1="122" y1="134" x2="190" y2="134" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.8" />
+  <line x1="392" y1="90" x2="420" y2="90" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.8" />
+  <text x="428" y="98" textAnchor="start" fontSize="21" fill="currentColor">s（本位和）</text>
+  <line x1="392" y1="134" x2="420" y2="134" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.8" />
+  <text x="428" y="142" textAnchor="start" fontSize="21" fill="currentColor">c′（进位）</text>
+  <text x="290" y="216" textAnchor="middle" fontSize="17" fill="currentColor" fillOpacity="0.8">s = a ⊕ b ⊕ c　　c′ = 三者中至少两个为 1</text>
+</svg>
+<figcaption>图 1：全加器只管一位，但要把「进来的进位」和「出去的进位」都算清楚。<span className="pd-figure-hint">（图较宽，可左右滑动看全）</span></figcaption>
+</figure>
+
+两条规则，记住就够用了：
+
+- **本位和**：三个输入里有奇数个 1，本位就是 1（这叫异或）。
+- **进位**：三个输入里**至少两个**是 1，就往左送一个进位（相当于"多数表决"）。
+
+<Callout variant="define" title="为什么这么定？">
+  一位上最多出现 1 + 1 + 1 = 3，用二进制写是 11——低位留 1，高位进 1。
+  所以"和为 1"和"进位为 1"正好把 3 拆成两部分：这和十进制里 7 + 5 = 12、写 2 进 1 是同一件事。
+</Callout>
+
+## 四位串起来：进位链
+
+真机器不会只加一位。四个全加器首尾相接，就成了 4 位加法器：
+
+<figure className="pd-figure pd-figure-wide">
+<svg viewBox="0 0 584 244" width="100%" role="img" aria-label="4 位行波进位加法器的进位链">
+  <g fill="none" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.8">
+    <rect x="36" y="80" width="110" height="86" rx="16" />
+    <rect x="170" y="80" width="110" height="86" rx="16" />
+    <rect x="304" y="80" width="110" height="86" rx="16" />
+    <rect x="438" y="80" width="110" height="86" rx="16" />
+  </g>
+  <g fontSize="27" fill="currentColor" textAnchor="middle">
+    <text x="91" y="124">FA<tspan fontSize="19" dy="7">3</tspan></text>
+    <text x="225" y="124">FA<tspan fontSize="19" dy="7">2</tspan></text>
+    <text x="359" y="124">FA<tspan fontSize="19" dy="7">1</tspan></text>
+    <text x="493" y="124">FA<tspan fontSize="19" dy="7">0</tspan></text>
+  </g>
+  <g fontSize="20" fill="currentColor" textAnchor="middle" fillOpacity="0.85">
+    <text x="91" y="152">s<tspan fontSize="14" dy="5">3</tspan></text>
+    <text x="225" y="152">s<tspan fontSize="14" dy="5">2</tspan></text>
+    <text x="359" y="152">s<tspan fontSize="14" dy="5">1</tspan></text>
+    <text x="493" y="152">s<tspan fontSize="14" dy="5">0</tspan></text>
+  </g>
+  <g stroke="currentColor" strokeOpacity="0.6" strokeWidth="1.8">
+    <line x1="438" y1="60" x2="420" y2="60" />
+    <line x1="304" y1="60" x2="286" y2="60" />
+    <line x1="170" y1="60" x2="152" y2="60" />
+    <line x1="36" y1="60" x2="20" y2="60" />
+    <line x1="576" y1="60" x2="556" y2="60" />
+  </g>
+  <g fill="currentColor">
+    <polygon points="410,60 422,53 422,67" />
+    <polygon points="276,60 288,53 288,67" />
+    <polygon points="142,60 154,53 154,67" />
+    <polygon points="10,60 22,53 22,67" />
+    <polygon points="546,60 558,53 558,67" />
+  </g>
+  <g fontSize="21" fill="currentColor" textAnchor="middle">
+    <text x="427" y="38">c<tspan fontSize="14" dy="6">1</tspan></text>
+    <text x="293" y="38">c<tspan fontSize="14" dy="6">2</tspan></text>
+    <text x="159" y="38">c<tspan fontSize="14" dy="6">3</tspan></text>
+    <text x="27" y="38">c<tspan fontSize="14" dy="6">4</tspan></text>
+    <text x="565" y="38">c<tspan fontSize="14" dy="6">0</tspan></text>
+  </g>
+  <g fontSize="17" fill="currentColor" textAnchor="middle" fillOpacity="0.8">
+    <text x="91" y="200">符号位</text>
+    <text x="493" y="200">最低位</text>
+    <text x="292" y="234" fillOpacity="0.6">每一位都要等右边算完，位数越多等得越久</text>
+  </g>
+</svg>
+<figcaption>
+  图 2：4 位行波进位加法器。数字写在纸上是左高右低，进位却是从右往左来的——
+  所以叫「行波进位」。<span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+</figcaption>
+</figure>
+
+这也是它名字的来历：进位像水波一样，从最低位一路推到最高位。代价很实在——
+**32 位加法器就要串 32 级**，最高位必须等前面 31 级都算完。所以真实 CPU 会想办法"预判"进位，
+或者乾脆把多条这样的链排起来错开干活——那是第 5 章流水线要讲的事。
+
+## 减法：把 B 翻个面，再补一个 1
+
+现在回到那个问题：硬件里没有减法器，怎么算 $a - b$？
+
+补码已经替你想好了。因为在补码里，**减去一个数等于加上它的相反数**，而相反数的求法是"取反加一"：
+
+$$
+a - b \;=\; a + (\sim b) + 1
+$$
+
+拆成两个动作，正好都是加法器会做的事：
+
+1. 把 B 的每一位**取反**（0 变 1、1 变 0）——用一排非门就能做到，不需要新电路；
+2. 把进位链最右边的初始进位 **c₀ 置 1**——这就是那个"+1"。
+
+<Callout variant="insight" title="所以只需要一套电路">
+  加法时 c₀ = 0、B 原样送进去；减法时 c₀ = 1、B 先过一排非门。
+  两种运算共用同一条进位链，只是入口的两个开关位置不同。实验台里切到减法，你看到的就是这两个动作。
+</Callout>
+
+## 进位不等于溢出
+
+这是本节最容易记反的一处。**c₄（最高位往外冒的进位）和溢出（OV）是两件事**：
+
+| 现象 | 它说明什么 | 谁该关心 |
+| --- | --- | --- |
+| c₄ = 1 | 无符号角度看，和超过了 4 位能装下的最大值 | 把数当**无符号**用时（比如地址、计数） |
+| OV = 1 | 有符号角度看，结果的正负已经不对了 | 把数当**有符号**用时（比如温度、坐标） |
+
+判定方法只有一句：**进入符号位的进位 c₃，和符号位产生的进位 c₄，两者不同就溢出**。
+
+四个例子，用手就能验：
+
+| 运算 | 结果位 | c₃ | c₄ | OV | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| 5 + 3 | 1000 | 1 | 0 | 1 | 真值 8 超出 7，读出来成了 −8 |
+| 7 + 7 | 1110 | 1 | 0 | 1 | 真值 14，读出来成了 −2 |
+| −4 + (−4) | 1000 | 1 | 1 | 0 | 真值 −8，正好在范围内，c₄ 有 1 也不影响 |
+| −8 + (−1) | 0111 | 0 | 1 | 1 | 真值 −9，读出来成了 7 |
+
+注意第三行和第四行：**c₄ 都是 1，但一个不溢出、一个溢出**。这就是为什么不能拿 c₄ 当溢出标志。
+
+<Fold summary="为什么「c₃ 与 c₄ 不同」就等于溢出？">
+
+把符号位单独看：两个加数的符号位相同（同正或同负），结果的符号却反了，就是溢出。
+
+- 正 + 正：符号位是 0 + 0，正常应该得 0；若 c₃ = 1 把它顶成 1，结果变负 → 溢出，此时 c₄ 必为 0。
+- 负 + 负：符号位是 1 + 1，正常应该得 1（还要吃掉一个进位）；若 c₃ = 0，结果变 0 → 溢出，此时 c₄ 必为 1。
+
+两种情况下 c₃ 与 c₄ 都恰好相反；没溢出时两者相同。所以一个异或门就能判溢出。
+
+</Fold>
+
+<Callout variant="try" title="再验一次">
+  回到实验台，把 A、B 都拨成 **1111（−1）**，用加法：结果 1110 = −2，c₄ = 1、c₃ = 1，不溢出。
+  再拨成 **1000（−8）与 1111（−1）**：结果 0111 = 7，c₄ = 1、c₃ = 0，溢出。
+  同样"往外面冒了一个进位"，一个可信、一个不可信——差别只在 c₃。
+</Callout>
+
+## 读完这一讲，你应该能
+
+- 说出全加器的三个输入、两个输出，并写出"至少两个 1 才进位"这条规则；
+- 解释为什么减法不需要单独的电路，只是 B 取反、把 c₀ 置 1；
+- 分清 c₄ 与 OV：一个给无符号数用，一个给有符号数用；
+- 拿任意一组 4 位数，用实验台读出结果并判断它可不可信。
+
+<Quiz
+  id="csarch-addsub"
+  title="随堂检验"
+  questions={[
+    {
+      q: '4 位补码下 0111 + 0001 的结果是？',
+      options: ['1000，且溢出', '1000，不溢出', '0000，不溢出', '1111，溢出'],
+      answer: 0,
+      explain:
+        '7 + 1 = 8，超出了 4 位补码的上界 7，结果位是 1000，按补码读成 −8，溢出位为 1。',
+    },
+    {
+      q: '硬件算 A − B 时，实际送进加法器的是什么？',
+      options: [
+        'A 与 B，c₀ = 0',
+        'A 与 B 的按位取反，c₀ = 1',
+        'A 的按位取反与 B，c₀ = 1',
+        'A 与 B，c₀ = 1',
+      ],
+      answer: 1,
+      explain: '补码里 a − b = a + (~b) + 1：B 取反后与原码相加，再把初始进位 c₀ 置 1 就完成了那个 +1。',
+    },
+    {
+      q: '−4 + (−4) 在 4 位补码里结果是 1000（−8），c₄ = 1。它溢出吗？',
+      options: ['溢出，因为 c₄ = 1', '不溢出，因为 −8 在表示范围内', '溢出，因为结果是负数', '无法判断'],
+      answer: 1,
+      explain:
+        '真值 −8 正好是 4 位补码能表示的最小值，结果没错。此时 c₃ = 1、c₄ = 1，两者相同，所以 OV = 0——这正是"进位不等于溢出"。',
+    },
+  ]}
+/>
+
+下一讲换个方向：数字不只要相加，还要**左右挪位**——移位。它看着比加法简单，却是乘除法的基础。
 
 <p>回到 <Link to="/docs/csarch/arithmetic">第 2 章 · 运算方法与运算器</Link>。</p>

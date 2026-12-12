@@ -38,6 +38,11 @@ import {
   wrongExistsWitnesses,
   EXPAND_DEMO,
   EXPAND_DEMO_AND,
+  SET_SURVEY,
+  SET_SURVEY_BARS,
+  SET_SURVEY_MAX,
+  SET_SURVEY_UNION,
+  SET_SURVEY_NEITHER,
   EXPAND_DEMO_OR,
   NESTED_SAMPLES,
   quantify,
@@ -523,6 +528,27 @@ for (const sample of NESTED_SAMPLES) {
   if (Math.abs(0.1 - lo - 0.0375) > 1e-12 || Math.abs(hi - 0.1 - 0.025) > 1e-12) {
     fail('定点：1/10 的误差应为 0.0375 与 0.025');
   }
+}
+
+// ---------- 离散数学 2.2：容斥条形图 ----------
+// 两条大字（42 与 3）都是算出来的，不是画的时候写死的；这里倒回去核对一遍。
+if (SET_SURVEY_UNION !== SET_SURVEY.myopic + SET_SURVEY.teeth - SET_SURVEY.both) {
+  fail('容斥：并集应等于 34 + 26 − 18');
+}
+if (SET_SURVEY_NEITHER !== SET_SURVEY.total - SET_SURVEY_UNION) {
+  fail('容斥：两项都没有应等于 45 − 42');
+}
+if (SET_SURVEY_UNION !== 42 || SET_SURVEY_NEITHER !== 3) {
+  fail('容斥：讲义里的 42 与 3 必须与数据一致');
+}
+if (SET_SURVEY_BARS.find((b) => b.key === 'union')?.n !== SET_SURVEY_UNION) {
+  fail('容斥图：并集那根条与并集数字不一致');
+}
+if (SET_SURVEY_MAX !== SET_SURVEY_UNION) {
+  fail('容斥图：最长条应是并集那根');
+}
+for (const bar of SET_SURVEY_BARS) {
+  if (bar.n < 0 || bar.n > SET_SURVEY.total) fail(`容斥图：${bar.label} 的数值超出全班人数`);
 }
 
 if (errors.length > 0) {

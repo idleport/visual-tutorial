@@ -11,6 +11,9 @@ import {
   isSubset,
   subsetWitness,
   MEMBERSHIP_CASES,
+  SET_SURVEY,
+  SET_SURVEY_BARS,
+  SET_SURVEY_MAX,
 } from './figuresData';
 
 /**
@@ -390,6 +393,186 @@ export function CartesianFigure() {
         <text x="546" y="212" className={styles.caseNote}>
           (1, a) ≠ (a, 1)
         </text>
+      </svg>
+    </div>
+  );
+}
+
+/* ==================================================================
+ * 离散数学 2.2 图 1：四个基本运算各盖住哪一块
+ * ================================================================== */
+
+type OpPanel = {
+  key: 'union' | 'intersect' | 'diff' | 'complement';
+  title: string;
+  sub: string;
+};
+
+const OP_PANELS: readonly OpPanel[] = [
+  {key: 'union', title: 'A ∪ B', sub: '至少在一个里'},
+  {key: 'intersect', title: 'A ∩ B', sub: '同时在两个里'},
+  {key: 'diff', title: 'A − B', sub: '在 A 里、不在 B 里'},
+  {key: 'complement', title: 'A ∪ B', sub: '两个都不在（补集）'},
+];
+
+export function SetOpsFigure() {
+  const PW = 168;
+  const PY = 66;
+  const PW_IN = 152;
+  const PH_IN = 132;
+  const R = 40;
+  const CY = 122;
+
+  return (
+    <div className={styles.wrap}>
+      <svg className={styles.svg} viewBox="0 0 720 230" role="img" aria-label="四种集合运算各覆盖文氏图的哪一块：并集、交集、差集与补集">
+        {OP_PANELS.map((panel, index) => {
+          const x = 12 + index * (PW + 12);
+          const cxA = x + PW_IN / 2 - 16;
+          const cxB = x + PW_IN / 2 + 16;
+          const boxX = x + 8;
+          const clipId = `sop-clip-${panel.key}`;
+          const maskId = `sop-mask-${panel.key}`;
+          return (
+            <g key={panel.key}>
+              <defs>
+                <clipPath id={clipId}>
+                  <circle cx={cxB} cy={CY} r={R} />
+                </clipPath>
+                {panel.key === 'union' ? (
+                  <mask id={`sop-union-${panel.key}`}>
+                    <circle cx={cxA} cy={CY} r={R} fill="#fff" />
+                    <circle cx={cxB} cy={CY} r={R} fill="#fff" />
+                  </mask>
+                ) : null}
+                <mask id={maskId}>
+                  <rect x={boxX} y={PY} width={PW_IN} height={PH_IN} rx={12} fill="#fff" />
+                  {panel.key === 'diff' ? (
+                    <circle cx={cxB} cy={CY} r={R} fill="#000" />
+                  ) : null}
+                  {panel.key === 'complement' ? (
+                    <>
+                      <circle cx={cxA} cy={CY} r={R} fill="#000" />
+                      <circle cx={cxB} cy={CY} r={R} fill="#000" />
+                    </>
+                  ) : null}
+                </mask>
+              </defs>
+
+              <text x={x + PW_IN / 2} y={36} textAnchor="middle" fontSize="21" fontWeight="700" fill="currentColor">
+                {panel.title}
+              </text>
+              {panel.key === 'complement' ? (
+                <line
+                  x1={x + PW_IN / 2 - 31}
+                  y1={20}
+                  x2={x + PW_IN / 2 + 31}
+                  y2={20}
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+              ) : null}
+              <text x={x + PW_IN / 2} y={55} textAnchor="middle" fontSize="15" fill="currentColor" fillOpacity="0.7">
+                {panel.sub}
+              </text>
+
+              <rect x={boxX} y={PY} width={PW_IN} height={PH_IN} rx={12} className={styles.universe} />
+
+              {panel.key === 'union' ? (
+                <rect
+                  x={boxX}
+                  y={PY}
+                  width={PW_IN}
+                  height={PH_IN}
+                  rx={12}
+                  className={styles.shade}
+                  mask={`url(#sop-union-${panel.key})`}
+                />
+              ) : null}
+              {panel.key === 'intersect' ? (
+                <circle cx={cxA} cy={CY} r={R} className={styles.shade} clipPath={`url(#${clipId})`} />
+              ) : null}
+              {panel.key === 'diff' ? (
+                <circle cx={cxA} cy={CY} r={R} className={styles.shade} mask={`url(#${maskId})`} />
+              ) : null}
+              {panel.key === 'complement' ? (
+                <rect
+                  x={boxX}
+                  y={PY}
+                  width={PW_IN}
+                  height={PH_IN}
+                  rx={12}
+                  className={styles.shade}
+                  mask={`url(#${maskId})`}
+                />
+              ) : null}
+
+              <circle cx={cxA} cy={CY} r={R} className={styles.ring} />
+              <circle cx={cxB} cy={CY} r={R} className={styles.ring} />
+              <text x={cxA - 34} y={CY - R + 26} fontSize="18" fontWeight="700" fill="currentColor">
+                A
+              </text>
+              <text x={cxB + 16} y={CY - R + 26} fontSize="18" fontWeight="700" fill="currentColor">
+                B
+              </text>
+              <text x={boxX + 10} y={PY + 18} fontSize="15" fill="currentColor" fillOpacity="0.6">
+                U
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/* ==================================================================
+ * 离散数学 2.2 图 2：容斥原理为什么要把「两项都有」减掉一次
+ * 数字全部来自 figuresData 的 SET_SURVEY_*，与讲义正文同一份。
+ * ================================================================== */
+
+export function SurveyBarsFigure() {
+  const labelW = 150;
+  const barMax = 400;
+  const barH = 26;
+  const gap = 12;
+  const top = 46;
+  const height = top + SET_SURVEY_BARS.length * (barH + gap) + 14;
+
+  return (
+    <div className={styles.wrap}>
+      <svg
+        className={styles.svg}
+        viewBox={`0 0 720 ${height}`}
+        role="img"
+        aria-label="容斥原理条形图：全班 45 人里近视 34 人、牙齿不齐 26 人、两项都有 18 人，所以至少有一项 42 人，两项都没有 3 人"
+      >
+        <text x={12} y={24} fontSize="17" fill="currentColor" fillOpacity="0.75">
+          全班 {SET_SURVEY.total} 人：把两项都算上，再减掉重复数的 {SET_SURVEY.both} 个人
+        </text>
+        {SET_SURVEY_BARS.map((bar, index) => {
+          const y = top + index * (barH + gap);
+          const width = Math.round((bar.n / SET_SURVEY_MAX) * barMax);
+          const highlight = bar.key === 'union' || bar.key === 'neither';
+          return (
+            <g key={bar.key}>
+              <text x={12} y={y + barH - 7} fontSize="17" fill="currentColor" fillOpacity="0.85">
+                {bar.label}
+              </text>
+              <rect
+                x={labelW}
+                y={y}
+                width={width}
+                height={barH}
+                rx={6}
+                className={highlight ? styles.barStrong : styles.barSoft}
+              />
+              <text x={labelW + width + 10} y={y + barH - 7} fontSize="18" fontWeight="700" fill="currentColor">
+                {bar.n}
+              </text>
+            </g>
+          );
+        })}
       </svg>
     </div>
   );

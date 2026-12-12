@@ -1,0 +1,249 @@
+.operands {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.operand {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.operandHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.operandLabel {
+  font-family: var(--dsh-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--dsh-muted);
+  text-transform: uppercase;
+}
+
+.operandValue {
+  font-family: var(--dsh-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.dice {
+  margin-left: auto;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsh-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.dice:hover {
+  border-color: var(--dsh-brand);
+  color: var(--dsh-brand);
+}
+
+.bits {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.bit {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.45rem 0.2rem;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 10px;
+  background: var(--dsh-surface);
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.bit:hover {
+  border-color: var(--dsh-brand);
+}
+
+.bitOn {
+  border-color: var(--dsh-brand);
+  background: var(--dsh-brand-soft);
+}
+
+.bitGhost {
+  cursor: default;
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.bitGhost:hover {
+  border-color: var(--dsh-line-strong);
+}
+
+.bitIndex {
+  font-size: 0.8rem;
+  color: var(--dsh-muted);
+  white-space: nowrap;
+}
+
+.bitValue {
+  font-family: var(--dsh-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--dsh-ink);
+}
+
+.bitOn .bitValue {
+  color: var(--dsh-brand);
+}
+
+.bitWeight {
+  font-family: var(--dsh-mono);
+  font-size: 0.8rem;
+  color: var(--dsh-muted);
+}
+
+.chainLabel {
+  margin: 1.15rem 0 0.5rem;
+  font-size: 1rem;
+  color: var(--dsh-muted);
+}
+
+.chain {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.chainCell {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.55rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 10px;
+  background: var(--dsh-surface-2);
+  font-family: var(--dsh-mono);
+}
+
+.cellHead {
+  font-size: 0.9rem;
+  color: var(--dsh-muted);
+  letter-spacing: 0.06em;
+}
+
+.cellRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  font-size: 1.05rem;
+  color: var(--dsh-ink-soft);
+}
+
+.cellRow b {
+  color: var(--dsh-ink);
+}
+
+.cellSum {
+  margin-top: 0.15rem;
+  padding-top: 0.2rem;
+  border-top: 1px dashed var(--dsh-line-strong);
+}
+
+.cellOut {
+  margin-top: 0.1rem;
+  font-size: 0.9rem;
+  color: var(--dsh-muted);
+}
+
+.inverted {
+  color: var(--dsh-amber) !important;
+}
+
+.readoutV.mono,
+.mono {
+  font-family: var(--dsh-mono);
+  letter-spacing: 0.08em;
+}
+
+.good {
+  color: var(--dsh-teal) !important;
+}
+
+.bad {
+  color: var(--dsh-x) !important;
+}
+
+.carryLine {
+  margin: 0.9rem 0 0.4rem;
+  font-family: var(--dsh-mono);
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--dsh-ink-soft);
+}
+
+.warn {
+  color: var(--dsh-x);
+  font-family: inherit;
+}
+
+.ok {
+  color: var(--dsh-teal);
+  font-family: inherit;
+}
+
+@media (max-width: 560px) {
+  .chain {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bitValue {
+    font-size: 1.5rem;
+  }
+
+  .bitIndex {
+    font-size: 0.68rem;
+  }
+}
+
+/* 四个读数：不复用共享实验台那套偏小的字号，这里按本页的字重排一版 */
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.readout {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 11px;
+  background: var(--dsh-surface-2);
+}
+
+.readoutK {
+  font-size: 0.85rem;
+  color: var(--dsh-muted);
+  line-height: 1.45;
+}
+
+.flag {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.readoutV {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}

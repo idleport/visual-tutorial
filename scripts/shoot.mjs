@@ -164,7 +164,29 @@ if (SCAN_ONLY) {
 
 /* ---------------- 正常模式 ---------------- */
 const cfg = fs.readFileSync(path.join(ROOT, 'docusaurus.config.ts'), 'utf8');
-const baseUrl = (cfg.match(/baseUrl:\s*'([^']+)'/) || [, '/'])[1];
+
+/**
+ * 取 baseUrl。配置里可能写成字面量，也可能是指向常量的引用
+ * （2026-12-12 改成 baseUrl: SITE_BASE_URL 之后，旧的正则静默退回 '/'，
+ * 于是每次都截到 404 页却仍然报「干净」——这里必须认常量，取不到就直接报错）。
+ */
+function readBaseUrl(text) {
+  const direct = text.match(/baseUrl:\s*'([^']+)'/);
+  if (direct) return direct[1];
+  const ref = text.match(/baseUrl:\s*([A-Za-z_$][\w$]*)\s*,/);
+  if (ref) {
+    const name = ref[1].replace(/\$/g, '\\$');
+    const decl = text.match(new RegExp(`const\\s+${name}\\s*=\\s*'([^']+)'`));
+    if (decl) return decl[1];
+  }
+  return null;
+}
+
+const baseUrl = readBaseUrl(cfg);
+if (!baseUrl) {
+  console.error('❌ 读不到 docusaurus.config.ts 里的 baseUrl（既不是字面量，也找不到对应常量）');
+  process.exit(2);
+}
 const baseName = baseUrl.replace(/^\/|\/$/g, '') || 'site';
 
 if (!fs.existsSync(path.join(ROOT, 'build'))) {
@@ -215,7 +237,11 @@ async function waitForServer(url, timeoutMs = 12000) {
   while (Date.now() - t0 < timeoutMs) {
     try {
       const res = await fetch(url);
-      if (res.ok) return true;
+      if (res.ok) {
+        // 只认 200 不够：目录列表也是 200。首页必须真能读到站点标题。
+        const body = await res.text();
+        if (body.includes('可视化教程')) return true;
+      }
     } catch {}
     await sleep(150);
   }

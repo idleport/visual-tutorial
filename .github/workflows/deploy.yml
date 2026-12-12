@@ -67,6 +67,12 @@ jobs:
       - name: Verify interactive lab math
         run: pnpm verify:interactive
 
+      - name: Verify 4-bit adder logic
+        run: pnpm verify:adder
+
+      - name: Verify set algebra identities
+        run: pnpm verify:set
+
       - name: Verify PyRunner examples (MicroPython vs CPython)
         run: pnpm verify:python
 

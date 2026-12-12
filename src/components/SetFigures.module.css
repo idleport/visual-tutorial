@@ -215,3 +215,24 @@
   font-size: 11.5px;
   font-family: var(--dsh-mono, monospace);
 }
+
+/* ---------- 2.2：运算覆盖区域与容斥条形图 ---------- */
+.shade {
+  fill: var(--dsh-brand);
+  opacity: 0.28;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--dsh-brand);
+  stroke-width: 1.6;
+}
+
+.barSoft {
+  fill: color-mix(in srgb, var(--dsh-brand) 22%, transparent);
+}
+
+.barStrong {
+  fill: var(--dsh-brand);
+  opacity: 0.75;
+}

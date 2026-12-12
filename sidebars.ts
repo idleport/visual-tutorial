@@ -340,6 +340,7 @@ const discreteMathSidebar: SidebarsConfig['discrete-math'] = [
     items: [
       {type: 'doc', id: 'courses/discrete-math/sets', label: '本章导览'},
       'courses/discrete-math/sets/set-basics',
+      'courses/discrete-math/sets/set-operations',
     ],
   },
   'courses/discrete-math/number-theory',
