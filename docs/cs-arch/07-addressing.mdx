@@ -1,0 +1,33 @@
+---
+title: 指令格式与寻址方式
+sidebar_label: 07 · 指令格式与寻址方式
+slug: /csarch/addressing
+sidebar_position: 8
+description: 计算机组成原理第 4 章：指令的字段组成、定长与变长指令、立即数/直接/间接/寄存器/变址/相对寻址，内容待填充。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="06 指令执行" tools="待定" />
+
+<p className="lesson-lead">
+  同一条加法，操作数可以在指令里、在寄存器里、在内存某处——「去哪儿找操作数」就是寻址方式。
+  它决定了指令多长、能寻多大地址、以及编译器怎么生成代码。
+</p>
+
+## 本章要讲什么
+
+- 指令的字段：操作码、操作数、寻址方式位
+- 定长指令与变长指令的取舍（RISC 与 CISC 的典型差别）
+- 常见寻址：立即、直接、间接、寄存器、寄存器间接、变址、相对、堆栈
+- 有效地址的计算与指令长度
+- 扩展操作码：用短操作码换更多指令
+- 从汇编一行看寻址方式怎么被写出来
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/intro">计算机组成原理导览</Link>。</p>

@@ -702,6 +702,68 @@ chk("py-2.1-浅拷贝陷阱", "[[0]*3]*2 两行共享；推导式建表各行独
     and (lambda a: (a[0].__setitem__(0, 9), a[1][0])[1])([[0] * 3 for _ in range(2)]) == 0)
 
 
+# ===================== 计算机组成原理 02 · 小数表示 =====================
+import struct
+from fractions import Fraction
+
+
+def _f32_bits(v):
+    return struct.unpack(">I", struct.pack(">f", v))[0]
+
+
+def _f32_value(bits):
+    """按 IEEE 754 单精度把位模式还原成精确有理数（NaN/Inf 返回 None）。"""
+    sign = bits >> 31
+    exp = (bits >> 23) & 0xFF
+    frac = bits & 0x7FFFFF
+    if exp == 0xFF:
+        return None
+    mant = frac if exp == 0 else (1 << 23) + frac
+    e2 = -149 if exp == 0 else exp - 127 - 23
+    value = Fraction(mant) * Fraction(2) ** e2
+    return -value if sign else value
+
+
+def _fraction_bits(value, steps):
+    """乘 2 取整的二进制展开，用 Fraction 保证精确。"""
+    frac = Fraction(value)
+    bits = []
+    for _ in range(steps):
+        frac *= 2
+        bit = int(frac)
+        bits.append(bit)
+        frac -= bit
+    return bits
+
+
+chk("csarch-02-0.1位模式", "0.1 的单精度位模式是 0x3DCCCCCD",
+    lambda: _f32_bits(0.1) == 0x3DCCCCCD)
+chk("csarch-02-1与-2", "1.0 = 0x3F800000，−2.0 = 0xC0000000",
+    lambda: _f32_bits(1) == 0x3F800000 and _f32_bits(-2) == 0xC0000000)
+chk("csarch-02-0.1精确值", "0.1 存进去的精确值 = 0.100000001490116119384765625",
+    lambda: _f32_value(_f32_bits(0.1))
+    == Fraction(100000001490116119384765625, 10 ** 27))
+chk("csarch-02-0.5", "0.5 存得准（精确 1/2）",
+    lambda: _f32_value(_f32_bits(0.5)) == Fraction(1, 2))
+chk("csarch-02-0.1+0.2", "双精度 0.1 + 0.2 ≠ 0.3",
+    lambda: (0.1 + 0.2) != 0.3 and abs((0.1 + 0.2) - 0.3) < 1e-16)
+chk("csarch-02-大数吃小数", "单精度 2²⁴+1 = 2²⁴，但 2²³+1 仍可表示",
+    lambda: _f32_bits(2 ** 24 + 1) == _f32_bits(2 ** 24)
+    and _f32_bits(2 ** 23 + 1) != _f32_bits(2 ** 23))
+chk("csarch-02-偏置", "偏置 = 2^(阶码位数−1) − 1：单精度 127、双精度 1023",
+    lambda: 2 ** (8 - 1) - 1 == 127 and 2 ** (11 - 1) - 1 == 1023)
+chk("csarch-02-范围", "最小非规格化 2⁻¹⁴⁹，最小规格化 2⁻¹²⁶，最大规格化 (2−2⁻²³)·2¹²⁷",
+    lambda: _f32_value(1) == Fraction(1, 2 ** 149)
+    and _f32_value(1 << 23) == Fraction(1, 2 ** 126)
+    and _f32_value(0x7F7FFFFF) == (2 - Fraction(1, 2 ** 23)) * 2 ** 127
+    and _f32_value(0x7F800000) is None)
+chk("csarch-02-0.1循环节", "0.1 的二进制前 16 位为 0001100110011001，从第 2 位起循环节 0011",
+    lambda: (lambda bits: "".join(map(str, bits)) == "0001100110011001"
+             and all("".join(map(str, bits[i:i + 4])) == "0011" for i in (1, 5, 9))
+             and bits[0] == 0)(
+        _fraction_bits(Fraction(1, 10), 16)))
+
+
 def main():
     results = []
     for cid, desc, fn in CHECKS:

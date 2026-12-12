@@ -378,8 +378,8 @@
 
 .labGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.25rem 1.5rem;
 }
 
 .labCard {
@@ -472,6 +472,27 @@
 
 .allLabs[open] summary::after {
   content: '收起';
+}
+
+/* 全部实验按用途场景分组 */
+.labGroupBlock {
+  margin: 0.6rem 0 1.1rem;
+}
+
+.labGroupTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0 0 0.35rem;
+  color: var(--dsh-ink);
+  font-size: 0.9rem;
+  font-weight: 720;
+}
+
+.labGroupCount {
+  color: var(--dsh-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
 }
 
 .allLabGrid {

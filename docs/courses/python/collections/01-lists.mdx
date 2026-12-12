@@ -12,6 +12,7 @@ import Fold from '@site/src/components/Fold';
 import Quiz from '@site/src/components/Quiz';
 import Link from '@docusaurus/Link';
 import PythonListLab from '@site/src/components/PythonListLab';
+import PyRunner from '@site/src/components/PyRunner';
 import {
   IndexRulerFigure,
   SliceFigure,
@@ -244,6 +245,20 @@ for x in range(6):
 ## 动手：列表操作台
 
 <PythonListLab />
+
+## 动手：在浏览器里真跑一遍
+
+上面那些「返回 `None`」「`b = a` 会一起变」的说法，光看文字很容易记混。下面的代码是真的 Python，跑在你自己的浏览器里——解释器就在页面里，不需要联网装环境。
+
+改数字、换方法名、故意写错，点运行就知道结果。报错时会原样显示 Python 的 traceback，那是你以后每天都会看到的东西，早点习惯它。
+
+<PyRunner />
+
+<Callout variant="tip" title="为什么不是 CPython">
+浏览器里跑的是 MicroPython 的 WebAssembly 构建，约 560 KB，只在第一次点「运行」时下载。
+它是 CPython 的**子集**：本讲用到的列表、字典、切片、推导式、异常、f-string 都在，但第三方库
+（`numpy`、`pandas`）装不了。要跑完整的 CPython，还是得在本机装 Python。
+</Callout>
 
 ## 常见坑速查
 

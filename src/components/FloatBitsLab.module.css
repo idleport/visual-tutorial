@@ -1,0 +1,234 @@
+/* 计算机组成原理 2.2 浮点表示台 */
+
+.lab {
+  /* 外壳由 shell.lab 提供 */
+}
+
+/* ---------- 预设 ---------- */
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.preset,
+.presetOn {
+  padding: 0.3rem 0.62rem;
+  font-family: var(--dsh-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.preset {
+  border: 1px solid var(--dsh-line-strong);
+  background: var(--dsh-surface);
+  color: var(--dsh-ink-soft);
+}
+
+.preset:hover {
+  border-color: var(--dsh-brand);
+  color: var(--dsh-brand);
+}
+
+.presetOn {
+  border: 1px solid var(--dsh-brand);
+  background: color-mix(in srgb, var(--dsh-brand) 12%, var(--dsh-surface));
+  color: var(--dsh-brand);
+}
+
+.preset:focus-visible,
+.presetOn:focus-visible,
+.bit:focus-visible {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: 2px;
+}
+
+/* ---------- 图例 + 十六进制 ---------- */
+.bitHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--dsh-muted);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legendSign,
+.legendExp,
+.legendFrac {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+
+.legendSign {
+  background: color-mix(in srgb, var(--dsh-x) 60%, transparent);
+}
+
+.legendExp {
+  background: color-mix(in srgb, var(--dsh-teal) 60%, transparent);
+}
+
+.legendFrac {
+  background: color-mix(in srgb, var(--dsh-brand) 60%, transparent);
+}
+
+.hexBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: auto;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 7px;
+  background: var(--dsh-surface);
+  font-family: var(--dsh-mono, monospace);
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+}
+
+.hexInput {
+  width: 9ch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dsh-ink);
+  font-family: var(--dsh-mono, monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hexInput:focus {
+  outline: none;
+}
+
+/* ---------- 32 位 ---------- */
+.bits {
+  display: grid;
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  gap: 0.15rem;
+  margin-bottom: 0.9rem;
+  padding: 0.5rem 0.55rem;
+  border: 1px dashed var(--dsh-line-strong);
+  border-radius: 12px;
+  background: var(--dsh-surface-2);
+}
+
+.bit {
+  padding: 0.34rem 0;
+  font-family: var(--dsh-mono, monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+
+.bitSign {
+  border-color: color-mix(in srgb, var(--dsh-x) 40%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-x) 10%, var(--dsh-surface));
+  color: var(--dsh-x);
+}
+
+.bitExp {
+  border-color: color-mix(in srgb, var(--dsh-teal) 40%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-teal) 10%, var(--dsh-surface));
+  color: var(--dsh-teal);
+}
+
+.bitFrac {
+  border-color: color-mix(in srgb, var(--dsh-brand) 35%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-brand) 8%, var(--dsh-surface));
+  color: var(--dsh-ink);
+}
+
+.bit:hover {
+  filter: brightness(0.97);
+}
+
+.bitSep {
+  margin-left: 0.3rem;
+}
+
+/* 窄屏放不下 32 列：16 列一行，字段边界仍然看得见 */
+@media (max-width: 720px) {
+  .bits {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .bits {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 读数 ---------- */
+.readout {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface-2);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.18rem 0;
+  border-bottom: 1px dashed var(--dsh-line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.05rem;
+  }
+}
+
+.rowLabel {
+  font-size: 0.76rem;
+  color: var(--dsh-muted);
+}
+
+.value {
+  font-family: var(--dsh-mono, monospace);
+  font-size: 0.8rem;
+  color: var(--dsh-ink);
+  overflow-wrap: anywhere;
+}
+
+.exact {
+  font-family: var(--dsh-mono, monospace);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--dsh-teal);
+  overflow-wrap: anywhere;
+}
+
+.kind {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--dsh-brand);
+}

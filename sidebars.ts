@@ -170,15 +170,42 @@ const csarchSidebar: SidebarsConfig['csarch'] = [
   {type: 'doc', id: 'cs-arch/intro', label: '导览 · 一台计算机'},
   {
     type: 'category',
-    label: '① 数据的表示与存储',
+    label: '第 1 章 · 数据的表示',
     collapsed: true,
-    items: ['cs-arch/data-representation', 'cs-arch/memory-hierarchy'],
+    items: [
+      {type: 'doc', id: 'cs-arch/data-representation', label: '01 · 二进制与补码'},
+      'cs-arch/fractions',
+    ],
   },
   {
     type: 'category',
-    label: '② 指令与执行',
+    label: '第 2 章 · 运算方法与运算器',
     collapsed: true,
-    items: ['cs-arch/instruction-execution'],
+    items: ['cs-arch/arithmetic'],
+  },
+  {
+    type: 'category',
+    label: '第 3 章 · 存储系统',
+    collapsed: true,
+    items: ['cs-arch/memory-hierarchy', 'cs-arch/virtual-memory'],
+  },
+  {
+    type: 'category',
+    label: '第 4 章 · 指令系统',
+    collapsed: true,
+    items: ['cs-arch/instruction-execution', 'cs-arch/addressing'],
+  },
+  {
+    type: 'category',
+    label: '第 5 章 · CPU 与流水线',
+    collapsed: true,
+    items: ['cs-arch/cpu'],
+  },
+  {
+    type: 'category',
+    label: '第 6 章 · 总线与 I/O',
+    collapsed: true,
+    items: ['cs-arch/bus-io'],
   },
 ];
 

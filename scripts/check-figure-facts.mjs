@@ -67,6 +67,14 @@ import {
   subsetWitness,
   MEMBERSHIP_CASES,
 } from '../src/components/figuresData.ts';
+import {
+  encodeFloat32,
+  partsOf,
+  toBinary,
+  exactDecimal,
+  multiplyByTwoBits,
+  longDivisionOf10th,
+} from '../src/components/lab/floatMath.ts';
 
 const errors = [];
 
@@ -446,6 +454,75 @@ for (const sample of NESTED_SAMPLES) {
     else if (c.verdict !== truth[c.expr]) fail(`属于/包含：${c.expr} 判定写错`);
   }
   if (MEMBERSHIP_CASES.length !== Object.keys(truth).length) fail('属于/包含：对照行数与会话不一致');
+}
+
+// 2.2（小数表示）：位域、循环节、ulp
+{
+  const one = encodeFloat32(1);
+  const tenth = encodeFloat32(0.1);
+  const groups = (bits) => {
+    const bin = toBinary(bits);
+    return [bin.slice(0, 1), bin.slice(1, 9), bin.slice(9)];
+  };
+
+  const oneGroups = groups(one);
+  if (oneGroups.join('') !== '00111111100000000000000000000000') {
+    fail(`浮点：1.0 的位模式画出 ${oneGroups.join('')}，应为 0x3F800000`);
+  }
+  if (oneGroups[1] !== '01111111') fail('浮点：1.0 的阶码字段应为 01111111');
+
+  const tenthGroups = groups(tenth);
+  if (tenthGroups[1] !== '01111011') fail('浮点：0.1 的阶码字段应为 01111011');
+  if (tenthGroups[2].length !== 23) fail('浮点：0.1 的尾数字段应为 23 位');
+  if (exactDecimal(tenth) !== '0.100000001490116119384765625') {
+    fail(`浮点：图上写的 0.1 精确值不对（${exactDecimal(tenth)}）`);
+  }
+
+  // 图 3 右侧标注的「阶码字段 / 实际指数」必须与位域解析一致
+  const tenthParts = partsOf(tenth);
+  if (tenthParts.expField !== 123) {
+    fail(`浮点：0.1 的阶码字段应为 123，实际 ${tenthParts.expField}`);
+  }
+  if (tenthParts.exponent !== -4) {
+    fail(`浮点：0.1 的实际指数应为 −4，实际 ${tenthParts.exponent}`);
+  }
+  const oneParts = partsOf(one);
+  if (oneParts.expField !== 127 || oneParts.exponent !== 0) {
+    fail('浮点：1.0 的阶码字段应为 127、实际指数应为 0');
+  }
+
+  // 图 4 的三行数字必须与 floatMath 的判定一致
+  const rows = [1, 2 ** 23, 2 ** 24].map((v) => partsOf(encodeFloat32(v)).ulp);
+  if (!(rows[0] === Math.pow(2, -23) && rows[1] === 1 && rows[2] === 2)) {
+    fail(`浮点：ulp 阶梯应为 [2^-23, 1, 2]，实际 ${JSON.stringify(rows)}`);
+  }
+  // 2^24 与 2^23 的间距关系决定「+1 是否被吃掉」
+  if (encodeFloat32(2 ** 24 + 1) !== encodeFloat32(2 ** 24)) {
+    fail('浮点：2^24+1 应被舍入回 2^24');
+  }
+  if (encodeFloat32(2 ** 23 + 1) === encodeFloat32(2 ** 23)) {
+    fail('浮点：2^23+1 不应被吃掉');
+  }
+
+  // 图 2 的 16 位与循环节
+  const bits = multiplyByTwoBits(0.1, 16);
+  if (bits.join('') !== longDivisionOf10th(16).join('')) {
+    fail('浮点：长除序列与乘 2 取整不一致');
+  }
+  for (const start of [1, 5, 9]) {
+    if (bits.slice(start, start + 4).join('') !== '0011') {
+      fail(`浮点：第 ${start + 1} 位起的循环节应为 0011`);
+    }
+  }
+
+  // 图 1 的定点格点：1/10 落在 1/16 与 2/16 之间，误差 0.0375 / 0.025
+  const steps = 16;
+  const lo = Math.floor(0.1 * steps) / steps;
+  const hi = Math.ceil(0.1 * steps) / steps;
+  if (lo !== 0.0625 || hi !== 0.125) fail('定点：1/10 的相邻格点应为 0.0625 与 0.125');
+  if (Math.abs(0.1 - lo - 0.0375) > 1e-12 || Math.abs(hi - 0.1 - 0.025) > 1e-12) {
+    fail('定点：1/10 的误差应为 0.0375 与 0.025');
+  }
 }
 
 if (errors.length > 0) {

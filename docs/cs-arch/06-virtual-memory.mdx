@@ -1,0 +1,33 @@
+---
+title: 主存与虚拟存储
+sidebar_label: 05 · 主存与虚拟存储
+slug: /csarch/virtual-memory
+sidebar_position: 6
+description: 计算机组成原理第 3 章：主存的组织、地址映射、页表与虚拟地址到物理地址的转换、缺页与置换，内容待填充。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="04 存储层次" tools="待定" />
+
+<p className="lesson-lead">
+  缓存解决「快与慢」，虚拟存储解决「小与大」：程序看见的地址空间比真实内存大得多，
+  靠页表把虚拟地址翻译成物理地址，缺页时再把数据从磁盘搬进来。
+</p>
+
+## 本章要讲什么
+
+- 主存的芯片组织：位扩展、字扩展、地址译码
+- 地址映射：直接映射、全相联、组相联（与缓存对照）
+- 虚拟地址与物理地址、页表、TLB
+- 缺页中断与页面置换（FIFO、LRU、时钟算法）
+- 写策略：写直达与写回，写分配与写不分配
+- 局部性原理在这两层里怎样反复出现
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/intro">计算机组成原理导览</Link>。</p>

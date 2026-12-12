@@ -1,0 +1,215 @@
+/* 计算机组成原理 2.2「小数表示」的静态图样式 */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 文字 ---------- */
+.leadLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.panelTitle {
+  fill: var(--dsh-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.rowLabel {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.fact {
+  fill: var(--dsh-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.caseNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.microCaption {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  text-anchor: middle;
+}
+
+.monoNote {
+  fill: var(--dsh-teal);
+  font-size: 11.5px;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.ellipsis {
+  fill: var(--dsh-muted);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ---------- 刻度 / 数轴 ---------- */
+.axis {
+  stroke: var(--dsh-ink-soft);
+  stroke-width: 1.4;
+  fill: none;
+}
+
+.tick {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.tickLabel {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.hotBand {
+  fill: color-mix(in srgb, var(--dsh-brand) 16%, transparent);
+  stroke: color-mix(in srgb, var(--dsh-brand) 45%, transparent);
+  stroke-width: 1;
+}
+
+.dashedSoft {
+  stroke: var(--dsh-x);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+  fill: none;
+}
+
+.markerLabel {
+  fill: var(--dsh-x);
+  font-size: 11.5px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+
+.tickLabelEnd {
+  fill: var(--dsh-ink-soft);
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 位格 ---------- */
+.bit {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.bitHot {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.8;
+}
+
+.bitText {
+  fill: var(--dsh-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.stepLabel {
+  fill: var(--dsh-muted);
+  font-size: 9.5px;
+  text-anchor: middle;
+}
+
+/* ---------- 位域 ---------- */
+.fieldSign {
+  fill: color-mix(in srgb, var(--dsh-x) 12%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-x) 50%, var(--dsh-line));
+  stroke-width: 1.4;
+}
+
+.fieldExp {
+  fill: color-mix(in srgb, var(--dsh-teal) 12%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-teal) 50%, var(--dsh-line));
+  stroke-width: 1.4;
+}
+
+.fieldFrac {
+  fill: color-mix(in srgb, var(--dsh-brand) 10%, var(--dsh-surface));
+  stroke: color-mix(in srgb, var(--dsh-brand) 45%, var(--dsh-line));
+  stroke-width: 1.4;
+}
+
+.fieldLabel {
+  fill: var(--dsh-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.bitsLine {
+  fill: var(--dsh-ink);
+  font-size: 11.5px;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.sep {
+  fill: var(--dsh-muted);
+}
+
+/* ---------- ulp 表 ---------- */
+.thCell {
+  fill: var(--dsh-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rowBg {
+  fill: var(--dsh-surface-2);
+}
+
+.rowBgAlt {
+  fill: transparent;
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.cellValue {
+  fill: var(--dsh-ink);
+  font-size: 12px;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.cellOk {
+  fill: var(--dsh-brand);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.cellWarn {
+  fill: var(--dsh-x);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* 覆盖 textAnchor 属性：CSS 的 text-anchor 优先级更高 */
+.textStart {
+  text-anchor: start;
+}
+
+.textEnd {
+  text-anchor: end;
+}

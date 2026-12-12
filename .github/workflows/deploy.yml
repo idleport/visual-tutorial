@@ -67,6 +67,9 @@ jobs:
       - name: Verify interactive lab math
         run: pnpm verify:interactive
 
+      - name: Verify PyRunner examples (MicroPython vs CPython)
+        run: pnpm verify:python
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

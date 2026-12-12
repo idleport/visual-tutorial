@@ -10,6 +10,14 @@
 import assert from 'node:assert/strict';
 import {firstN, deltaFor, sampleWorst, bisectionStep} from '../src/components/lab/limitMath.ts';
 import {applyOps, probeSlice, summarizeSet, subsetLabel} from '../src/components/figuresData.ts';
+import {
+  encodeFloat32,
+  decodeFloat32,
+  partsOf,
+  exactDecimal,
+  longDivisionOf10th,
+  multiplyByTwoBits,
+} from '../src/components/lab/floatMath.ts';
 
 const cases = [];
 function check(name, fn) {
@@ -200,6 +208,54 @@ check('空集 A 的幂集只有 ∅，A × B 为空', () => {
   assert.equal(summary.powerCount, 1);
   assert.equal(summary.cartesianCount, 0);
   assert.equal(summary.subset.holds, true);
+});
+
+/* ---------------- 浮点表示台 ---------------- */
+check('0.1 的 float32 位模式是 0x3DCCCCCD', () => {
+  assert.equal(encodeFloat32(0.1), 0x3dcccccd);
+});
+check('1.0 与 -2.0 的位模式', () => {
+  assert.equal(encodeFloat32(1), 0x3f800000);
+  assert.equal(encodeFloat32(-2), 0xc0000000);
+  assert.equal(decodeFloat32(0x3f800000), 1);
+  assert.equal(decodeFloat32(0xc0000000), -2);
+});
+check('0.1 的阶码字段 123、实际指数 −4', () => {
+  const parts = partsOf(encodeFloat32(0.1));
+  assert.equal(parts.kind, 'normal');
+  assert.equal(parts.expField, 123);
+  assert.equal(parts.exponent, -4);
+  assert.equal(parts.sign, 0);
+});
+check('0.1 的精确十进制是 0.100000001490116119384765625', () => {
+  assert.equal(exactDecimal(encodeFloat32(0.1)), '0.100000001490116119384765625');
+});
+check('0.5 存得准，2²⁴+1 被抹平，2²³+1 保留', () => {
+  assert.equal(exactDecimal(encodeFloat32(0.5)), '0.5');
+  assert.equal(encodeFloat32(2 ** 24 + 1), encodeFloat32(2 ** 24));
+  assert.notEqual(encodeFloat32(2 ** 23 + 1), encodeFloat32(2 ** 23));
+});
+check('五类数由阶码与尾数直接判定', () => {
+  assert.equal(partsOf(0x00000000).kind, 'zero');
+  assert.equal(partsOf(0x80000000).sign, 1);
+  assert.equal(partsOf(0x00000001).kind, 'subnormal');
+  assert.equal(partsOf(0x7f800000).kind, 'infinity');
+  assert.equal(partsOf(0xff800000).kind, 'infinity');
+  assert.equal(partsOf(0x7fc00000).kind, 'nan');
+});
+check('ulp：1.0 附近 2⁻²³，2²³ 附近 1，2²⁴ 附近 2', () => {
+  assert.equal(partsOf(encodeFloat32(1)).ulp, Math.pow(2, -23));
+  assert.equal(partsOf(encodeFloat32(2 ** 23)).ulp, 1);
+  assert.equal(partsOf(encodeFloat32(2 ** 24)).ulp, 2);
+  assert.ok(partsOf(0x00000001).ulp === Math.pow(2, -149));
+});
+check('0.1 的二进制长除与乘 2 取整一致，循环节 0011', () => {
+  const bits = multiplyByTwoBits(0.1, 16);
+  assert.deepEqual(bits, longDivisionOf10th(16));
+  assert.equal(bits.slice(0, 4).join(''), '0001');
+  assert.equal(bits.slice(1, 5).join(''), '0011');
+  assert.equal(bits.slice(5, 9).join(''), '0011');
+  assert.equal(bits.slice(9, 13).join(''), '0011');
 });
 
 const failed = cases.filter((item) => !item.ok);

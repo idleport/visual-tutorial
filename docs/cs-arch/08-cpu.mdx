@@ -1,0 +1,33 @@
+---
+title: 数据通路、控制器与流水线
+sidebar_label: 08 · 数据通路与流水线
+slug: /csarch/cpu
+sidebar_position: 9
+description: 计算机组成原理第 5 章：单周期与多周期数据通路、硬布线控制器与微程序控制器、流水线的三个阶段冲突与冒险，内容待填充。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="06 指令执行、07 寻址方式" tools="待定" />
+
+<p className="lesson-lead">
+  前面把零件看过了：数据怎么表示、指令长什么样。这一章把零件连成机器：
+  一条指令在数据通路上走哪条路、由谁发号施令、为什么流水线能快五倍却不是五倍。
+</p>
+
+## 本章要讲什么
+
+- 单周期 CPU：一条指令一个时钟，最慢的指令决定周期
+- 多周期 CPU：把一条指令拆成几步，部件复用
+- 控制器：硬布线（组合逻辑）与微程序（控制存储器）的取舍
+- 流水线：取指、译码、执行、访存、写回五级
+- 三种冒险：结构冒险、数据冒险（转发/停顿）、控制冒险（分支预测）
+- 加速比与吞吐率：为什么流水线不是免费提速
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/intro">计算机组成原理导览</Link>。</p>

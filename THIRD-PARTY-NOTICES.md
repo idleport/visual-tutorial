@@ -43,7 +43,28 @@ https://www.geogebra.org/apps/deployggb.js
 
 按 MIT 要求，本仓库**原样保留**这些文件，不做许可声明层面的修改。
 
-## 3. 数学插件 —— MIT
+## 3. MicroPython（WebAssembly 构建）—— MIT
+
+`src/components/PyRunner.tsx` 是「在浏览器里跑 Python」实验台，解释器从
+`static/vendor/micropython/` 自托管加载（不请求外部 CDN）：
+
+| 文件 | 说明 |
+| --- | --- |
+| `micropython.wasm` | MicroPython 核心的 WebAssembly 部分，449,553 字节 |
+| `micropython.mjs` | Emscripten 生成的 JavaScript 胶水层，110,120 字节 |
+
+两个文件都来自 npm 包 `@micropython/micropython-webassembly-pyscript@1.29.0-6`
+（PyScript 变体，运行 `print` 报 `MicroPython v1.29.0-6.gc763859f35 on 2026-08-25`）。
+
+- 版权：Copyright (c) 2013-2026 Damien P. George
+- 许可：MIT，全文见 <https://github.com/micropython/micropython/blob/master/LICENSE>
+- 上游页面：<https://micropython.org/>
+
+按 MIT 要求，本仓库**原样保留**这两个文件，不做许可声明层面的修改。
+解释器跑在独立的 module worker（`static/js/py-runner-worker.mjs`，本项目原创、MIT）里，
+读者代码只在该 worker 内执行，不经过网络。
+
+## 4. 数学插件 —— MIT
 
 用于在 MDX 中支持 `$...$` / `$$...$$`：
 
@@ -53,7 +74,7 @@ https://www.geogebra.org/apps/deployggb.js
 | `rehype-katex` | MIT |
 | `@mdx-js/react` | MIT |
 
-## 4. Docusaurus 及其依赖 —— MIT
+## 5. Docusaurus 及其依赖 —— MIT
 
 `@docusaurus/core`、`@docusaurus/preset-classic`、`@docusaurus/faster`、
 `@docusaurus/theme-classic` 等，版权归 Meta Platforms, Inc. 及 Docusaurus 贡献者所有，MIT 许可。
@@ -66,7 +87,7 @@ https://www.geogebra.org/apps/deployggb.js
 pnpm licenses list
 ```
 
-## 5. 静态图片
+## 6. 静态图片
 
 `static/img/` 下只剩三个文件，均为本项目自制：
 
@@ -80,7 +101,7 @@ Docusaurus 初始化模板自带的图片（`undraw_docusaurus_*.svg`、`docusau
 `docusaurus-social-card.jpg`、模板 `favicon.ico`）已于 2026-11-30 全部删除，
 以免出现在公开站点的 `/img/` 下并被误认为本项目的插图。git 历史里仍可找回。
 
-## 6. 商标
+## 7. 商标
 
 - **GeoGebra®** 是 GeoGebra GmbH 的注册商标
 - **GitHub®** 是 GitHub, Inc. 的注册商标

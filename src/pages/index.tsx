@@ -21,17 +21,6 @@ const availableCourses = modules.map((module) => ({
 // 与教程卡片上的「N 讲」口径一致：导览页也计入站内讲数。
 const totalLessons = modules.reduce((sum, module) => sum + module.count, 0);
 
-const featuredLabNames = [
-  '切片实验台',
-  '梯度下降实验台',
-  '数组切片实验台',
-  '缓存命中实验台',
-];
-const featuredLabs = featuredLabNames.flatMap((name) => {
-  const lab = labs.find((item) => item.name === name);
-  return lab ? [lab] : [];
-});
-
 // 已上线教程按用途分组（只保留有内容的组）
 const availableGroups = courseGroups
   .map((group) => ({
@@ -168,14 +157,21 @@ function AvailableCourses() {
   );
 }
 
+// 实验按用途场景分组；首页每类挑第一个当精选，分组数量由数据决定。
+const labGroups = courseGroups
+  .map((group) => ({group, items: labs.filter((lab) => lab.group === group.key)}))
+  .filter((entry) => entry.items.length > 0);
+
+const featuredLabs = labGroups.map((entry) => entry.items[0]);
+
 function LabShowcase() {
   return (
     <section className={styles.labBand} aria-labelledby="labs-title">
       <div className="container">
         <SectionHead
           id="labs-title"
-          title="先动手，再回头看公式"
-          desc="实验直接在浏览器里运行。下面四个入口分别来自一门已上线教程，点开就能操作。"
+          title="先动手，再看原理"
+          desc={`${labs.length} 个实验分布在 ${labGroups.length} 个场景，从数学、编程到数据与系统都有能点的台子，不必先读完某一章才敢点。`}
         />
         <div className={styles.labGrid}>
           {featuredLabs.map((lab) => (
@@ -194,18 +190,26 @@ function LabShowcase() {
         </div>
         <details className={styles.allLabs}>
           <summary>全部 {labs.length} 个实验</summary>
-          <ul className={styles.allLabGrid}>
-            {labs.map((lab) => (
-              <li key={lab.name}>
-                <Link to={lab.href} className={styles.allLabLink}>
-                  <span className={styles.allLabSymbol} aria-hidden="true">
-                    {lab.symbol}
-                  </span>
-                  <span>{lab.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {labGroups.map(({group, items}) => (
+            <div key={group.key} className={styles.labGroupBlock}>
+              <h4 className={styles.labGroupTitle}>
+                {group.title}
+                <span className={styles.labGroupCount}>{items.length} 个</span>
+              </h4>
+              <ul className={styles.allLabGrid}>
+                {items.map((lab) => (
+                  <li key={lab.name}>
+                    <Link to={lab.href} className={styles.allLabLink}>
+                      <span className={styles.allLabSymbol} aria-hidden="true">
+                        {lab.symbol}
+                      </span>
+                      <span>{lab.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </details>
       </div>
     </section>

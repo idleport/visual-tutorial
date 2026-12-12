@@ -1,0 +1,33 @@
+---
+title: 运算方法与运算器
+sidebar_label: 03 · 运算方法与运算器
+slug: /csarch/arithmetic
+sidebar_position: 4
+description: 计算机组成原理第 2 章：补码加减、溢出判定、移位运算、乘除法的硬件实现思路与 ALU，内容待填充。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="01 二进制与补码、02 小数表示" tools="Python 3.12+" />
+
+<p className="lesson-lead">
+  表示解决「怎么存」，这一章解决「怎么算」。核心只有一句：
+  <strong>减法用补码变成加法，乘除用移位变成加减</strong>——硬件里其实没有减法器，也没有乘法器。
+</p>
+
+## 本章要讲什么
+
+- 补码加减：为什么 `a - b` 就是 `a + (−b)`，符号位一起参与运算
+- 溢出判定：正加正得负、负加负得正；用「进位异或」判断
+- 移位：逻辑移位、算术移位、循环移位的区别
+- 原码一位乘、补码一位乘（Booth）的思路
+- 除法：恢复余数法与加减交替法
+- ALU：加减、与或非、比较怎样共用一套加法器
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/intro">计算机组成原理导览</Link>。</p>

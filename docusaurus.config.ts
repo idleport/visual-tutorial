@@ -81,7 +81,7 @@ const config: Config = {
               to: course.href,
             })),
         })),
-        {to: '/docs/slice', label: '实验台', position: 'left'},
+        {to: '/labs', label: '实验台', position: 'left'},
         {
           to: '/',
           label: '教程首页',
@@ -106,7 +106,7 @@ const config: Config = {
         {
           title: '关于',
           items: [
-            {label: '实验台', to: '/docs/slice'},
+            {label: '实验台', to: '/labs'},
             {label: '纸笔速查表', to: '/docs/pitfalls'},
             {label: 'GeoGebra 官网', href: 'https://www.geogebra.org/'},
             {label: 'KaTeX 官网', href: 'https://katex.org/'},
