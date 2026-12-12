@@ -1,0 +1,30 @@
+---
+title: 乘法器：原码一位乘与补码一位乘
+sidebar_label: 2.3 乘法器：原码一位乘与补码一位乘
+slug: /csarch/arithmetic/multiplier
+sidebar_position: 23
+description: 从反复相加到 Booth 算法：乘法器怎样只用加法器和移位器搭出来。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="2.1 补码加减与溢出判定、2.2 移位运算" tools="待定" />
+
+<p className="lesson-lead">
+  乘法在硬件里就是「<strong>看一位、加一次、移一位</strong>」循环 n 次。原码一位乘直接这么做，补码一位乘（Booth）聪明一点。
+</p>
+
+## 本节要讲什么
+
+- 原码一位乘：符号位单独异或，数值部分用绝对值相乘
+- 补码一位乘（Booth）：看最低两位决定 加 / 减 / 不移，再算术右移
+- 为什么 Booth 能减少部分积的加法次数
+- 从一位乘到阵列乘法器：用面积换时间
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/arithmetic">第 2 章 · 运算方法与运算器</Link>。</p>

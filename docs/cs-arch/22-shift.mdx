@@ -1,0 +1,30 @@
+---
+title: 移位运算
+sidebar_label: 2.2 移位运算
+slug: /csarch/arithmetic/shift
+sidebar_position: 22
+description: 逻辑移位、算术移位与循环移位的区别，以及移位为什么不用乘法器。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="2.1 补码加减与溢出判定" tools="待定" />
+
+<p className="lesson-lead">
+  左移一位等于乘 2，右移一位等于除 2——前提是你选对了移位方式。这一节把三种移位摆在一起对比。
+</p>
+
+## 本节要讲什么
+
+- 逻辑移位：空出的位补 0，把数当作纯位串
+- 算术移位：右移补符号位、左移补 0，保持补码的数值语义
+- 循环移位：移出的位从另一端回来，用于字节序调整与散列
+- 移位代替乘除的边界：负数与奇偶性会改变结果
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/arithmetic">第 2 章 · 运算方法与运算器</Link>。</p>

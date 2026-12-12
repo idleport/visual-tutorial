@@ -1,0 +1,30 @@
+---
+title: 寻址方式与有效地址
+sidebar_label: 4.2 寻址方式与有效地址
+slug: /csarch/instruction/addressing-modes
+sidebar_position: 42
+description: 立即、直接、间接、寄存器、变址、相对、堆栈：操作数到底从哪里取。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="4.1 指令格式与字段" tools="待定" />
+
+<p className="lesson-lead">
+  指令里只写了一个字段，CPU 怎么知道去哪里取操作数？<strong>寻址方式就是那条取数路线</strong>。
+</p>
+
+## 本节要讲什么
+
+- 立即寻址与直接寻址：一个取常数，一个取内存
+- 间接寻址与寄存器间接：地址本身也需要去取
+- 变址与相对寻址：地址 = 基准 + 偏移，支持数组与跳转
+- 有效地址的计算过程，以及各寻址方式对指令长度的影响
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/instruction-overview">第 4 章 · 指令系统</Link>。</p>

@@ -1,0 +1,30 @@
+---
+title: I/O 方式演进：查询、中断、DMA
+sidebar_label: 6.3 I/O 方式演进：查询、中断、DMA
+slug: /csarch/bus-io/io-modes
+sidebar_position: 63
+description: CPU 花在等外设上的时间怎样一步步被省掉。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="6.1 总线结构与带宽" tools="待定" />
+
+<p className="lesson-lead">
+  外设慢、CPU 快，两者的速度差是 I/O 的核心矛盾。<strong>三种 I/O 方式就是把「等」这件事逐步外包出去</strong>的历史。
+</p>
+
+## 本节要讲什么
+
+- 程序查询：CPU 反复读状态位，最简单也最浪费
+- 程序中断：外设准备好了才打断 CPU
+- DMA：由专门的控制器直接搬数据，CPU 只在开始与结束时介入
+- 三者的 CPU 占用率对比：为什么大块数据传输必须用 DMA
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/bus-io">第 6 章 · 总线与 I/O</Link>。</p>

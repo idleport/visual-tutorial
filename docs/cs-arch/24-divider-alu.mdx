@@ -1,0 +1,30 @@
+---
+title: 除法与算术逻辑单元
+sidebar_label: 2.4 除法与算术逻辑单元
+slug: /csarch/arithmetic/divider-alu
+sidebar_position: 24
+description: 恢复余数法与加减交替法，以及 ALU 怎样用一套加法器兼做加减、比较与位运算。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="2.1 补码加减与溢出判定、2.3 乘法器" tools="待定" />
+
+<p className="lesson-lead">
+  除法是乘法的逆过程，但硬件上更别扭：每一步都要先试着减，减不动就得加回来。
+</p>
+
+## 本节要讲什么
+
+- 恢复余数法：先减，结果为负就加回去并商 0
+- 加减交替法：不恢复余数，直接把余数左移后加，商由其符号决定
+- 定点除法对操作数的要求与商的溢出
+- ALU 的结构：加法器为核心，加减、比较、与或非共用同一套通路
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/arithmetic">第 2 章 · 运算方法与运算器</Link>。</p>

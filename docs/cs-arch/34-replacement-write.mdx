@@ -1,0 +1,30 @@
+---
+title: 页面置换与写策略
+sidebar_label: 3.4 页面置换与写策略
+slug: /csarch/memory/replacement-write
+sidebar_position: 34
+description: 内存满了该换出哪一页：FIFO、LRU 与时钟算法；以及写回与写直达的取舍。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="3.3 虚拟存储：页表与 TLB" tools="待定" />
+
+<p className="lesson-lead">
+  缺页时总得挑一页送走。<strong>换哪一页直接决定命中率</strong>；换出去的东西要不要写回磁盘，又是一个取舍。
+</p>
+
+## 本节要讲什么
+
+- FIFO：换最早进来的那一页，实现简单但会出现 Belady 异常
+- LRU：换最久没被访问的，命中率高但硬件代价大
+- 时钟算法：用一位访问位近似 LRU，是实际系统的常用折中
+- 写策略：写直达 vs 写回，写分配 vs 写不分配，四种组合各适合什么场景
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/memory-overview">第 3 章 · 存储系统</Link>。</p>

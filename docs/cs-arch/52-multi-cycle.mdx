@@ -1,0 +1,30 @@
+---
+title: 多周期 CPU
+sidebar_label: 5.2 多周期 CPU
+slug: /csarch/cpu/multi-cycle
+sidebar_position: 52
+description: 把一条指令拆成几步，部件复用、周期按需分配。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="5.1 单周期 CPU" tools="待定" />
+
+<p className="lesson-lead">
+  与其让所有指令都按最慢的那条走，不如<strong>把指令拆成小步</strong>：每步只用一个部件，每拍长度按这一步的实际需要来定。
+</p>
+
+## 本节要讲什么
+
+- 指令的五个阶段：取指、译码/取数、执行、访存、写回
+- 为什么多周期能提高时钟频率、减少空转
+- 中间结果的存放：多组暂存器与它们的控制信号
+- 多周期的代价：控制逻辑更复杂，一条指令要几拍说完
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/cpu">第 5 章 · CPU 与流水线</Link>。</p>

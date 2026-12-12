@@ -1,0 +1,30 @@
+---
+title: 流水线与三类冒险
+sidebar_label: 5.4 流水线与三类冒险
+slug: /csarch/cpu/pipeline
+sidebar_position: 54
+description: 五级流水线怎么叠起来，以及结构冒险、数据冒险、控制冒险各要付多少代价。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="5.2 多周期 CPU" tools="待定" />
+
+<p className="lesson-lead">
+  流水线不缩短一条指令的时间，它<strong>让多条指令同时在跑</strong>。麻烦在于它们会互相挡路。
+</p>
+
+## 本节要讲什么
+
+- 五级流水线的划分：IF、ID、EX、MEM、WB
+- 结构冒险：两个阶段抢同一个部件，靠分开指令/数据存储器解决
+- 数据冒险：后面的指令要用前面的结果，靠转发（forwarding）与停顿
+- 控制冒险：分支尚未确定就取了后面的指令，靠延迟槽、预测与冲刷
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/cpu">第 5 章 · CPU 与流水线</Link>。</p>

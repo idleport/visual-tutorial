@@ -1,0 +1,30 @@
+---
+title: 指令系统（本章导览）
+sidebar_label: 本章导览
+slug: /csarch/instruction-overview
+sidebar_position: 40
+description: 计算机组成原理第 4 章导览：指令格式与字段、寻址方式与有效地址、指令执行过程、扩展操作码与 RISC/CISC。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 1 章 数据的表示" tools="待定" />
+
+<p className="lesson-lead">
+  指令是 CPU 唯一听得懂的话。<strong>一条指令长什么样、操作数从哪里来、执行的哪几步</strong>，这一章拆开讲。
+</p>
+
+## 本章四节
+
+1. <Link to="/docs/csarch/addressing">指令格式与字段</Link>——操作码、操作数、寻址方式位怎样塞进一个字。
+2. <Link to="/docs/csarch/instruction/addressing-modes">寻址方式与有效地址</Link>——立即、直接、间接、变址、相对、堆栈。
+3. <Link to="/docs/csarch/instruction-execution">指令执行过程</Link>——取指、译码、执行、访存、写回走一遍。
+4. <Link to="/docs/csarch/instruction/opcode-risc">扩展操作码与 RISC/CISC</Link>——用短码换更多指令，以及两条路线之争。
+
+<Callout variant="insight" title="内容即将上线">
+  这一章的讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/intro">计算机组成原理导览</Link>。</p>

@@ -1,0 +1,30 @@
+---
+title: 存储系统（本章导览）
+sidebar_label: 本章导览
+slug: /csarch/memory-overview
+sidebar_position: 30
+description: 计算机组成原理第 3 章导览：存储层次与缓存、主存组织与扩展、虚拟存储与 TLB、页面置换与写策略。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 1 章 数据的表示" tools="待定" />
+
+<p className="lesson-lead">
+  CPU 很快，内存很慢，磁盘更慢。这一章讲<strong>怎样用层层缓存把这个速度差藏起来</strong>，以及虚拟地址怎样变成物理地址。
+</p>
+
+## 本章四节
+
+1. <Link to="/docs/csarch/memory-hierarchy">存储层次与缓存</Link>——寄存器、缓存、内存、磁盘各自的位置，以及命中率为什么决定成败。
+2. <Link to="/docs/csarch/memory/main-memory">主存的组织与扩展</Link>——用几片小芯片拼出想要的大存储器。
+3. <Link to="/docs/csarch/virtual-memory">虚拟存储：页表与 TLB</Link>——虚拟地址怎样落到物理地址，缺页时发生什么。
+4. <Link to="/docs/csarch/memory/replacement-write">页面置换与写策略</Link>——换哪一页、什么时候写回磁盘。
+
+<Callout variant="insight" title="内容即将上线">
+  这一章的讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/intro">计算机组成原理导览</Link>。</p>

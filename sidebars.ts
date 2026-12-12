@@ -173,39 +173,73 @@ const csarchSidebar: SidebarsConfig['csarch'] = [
     label: '第 1 章 · 数据的表示',
     collapsed: true,
     items: [
-      {type: 'doc', id: 'cs-arch/data-representation', label: '01 · 二进制与补码'},
+      'cs-arch/data-representation-intro',
+      'cs-arch/data-representation',
       'cs-arch/fractions',
+      'cs-arch/checksum',
     ],
   },
   {
     type: 'category',
     label: '第 2 章 · 运算方法与运算器',
     collapsed: true,
-    items: ['cs-arch/arithmetic'],
+    items: [
+      'cs-arch/arithmetic',
+      'cs-arch/add-sub',
+      'cs-arch/shift',
+      'cs-arch/multiplier',
+      'cs-arch/divider-alu',
+    ],
   },
   {
     type: 'category',
     label: '第 3 章 · 存储系统',
     collapsed: true,
-    items: ['cs-arch/memory-hierarchy', 'cs-arch/virtual-memory'],
+    items: [
+      'cs-arch/memory-intro',
+      'cs-arch/memory-hierarchy',
+      'cs-arch/main-memory',
+      'cs-arch/virtual-memory',
+      'cs-arch/replacement-write',
+    ],
   },
   {
     type: 'category',
     label: '第 4 章 · 指令系统',
     collapsed: true,
-    items: ['cs-arch/instruction-execution', 'cs-arch/addressing'],
+    items: [
+      'cs-arch/instruction-intro',
+      'cs-arch/addressing',
+      'cs-arch/addressing-modes',
+      'cs-arch/instruction-execution',
+      'cs-arch/opcode-risc',
+    ],
   },
   {
     type: 'category',
     label: '第 5 章 · CPU 与流水线',
     collapsed: true,
-    items: ['cs-arch/cpu'],
+    items: [
+      'cs-arch/cpu',
+      'cs-arch/single-cycle',
+      'cs-arch/multi-cycle',
+      'cs-arch/controller',
+      'cs-arch/pipeline',
+      'cs-arch/speedup',
+    ],
   },
   {
     type: 'category',
     label: '第 6 章 · 总线与 I/O',
     collapsed: true,
-    items: ['cs-arch/bus-io'],
+    items: [
+      'cs-arch/bus-io',
+      'cs-arch/bus-structure',
+      'cs-arch/arbitration',
+      'cs-arch/io-modes',
+      'cs-arch/interrupt',
+      'cs-arch/dma-channel',
+    ],
   },
 ];
 
@@ -334,13 +368,41 @@ const pythonSidebar: SidebarsConfig['python'] = [
   {type: 'doc', id: 'courses/python/project', label: '第 6 章 · 综合小项目'},
 ];
 
+// 线性代数：导览 + 8 章（章是单页，后续拆小节时再把章改成 category）。
+// 线性代数 / 概率论：章级目录（用户 2026-12-12 选 B——不建节页，主题列在章页表格里）。
+// 章节划分与标题均由本站自拟，不照着某本教材的目录走（用户 2026-12-12 版权要求）。
+const linearAlgebraSidebar: SidebarsConfig['linear-algebra'] = [
+  {type: 'doc', id: 'courses/linear-algebra', label: '教程导览'},
+  'courses/linear-algebra/linear-equations',
+  'courses/linear-algebra/matrix-algebra',
+  'courses/linear-algebra/vector-spaces',
+  'courses/linear-algebra/determinants',
+  'courses/linear-algebra/eigenvalues',
+  'courses/linear-algebra/orthogonality',
+  'courses/linear-algebra/symmetric-quadratic',
+  'courses/linear-algebra/applications',
+];
+
+const probabilitySidebar: SidebarsConfig['probability'] = [
+  {type: 'doc', id: 'courses/probability', label: '教程导览'},
+  'courses/probability/basics',
+  'courses/probability/random-variables',
+  'courses/probability/distributions',
+  'courses/probability/expectation',
+  'courses/probability/inference',
+  'courses/probability/regression',
+];
+
 // 规划中的教程：每套一个独立侧边栏，只放它自己，不与其它教程混在一起。
 // 侧边栏 id 取 course.key；将来补齐章节时，把对应 doc id 加进该教程这一条即可。
+// 已经有手写多章侧边栏的教程，不再走「单页」自动生成。
+// 加一门多章课：在这里登记 key，并像上面那样写一个 <key>Sidebar。
+const multiDocCourseKeys = ['discrete-math', 'python', 'linear-algebra', 'probability'];
+
 const plannedSidebars = Object.fromEntries(
   catalogCourses
     .filter((course) => course.status === 'coming-soon' &&
-      course.key !== 'discrete-math' &&
-      course.key !== 'python')
+      !multiDocCourseKeys.includes(course.key))
     .map((course) => [
       course.key,
       [{type: 'doc' as const, id: course.href.replace(/^\/docs\//, '')}],
@@ -355,6 +417,8 @@ const sidebars: SidebarsConfig = {
   js: jsSidebar,
   'discrete-math': discreteMathSidebar,
   python: pythonSidebar,
+  'linear-algebra': linearAlgebraSidebar,
+  probability: probabilitySidebar,
   ...plannedSidebars,
 };
 

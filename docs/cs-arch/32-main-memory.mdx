@@ -1,0 +1,30 @@
+---
+title: 主存的组织与扩展
+sidebar_label: 3.2 主存的组织与扩展
+slug: /csarch/memory/main-memory
+sidebar_position: 32
+description: 位扩展、字扩展与地址译码：用几片小容量芯片拼出想要的存储器。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="1.1 二进制与补码" tools="待定" />
+
+<p className="lesson-lead">
+  单片存储芯片的容量总是不够用。<strong>位扩展加宽、字扩展加多</strong>，再配一套地址译码，就能拼出任意容量的主存。
+</p>
+
+## 本节要讲什么
+
+- 存储元、存储单元与地址的对应关系
+- 位扩展：数据线并联，地址线共用，一起凑出一个更长的字
+- 字扩展：数据线共用，用片选信号决定这一次选中哪一片
+- 同时做位扩展与字扩展：地址译码器怎样分配片选
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/memory-overview">第 3 章 · 存储系统</Link>。</p>

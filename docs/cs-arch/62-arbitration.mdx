@@ -1,0 +1,30 @@
+---
+title: 总线仲裁与传输方式
+sidebar_label: 6.2 总线仲裁与传输方式
+slug: /csarch/bus-io/arbitration
+sidebar_position: 62
+description: 多个主设备抢总线时谁先上，以及同步传输与异步握手各自的代价。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="6.1 总线结构与带宽" tools="待定" />
+
+<p className="lesson-lead">
+  总线是共享资源，<strong>抢不到就得等</strong>。仲裁决定等待的公平性，传输方式决定等待的长度。
+</p>
+
+## 本节要讲什么
+
+- 链式查询：线路最少，但优先级固定、故障敏感
+- 计数器定时查询与独立请求：公平性与线数的权衡
+- 同步传输：统一时钟，快但只能按最慢设备的速度走
+- 异步传输：握手信号，灵活但每次都要来回确认
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/bus-io">第 6 章 · 总线与 I/O</Link>。</p>

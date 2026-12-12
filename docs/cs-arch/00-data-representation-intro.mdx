@@ -1,0 +1,30 @@
+---
+title: 数据的表示（本章导览）
+sidebar_label: 本章导览
+slug: /csarch/data-representation-overview
+sidebar_position: 10
+description: 计算机组成原理第 1 章导览：二进制与补码、小数表示、校验码三节各解决什么，以及为什么从这里开始。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="会十进制加减" tools="待定" />
+
+<p className="lesson-lead">
+  机器里只有 0 和 1。这一章回答三个问题：<strong>负数怎么存</strong>（补码）、
+  <strong>小数怎么存</strong>（定点与 IEEE 754）、<strong>存错了怎么发现</strong>（校验码）。
+</p>
+
+## 本章三节
+
+1. <Link to="/docs/csarch/data-representation">二进制与补码</Link>——为什么取反加一，负数就变成了加法。
+2. <Link to="/docs/csarch/fractions">小数表示</Link>——定点与浮点、IEEE 754 的符号位/阶码/尾数，以及 0.1 为什么存不准。
+3. <Link to="/docs/csarch/checksum">校验码与纠错</Link>——奇偶校验、海明码与 CRC 各能挡住什么错。
+
+<Callout variant="insight" title="内容即将上线">
+  第 3 节的讲义正在整理；前两节已经可以读了。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/intro">计算机组成原理导览</Link>。</p>

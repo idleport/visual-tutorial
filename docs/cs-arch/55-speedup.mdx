@@ -1,0 +1,30 @@
+---
+title: 加速比与吞吐率
+sidebar_label: 5.5 加速比与吞吐率
+slug: /csarch/cpu/speedup
+sidebar_position: 55
+description: 流水线到底快了多少：理想加速比、流水线寄存器开销与 Amdahl 定律。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="5.4 流水线与三类冒险" tools="待定" />
+
+<p className="lesson-lead">
+  流水线不是免费提速。<strong>级数越多，寄存器开销与冒险代价越重</strong>，加速比很快就不再线性增长。
+</p>
+
+## 本节要讲什么
+
+- 理想加速比 = 流水级数，以及它成立的前提
+- 流水线寄存器带来的时间开销与各级不均衡
+- 冒险导致的停顿怎样直接吃掉加速比
+- Amdahl 定律：只优化一部分，整体提升有上限
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/cpu">第 5 章 · CPU 与流水线</Link>。</p>

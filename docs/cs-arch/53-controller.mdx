@@ -1,0 +1,30 @@
+---
+title: 控制器：硬布线与微程序
+sidebar_label: 5.3 控制器：硬布线与微程序
+slug: /csarch/cpu/controller
+sidebar_position: 53
+description: 控制信号是「接线接出来的」还是「查表查出来的」：两条实现路线的取舍。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="5.1 单周期 CPU、5.2 多周期 CPU" tools="待定" />
+
+<p className="lesson-lead">
+  同样是产生一串控制信号，<strong>硬布线用组合逻辑直接连出来，微程序把它存成一条条微指令</strong>。一个快而难改，一个慢而好改。
+</p>
+
+## 本节要讲什么
+
+- 硬布线控制器：状态机 + 组合逻辑，速度快、改动代价高
+- 微程序控制器：控制存储器里存微指令，改指令集等于改表
+- 微指令的格式：水平型与垂直型，以及微操作的并行度
+- 微程序与流水线的冲突：为什么 RISC 普遍选硬布线
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/cpu">第 5 章 · CPU 与流水线</Link>。</p>

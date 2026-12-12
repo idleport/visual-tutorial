@@ -1,0 +1,30 @@
+---
+title: 中断机制
+sidebar_label: 6.4 中断机制
+slug: /csarch/bus-io/interrupt
+sidebar_position: 64
+description: 中断向量、优先级、嵌套与中断处理流程：CPU 怎样被打断又不乱。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="6.3 I/O 方式演进：查询、中断、DMA" tools="待定" />
+
+<p className="lesson-lead">
+  中断是「<strong>放下手里的活，先处理急事，再回来接着干</strong>」。难的是回来时一切照旧。
+</p>
+
+## 本节要讲什么
+
+- 中断响应过程：关中断、保存断点、转入中断服务程序
+- 中断向量与向量表：怎样快速找到对应的处理程序
+- 中断优先级与中断嵌套：高优先级的可以打断低优先级的
+- 中断屏蔽与恢复现场：哪些状态必须保存
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/bus-io">第 6 章 · 总线与 I/O</Link>。</p>

@@ -1,0 +1,30 @@
+---
+title: DMA 与通道
+sidebar_label: 6.5 DMA 与通道
+slug: /csarch/bus-io/dma-channel
+sidebar_position: 65
+description: DMA 控制器怎样接管总线搬数据，通道又比 DMA 多做了什么。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="6.3 I/O 方式演进：查询、中断、DMA" tools="待定" />
+
+<p className="lesson-lead">
+  DMA 的关键动作是<strong>抢总线</strong>：CPU 让出几个周期，控制器直接把数据从设备搬进内存。
+</p>
+
+## 本节要讲什么
+
+- DMA 的工作流程：预处理、数据传送、后处理
+- 周期挪用、停止 CPU 访存与交替访存：三种占用总线的方式
+- DMA 与中断的区别：数据传送不经过 CPU 寄存器
+- 通道与 I/O 处理机：把更多控制逻辑从 CPU 手里拿走
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/bus-io">第 6 章 · 总线与 I/O</Link>。</p>

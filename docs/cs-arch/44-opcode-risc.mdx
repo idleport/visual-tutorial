@@ -1,0 +1,30 @@
+---
+title: 扩展操作码与 RISC/CISC
+sidebar_label: 4.4 扩展操作码与 RISC/CISC
+slug: /csarch/instruction/opcode-risc
+sidebar_position: 44
+description: 定长与变长指令的取舍，用短操作码换更多指令，以及 RISC 与 CISC 的路线之争。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="4.1 指令格式与字段、4.2 寻址方式与有效地址" tools="待定" />
+
+<p className="lesson-lead">
+  指令字长固定，操作码加长就意味着地址字段变短。<strong>扩展操作码</strong>用「短码留给常用指令、长码留给冷门指令」来缓解这个矛盾。
+</p>
+
+## 本节要讲什么
+
+- 定长指令：译码简单、流水线友好，但空间利用率低
+- 扩展操作码：从全 1 前缀逐级扩展，用不等长编码扩大指令集
+- RISC 与 CISC 的典型差别：指令数量、寻址方式数量、是否定长
+- 为什么现代处理器在内部把 CISC 指令译成类 RISC 的微操作
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/instruction-overview">第 4 章 · 指令系统</Link>。</p>

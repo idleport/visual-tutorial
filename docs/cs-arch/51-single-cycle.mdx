@@ -1,0 +1,30 @@
+---
+title: 单周期 CPU
+sidebar_label: 5.1 单周期 CPU
+slug: /csarch/cpu/single-cycle
+sidebar_position: 51
+description: 一条指令一个时钟周期：数据通路怎么连，为什么周期由最慢的指令决定。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="4.3 指令执行过程" tools="待定" />
+
+<p className="lesson-lead">
+  最简单的 CPU 设计：<strong>一步做完一条指令</strong>。理解它的代价，才能理解后面为什么要改。
+</p>
+
+## 本节要讲什么
+
+- 单周期数据通路的四个部分：取指、译码、执行、写回
+- 控制信号从哪里来：指令的操作码直接译码成控制信号
+- 为什么周期长度必须按最慢的那条指令（通常是访存）来定
+- 单周期的浪费：每个部件每拍只能用一次，其余时间在空转
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/cpu">第 5 章 · CPU 与流水线</Link>。</p>

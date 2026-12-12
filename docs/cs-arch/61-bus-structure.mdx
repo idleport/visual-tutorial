@@ -1,0 +1,30 @@
+---
+title: 总线结构与带宽
+sidebar_label: 6.1 总线结构与带宽
+slug: /csarch/bus-io/bus-structure
+sidebar_position: 61
+description: 数据总线、地址总线、控制总线各管什么，总线宽度怎样决定带宽。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="内容待填充" prereq="1.1 二进制与补码" tools="待定" />
+
+<p className="lesson-lead">
+  一台机器里的部件都挂在同一组线上，<strong>同一时刻只能有一对在说话</strong>。这就是总线，也是性能瓶颈的常见来源。
+</p>
+
+## 本节要讲什么
+
+- 三类总线：数据、地址、控制，各自的方向与作用
+- 总线宽度与带宽：一次能传多少位、每秒能传多少次
+- 总线复用：地址线与数据线共用，省引脚但要多一个周期
+- 单总线、双总线与多总线结构：为什么要分层
+
+<Callout variant="insight" title="内容即将上线">
+  本节讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/csarch/bus-io">第 6 章 · 总线与 I/O</Link>。</p>
