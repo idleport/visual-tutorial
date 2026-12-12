@@ -1,0 +1,49 @@
+---
+title: tsconfig 与编译配置：管好编译的开关
+sidebar_label: 第 5 章 · tsconfig 与编译配置
+slug: /courses/typescript/tsconfig
+sidebar_position: 5
+description: 读懂 tsconfig 的关键配置，理解编译选项对类型检查与产物的影响。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 1 章" tools="待定" />
+
+<p className="lesson-lead">
+  类型检查的松紧、产物的格式，都由一个配置文件说了算。这一章带你读懂 tsconfig，
+  搞清楚每个关键选项的作用，知道哪些开关影响检查、哪些影响产物。学完你能回答配置怎么读、怎么调。
+</p>
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| 配置文件是什么 | 理解 tsconfig 的作用，知道它是如何驱动类型检查与编译的 |
+| 关键选项的含义 | 读懂目标、模块、严格度等常用选项，明白各自的影响 |
+| 严格检查的取舍 | 了解开启严格检查会带来什么，学会判断是否该开 |
+| 编译产物的设置 | 控制产物的格式与目标环境，保证输出能被正确使用 |
+| 包含与排除 | 用配置划定参与检查的文件范围，避免把不该管的算进来 |
+| 配置与工具的配合 | 让编辑器、检查脚本与配置保持一致，减少口径冲突 |
+| 配置调优的路径 | 从报错出发逐步调整，形成稳妥的配置思路 |
+
+配置项看起来琐碎，实际决定了「检查多严格、产物长什么样」。
+这一章不追求背下所有选项，而是讲清分类与取舍，让你面对一个新配置时知道该先看哪里。
+
+## 学习这一章的建议
+
+先看一份现成的配置，逐项猜它的作用，再打开对应的文档或提示确认；
+试着调整一个严格度相关的选项，观察报错数量的变化，体会配置对检查力度的直接影响。
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① tsconfig 决定检查的严格度与产物的形态，是类型落地的总开关；
+  ② 调配置要按分类看：该收的收、该放的放，别为省事关掉关键检查。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/typescript">TypeScript 导览</Link>。</p>

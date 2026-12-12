@@ -1,0 +1,126 @@
+/* Python 编程 2.2「字典」的静态图样式 */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 文字 ---------- */
+.leadLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.panelTitle {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.caseNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.footNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.codeText {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.errText {
+  fill: var(--dsh-x);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.okText {
+  fill: var(--dsh-brand);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.keyText {
+  fill: var(--dsh-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.valText {
+  fill: var(--dsh-teal);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* 列表格子里的元素（中文人名等），用墨色而非青色 */
+.chipText {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.arrowLabel {
+  fill: var(--dsh-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* ---------- 框 ---------- */
+.box {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.boxVal {
+  fill: color-mix(in srgb, var(--dsh-teal) 10%, var(--dsh-surface));
+  stroke: var(--dsh-teal);
+  stroke-width: 1.4;
+}
+
+.boxHot {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.8;
+}
+
+.boxErr {
+  fill: color-mix(in srgb, var(--dsh-x) 12%, var(--dsh-surface));
+  stroke: var(--dsh-x);
+  stroke-width: 1.6;
+}
+
+.boxOk {
+  fill: color-mix(in srgb, var(--dsh-brand) 12%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.6;
+}
+
+/* ---------- 箭头 ---------- */
+.flow {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.4;
+}

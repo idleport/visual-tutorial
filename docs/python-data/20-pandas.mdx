@@ -1,0 +1,48 @@
+---
+title: Pandas 表格处理
+sidebar_label: 第 2 章 · Pandas 表格处理
+slug: /pydata/pandas
+sidebar_position: 3
+description: 第 2 章导览：用 Pandas 把散乱数据整理成整齐表格，先会筛选汇总，再懂索引对齐，最后做一次报表。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 1 章 NumPy" tools="待定" />
+
+<p className="lesson-lead">
+  真实数据很少是整齐的：有的行列错位，有的缺值，有的还要按条件挑出几行。这一章解决「怎么把一堆散乱记录
+  变成一张可以分析、可以出报表的表」，用三讲把常用操作、核心机制和一个完整清洗任务串起来。
+</p>
+
+## 这一章要解决的矛盾
+
+用 NumPy 也能处理表格，但它不管行列的名字，筛一行、汇总一列都要自己算位置，稍不留神就错位。
+Pandas 把「行有编号、列有名字」这件事内置进去，让筛选、分组、汇总都顺着标签走。
+这一章的三讲，分别回答「怎么用」「为什么能对齐」「怎么做完一次报表」。
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| <Link to="/docs/pydata/pandas-cheatsheet">高频操作速查</Link> | 读表、看表、选行列、筛选、分组与缺失值处理，一页内跑通 |
+| <Link to="/docs/pydata/pandas-concepts">核心概念：Series、索引与对齐</Link> | 表格内部如何组织，索引对齐在筛选与合并时怎样起作用 |
+| <Link to="/docs/pydata/pandas-practice">实战：一份销售数据清洗</Link> | 从读表、清洗、分组统计到出报表，走完一次完整分析 |
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① Pandas 的底气是标签对齐：按名字取列、按条件取行，不必记数字下标；
+  ② 表格处理的主线是读、洗、算、出，实战把这条线完整走一遍。
+</Callout>
+
+## 怎么安排这三讲
+
+先过速查，把最常做的几件事在手上跑通；再回头读概念，弄清楚索引对齐的原理；
+最后做实战，把读、洗、算、出串成一条完整任务线。顺序读最省力，跳读也能各取所需。
+
+<Callout variant="tip" title="本章三讲已上线">
+  按速查 → 概念 → 实战的顺序读，先会用再理解，最后做一遍完整小任务。
+</Callout>
+
+<p>回到 <Link to="/docs/pydata/">Python 数据科学工具导览</Link>。</p>

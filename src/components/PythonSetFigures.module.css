@@ -1,0 +1,137 @@
+/* Python 编程 2.3「集合」的静态图样式 */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 文字 ---------- */
+.leadLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.panelTitle {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.caseNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.footNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.indexText {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.dupMark {
+  fill: var(--dsh-x);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.hitMark {
+  fill: var(--dsh-brand);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* 左对齐的说明文字，避免居中时反向溢出到左侧图形上 */
+.findNote {
+  fill: var(--dsh-brand);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-anchor: start;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.emptyText {
+  fill: var(--dsh-muted);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.codeText {
+  fill: var(--dsh-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.resultLine {
+  fill: var(--dsh-ink-soft);
+  font-size: 12.5px;
+  font-weight: 650;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.valText {
+  fill: var(--dsh-ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* 交并差图里元素较长（elderberry），用小一号字避免溢出格子 */
+.chipText {
+  fill: var(--dsh-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 框 ---------- */
+.box {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.boxDup {
+  fill: color-mix(in srgb, var(--dsh-x) 9%, var(--dsh-surface));
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.boxHot {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.8;
+}
+
+.boxCode {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-teal);
+  stroke-width: 1.4;
+}
+
+/* 覆盖 textAnchor 属性：CSS 里的 text-anchor 优先级更高，要对齐只能用类 */
+.textStart {
+  text-anchor: start;
+}
+
+.textEnd {
+  text-anchor: end;
+}

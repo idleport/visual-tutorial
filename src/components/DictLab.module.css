@@ -1,0 +1,245 @@
+/* Python 编程 2.2 字典操作台 */
+
+.lab {
+  /* 外壳由 shell.lab 提供 */
+}
+
+/* ---------- 键值对 ---------- */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+  padding: 0.9rem 0.85rem 0.7rem;
+  margin-bottom: 0.9rem;
+  border: 1px dashed var(--dsh-line-strong);
+  border-radius: 14px;
+  background: var(--dsh-surface-2);
+  min-height: 88px;
+}
+
+.pair {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 10px;
+  background: var(--dsh-surface);
+}
+
+.keyCell {
+  font-family: var(--dsh-mono, monospace);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.arrow {
+  color: var(--dsh-muted);
+  font-size: 0.85rem;
+}
+
+.valCell {
+  font-family: var(--dsh-mono, monospace);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dsh-teal);
+}
+
+.empty {
+  align-self: center;
+  font-size: 0.82rem;
+  color: var(--dsh-muted);
+}
+
+/* ---------- 操作按钮 ---------- */
+.opGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.op {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.45rem 0.6rem;
+  font-family: inherit;
+  text-align: left;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 10px;
+  background: var(--dsh-surface);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.op:hover {
+  border-color: var(--dsh-brand);
+  background: color-mix(in srgb, var(--dsh-brand) 6%, var(--dsh-surface));
+}
+
+.op:focus-visible {
+  outline: 2px solid var(--dsh-brand);
+  outline-offset: 2px;
+}
+
+.opCode {
+  font-family: var(--dsh-mono, monospace);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.opDesc {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--dsh-muted);
+}
+
+/* ---------- 结果 ---------- */
+.result {
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.7rem;
+  border: 1px solid var(--dsh-line);
+  border-left: 3px solid var(--dsh-teal);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--dsh-teal) 6%, var(--dsh-surface));
+}
+
+.resultTop {
+  font-size: 0.88rem;
+}
+
+.resultCode {
+  font-family: var(--dsh-mono, monospace);
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.resultNote {
+  margin: 0.25rem 0 0;
+  font-size: 0.79rem;
+  line-height: 1.7;
+  color: var(--dsh-ink-soft);
+}
+
+.resultNote code,
+.missingBox code,
+.missingRow code {
+  font-family: var(--dsh-mono, monospace);
+  color: var(--dsh-ink);
+}
+
+.idle {
+  margin: 0 0 0.7rem;
+  font-size: 0.79rem;
+  color: var(--dsh-muted);
+}
+
+/* ---------- 缺键对照 ---------- */
+.missingBox {
+  padding: 0.75rem 0.85rem 0.6rem;
+  margin-bottom: 0.7rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 14px;
+  background: var(--dsh-surface-2);
+}
+
+.missingHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.45rem;
+}
+
+.missingTitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+.missingKey {
+  font-size: 0.78rem;
+  color: var(--dsh-muted);
+}
+
+.missingRows {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.missingRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+.missingBad {
+  border: 1px solid color-mix(in srgb, var(--dsh-x) 45%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-x) 7%, var(--dsh-surface));
+  color: var(--dsh-x);
+  font-weight: 650;
+}
+
+.missingGood {
+  border: 1px solid color-mix(in srgb, var(--dsh-brand) 45%, var(--dsh-line));
+  background: color-mix(in srgb, var(--dsh-brand) 7%, var(--dsh-surface));
+  color: var(--dsh-ink);
+  font-weight: 650;
+}
+
+.missingRow span {
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 日志与底部 ---------- */
+.log {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0 0 0.9rem;
+  padding-left: 1.1rem;
+  font-size: 0.76rem;
+  color: var(--dsh-muted);
+}
+
+.logItem {
+  font-family: var(--dsh-mono, monospace);
+  color: var(--dsh-ink-soft);
+}
+
+.actions {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+
+.ghost {
+  padding: 0.32rem 0.72rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 999px;
+  background: var(--dsh-surface);
+  color: var(--dsh-ink-soft);
+  cursor: pointer;
+}
+
+.ghost:hover {
+  border-color: var(--dsh-brand);
+  color: var(--dsh-brand);
+}
+
+.count {
+  font-size: 0.76rem;
+  color: var(--dsh-muted);
+  font-variant-numeric: tabular-nums;
+}

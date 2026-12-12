@@ -1,0 +1,46 @@
+---
+title: 衡量与优化
+sidebar_label: 第 2 章 · 衡量与优化
+slug: /ml/objective
+sidebar_position: 3
+description: 第 2 章导览：把「猜得准不准」写成一个可计算的数，再用梯度沿最陡方向自动调整参数。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 1 章" tools="待定" />
+
+<p className="lesson-lead">
+  模型参数怎么调才算往好的方向走？这一章解决两个连着的问题：先给「猜得多离谱」定一个可以计算的度量，
+  再让算法沿最陡的方向自动往更准的地方移动，不用人一个个参数去试。
+</p>
+
+## 这一章要解决的矛盾
+
+参数的取法有无数种，凭手感一个个试，既慢又容易停在「看起来还行」的局部。解决之道是两条：
+一条用**损失函数**把「离谱程度」变成一个可比较的数，另一条用**梯度下降**沿下降最快的方向走。
+这一章的两讲正好各管一条，其余主题把这条思路从单参数推广到多参数。
+
+这一章是整条主线的引擎：前一章给出模型，这一章给出把它一步步变准的方法。
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| <Link to="/docs/ml/loss">损失函数：怎样算「猜得准」</Link> | 用一个数量化预测与真实答案的差距，看清「越小越好」的含义 |
+| <Link to="/docs/ml/gradient-descent">梯度下降：沿最陡的方向下山</Link> | 用梯度的几何意义自动调整参数，理解学习率与步长的关系 |
+| 从单参数到多参数：优化在高维里怎么走 | 把一维调整推广到多个参数，看清方向与步长的取舍 |
+| 目标与约束：优化的边界在哪 | 目标函数要满足什么条件才能可靠优化，什么情况下会走偏 |
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① 优化要有目标：先有可计算的损失，才有「往哪走」的方向；
+  ② 梯度给出方向，学习率决定步长，两者配合才既快又稳。
+</Callout>
+
+<Callout variant="tip" title="本章两讲已上线">
+  损失函数与梯度下降两讲已上线，其余主题在陆续补齐。
+</Callout>
+
+<p>回到 <Link to="/docs/ml/intro">机器学习导览</Link>。</p>

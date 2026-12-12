@@ -1,0 +1,59 @@
+---
+title: Python 数据科学工具导览
+sidebar_label: 导览
+slug: /pydata/
+sidebar_position: 1
+description: NumPy 管数值数组、Pandas 管表格、Matplotlib 管画图，这个导览说明三件套的分工与学习顺序。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="Python 基础（列表、字典）" tools="待定" />
+
+<p className="lesson-lead">
+  拿到一堆数字，要能存、能算、能看。三件套正好各管一段：NumPy 把数字放进整齐的数组，
+  Pandas 把这些数字按行按列组织成表，Matplotlib 把算出来的结果画成图。分清谁管什么，再按顺序学，才不会学一个忘一个。
+</p>
+
+## 三件套各管什么
+
+| 工具 | 管什么 | 典型输入输出 |
+| --- | --- | --- |
+| NumPy | 数值数组与整体运算 | 一堆零散数字 → 一个能整体计算的数组 |
+| Pandas | 带行列标签的表格 | 一张乱糟糟的表 → 结构整齐、可筛选汇总的表 |
+| Matplotlib | 把数据画成图形 | 一组数或一列结果 → 一张折线、柱状或散点图 |
+
+## 为什么每件工具都讲三讲
+
+每件工具都走「速查 → 概念 → 实战」三步，先跑起来再讲道理：
+
+- **速查**先让你会用：把最常用的操作摆成一页，照着敲就能出结果，先建立手感；
+- **核心概念**再让你懂：解释数组为什么比列表快、索引为什么会对齐，把「能跑」变成「知道在跑什么」；
+- **实战**最后让你做完：用一个完整小任务把前两讲串起来，从拿到数据一路走到出结果。
+
+## 先修与学习顺序
+
+列表和字典是底子，数组与表格都是「装数据的容器」，用法上与它们一脉相通。
+顺序上先 NumPy、再 Pandas、最后 Matplotlib，上一件的产出正好是下一件的输入。
+
+<Callout variant="insight" title="三句话记住这个导览">
+  ① 三件套分工不重叠：存、算、看各管一段；
+  ② 每一讲都按速查、概念、实战推进，先跑起来再讲道理；
+  ③ 顺序是 NumPy → Pandas → Matplotlib，上一个的输出是下一个的输入。
+</Callout>
+
+<Callout variant="tip" title="阅读顺序建议">
+  想快速上手，直接从第 1 章的速查读起，跑通之后再回头补概念；想一次学扎实，就按章内三讲顺序依次读。
+</Callout>
+
+## 章节目录
+
+| 章 | 主题 | 状态 |
+| --- | --- | --- |
+| 第 1 章 | <Link to="/docs/pydata/numpy">NumPy 数值计算</Link> | 已上线 |
+| 第 2 章 | <Link to="/docs/pydata/pandas">Pandas 表格处理</Link> | 已上线 |
+| 第 3 章 | <Link to="/docs/pydata/matplotlib">Matplotlib 可视化</Link> | 已上线 |
+
+从第 1 章 <Link to="/docs/pydata/numpy">NumPy 数值计算</Link> 开始。

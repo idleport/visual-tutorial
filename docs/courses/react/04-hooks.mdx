@@ -1,0 +1,50 @@
+---
+title: Hooks：useState 与 useEffect
+sidebar_label: 第 4 章 · Hooks：useState 与 useEffect
+slug: /courses/react/hooks
+sidebar_position: 4
+description: 用函数组件搭配 Hooks，掌握状态管理与副作用的执行时机与正确写法。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 2 章" tools="待定" />
+
+<p className="lesson-lead">
+  函数组件本身记不住数据、也做不了订阅这类额外的事。这一章引入 Hooks，
+  用 useState 在函数里记状态、用 useEffect 处理副作用，让函数组件也能承担完整的界面逻辑。
+  学完你能回答状态怎么存、副作用怎么安排。
+</p>
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| Hooks 解决什么问题 | 理解为什么函数组件需要 Hooks，看清它对组件能力的补充 |
+| useState 的基本用法 | 在函数组件里声明与更新状态，掌握触发重绘的方式 |
+| 状态更新的注意事项 | 避免在更新时依赖旧值，掌握正确写法带来的可预测性 |
+| useEffect 的作用时机 | 明白副作用在何时执行，学会用依赖列表控制执行时机 |
+| 副作用里做什么 | 处理订阅、请求、定时器等界面之外的事，掌握清理的写法 |
+| 依赖数组的取舍 | 决定哪些变化需要触发副作用，避免漏写或重复执行 |
+| Hooks 的使用规则 | 遵守调用时机与位置的约束，保证状态与副作用可靠工作 |
+
+Hooks 让函数组件拥有了之前需要靠额外机制才能拿到的能力，代价是要遵守更严格的使用规则。
+这一章把「什么时候执行、为什么执行」讲透，副作用带来的那些隐蔽问题会少很多。
+
+## 学习这一章的建议
+
+先用 useState 做一个可交互的计数或输入组件，确认状态与界面同步；
+再引入 useEffect 处理一次请求或一个定时器，观察依赖数组如何影响执行的时机。
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① useState 负责在函数组件里保存可变状态，改状态才会触发重绘；
+  ② useEffect 负责处理副作用，依赖列表决定它何时执行、何时该清理。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/react">React 导览</Link>。</p>

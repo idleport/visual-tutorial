@@ -1,0 +1,48 @@
+---
+title: Matplotlib 可视化
+sidebar_label: 第 3 章 · Matplotlib 可视化
+slug: /pydata/matplotlib
+sidebar_position: 4
+description: 第 3 章导览：用 Matplotlib 把数据画成图，先会常见图类，再懂画布结构，最后组合一张完整图。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 1 章 NumPy" tools="待定" />
+
+<p className="lesson-lead">
+  数字算得再清楚，隔着屏幕也不如一张图直观。这一章解决「怎么把结果画成一张能说明问题的图」：
+  先用速查把常见图类跑起来，再弄清画布的两层结构，最后把几种图组合成一张完整的分析图。
+</p>
+
+## 这一章要解决的矛盾
+
+一张图里真正难的不是「画出来」，而是「画得能说明问题」：标题、图例、坐标、子图位置，
+少考虑一个，图就会让人看不懂。Matplotlib 把画布拆成两层结构，把「画什么」和「怎么摆」分开。
+这一章的三讲，分别回答「怎么画」「图的骨架是什么」「怎么组合出一张完整图」。
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| <Link to="/docs/pydata/matplotlib-cheatsheet">高频操作速查</Link> | 折线、柱状、散点、子图、标题图例与保存图片，一页内画出来 |
+| <Link to="/docs/pydata/matplotlib-concepts">核心概念：Figure、Axes 与样式</Link> | 画布与坐标区的关系、两种接口，以及样式与布局怎么设置 |
+| <Link to="/docs/pydata/matplotlib-practice">实战：给数据画一张图</Link> | 把分析结果画成趋势、对比与多子图组合，并保存成图片 |
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① 一张图分两层：画布管整体布局，坐标区管具体图形；
+  ② 画图的主线是选图类、定样式、摆布局，实战把三者串起来。
+</Callout>
+
+## 怎么安排这三讲
+
+先过速查，把几种常见图各画一张，手上有了感觉；再回头读概念，弄清画布两层结构的原理；
+最后做实战，把折线、柱状与子图组合成一张能说明问题的图。
+
+<Callout variant="tip" title="本章三讲已上线">
+  按速查 → 概念 → 实战的顺序读，先会画再理解，最后组合一张完整图。
+</Callout>
+
+<p>回到 <Link to="/docs/pydata/">Python 数据科学工具导览</Link>。</p>

@@ -121,24 +121,32 @@ const mlSidebar: SidebarsConfig['ml'] = [
   {type: 'doc', id: 'ML/introduce', label: '导览 · 学什么'},
   {
     type: 'category',
-    label: '① 监督学习与目标',
+    label: '第 1 章 · 从数据到模型',
     collapsed: true,
-    items: ['ML/supervised', 'ML/loss'],
+    items: ['ML/modeling', 'ML/supervised'],
   },
   {
     type: 'category',
-    label: '② 优化算法',
+    label: '第 2 章 · 衡量与优化',
     collapsed: true,
-    items: ['ML/gradient-descent'],
+    items: ['ML/objective', 'ML/loss', 'ML/gradient-descent'],
+  },
+  {
+    type: 'category',
+    label: '第 3 章 · 评估与泛化',
+    collapsed: true,
+    items: ['ML/evaluation'],
   },
 ];
 
 const pydataSidebar: SidebarsConfig['pydata'] = [
+  {type: 'doc', id: 'python-data/intro', label: '导览 · 三件套怎么配合'},
   {
     type: 'category',
-    label: '① NumPy · 数值计算',
+    label: '第 1 章 · NumPy 数值计算',
     collapsed: true,
     items: [
+      'python-data/numpy',
       'python-data/numpy-cheatsheet',
       'python-data/numpy-concepts',
       'python-data/numpy-practice',
@@ -146,9 +154,10 @@ const pydataSidebar: SidebarsConfig['pydata'] = [
   },
   {
     type: 'category',
-    label: '② Pandas · 表格处理',
+    label: '第 2 章 · Pandas 表格处理',
     collapsed: true,
     items: [
+      'python-data/pandas',
       'python-data/pandas-cheatsheet',
       'python-data/pandas-concepts',
       'python-data/pandas-practice',
@@ -156,9 +165,10 @@ const pydataSidebar: SidebarsConfig['pydata'] = [
   },
   {
     type: 'category',
-    label: '③ Matplotlib · 可视化',
+    label: '第 3 章 · Matplotlib 可视化',
     collapsed: true,
     items: [
+      'python-data/matplotlib',
       'python-data/matplotlib-cheatsheet',
       'python-data/matplotlib-concepts',
       'python-data/matplotlib-practice',
@@ -350,7 +360,7 @@ const discreteMathSidebar: SidebarsConfig['discrete-math'] = [
   'courses/discrete-math/graph',
 ];
 
-// Python 编程：第 2 章已拆出小节（2.1 列表），其余章暂为单页。
+// Python 编程：第 2 章已拆出小节（2.1 列表、2.2 字典、2.3 集合），其余章暂为单页。
 const pythonSidebar: SidebarsConfig['python'] = [
   {type: 'doc', id: 'courses/python', label: '教程导览'},
   {type: 'doc', id: 'courses/python/basics', label: '第 1 章 · 变量、数据类型与运算'},
@@ -361,6 +371,8 @@ const pythonSidebar: SidebarsConfig['python'] = [
     items: [
       {type: 'doc', id: 'courses/python/collections', label: '本章导览'},
       'courses/python/collections/lists',
+      'courses/python/collections/dict',
+      'courses/python/collections/set',
     ],
   },
   {type: 'doc', id: 'courses/python/control-flow', label: '第 3 章 · 条件、循环与函数'},
@@ -394,11 +406,52 @@ const probabilitySidebar: SidebarsConfig['probability'] = [
   'courses/probability/regression',
 ];
 
+// Node.js / React / TypeScript：原本只有一张导览页，2026-12-13 起补成章级目录
+// （导览 + 6 个章页，章页内容为「本章要讲什么」的表格，讲义待填充）。
+// 章节划分与标题均由本站自拟，不照着某本教材的目录走。
+const nodejsSidebar: SidebarsConfig['nodejs'] = [
+  {type: 'doc', id: 'courses/nodejs', label: '教程导览'},
+  'courses/nodejs/modules-npm',
+  'courses/nodejs/files-paths',
+  'courses/nodejs/http-server',
+  'courses/nodejs/express-api',
+  'courses/nodejs/async-promise',
+  'courses/nodejs/database-project',
+];
+
+const reactSidebar: SidebarsConfig['react'] = [
+  {type: 'doc', id: 'courses/react', label: '教程导览'},
+  'courses/react/components-jsx',
+  'courses/react/props-state',
+  'courses/react/events-forms',
+  'courses/react/hooks',
+  'courses/react/lists-conditions',
+  'courses/react/routing',
+];
+
+const typescriptSidebar: SidebarsConfig['typescript'] = [
+  {type: 'doc', id: 'courses/typescript', label: '教程导览'},
+  'courses/typescript/basic-types',
+  'courses/typescript/interfaces',
+  'courses/typescript/generics',
+  'courses/typescript/narrowing',
+  'courses/typescript/tsconfig',
+  'courses/typescript/in-projects',
+];
+
 // 规划中的教程：每套一个独立侧边栏，只放它自己，不与其它教程混在一起。
 // 侧边栏 id 取 course.key；将来补齐章节时，把对应 doc id 加进该教程这一条即可。
 // 已经有手写多章侧边栏的教程，不再走「单页」自动生成。
 // 加一门多章课：在这里登记 key，并像上面那样写一个 <key>Sidebar。
-const multiDocCourseKeys = ['discrete-math', 'python', 'linear-algebra', 'probability'];
+const multiDocCourseKeys = [
+  'discrete-math',
+  'python',
+  'linear-algebra',
+  'probability',
+  'nodejs',
+  'react',
+  'typescript',
+];
 
 const plannedSidebars = Object.fromEntries(
   catalogCourses
@@ -420,6 +473,9 @@ const sidebars: SidebarsConfig = {
   python: pythonSidebar,
   'linear-algebra': linearAlgebraSidebar,
   probability: probabilitySidebar,
+  nodejs: nodejsSidebar,
+  react: reactSidebar,
+  typescript: typescriptSidebar,
   ...plannedSidebars,
 };
 

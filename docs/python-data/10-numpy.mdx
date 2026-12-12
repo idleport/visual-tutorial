@@ -1,0 +1,48 @@
+---
+title: NumPy 数值计算
+sidebar_label: 第 1 章 · NumPy 数值计算
+slug: /pydata/numpy
+sidebar_position: 2
+description: 第 1 章导览：用 NumPy 把数字放进整齐数组，先会高频操作，再懂 ndarray，最后完成一次小任务。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="Python 基础（列表）" tools="待定" />
+
+<p className="lesson-lead">
+  手头几百上千个数字，逐个用循环处理既慢又容易写错。这一章解决的是「怎么把数字整体交给 Python 来算」：
+  先用速查把常用操作跑起来，再弄清数组背后的几个关键概念，最后用一次完整小任务把三者串成一条线。
+</p>
+
+## 这一章要解决的矛盾
+
+在纯 Python 里，想让一千个数都加一，就得写一千次循环，代码长、跑得慢，改一处还要全找一遍。
+NumPy 的做法是先把数字装进一个数组，然后一次整体运算。这一章的三讲，
+分别回答「怎么用」「为什么快」「怎么用它做完一件事」三个层层递进的问题。
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| <Link to="/docs/pydata/numpy-cheatsheet">高频操作速查</Link> | 建数组、切片、变形与逐元素运算，一页内跑通最常用的写法 |
+| <Link to="/docs/pydata/numpy-concepts">核心概念：ndarray 与广播</Link> | 数组为什么比列表快，dtype、视图与广播规则怎样起作用 |
+| <Link to="/docs/pydata/numpy-practice">实战：一次小数据任务</Link> | 从生成数据、清洗、统计到保存结果，走完一次完整流程 |
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① NumPy 的核心是整体运算：对整个数组做一次操作，而不是对每个元素写一遍循环；
+  ② 广播规则决定不同形状的数组能不能直接相加，是大多数报错的来由。
+</Callout>
+
+## 怎么安排这三讲
+
+先过速查，把数组的建、取、算在手上跑一遍；再回头读概念，让手上的每一步都有解释；
+最后做实战，把散点串成一条完整的任务线。三讲是递进关系，跳着读也能看懂，但顺序读最省力。
+
+<Callout variant="tip" title="本章三讲已上线">
+  按速查 → 概念 → 实战的顺序读，先会用再理解，最后做一遍完整小任务。
+</Callout>
+
+<p>回到 <Link to="/docs/pydata/">Python 数据科学工具导览</Link>。</p>

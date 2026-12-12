@@ -62,6 +62,27 @@ import {
   indexPairs,
   sliceValue,
   LIST_OPS,
+  DICT_SAMPLE,
+  DICT_MAP_ROWS,
+  DICT_OPS,
+  DICT_OVERWRITE,
+  DICT_MISSING,
+  dictLiteral,
+  dictPut,
+  PY_SET_LIST,
+  PY_SET_DEDUP,
+  PY_SET_COUNT,
+  PY_SET_A,
+  PY_SET_B,
+  PY_SET_OPS,
+  PY_SET_FIND,
+  pyUnique,
+  pyDupMarks,
+  pySetLiteral,
+  pyIntersection,
+  pyUnion,
+  pyDifference,
+  pySymmetricDifference,
   subsetsBySize,
   POWER_SET_BASE,
   CARTESIAN_A,
@@ -406,6 +427,170 @@ for (const sample of NESTED_SAMPLES) {
     if (delta !== expected) fail(`列表操作 ${op.code}：长度变化 ${delta}，应为 ${expected}`);
     if (!out.result) fail(`列表操作 ${op.code}：缺少返回值说明`);
   }
+}
+
+// 2.2（Python 字典）：键值对、覆盖、缺键
+{
+  // 示例字典本身：键唯一、条目与渲染行一一对应
+  const keys = DICT_SAMPLE.map((p) => p[0]);
+  if (new Set(keys).size !== keys.length) fail('字典：示例字典里存在重复的键');
+  if (DICT_SAMPLE.length !== 4) fail(`字典：示例字典应有 4 个键，实际 ${DICT_SAMPLE.length}`);
+
+  const rows = DICT_MAP_ROWS;
+  if (rows.length !== DICT_SAMPLE.length) fail('字典：图 1 的行数与示例字典的键数不一致');
+  DICT_SAMPLE.forEach(([key, value], i) => {
+    if (rows[i].key !== key || rows[i].value !== value) {
+      fail(`字典：图 1 第 ${i + 1} 行的键值对与示例字典不一致`);
+    }
+  });
+
+  const literal = dictLiteral(DICT_SAMPLE);
+  if (!literal.startsWith('{') || !literal.endsWith('}')) fail(`字典：字面量 ${literal} 缺少花括号`);
+  if (literal.split(',').length !== DICT_SAMPLE.length) fail('字典：字面量的条目数与键数不一致');
+
+  // 五个操作的返回值与键数变化
+  const expectedDelta = {set: 0, new: 1, pop: -1, get: 0, del: -1};
+  for (const op of DICT_OPS) {
+    const out = op.apply(DICT_SAMPLE);
+    const delta = out.next.length - DICT_SAMPLE.length;
+    if (delta !== expectedDelta[op.key]) {
+      fail(`字典操作 ${op.code}：键数变化 ${delta}，应为 ${expectedDelta[op.key]}`);
+    }
+    if (!out.result || !out.note) fail(`字典操作 ${op.code}：缺少返回值或说明`);
+    // 键仍然唯一
+    const nextKeys = out.next.map((p) => p[0]);
+    if (new Set(nextKeys).size !== nextKeys.length) fail(`字典操作 ${op.code}：操作后出现重复键`);
+  }
+
+  // 赋值只换值、不增键；新增才加键
+  const setOut = DICT_OPS.find((o) => o.key === 'set').apply(DICT_SAMPLE);
+  if (setOut.next.length !== DICT_SAMPLE.length) fail('字典：同键赋值不应改变键的个数');
+  if (setOut.next.find((p) => p[0] === 'apple')[1] !== 9) fail('字典：同键赋值应把值换成 9');
+  if (setOut.next.find((p) => p[0] === 'banana')[1] !== 5) fail('字典：同键赋值不应动其它键的值');
+  const newOut = DICT_OPS.find((o) => o.key === 'new').apply(DICT_SAMPLE);
+  if (newOut.next.length !== DICT_SAMPLE.length + 1) fail('字典：新键赋值应让键数加 1');
+  if (dictPut(DICT_SAMPLE, 'apple', 9).length !== DICT_SAMPLE.length) {
+    fail('字典：dictPut 对已存在的键不应新增条目');
+  }
+
+  // 图 2：列表变长、字典不变，且被覆盖的键确实换了值
+  if (DICT_OVERWRITE.listAfter.length !== DICT_OVERWRITE.listBefore.length + DICT_OVERWRITE.listDelta) {
+    fail('字典覆盖：列表的长度变化与登记值不一致');
+  }
+  if (DICT_OVERWRITE.dictAfter.length !== DICT_OVERWRITE.dictBefore.length) {
+    fail('字典覆盖：同键赋值后字典长度不应变化');
+  }
+  if (DICT_OVERWRITE.dictDelta !== 0) fail('字典覆盖：dictDelta 应为 0');
+  {
+    const before = DICT_OVERWRITE.dictBefore.find((p) => p[0] === DICT_OVERWRITE.overwriteKey);
+    const after = DICT_OVERWRITE.dictAfter.find((p) => p[0] === DICT_OVERWRITE.overwriteKey);
+    if (!before || !after) {
+      fail('字典覆盖：被覆盖的键在赋值前后都应存在');
+    } else {
+      if (before[1] !== DICT_OVERWRITE.overwriteFrom) fail('字典覆盖：覆盖前的旧值与登记值不符');
+      if (after[1] !== DICT_OVERWRITE.overwriteTo) fail('字典覆盖：覆盖后的新值与登记值不符');
+      if (before[1] === after[1]) fail('字典覆盖：同键赋值后值应真的改变，否则示例看不出「覆盖」');
+    }
+    if (DICT_OVERWRITE.listAfter.filter((x) => x === DICT_OVERWRITE.overwriteKey).length !== 2) {
+      fail('字典覆盖：列表里被登记两次的那个值应出现两次');
+    }
+  }
+
+  // 图 3：缺键时一个抛错、一个给默认值
+  if (DICT_MISSING.viaIndex.ok !== false) fail('字典缺键：d[k] 应标记为抛错');
+  if (DICT_MISSING.viaGet.ok !== true) fail('字典缺键：d.get 应标记为成功');
+  if (DICT_MISSING.viaGet.value !== DICT_MISSING.defaultValue) {
+    fail('字典缺键：d.get 的返回值应等于给的默认值');
+  }
+}
+
+// 2.3（Python 集合）：去重、交并差、查找
+{
+  // 去重：结果元素唯一、是原列表的子集、长度自洽
+  if (new Set(PY_SET_DEDUP).size !== PY_SET_DEDUP.length) fail('集合：去重结果里仍有重复元素');
+  for (const v of PY_SET_DEDUP) {
+    if (!PY_SET_LIST.includes(v)) fail(`集合：去重结果里的 ${v} 不在原列表中`);
+  }
+  if (PY_SET_COUNT.listLen !== PY_SET_LIST.length) fail('集合：图注的列表长度与数据不一致');
+  if (PY_SET_COUNT.setLen !== PY_SET_DEDUP.length) fail('集合：图注的集合长度与数据不一致');
+  if (PY_SET_COUNT.removed !== PY_SET_COUNT.listLen - PY_SET_COUNT.setLen) {
+    fail('集合：被丢掉的个数应等于列表长度减集合长度');
+  }
+  if (PY_SET_DEDUP.length !== pyUnique(PY_SET_LIST).length) fail('集合：去重结果与 pyUnique 不一致');
+
+  // 重复标记：第一次出现不标，第二次及以后标，标出的个数等于被丢掉的个数
+  const marks = pyDupMarks(PY_SET_LIST);
+  if (marks.length !== PY_SET_LIST.length) fail('集合：重复标记的行数与列表长度不一致');
+  const dupCount = marks.filter((m) => m.dup).length;
+  if (dupCount !== PY_SET_COUNT.removed) {
+    fail(`集合：标为重复的有 ${dupCount} 个，应为 ${PY_SET_COUNT.removed} 个`);
+  }
+  const seen = [];
+  marks.forEach((m) => {
+    if (m.dup && !seen.includes(m.value)) fail(`集合：${m.value} 第一次出现却被标为重复`);
+    if (!seen.includes(m.value)) seen.push(m.value);
+  });
+
+  // 四个运算：集合律与容斥
+  const inter = pyIntersection(PY_SET_A, PY_SET_B);
+  const union = pyUnion(PY_SET_A, PY_SET_B);
+  const diff = pyDifference(PY_SET_A, PY_SET_B);
+  const sym = pySymmetricDifference(PY_SET_A, PY_SET_B);
+
+  for (const v of inter) {
+    if (!PY_SET_A.includes(v) || !PY_SET_B.includes(v)) fail(`集合交集：${v} 并不在两边都有`);
+  }
+  for (const v of union) {
+    if (!PY_SET_A.includes(v) && !PY_SET_B.includes(v)) fail(`集合并集：${v} 两边都没有`);
+  }
+  for (const v of diff) {
+    if (!PY_SET_A.includes(v) || PY_SET_B.includes(v)) fail(`集合差集：${v} 不满足「只在 a 里」`);
+  }
+  for (const v of sym) {
+    if (PY_SET_A.includes(v) === PY_SET_B.includes(v)) fail(`集合对称差：${v} 在两边的归属相同`);
+  }
+  if (inter.length + union.length !== PY_SET_A.length + PY_SET_B.length) {
+    fail('集合：容斥 |A∩B| + |A∪B| 应等于 |A| + |B|');
+  }
+  if (sym.length !== PY_SET_A.length + PY_SET_B.length - 2 * inter.length) {
+    fail('集合：|A ^ B| 应等于 |A| + |B| − 2|A∩B|');
+  }
+  if (sym.length !== union.length - inter.length) fail('集合：对称差应等于并集减交集');
+  if (union.length !== pyUnique([...PY_SET_A, ...PY_SET_B]).length) {
+    fail('集合：并集应等于两集合合并后去重');
+  }
+
+  // 图 2 的四个运算结果与函数一致
+  for (const op of PY_SET_OPS) {
+    const want =
+      op.key === 'inter' ? inter : op.key === 'union' ? union : op.key === 'diff' ? diff : sym;
+    if (JSON.stringify([...op.values]) !== JSON.stringify(want)) {
+      fail(`集合运算 ${op.code}：图上结果与函数算出的不一致`);
+    }
+    if (!op.code || !op.desc) fail(`集合运算 ${op.code}：缺少写法或说明`);
+  }
+  if (new Set(PY_SET_OPS.map((o) => o.key)).size !== PY_SET_OPS.length) fail('集合：四个运算的 key 有重复');
+
+  // 图 3：查找比较次数
+  if (!PY_SET_A.includes(PY_SET_FIND.target)) {
+    fail(`集合查找：目标 ${PY_SET_FIND.target} 不在示例集合 a 里，比较次数无从谈起`);
+  }
+  if (PY_SET_FIND.listComparisons !== PY_SET_A.indexOf(PY_SET_FIND.target) + 1) {
+    fail('集合查找：列表比较次数应等于目标下标加一');
+  }
+  if (PY_SET_FIND.listComparisons < 1) fail('集合查找：比较次数至少应为 1');
+  if (PY_SET_FIND.listComparisons > PY_SET_A.length) fail('集合查找：比较次数超过了列表长度');
+  if (PY_SET_FIND.setComparisons !== 1) fail('集合查找：集合判定应记为 1 次');
+
+  // 两个示例集合自身：元素唯一，字面量条目数与数据一致
+  for (const [name, set] of [['a', PY_SET_A], ['b', PY_SET_B]]) {
+    if (new Set(set).size !== set.length) fail(`集合：示例集合 ${name} 里有重复元素`);
+    const literal = pySetLiteral(set);
+    if (literal.split(',').length !== set.length) {
+      fail(`集合：示例集合 ${name} 的字面量条目数与数据不一致`);
+    }
+  }
+  if (PY_SET_OPS.length !== 4) fail(`集合：运算表应有 4 项，实际 ${PY_SET_OPS.length}`);
 }
 
 // 2.1（集合）：幂集、子集判定、笛卡尔积

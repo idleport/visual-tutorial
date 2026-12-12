@@ -1,0 +1,50 @@
+---
+title: 在项目里使用 TypeScript：从会写到能落地
+sidebar_label: 第 6 章 · 在项目里使用 TypeScript
+slug: /courses/typescript/in-projects
+sidebar_position: 6
+description: 把类型引入真实项目，处理类型与运行时、第三方库与渐进式改造。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 3、5 章" tools="待定" />
+
+<p className="lesson-lead">
+  会写类型不等于能在项目里用好类型。这一章把类型放进真实项目语境：处理类型与运行时的关系、
+  给第三方代码补上类型、在已有项目里渐进引入，形成可持续的类型维护习惯。
+  学完你能回答类型怎么落地、怎么演进。
+</p>
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| 项目与单文件的差别 | 理解从单文件到项目，类型面临哪些新的问题 |
+| 类型与运行时 | 分清类型只存在于编译期，避免把它当成运行时的能力 |
+| 引入第三方代码 | 给没有类型的库补上类型声明，让外部代码也受约束 |
+| 声明文件的写法 | 用声明文件描述外部模块的形状，掌握基本写法 |
+| 渐进式引入 | 在已有项目里逐步上类型，避免一次性改造带来的成本 |
+| 类型与接口的协作 | 让类型与项目里的接口约定对齐，保证前后端一致 |
+| 持续维护的类型习惯 | 建立随业务演进的更新方式，避免类型越写越失真 |
+
+真实项目里的类型，难点往往不在语法，而在「如何与既有代码、外部库长期共存」。
+这一章把落地时会遇到的典型情况摆出来，让类型从「会写」真正走到「能用、能维护」。
+
+## 学习这一章的建议
+
+从一个已有的小模块入手，先给它补上类型，再尝试引入一个没有类型的外部库并声明它的形状。
+改老项目时优先挑边界清晰的部分下手，逐步扩大范围，比一次性改造更可控。
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① 类型只作用于编译期，落地时要把类型与运行时的职责分清楚；
+  ② 渐进引入、随业务维护，类型才用得久，不会越写越失真。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/typescript">TypeScript 导览</Link>。</p>

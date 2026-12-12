@@ -1,0 +1,49 @@
+---
+title: 组件与 JSX：把界面拆成可拼装的零件
+sidebar_label: 第 1 章 · 组件与 JSX
+slug: /courses/react/components-jsx
+sidebar_position: 1
+description: 理解组件思想与 JSX 写法，学会定义、组合与复用界面零件，理清组件边界。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="JavaScript" tools="待定" />
+
+<p className="lesson-lead">
+  界面一旦复杂，改一个按钮就要翻遍整页代码。这一章引入组件与 JSX：把界面拆成可拼装的零件，
+  用像写标签的方式写界面，让每一次修改都只落在局部。学完你能回答组件是什么、JSX 怎么写。
+</p>
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| 组件是什么 | 用函数描述一块界面，理解「一个组件负责一块界面」 |
+| JSX 的写法 | 用写标签的方式描述界面，看清它与普通函数返回值的关系 |
+| 组件的嵌套与组合 | 把小零件组装成大零件，掌握父子组合的层级 |
+| 组件的复用 | 同一块界面出现在多处时只写一次，减少重复与改漏 |
+| 属性的传递 | 把外部数据传给组件，理解父组件如何向子组件传值 |
+| 渲染的流程 | 明白组件如何变成页面上的节点，看清声明与结果的对应 |
+| 组件化的取舍 | 拆得合适界面才清晰，学会判断什么时候该拆、什么时候该合 |
+
+组件化的核心收益不是「代码变短」，而是「改动有边界」。一块界面被封装成组件之后，
+它的内部怎么实现可以随需求调整，只要对外的约定没变，用到它的地方都不必跟着改。
+
+## 学习这一章的建议
+
+先写一个没有任何逻辑的静态组件，确认它能正确显示，再尝试把它嵌进另一个组件里。
+遇到界面不显示或显示错乱时，先检查拼写与嵌套层级，再去看渲染逻辑本身。
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① 组件是界面的一块积木，边界划清了，改动才落得在局部；
+  ② JSX 看起来在写标签，本质是在描述界面结构，返回的还是熟悉的数据。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/react">React 导览</Link>。</p>

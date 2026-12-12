@@ -1,0 +1,254 @@
+---
+title: 字典
+sidebar_label: 2.2 字典
+slug: /courses/python/dict
+sidebar_position: 2
+description: 从一段跑不对的词频统计出发，把字典当成一张「键 → 值」的对照表来讲：键唯一、增删改查各自返回什么、缺键时 d[k] 与 get 的差别，配操作台和浏览器里能跑的真 Python。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import DictLab from '@site/src/components/DictLab';
+import PyRunner from '@site/src/components/PyRunner';
+import {
+  DictMapFigure,
+  DictOverwriteFigure,
+  DictMissingFigure,
+} from '@site/src/components/PythonDictFigures';
+
+<LessonMeta time="35 分钟" level="入门" prereq="2.1 列表" tools="REPL / 操作台" />
+
+<p className="lesson-lead">
+  列表按「第几个」找东西，字典按「是什么」找东西。这个区别看着不起眼，
+  却决定了你在统计、查表、去重这些活儿上，代码是能跑还是白跑。
+  这一节把字典当成一张对照表来讲，看完你大概会想：早该这么理解了。
+</p>
+
+## 一个跑不对的词频统计
+
+我帮着调过一段统计词频的代码，跑完发现每个词都显示「只出现过一次」：
+
+```python
+count = {}
+for w in words:
+    count[w] = 1        # 看着像「加一次」，其实每次都写成 1
+```
+
+写这段的人想法不奇怪：列表加东西用 `append`，那字典「加一次」写成 `count[w] = 1` 也说得通吧。坏就坏在这行**每次都在把 1 重新写进去**，前面的计数全被抹掉。
+
+字典里根本没有「往末尾塞一个」这回事。它存的是一条条「键 → 值」的对照：你给一个键，它把对应的值还给你；再给一遍同一个键，它就把旧的答案擦掉、写上新的。想累加，只能自己把旧值取出来加一再放回去：
+
+```python
+count[w] = count.get(w, 0) + 1
+```
+
+`count.get(w, 0)` 这一句后面会专门讲，先记住它是「取不到就给个默认值」的写法。下面那段词频统计，我们会亲手把它改对。
+
+## 先上手点几下
+
+理论可以先放放。下面这个台子能直接点，重点盯两件事：**键的个数变没变**、**这个方法返回了什么**。
+
+比如 `d['apple'] = 9` 只改值、不加键；换成 `d['elderberry'] = 1` 才会多出一个键。`pop` 会把删掉的值还给你，`del` 则什么都不还。最下面那格是「缺键对照」，同一个不存在的键，两种取法给出两种下场。
+
+<DictLab />
+
+## 键是门牌，值是屋里的东西
+
+把字典想成一排门牌：门牌号是键，门牌后面的东西是值。你去查，报的是门牌号，拿到的是屋里的东西。
+
+<figure className="pd-figure pd-figure-wide">
+  <DictMapFigure />
+  <figcaption>
+    左边是键，右边是值，箭头是「对应」。查的时候只报键，一步就到——
+    这就是它和列表最不一样的地方：列表你得记住「第几个」，字典你只要知道「叫什么」。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+score = {'apple': 3, 'banana': 5, 'cherry': 2}
+score['apple']      # 3
+'apple' in score    # True
+score['date']       # KeyError: 'date'——键不在表里，直接报错
+```
+
+这里有三件事值得记牢：
+
+- **键是唯一的。** 同一个键在表里只能有一个，写第二遍只是换值。
+- **键要能「钉死」。** 字符串、数字、元组可以当键；列表、字典、集合不行，因为它们随时会变。
+- **它是有顺序的。** Python 3.7 起，字典按你插入的先后保存，遍历也是这个顺序。但这是实现给的保证，别拿「一定按顺序」去赌老版本。
+
+<Fold summary="为什么列表能当元素，却不能当字典的键？">
+  字典要「报一个键、立刻找到它的位置」，靠的是把键换算成一个位置号。
+  列表、字典这类东西里面的内容会变，一变位置号就对不上了，所以不让它们当键。
+  字符串和数字创建之后不再变，才钉得住位置。真要用一串数据当键，先转成元组：`d[tuple(row)] = 1`。
+</Fold>
+
+## 同一个键写两次，到底谁说了算
+
+上一段的「键唯一」，换成具体场景就很好懂了。张三的成绩登记了两回，先 90，后来更正成 95——
+
+放列表里，就变成两条「张三」，你分不清哪条算数；放进字典（用姓名当键），张三永远只占一行，后登记的自动盖掉前一次。
+
+<figure className="pd-figure pd-figure-wide">
+  <DictOverwriteFigure />
+  <figcaption>
+    左边列表追加一个「张三」就多一格，长度 2 → 3；右边字典再写张三 = 95，键的个数还是 2，
+    只是张三的值从 90 变成 95。分水岭是「键有没有多出来」，而不是「你写了几次」。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+## 增、删、改、查，各自返回什么
+
+字典的操作不多，但每个「返回值」都值得留意——初学时最容易在这里犯迷糊。
+
+| 你想做的事 | 写法 | 返回 | 键的个数 |
+| --- | --- | --- | --- |
+| 改值 / 新增 | `d[k] = v` | 无（是语句） | 键在就不变，不在就 +1 |
+| 取出并删除 | `d.pop(k)` / `d.pop(k, 默认)` | 被删掉的值 | −1 |
+| 只删不还 | `del d[k]` | 无（是语句） | −1 |
+| 批量并入 | `d.update(other)` | `None` | 按 other 的键往上加 |
+| 全部清空 | `d.clear()` | `None` | 变 0 |
+
+```python
+d = {'apple': 3, 'banana': 5}
+d['apple'] = 9          # 改值，键还是 2 个
+d['cherry'] = 2         # 新增，键变成 3 个
+d.pop('banana')         # 返回 5，键又变回 2 个
+del d['apple']          # 键变成 1 个
+d.pop('date', 0)        # 键不在，返回默认值 0，不报错
+```
+
+<Callout variant="pitfall" title="pop 和 del 只差一个「还不还」">
+  两个都删键。`pop` 把删掉的值递到你手上，`del` 是光删、不吭声。
+  想「取出来又不要了」用 `pop`，单纯想删用 `del`。`pop` 若不写默认值、又碰上缺键，一样抛 `KeyError`。
+</Callout>
+
+## 键不在的时候，别让它炸
+
+取一个不存在的键，`d[k]` 会直接抛 `KeyError` 把程序掀翻。可很多时候你根本不确定那个键在不在——这时候用 `get`。
+
+<figure className="pd-figure pd-figure-wide">
+  <DictMissingFigure />
+  <figcaption>
+    同一个缺键的字典：<code>d['grape']</code> 当场抛 <code>KeyError</code>，
+    <code>d.get('grape', 0)</code> 稳稳返回默认值 0。前者是「我笃定它在」，后者是「它在最好，不在拉倒」。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+<Callout variant="pitfall" title="get 的默认值，只在缺键那一刻才上场">
+  `d.get('apple', 0)` 里 apple 明明在，返回的就是表里的 3，跟默认值 0 没关系。
+  默认值是「键不在」时的兜底，不是每次调用都顺手给你的备选。这条想岔了，很容易写出诡异的结果。
+</Callout>
+
+## 回头把那段词频统计写对
+
+现在回到开头那个跑不对的例子。要「每遇到一个词，就把它的次数加一」，得处理两种情况：这词第一次出现（表里还没有），还是它已经记过了。
+
+`count.get(w, 0)` 一行同时兜住两种：没记过，返回 0；记过了，返回当前次数。加一之后写回去就行。
+
+```python
+count = {}
+for w in words:
+    count[w] = count.get(w, 0) + 1
+```
+
+拿 `words = ['apple', 'banana', 'apple']` 走一遍，一步一步看：
+
+| 走到哪个词 | `count.get(w, 0)` 给出 | 写回后的 count |
+| --- | --- | --- |
+| `'apple'` | 0（还没记过） | `{'apple': 1}` |
+| `'banana'` | 0（还没记过） | `{'apple': 1, 'banana': 1}` |
+| `'apple'` | 1（已经记过） | `{'apple': 2, 'banana': 1}` |
+
+走完再看边界：`words` 是空列表，循环一次都不进，`count` 还是空字典，不报错；同一批词不管先来后到，最后的计数都一样——因为键唯一，加的是次数，不是条目。
+
+<Callout variant="insight" title="那为什么不用列表硬凑">
+  硬要用列表也能统计，代价是每遇到一个词就得把整个列表重扫一遍去数，数据一多就慢得离谱。
+  字典把「这个词」直接换算成一个位置，一次就定位，省下来的正是这一大截。
+</Callout>
+
+## 遍历，顺手写个推导式
+
+```python
+d = {'apple': 3, 'banana': 5}
+
+for k in d:              # 只拿键
+    print(k)
+for k, v in d.items():   # 键和值一起拿，最常用
+    print(k, v)
+for v in d.values():     # 只拿值
+    print(v)
+```
+
+用推导式倒过来造一个字典也很顺手：
+
+```python
+words = ['apple', 'banana', 'apple', 'cherry', 'banana', 'apple']
+count = {w: words.count(w) for w in set(words)}
+# {'apple': 3, 'banana': 2, 'cherry': 1}
+```
+
+## 在你的浏览器里真跑一遍
+
+上面那些「返回 None」「缺键报错」「get 给默认值」，光看字容易记混。下面真的是 Python，解释器就在页面里，不用装环境。
+
+改改键名、故意用一个不存在的键，点运行就知道结果。报错时 traceback 会原样给你看，那是你以后天天要打交道的东西。
+
+<PyRunner />
+
+## 几个容易栽的地方
+
+- `d[[1, 2]] = 3` 会抛 `TypeError`——列表会变，当不了键，要先转成元组。
+- `d['missing']` 直接 `KeyError`。拿不准就 `d.get(k, 默认)`，或者先 `k in d` 探一下。
+- `d.get(k, 0)` 里键如果在，返回的是表里的值，不是 0。默认值不是「每次都发」。
+- `b = a` 之后改 b，a 跟着变——俩名字指向同一个字典。要各改各的，写 `b = dict(a)`。
+- `d.update(...)` 返回 `None`，别写成 `d = d.update(other)`。
+
+<Quiz
+  questions={[
+    {
+      q: "d = {'a': 1, 'b': 2}，执行 d['a'] = 9 之后，len(d) 是几？",
+      options: ['2', '3', '1', '报错'],
+      answer: 0,
+      explain: 'a 这个键早就有了，赋值只是换个值，键的个数不动，所以还是 2。字典的键唯一，这正是它和列表最根本的分别。',
+    },
+    {
+      q: "d = {'a': 1}，d.get('b', 0) 的结果是？",
+      options: ['0', 'None', 'KeyError', '1'],
+      answer: 0,
+      explain: 'b 不在表里，get 就吐你给的默认值 0，不报错。要写成 d[\'b\'] 才会当场炸出 KeyError。',
+    },
+    {
+      q: "d = {'a': 1, 'b': 2}，d.pop('a') 的返回值是？",
+      options: ['None', '1', '2', "'a'"],
+      answer: 1,
+      explain: "pop 一边删一边把值递给你，所以拿到的是 1，同时 d 变成 {'b': 2}。换成 del d['a'] 就什么都不返回了。",
+    },
+    {
+      q: '下面哪一个能拿来当字典的键？',
+      options: ['[1, 2]（列表）', "'apple'（字符串）", '{"k": 1}（字典）', '{1, 2}（集合）'],
+      answer: 1,
+      explain: '键得能钉死，也就是建好之后不能变。字符串不会变，行；列表、字典、集合都是会变的东西，拿去当键直接抛 TypeError。',
+    },
+    {
+      q: "d = {'a': 1}，e = d，然后 e['a'] = 9，此时 d['a'] 是多少？",
+      options: ['1', '9', '报错', 'None'],
+      answer: 1,
+      explain: 'e = d 没复制，只是给同一个字典又起了个名，改 e 等于改 d。想各管各的，得写 e = dict(d) 或 e = d.copy()。',
+    },
+  ]}
+/>
+
+## 说两句就收
+
+字典这东西，一旦把「键唯一、键是地址」这个念头立住，剩下的增删改查、`get` 和 `[]` 的区别、`pop` 与 `del` 的分工，基本都是这条念头的自然推论，不用死背。
+
+下一节讲集合。它和字典算是表亲——都要求元素「钉得住」，核心本事却是另一件事：去重，还有交并差。
+
+<p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>，或翻回 <Link to="/docs/courses/python/collections">第 2 章导览</Link>。</p>

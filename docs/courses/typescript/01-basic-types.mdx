@@ -1,0 +1,49 @@
+---
+title: 基本类型与类型注解：给数据贴上标签
+sidebar_label: 第 1 章 · 基本类型与类型注解
+slug: /courses/typescript/basic-types
+sidebar_position: 1
+description: 认识常用基本类型，学会为变量与函数标注类型，建立类型思维。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="JavaScript" tools="待定" />
+
+<p className="lesson-lead">
+  写 JavaScript 时，变量可能从数字悄悄变成字符串，问题很久才暴露。这一章给数据贴上明确的类型标签，
+  从基本类型讲到类型注解，让类型成为第一道防线。学完你能回答类型怎么标、错误怎么早发现。
+</p>
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| 为什么要标注类型 | 理解类型能在写代码时就暴露问题，而不是运行时才炸 |
+| 常用基本类型 | 掌握数字、字符串、布尔、空值等基础类型与各自的特点 |
+| 变量的类型注解 | 用类型标注声明变量，明确它只能装哪一类数据 |
+| 函数的类型标注 | 给函数的参数与返回值标注类型，约束调用方式 |
+| 类型的自动推断 | 理解不写标注时类型如何推断，知道何时需要显式写出 |
+| 类型错误的识别 | 从提示中读出类型不匹配，掌握常见的修正思路 |
+| 类型思维的建立 | 写代码时先想数据是什么，形成稳定而可靠的习惯 |
+
+类型注解的价值不在于多写几个字，而在于把「数据是什么」这件事在写代码时就固定下来。
+从这一章开始养成先想类型、再写代码的习惯，后面的接口、泛型才会越学越顺。
+
+## 学习这一章的建议
+
+先给几个简单变量加上类型标注，确认提示能及时给出；再给一个函数补全参数与返回值的类型。
+遇到报错不要急着改，先读提示在说哪一处对不上，往往能更快摸清类型的工作方式。
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① 类型注解把「数据是什么」提前说清，让错误在写代码时就被发现；
+  ② 类型既约束写法也充当说明，读代码时能直接看出数据该是什么。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/typescript">TypeScript 导览</Link>。</p>

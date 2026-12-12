@@ -79,6 +79,9 @@ jobs:
       - name: Verify PyRunner examples (MicroPython vs CPython)
         run: pnpm verify:python
 
+      - name: Verify Python collections (dict & set semantics)
+        run: pnpm verify:python-collections
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

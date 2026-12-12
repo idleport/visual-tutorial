@@ -1,0 +1,49 @@
+---
+title: Express 与接口：用框架把服务写薄
+sidebar_label: 第 4 章 · Express 框架与接口
+slug: /courses/nodejs/express-api
+sidebar_position: 4
+description: 借助 Express 搭建接口服务，理解中间件、路由分层与接口的增删改查。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 3 章" tools="待定" />
+
+<p className="lesson-lead">
+  原生服务要自己处理路由、解析请求、拼装响应，写多了就重复。这一章引入 Express，
+  用中间件和路由把这些重复劳动交给框架，把注意力放回接口本身。学完你能回答接口怎么定义、中间件怎么串。
+</p>
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| 为什么用框架 | 看清框架替我们接管了哪些重复劳动，理解抽象带来的取舍 |
+| 创建应用与启动服务 | 用 Express 建立应用、挂载路由，几行代码跑起一个接口 |
+| 路由与路径匹配 | 定义路径与方法的组合，掌握参数与查询串的读取 |
+| 中间件的流转 | 理解请求经过中间件的顺序，学会在链路上插入自己的逻辑 |
+| 接口的增删改查 | 用一套统一的写法完成数据的读取、新增、修改与删除 |
+| 统一处理错误 | 把异常收敛到一处处理，避免一个接口出错拖垮整站 |
+| 接口的规范与文档 | 约定请求与响应的结构，让前后端协作有据可依 |
+
+框架的价值不在于多写了几行配置，而在于把关注点重新分层：路由管分派、中间件管通用逻辑、
+处理函数管具体业务。这样每一段代码都只关心一件事，改起来也不容易牵一发动全身。
+
+## 学习这一章的建议
+
+先做一个只有两三个接口的最小应用，体会中间件带来的分层；再逐步补齐增删改查与错误处理。
+写接口时先定好请求与响应的结构，再动手写逻辑，能减少后面反复调整的返工。
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① 中间件是一条流水线，请求按顺序经过，每一站都能做自己的事；
+  ② 接口要成对设计：怎么收、怎么回、出错怎么报，从一开始就约定清楚。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/nodejs">Node.js 导览</Link>。</p>

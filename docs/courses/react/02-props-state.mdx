@@ -1,0 +1,50 @@
+---
+title: props 与 state：数据的两种来源
+sidebar_label: 第 2 章 · props 与 state
+slug: /courses/react/props-state
+sidebar_position: 2
+description: 分清外部传入的 props 与组件自身的 state，掌握数据流动与界面更新的时机。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="第 1 章" tools="待定" />
+
+<p className="lesson-lead">
+  界面上的数字和文案从哪来？一部分是外部传进来的，一部分是组件自己记着的。
+  这一章把这两条数据通道讲清楚，理解它们各自的角色，避免该更新时界面却不动。
+  学完你能回答数据从哪来、什么时候会更新。
+</p>
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| 两种数据的区别 | 分清 props 是外部给的、state 是内部记的，各司其职 |
+| props 的传递与约束 | 父组件传值、子组件接值，学会给属性加上说明 |
+| props 是只读的 | 理解为什么不能直接改外部传入的数据，改了界面也不会更新 |
+| state 的声明与更新 | 用状态记录界面自己的数据，掌握触发更新的正确方式 |
+| 数据流的方向 | 看清数据自上而下流动，避免让子组件反向影响父组件 |
+| 组件的重新渲染 | 明白什么情况下组件会重绘，掌握更新界面的时机 |
+| 两者的边界 | 判断一段数据该放外部还是内部，避免结构越写越乱 |
+
+这一章的关键不是记住两个名词，而是分清「谁负责提供这份数据」。
+数据来源搞错了，最典型的症状就是：改了值，界面却还是旧的样子——根子通常在这里。
+
+## 学习这一章的建议
+
+写一个同时用到两种数据的组件：外部传入用于展示，内部状态记录可变的部分。
+试着故意改一下只读的数据，观察结果，再改成正确的更新方式，体会两者的差别。
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① props 来自外部、只读，是父组件交给子组件的约定；
+  ② state 由组件自己持有，只有通过正确的更新方式，界面才会跟着变。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/react">React 导览</Link>。</p>

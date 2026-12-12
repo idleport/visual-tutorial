@@ -1,0 +1,218 @@
+---
+title: 集合
+sidebar_label: 2.3 集合
+slug: /courses/python/set
+sidebar_position: 3
+description: 两份名单求「共同项」这类活儿，为什么用列表又长又慢、用集合却是一行：去重、交并差四个运算符各取哪一部分、查一个值为何几乎不花时间，附操作台和浏览器真 Python。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import PySetLab from '@site/src/components/PySetLab';
+import PyRunner from '@site/src/components/PyRunner';
+import {
+  SetDedupFigure,
+  SetOpsFigure,
+  SetFindFigure,
+} from '@site/src/components/PythonSetFigures';
+
+<LessonMeta time="30 分钟" level="入门" prereq="2.2 字典" tools="REPL / 操作台" />
+
+<p className="lesson-lead">
+  有些活儿，用列表能做，就是写得啰嗦、还慢。两份名单找共同项、给一堆数据去重——
+  这类事集合天生就擅长：一行搞定，而且顺手替你把重复项处理干净。
+  这一节讲清它凭什么这么好用，以及交了并差四个运算符各拿走了谁。
+</p>
+
+## 两份名单，找共同项
+
+手上两份名单：上周活跃用户和本周活跃用户，你想知道「两周都在的」。
+
+用列表，直觉是拿上周每个名字去本周名单里查一遍：
+
+```python
+last_week = ['alice', 'bob', 'carol', 'dave']
+this_week = ['bob', 'carol', 'erin']
+
+both = []
+for name in last_week:
+    if name in this_week:
+        both.append(name)      # 若名单里同名出现两次，这里会 append 两次
+```
+
+能跑，但得自己防重复、自己盯着缩进；而且数据一大，`name in this_week` 每次都要从头扫一遍，越来越慢。
+
+把两份名单各自装进集合，同一件事就一行：
+
+```python
+both = set(last_week) & set(this_week)   # {'bob', 'carol'}
+```
+
+集合悄悄替你做了两件事：自动去重，查一个名字几乎不花时间。下面就把这两点摊开看。
+
+## 集合的两个脾气：不重复、钉得住
+
+一个列表转成集合，重复的自然就没了——少的不是被删掉，是「重复出现的那几次」被并成了一个。
+
+<figure className="pd-figure pd-figure-wide">
+  <SetDedupFigure />
+  <figcaption>
+    上面是原始列表，第二个 A、第二个 B 被标成重复；下面是转成集合后的样子，每个值只留第一次出现的那一个。
+    集合关心的是「有哪些」，不关心「第几个、有几个」。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+items = ['A', 'B', 'A', 'C', 'B', 'D']
+len(items)         # 6
+len(set(items))    # 4
+```
+
+这里有个新手常踩的坑，先说在前头：**`{}` 是空字典，不是空集合**。想要空集合必须写 `set()`。`type({})` 是 `dict`，`type(set())` 才是 `set`。有元素时写成 `{'a', 'b'}` 没问题，但只要写空花括号，Python 一律当作字典。
+
+<Callout variant="define" title="两条硬规矩">
+  集合的元素，一是**不重复**，二是**必须钉得住**（术语叫可哈希）。
+  字符串、数字、元组行；列表、字典、集合本身不行——它们随时会变，钉不住。所以集合里塞不进一个列表，也塞不进另一个集合。
+</Callout>
+
+## 交、并、差、对称差：四个运算符各拿走谁
+
+两个集合摆在一起，能问四种问题。它们的运算符各有分工，看一遍图就记住了。
+
+<figure className="pd-figure pd-figure-wide">
+  <SetOpsFigure />
+  <figcaption>
+    <code>&amp;</code> 取两边都有的，<code>|</code> 取至少一边有的，<code>-</code> 只取左边有、右边没有的，
+    <code>^</code> 取只在某一边的（并集里掏掉交集）。四个结果都是同两个集合算出来的，没有一个是手填的。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+| 想要的 | 运算符 | 方法写法 | 取哪一部分 |
+| --- | --- | --- | --- |
+| 交集 | `a & b` | `a.intersection(b)` | 两边都有 |
+| 并集 | `a \| b` | `a.union(b)` | 至少一边有 |
+| 差集 | `a - b` | `a.difference(b)` | 只在 a 里 |
+| 对称差 | `a ^ b` | `a.symmetric_difference(b)` | 只在某一边 |
+
+<Callout variant="pitfall" title="这三个符号别想当然">
+  `-` 是**差集**，不是做减法；集合没有「减掉一个数」这种说法。
+  `^` 是**对称差**，不是乘方。
+  `|` 是**并集**，虽然它在整数上确实读作按位或，但摆在集合中间，意思就是「合并」。
+</Callout>
+
+## 为什么查一个值几乎不花时间
+
+在列表里找东西，只能从头一个个比，目标越靠后越费劲；集合则把「有没有」变成一次判定。
+
+<figure className="pd-figure pd-figure-wide">
+  <SetFindFigure />
+  <figcaption>
+    列表里找 cherry，得先比 apple、再比 banana、再比 cherry，一共三次；集合里同一个判断，
+    一次就给答案。数据量越大，这一下的差距越明显。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+a = ['apple', 'banana', 'cherry', 'date']
+'cherry' in a    # True，但一路比到下标 2，花了 3 次
+
+s = set(a)
+'cherry' in s    # True，1 次判定
+```
+
+## 自己点一遍：交并差到底取了谁
+
+看再多遍不如手点一遍。上面两个集合 `a`、`b`，点运算符看结果，再瞄一眼下面那格「去重」——它会把带重复的列表逐个标出哪些是重复项，然后压干净给你看。
+
+<PySetLab />
+
+有意思的是，先自己猜一下 `a & b` 会剩几个，再点，对上了印象最深。
+
+## 一个完整的活儿：把两批数据合起来
+
+比如两个渠道各来了一批邮箱，想去掉重复、看看总共多少个不同的：
+
+```python
+ads = {'a@x.com', 'b@x.com', 'c@x.com'}
+search = {'b@x.com', 'c@x.com', 'd@x.com'}
+
+ads | search        # 全部不同的邮箱，共 4 个
+ads & search        # 两边都有的，2 个
+len(ads | search)   # 4
+```
+
+顺带说个和列表连用的高频套路——去重但还想保留原来的先后顺序。集合本身不保证顺序，所以别直接 `list(set(x))` 就当排序了；要顺序就自己走一遍：
+
+```python
+seen = set()
+ordered = [x for x in data if not (x in seen or seen.add(x))]
+```
+
+<Fold summary="seen.add(x) 返回 None，这行看着怪，怎么工作的？">
+  `seen.add(x)` 往里加元素、返回 `None`。所以 `x in seen or seen.add(x)` 的含义是：
+  已经在 seen 里 → 左边为真，整个式子为真，保留；不在 → 左边假，执行 `seen.add(x)` 把它加进去、返回 None 即假，这时的取反让它通过。
+  利用「副作用 + 返回值」的小聪明，不算好读，但很常见。写不清楚就用普通 for 循环。
+</Fold>
+
+## 在你的浏览器里真跑一遍
+
+`set()`、`&`、`|`、`-`、`^` 这些，看文字不如亲手敲。下面是真 Python，解释器就在页面里。故意拿 `{}` 当集合、给集合塞个列表，点运行看它怎么报错，比看人讲记得牢。
+
+<PyRunner />
+
+## 几个真的会踩的坑
+
+- `{}` 是空字典，空集合要写 `set()`——这条栽的人最多。
+- `{[1, 2]}` 抛 `TypeError`，集合元素得能钉住，列表不行。
+- `-` 和 `^` 别当成减法和乘方，它们分别是差集和对称差。
+- `a & b` 出来的是集合，不是列表；要列表排序，得 `sorted(a & b)`。
+- 集合改不了单个元素：没有 `append`，只能整批 `update`，或 `remove` / `discard` / `pop`。
+
+<Quiz
+  questions={[
+    {
+      q: "items = ['A', 'B', 'A', 'C', 'B', 'D']，len(set(items)) 是几？",
+      options: ['6', '4', '3', '2'],
+      answer: 1,
+      explain: 'A、B 各重复了一次，去重后剩 A、B、C、D 四个。少的是重复的次数，不是有元素被删了。',
+    },
+    {
+      q: "a = {'p', 'q', 'r'}，b = {'q', 'r', 's'}，a - b 是？",
+      options: ["{'q', 'r'}", "{'p'}", "{'p', 's'}", "{'p', 'q', 'r', 's'}"],
+      answer: 1,
+      explain: '差集只留「在 a 里、b 没有」的。q、r 两边都有，被排除；s 只在 b 里、跟 a 无关。所以只剩 p。',
+    },
+    {
+      q: "a = {'p', 'q'}，b = {'q', 'r'}，a ^ b 是？",
+      options: ["{'q'}", "{'p', 'q', 'r'}", "{'p', 'r'}", '空集'],
+      answer: 2,
+      explain: "对称差取「只在某一边的」，等于并集减交集。q 两边都有被排除；p 只在 a、r 只在 b，所以是 {p, r}。",
+    },
+    {
+      q: '想造一个空集合，哪种写法对？',
+      options: ["{}", "set()", "{''}", "['']"],
+      answer: 1,
+      explain: "{} 被当成空字典，type({}) 是 dict。空集合只能 set()。有元素时才写成 {'a', 'b'} 这种字面量。",
+    },
+    {
+      q: '下面哪一行会抛 TypeError？',
+      options: ["s = {'a', 'b'}; s.add('c')", "s = {[1, 2]}", "s = set(); s.update({'a'})", "s = {'a'}; 'a' in s"],
+      answer: 1,
+      explain: '集合元素要能钉住，列表会变，塞进去直接 TypeError。其余三行都合法。',
+    },
+  ]}
+/>
+
+## 收个尾
+
+集合和字典算表亲，都要求元素「钉得住」；但字典的本事是「按键找值」，集合的本事是「去重 + 集合运算」。什么时候该用它，你现在的判断大概比开头那个「两层循环找共同项」利落多了。
+
+容器到这儿就齐了：列表管顺序、字典管对应、集合管去重与归属。再往下，第 3 章开始让代码自己拿主意——条件、循环和函数。
+
+<p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>，或翻回 <Link to="/docs/courses/python/collections">第 2 章导览</Link>。</p>

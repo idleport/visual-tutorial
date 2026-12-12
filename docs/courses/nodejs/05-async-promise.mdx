@@ -1,0 +1,49 @@
+---
+title: 异步编程与 Promise：让等待不再阻塞
+sidebar_label: 第 5 章 · 异步编程与 Promise
+slug: /courses/nodejs/async-promise
+sidebar_position: 5
+description: 理解事件循环，掌握回调、Promise 与 async/await 三种异步写法与取舍。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+
+<LessonMeta time="规划中" level="章节导览" prereq="JavaScript 异步" tools="待定" />
+
+<p className="lesson-lead">
+  读文件、发请求都要等结果，同步等待会卡住整条流程。这一章先讲清异步的执行顺序，
+  再比较回调与 Promise 两种写法，让你在等待时仍保持代码清晰。学完你能回答异步怎么排、该用哪种写法。
+</p>
+
+## 本章要讲什么
+
+| 主题 | 你会学到 |
+| --- | --- |
+| 异步从哪里来 | 分清同步与异步，理解事件循环如何安排任务的先后 |
+| 回调的写法与痛点 | 用回调组织异步流程，看清嵌套过深后为什么会失控 |
+| Promise 的状态与链式 | 掌握 Promise 的状态变化与链式调用，把流程拉平 |
+| async 与 await | 用更接近同步的写法编排异步，少写层层嵌套 |
+| 并发与串行的取舍 | 知道哪些任务可以一起做、哪些必须按顺序，避免白等 |
+| 出错怎么捕获 | 统一捕获异步过程中的异常，不让一个失败悄悄溜走 |
+| 异步代码的阅读顺序 | 从上往下读就能看清执行顺序，形成稳定的阅读习惯 |
+
+异步代码最容易出问题的地方不是语法，而是「执行顺序与书写顺序不一致」。这一章的重点，
+就是帮你把这条看不见的顺序理清楚，让等待、并发、出错各有明确的落点，而不是靠猜。
+
+## 学习这一章的建议
+
+用一个小实验对比三种写法：同一段先后依赖的任务，分别用回调、Promise、async 与 await 实现，
+感受可读性的差别。再把其中一步改成会失败的操作，观察错误如何被捕获与传递。
+
+<Callout variant="insight" title="两句话记住这一章">
+  ① 异步任务的执行顺序由事件循环决定，书写顺序不等于执行顺序；
+  ② 需要等待多个结果时，分清该一起等还是按序等，写对了才不会白等或错序。
+</Callout>
+
+<Callout variant="insight" title="内容即将上线">
+  本章讲义、例题与练习正在整理，敬请期待。
+</Callout>
+
+<p>回到 <Link to="/docs/courses/nodejs">Node.js 导览</Link>。</p>

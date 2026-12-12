@@ -951,6 +951,277 @@ export const LIST_ALIAS = {
 } as const;
 
 /* ==================================================================
+ * Python 编程 · 第 2 章 字典与集合
+ *
+ * 与列表那一节同一套原则：键值对、去重结果、交并差全部由这里的函数算出来，
+ * 图上不手打，check-figure-facts.mjs 断言的就是同一份数据。
+ * ================================================================== */
+
+/** 字典的存储形态：一串保序的 (键, 值) 对。键是字符串，值是数字，像一份小账本。 */
+export type DictPairs = ReadonlyArray<readonly [string, number]>;
+
+/** 讲义里贯穿使用的示例字典。 */
+export const DICT_SAMPLE: DictPairs = [
+  ['apple', 3],
+  ['banana', 5],
+  ['cherry', 2],
+  ['date', 7],
+];
+
+export type DictEntry = {key: string; value: number};
+
+/** 把键值对摊成可渲染的条目，顺序与字典的插入序一致。 */
+export function dictEntries(pairs: DictPairs): DictEntry[] {
+  return pairs.map(([key, value]) => ({key, value}));
+}
+
+/** 字典的字面量写法，用于图注与实验台读数。 */
+export function dictLiteral(pairs: DictPairs): string {
+  return `{${pairs.map(([key, value]) => `'${key}': ${value}`).join(', ')}}`;
+}
+
+/** 按键取值；找不到返回 undefined（对应 Python 里抛 KeyError 的情形）。 */
+export function dictPick(pairs: DictPairs, key: string): number | undefined {
+  const hit = pairs.find((pair) => pair[0] === key);
+  return hit ? hit[1] : undefined;
+}
+
+/** 按键写入：键已存在只换值，不存在才新增一项。 */
+export function dictPut(pairs: DictPairs, key: string, value: number): DictPairs {
+  const exists = pairs.some((pair) => pair[0] === key);
+  if (!exists) return [...pairs, [key, value] as const];
+  return pairs.map((pair) => (pair[0] === key ? ([key, value] as const) : pair));
+}
+
+/** 按键删除。 */
+export function dictDrop(pairs: DictPairs, key: string): DictPairs {
+  return pairs.filter((pair) => pair[0] !== key);
+}
+
+export type DictOpResult = {
+  next: DictPairs;
+  /** 这一步「返回」了什么（None、被删的值、默认值都要写出来） */
+  result: string;
+  note: string;
+};
+
+export type DictOp = {
+  key: string;
+  code: string;
+  desc: string;
+  apply: (pairs: DictPairs) => DictOpResult;
+};
+
+/** 字典操作的语义沙盘：赋值 / 新增 / pop / get / del。 */
+export const DICT_OPS: readonly DictOp[] = [
+  {
+    key: 'set',
+    code: "d['apple'] = 9",
+    desc: '给已有的键换值',
+    apply: (pairs) => ({
+      next: dictPut(pairs, 'apple', 9),
+      result: 'None',
+      note: '键已存在时只替换值，键的个数不变，其它键一律不动。赋值语句本身没有返回值。',
+    }),
+  },
+  {
+    key: 'new',
+    code: "d['elderberry'] = 1",
+    desc: '给新键赋值（新增一项）',
+    apply: (pairs) => ({
+      next: dictPut(pairs, 'elderberry', 1),
+      result: 'None',
+      note: '键不存在时这条语句等于新增一项，长度加 1。同一条语句既能改也能加，靠键是否存在来分。',
+    }),
+  },
+  {
+    key: 'pop',
+    code: "d.pop('cherry')",
+    desc: '按键删掉，并把它的值返回',
+    apply: (pairs) => {
+      const value = dictPick(pairs, 'cherry');
+      if (value === undefined) {
+        return {
+          next: pairs,
+          result: 'KeyError',
+          note: 'pop 找不到这个键会抛 KeyError，不会返回默认值；想安全删除就写 d.pop("k", 默认)。',
+        };
+      }
+      return {
+        next: dictDrop(pairs, 'cherry'),
+        result: String(value),
+        note: 'pop 既删又返回被删的值，可以当「取出并移除」用。',
+      };
+    },
+  },
+  {
+    key: 'get',
+    code: "d.get('grape', 0)",
+    desc: '取值，缺键时给默认值',
+    apply: (pairs) => {
+      const value = dictPick(pairs, 'grape');
+      return {
+        next: pairs,
+        result: value === undefined ? '0' : String(value),
+        note: 'get 找不到键不报错，返回你给的默认值；不写默认值时返回 None。它是 d[k] 的「安全版」。',
+      };
+    },
+  },
+  {
+    key: 'del',
+    code: "del d['date']",
+    desc: '按键删除（语句，无返回值）',
+    apply: (pairs) => {
+      if (dictPick(pairs, 'date') === undefined) {
+        return {next: pairs, result: 'KeyError', note: 'del 找不到键会抛 KeyError。'};
+      }
+      return {
+        next: dictDrop(pairs, 'date'),
+        result: 'None',
+        note: 'del 是语句不是函数，没有返回值，只负责把键从字典里拿掉。',
+      };
+    },
+  },
+];
+
+/** 图 1 用：键是「门牌号」，值是门牌里的东西。 */
+export const DICT_MAP_ROWS: readonly DictEntry[] = dictEntries(DICT_SAMPLE);
+
+/** 图 2 用：同一把键写两次，列表会变长，字典不会。 */
+export const DICT_OVERWRITE = {
+  /** 场景：张三的成绩先记 90，后来更正为 95 */
+  listOp: "records.append('张三')",
+  listBefore: ['张三', '李四'],
+  listAfter: ['张三', '李四', '张三'],
+  dictOp: "grade['张三'] = 95",
+  dictBefore: [['张三', 90], ['李四', 85]] as DictPairs,
+  dictAfter: [['张三', 95], ['李四', 85]] as DictPairs,
+  /** 列表多出 1 个元素，字典长度不变（键没多，只是值被覆盖） */
+  listDelta: 1,
+  dictDelta: 0,
+  /** 被覆盖的那个键与前后值，供校验断言「值真的变了」 */
+  overwriteKey: '张三',
+  overwriteFrom: 90,
+  overwriteTo: 95,
+} as const;
+
+/** 图 3 用：缺键时 d[k] 抛错，d.get 给默认值。 */
+export const DICT_MISSING = {
+  key: 'grape',
+  defaultValue: 0,
+  viaIndex: {ok: false, error: 'KeyError', text: "d['grape'] 抛 KeyError"},
+  viaGet: {ok: true, value: 0, text: "d.get('grape', 0) 返回 0"},
+} as const;
+
+/** 图 1 用：一份带重复的列表，去重后剩几个。 */
+export const PY_SET_LIST: readonly string[] = ['A', 'B', 'A', 'C', 'B', 'D'];
+
+/** 按出现顺序去重（结果元素唯一，与 Python 集合的「不重复」对应）。 */
+export function pyUnique(items: readonly string[]): string[] {
+  const seen: string[] = [];
+  for (const value of items) if (!seen.includes(value)) seen.push(value);
+  return seen;
+}
+
+export const PY_SET_DEDUP: readonly string[] = pyUnique(PY_SET_LIST);
+
+export type PyDupMark = {value: string; dup: boolean};
+
+/** 标出列表里哪些是重复出现的：第一次出现不算，第二次及以后算重复。 */
+export function pyDupMarks(items: readonly string[]): PyDupMark[] {
+  const seen: string[] = [];
+  return items.map((value) => {
+    const dup = seen.includes(value);
+    if (!dup) seen.push(value);
+    return {value, dup};
+  });
+}
+
+/** 去重时被丢掉的元素个数。 */
+export function pyDuplicateCount(items: readonly string[]): number {
+  return items.length - pyUnique(items).length;
+}
+
+export const PY_SET_COUNT = {
+  listLen: PY_SET_LIST.length,
+  setLen: PY_SET_DEDUP.length,
+  removed: PY_SET_LIST.length - PY_SET_DEDUP.length,
+} as const;
+
+export const PY_SET_A: readonly string[] = ['apple', 'banana', 'cherry', 'date'];
+export const PY_SET_B: readonly string[] = ['banana', 'cherry', 'elderberry'];
+
+export function pyUnion(a: readonly string[], b: readonly string[]): string[] {
+  return pyUnique([...a, ...b]);
+}
+
+export function pyIntersection(a: readonly string[], b: readonly string[]): string[] {
+  return pyUnique(a.filter((value) => b.includes(value)));
+}
+
+export function pyDifference(a: readonly string[], b: readonly string[]): string[] {
+  return pyUnique(a.filter((value) => !b.includes(value)));
+}
+
+export function pySymmetricDifference(a: readonly string[], b: readonly string[]): string[] {
+  return pyUnique([...pyDifference(a, b), ...pyDifference(b, a)]);
+}
+
+export const PY_SET_RESULTS = {
+  intersection: pyIntersection(PY_SET_A, PY_SET_B),
+  union: pyUnion(PY_SET_A, PY_SET_B),
+  difference: pyDifference(PY_SET_A, PY_SET_B),
+  symmetricDifference: pySymmetricDifference(PY_SET_A, PY_SET_B),
+} as const;
+
+/** 集合的字面量写法，用于图注与实验台读数。 */
+export function pySetLiteral(items: readonly string[]): string {
+  return `{${items.map((value) => `'${value}'`).join(', ')}}`;
+}
+
+export type PySetOp = {
+  key: string;
+  code: string;
+  desc: string;
+  values: readonly string[];
+};
+
+/** 交并差四个运算符的结果，全部由 PY_SET_A / PY_SET_B 算出。 */
+export const PY_SET_OPS: readonly PySetOp[] = [
+  {
+    key: 'inter',
+    code: 'a & b',
+    desc: '交集：两边都有的',
+    values: PY_SET_RESULTS.intersection,
+  },
+  {
+    key: 'union',
+    code: 'a | b',
+    desc: '并集：至少一边有的',
+    values: PY_SET_RESULTS.union,
+  },
+  {
+    key: 'diff',
+    code: 'a - b',
+    desc: '差集：只在 a 里的',
+    values: PY_SET_RESULTS.difference,
+  },
+  {
+    key: 'symdiff',
+    code: 'a ^ b',
+    desc: '对称差：只在某一边的',
+    values: PY_SET_RESULTS.symmetricDifference,
+  },
+];
+
+/** 推导用：在列表里找一个目标要比较几次，在集合里近似一次。 */
+export const PY_SET_FIND = {
+  target: 'cherry',
+  listComparisons: PY_SET_A.indexOf('cherry') + 1,
+  setComparisons: 1,
+} as const;
+
+/* ==================================================================
  * 离散数学 · 第 2 章 2.1 集合的概念与表示
  * ================================================================== */
 
