@@ -49,60 +49,10 @@
   line-height: 1.85;
 }
 
-.heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.55rem 0 1.25rem;
-}
-
-.primaryBtn,
-.ghostBtn {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  padding: 0.7rem 1.1rem;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 680;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.primaryBtn {
-  background: #14b8a6;
-  color: #ffffff;
-  box-shadow: 0 8px 24px -14px rgba(45, 212, 191, 0.9);
-}
-
-.primaryBtn:hover {
-  background: #2dd4bf;
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.ghostBtn {
-  border: 1px solid rgba(226, 232, 240, 0.26);
-  color: #e2e7f4;
-}
-
-.ghostBtn:hover {
-  border-color: rgba(226, 232, 240, 0.5);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.primaryBtn:focus-visible,
-.ghostBtn:focus-visible {
-  outline: 3px solid #99f6e4;
-  outline-offset: 4px;
-}
-
 .heroFacts {
   display: flex;
   flex-wrap: wrap;
-  margin: 0;
+  margin: 1.7rem 0 0;
   padding: 0;
   color: #9aa4c2;
   font-size: 0.8rem;
@@ -140,16 +90,26 @@
 
 .stageCaption {
   position: absolute;
-  right: 1rem;
-  bottom: 0.7rem;
-  left: 1rem;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  color: rgba(199, 210, 254, 0.72);
+  padding: 1.75rem 1rem 0.7rem;
+  /* 画布网格是亮线，正文是浅灰字，直接叠上去在窄屏会糊成一片；
+     加一层自下而上的暗色渐变（上方透明），既压住网格又不挡曲面。 */
+  background: linear-gradient(
+    to top,
+    rgba(4, 10, 18, 0.94),
+    rgba(4, 10, 18, 0.62) 55%,
+    rgba(4, 10, 18, 0)
+  );
+  color: rgba(214, 222, 255, 0.9);
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.68rem;
   line-height: 1.5;
+  text-shadow: 0 1px 3px rgba(2, 6, 12, 0.85);
   pointer-events: none;
 }
 
@@ -802,11 +762,6 @@
     font-size: 0.94rem;
   }
 
-  .heroActions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
   .heroFacts {
     gap: 0.45rem 0.9rem;
   }
@@ -896,8 +851,6 @@
     animation: none;
   }
 
-  .primaryBtn,
-  .ghostBtn,
   .courseCard,
   .labCard h3,
   .plannedTitle,

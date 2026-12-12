@@ -54,14 +54,6 @@ function Hero() {
             {catalogCourses.length} 套教程按用途分组：{courseGroups.map((group) => group.title).join('、')}。
             每一讲都从直觉开始，再用可交互实验验证。
           </p>
-          <div className={styles.heroActions}>
-            <Link className={styles.primaryBtn} to="/docs/functions-limits">
-              从第 1 章开始
-            </Link>
-            <a className={styles.ghostBtn} href="#available">
-              查看已上线教程
-            </a>
-          </div>
           <ul className={styles.heroFacts} aria-label="站点内容统计">
             <li>
               <strong>{modules.length}</strong> 套教程已上线

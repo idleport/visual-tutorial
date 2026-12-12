@@ -5,6 +5,9 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import {courseGroups, catalogCourses} from './src/data/course';
 
+// 项目站点部署在子路径下；抽成常量，导航项的 active 判定要用同一个值。
+const SITE_BASE_URL = '/visual-tutorial/';
+
 // 这是一个本地教学站点，不依赖远程服务。
 const config: Config = {
   title: '可视化教程',
@@ -16,7 +19,7 @@ const config: Config = {
   },
 
   url: 'https://idleport.github.io',
-  baseUrl: '/visual-tutorial/',
+  baseUrl: SITE_BASE_URL,
   organizationName: 'idleport',
   projectName: 'visual-tutorial',
   trailingSlash: false,
@@ -79,6 +82,10 @@ const config: Config = {
             .map((course) => ({
               label: course.title,
               to: course.href,
+              // 高等数学的导览挂在 /docs 根上，Docusaurus 默认按前缀判定 active，
+              // 会让它在任何讲义页都跟着高亮（2026-12-12 用户发现的「亮两个」）。
+              // 这里只把「恰好停在 /docs 根」算作激活。
+              ...(course.href === '/docs/' ? {activeBaseRegex: '/docs/?$'} : {}),
             })),
         })),
         {to: '/labs', label: '实验台', position: 'left'},
@@ -87,6 +94,9 @@ const config: Config = {
           label: '教程首页',
           position: 'right',
           className: 'navbar-start-button',
+          // 同上的前缀匹配问题：'/' 会让这个按钮在每个页面都带 navbar__link--active
+          // 与 aria-current="page"。只在真正停在站点根时算激活。
+          activeBaseRegex: `^${SITE_BASE_URL}$`,
         },
       ],
     },
