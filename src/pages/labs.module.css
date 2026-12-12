@@ -108,6 +108,25 @@
   margin-bottom: 2.2rem;
 }
 
+/* Logisim 分区：和浏览器内实验台性质不同（要装软件、判分在本地），用暖色框区分 */
+.logisimBlock {
+  margin-top: 2.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--dsh-line);
+}
+
+.logisimHead {
+  margin-bottom: 0.9rem;
+}
+
+.logisimHead .groupTitle {
+  color: var(--dsh-amber);
+}
+
+.logisimHead .groupDesc {
+  max-width: 68ch;
+}
+
 .groupHead {
   margin-bottom: 0.9rem;
 }

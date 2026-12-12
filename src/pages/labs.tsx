@@ -70,7 +70,8 @@ export default function LabsPage() {
             <p className={styles.lead}>
               实验不是数学的专利。这里 {labs.length} 个能点的台子按用途分成 {labGroups.length} 类：
               数学看极限与证明，编程看列表与事件循环，数据看表格与图，系统看补码、浮点与缓存。
-              每个实验都挂在一讲的正文里，也可以从这里直接进。
+              每个实验都挂在一讲的正文里，也可以从这里直接进。下面还另有一类例外：
+              <b>Logisim 动手项目</b>——不点开关，直接连线，但要你先装 Logisim，判分在你自己电脑上跑。
             </p>
             <div className={styles.stats}>
               <span>
@@ -133,6 +134,34 @@ export default function LabsPage() {
               </ul>
             </section>
           ))}
+
+          {/* Logisim 动手项目：不归任何用途场景，单独成区。它是唯一一个
+              需要读者先装软件、判分在读者本机的项目，所以和上面的浏览器内实验台分开。 */}
+          <section className={styles.logisimBlock} aria-labelledby="lg-header">
+            <div className={styles.logisimHead}>
+              <Heading as="h2" id="lg-header" className={styles.groupTitle}>
+                Logisim 动手项目
+              </Heading>
+              <p className={styles.groupDesc}>
+                不点开关，直接去电路里连线。适合想真正动手搭加法器、ALU、CPU 的人——
+                要先装 Logisim（免费开源、自带 Java），判分在你自己电脑上跑命令，不在浏览器里。
+              </p>
+            </div>
+            <ul className={styles.grid}>
+              <li>
+                <Link to="/logisim" className={styles.card}>
+                  <span className={`${styles.symbol} ${styles.amber}`} aria-hidden="true">⚙</span>
+                  <div className={styles.body}>
+                    <h3 className={styles.name}>Logisim 动手项目</h3>
+                    <p className={styles.desc}>
+                      从全加器开始，逐阶做到 ALU 与单周期 CPU。每步用测试向量一条命令自动判对错。
+                    </p>
+                    <span className={styles.from}>需要安装 Logisim</span>
+                  </div>
+                </Link>
+              </li>
+            </ul>
+          </section>
 
           <p className={styles.back}>
             回到 <Link to="/">教程首页</Link>，或从<Link to="/docs/">第一讲</Link>开始顺序学。

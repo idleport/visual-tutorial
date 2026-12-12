@@ -73,6 +73,9 @@ jobs:
       - name: Verify set algebra identities
         run: pnpm verify:set
 
+      - name: Verify Logisim test vectors
+        run: pnpm verify:logisim
+
       - name: Verify PyRunner examples (MicroPython vs CPython)
         run: pnpm verify:python
 

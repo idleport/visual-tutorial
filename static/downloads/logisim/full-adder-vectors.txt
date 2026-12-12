@@ -1,0 +1,17 @@
+# 一位全加器的测试向量：穷举全部 8 种输入组合。
+# 由 scripts/gen-logisim-vectors.mjs 生成，期望值来自 src/components/lab/adderMath.ts 的 fullAdder()。
+# 不要手改这个文件——改了会被 pnpm verify:logisim 抓出来。
+# 
+# 电路里必须有三个输入引脚：A、B、Cin
+# 以及两个输出引脚：S、Cout
+#
+# 这一行是列名，必须与电路里的引脚标签一字不差；多位引脚要写 [位宽]。
+A B Cin S Cout
+0 0 0 0 0
+0 0 1 1 0
+0 1 0 1 0
+0 1 1 0 1
+1 0 0 1 0
+1 0 1 0 1
+1 1 0 0 1
+1 1 1 1 1

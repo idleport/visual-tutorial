@@ -1,0 +1,320 @@
+/* Logisim 动手项目 /logisim */
+
+.page {
+  padding: 3rem 0 4rem;
+  background: var(--dsh-bg);
+  color: var(--dsh-ink);
+}
+
+.head {
+  max-width: 66ch;
+  margin-bottom: 1.5rem;
+}
+
+.kicker {
+  margin: 0 0 0.4rem;
+  color: var(--dsh-teal);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  color: var(--dsh-ink);
+  font-family: var(--dsh-serif, serif);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0;
+  color: var(--dsh-ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+
+/* ---------- 环境准备 ---------- */
+.setup {
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface);
+}
+
+.setupTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--dsh-ink);
+}
+
+.setupList {
+  margin: 0;
+  padding-left: 1.3rem;
+  color: var(--dsh-ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.setupList code,
+.table code,
+.lesson code,
+.pitfall code {
+  padding: 0.05rem 0.35rem;
+  border-radius: 5px;
+  background: var(--dsh-surface-2);
+  color: var(--dsh-teal);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.86em;
+}
+
+.setupNote {
+  margin: 0.6rem 0 0;
+  color: var(--dsh-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- 项目列表 ---------- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.7rem;
+  margin: 0 0 2rem;
+}
+
+.projectCard {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 12px;
+  background: var(--dsh-surface);
+}
+
+.planned {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.projNo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--dsh-teal-soft);
+  color: var(--dsh-teal);
+  font-weight: 800;
+}
+
+.projBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.projName {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--dsh-ink);
+}
+
+.projDesc {
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--dsh-muted);
+}
+
+.projState {
+  flex: none;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--dsh-line-strong);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--dsh-muted);
+}
+
+.stateOn {
+  border-color: var(--dsh-teal);
+  color: var(--dsh-teal);
+  background: var(--dsh-teal-soft);
+}
+
+/* ---------- 正文 ---------- */
+.lesson {
+  max-width: 72ch;
+}
+
+.lessonTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--dsh-ink);
+}
+
+.lesson p {
+  color: var(--dsh-ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.9;
+}
+
+.step {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--dsh-ink);
+}
+
+.steps {
+  padding-left: 1.3rem;
+  color: var(--dsh-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.9;
+}
+
+.tip {
+  margin: 0.8rem 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--dsh-teal);
+  border-radius: 0 8px 8px 0;
+  background: var(--dsh-teal-soft);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--dsh-ink-soft);
+}
+
+/* 表格 */
+.tableWrap {
+  overflow-x: auto;
+  margin: 0.6rem 0;
+}
+
+.table {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 320px;
+}
+
+.table th,
+.table td {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--dsh-line);
+  text-align: left;
+  color: var(--dsh-ink-soft);
+}
+
+.table th {
+  background: var(--dsh-surface-2);
+  font-weight: 700;
+  color: var(--dsh-ink);
+}
+
+/* 下载 */
+.downloads {
+  padding-left: 1.3rem;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--dsh-ink-soft);
+}
+
+.downloads a {
+  color: var(--dsh-teal);
+  font-weight: 700;
+}
+
+/* 代码块 */
+.code {
+  margin: 0.5rem 0;
+  padding: 0.7rem 0.9rem;
+  overflow-x: auto;
+  border: 1px solid var(--dsh-line);
+  border-radius: 10px;
+  background: var(--dsh-surface-2);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.code code {
+  background: none;
+  color: var(--dsh-ink);
+  padding: 0;
+}
+
+/* 坑 */
+.pitfall {
+  margin: 0.6rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid #e7c9c9;
+  border-radius: 10px;
+  background: #fdf3f3;
+  color: #7a2e2e;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+[data-theme='dark'] .pitfall {
+  border-color: #5a2f33;
+  background: #2a1a1c;
+  color: #f3c6c6;
+}
+
+.pitfall ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+/* 图 */
+.figure {
+  margin: 1rem 0;
+}
+
+.figure figcaption {
+  margin-top: 0.4rem;
+  color: var(--dsh-muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.figureWide :global(svg) {
+  display: block;
+}
+
+.hint {
+  color: var(--dsh-muted);
+  opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 2rem 0 3rem;
+  }
+
+  .figureWide {
+    overflow-x: auto;
+  }
+
+  .figureWide :global(svg) {
+    min-width: 560px;
+  }
+}
+
+/* 底部返回 */
+.back {
+  margin: 2.2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--dsh-line);
+  color: var(--dsh-muted);
+  font-size: 0.84rem;
+}
+
+.back a {
+  color: var(--dsh-teal);
+  font-weight: 700;
+}

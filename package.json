@@ -16,7 +16,7 @@
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
     "verify:math": "node scripts/check-math.mjs",
-    "verify": "pnpm typecheck && pnpm build && pnpm verify:math && pnpm verify:figures && pnpm verify:figure-facts && pnpm verify:facts && pnpm verify:interactive && pnpm verify:adder && pnpm verify:set && pnpm verify:python",
+    "verify": "pnpm typecheck && pnpm build && pnpm verify:math && pnpm verify:figures && pnpm verify:figure-facts && pnpm verify:facts && pnpm verify:interactive && pnpm verify:adder && pnpm verify:set && pnpm verify:logisim && pnpm verify:python",
     "verify:interactive": "node --experimental-strip-types scripts/check_interactive_math.mjs",
     "verify:adder": "node --experimental-strip-types scripts/check-adder.mjs",
     "verify:set": "node --experimental-strip-types scripts/check-set-algebra.mjs",
@@ -24,7 +24,8 @@
     "verify:facts": "sh -c 'if command -v uv >/dev/null 2>&1; then export UV_CACHE_DIR=\"${UV_CACHE_DIR:-$PWD/.uv-cache}\"; exec uv run scripts/check_math_facts.py; elif [ -x .venv-sympy/bin/python ]; then exec .venv-sympy/bin/python scripts/check_math_facts.py; else exec python3 scripts/check_math_facts.py; fi'",
     "verify:figures": "node scripts/check-figures.mjs",
     "verify:figure-facts": "node --experimental-strip-types scripts/check-figure-facts.mjs",
-    "shoot": "node scripts/shoot.mjs"
+    "shoot": "node scripts/shoot.mjs",
+    "verify:logisim": "node --experimental-strip-types scripts/gen-logisim-vectors.mjs --check"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

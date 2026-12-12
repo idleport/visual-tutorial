@@ -117,6 +117,7 @@ const config: Config = {
           title: '关于',
           items: [
             {label: '实验台', to: '/labs'},
+            {label: 'Logisim 动手项目', to: '/logisim'},
             {label: '纸笔速查表', to: '/docs/pitfalls'},
             {label: 'GeoGebra 官网', href: 'https://www.geogebra.org/'},
             {label: 'KaTeX 官网', href: 'https://katex.org/'},

@@ -41,3 +41,6 @@ pnpm-debug.log*
 
 # 视觉验收截图（scripts/shoot.mjs 生成，勿入库）
 /.shoot/
+
+# Logisim 本地实测用（下载官方 jar 验证 .circ，不入库）
+/.logisim-test/
