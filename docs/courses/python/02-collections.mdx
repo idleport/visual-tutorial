@@ -3,18 +3,19 @@ title: 列表、字典与集合
 sidebar_label: 本章导览
 slug: /courses/python/collections
 sidebar_position: 2
-description: Python 第 2 章导览：为什么容器排在语法之后、列表与字典与集合各自管什么、先读哪一节。
+description: Python 第 2 章导览：为什么容器排在语法之后、列表、字典、集合、元组各自管什么、先读哪一节。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
+import {PythonChapterMapFigure} from '@site/src/components/PythonBasicsFigures';
 
-<LessonMeta time="5 分钟" level="章节导览" prereq="第 1 章 变量与数据类型" tools="先读后点" />
+<LessonMeta time="5 分钟" level="章节导览" prereq="第 1 章 变量、数据类型与运算" tools="先读后点" />
 
 <p className="lesson-lead">
   语言的第一课是「一个值怎么存」，第二课就是「一堆值怎么存」。
-  这一章三个容器：列表管顺序、字典管对应、集合管去重与归属。
+  这一章四个容器：列表管顺序、字典管对应、集合管去重与归属、元组管「固定不许改」。
   选错容器，后面的代码不是写不出，而是写出来又慢又绕。
 </p>
 
@@ -23,20 +24,33 @@ import Link from '@docusaurus/Link';
 - **先说清「一次一个」**：第 1 章讲的是单个值的类型与运算，容器是它的直接扩展。
 - **容器决定了后面所有代码的形状**：读文件得到列表、处理表格得到字典、去重得到集合；
   数据科学那门课的 NumPy 数组、Pandas 表格，本质都是「容器 + 向量化操作」。
-- **三个容器各有各的代价**：列表按位置 O(1) 取、按值 O(n) 找；字典按键近似 O(1)；
-  集合去重且支持交并差。这些差别不是背的，是第二节开始要一个个看出来的。
+- **四个容器各有各的代价**：列表按位置 O(1) 取、按值 O(n) 找；字典按键近似 O(1)；
+  集合去重且支持交并差；元组不能改但能当字典的键。这些差别不是背的，是第二节开始要一个个看出来的。
 
 ## 本章地图
+
+<figure className="pd-figure pd-figure-wide">
+  <PythonChapterMapFigure
+    items={[
+      {no: '2.1', title: '列表'},
+      {no: '2.2', title: '字典'},
+      {no: '2.3', title: '集合'},
+      {no: '2.4', title: '元组与容器怎么选'},
+    ]}
+    caption="第 2 章：四个容器，四节。列表的「下标、切片、别名」会在另三节反着出现。"
+  />
+</figure>
 
 | 节 | 主题 | 解决什么 | 状态 |
 | --- | --- | --- | --- |
 | 2.1 | <Link to="/docs/courses/python/lists">列表</Link> | 一排数据怎么按下标取、切片、增删？ | **已上线** |
 | 2.2 | <Link to="/docs/courses/python/dict">字典</Link> | 键怎么当地址用、增删改查各返回什么？ | **已上线** |
 | 2.3 | <Link to="/docs/courses/python/set">集合</Link> | 去重、交并差、查成员为什么快？ | **已上线** |
+| 2.4 | <Link to="/docs/courses/python/tuples">元组与容器怎么选</Link> | 元组跟列表差在哪？四个容器怎么选？ | **已上线** |
 
 <Callout variant="tip" title="先读 2.1，不要跳">
   2.1 讲的「下标是缝」「改自身的方法返回 None」「b = a 是别名」这三件事，
-  在字典与集合里会以同样的形状再出现一次。这一节偷懒，后面要还两遍。
+  在字典、集合与元组里会以同样的形状再出现一次。这一节偷懒，后面要还两遍。
 </Callout>
 
 ## 怎么学

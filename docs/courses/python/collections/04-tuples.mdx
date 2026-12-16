@@ -1,0 +1,120 @@
+---
+title: 元组与容器怎么选
+sidebar_label: 2.4 元组与容器怎么选
+slug: /courses/python/tuples
+sidebar_position: 4
+description: 元组是把几个值打包在一起的不可变序列：逗号才是它的标志；能解包、能当字典的键；最后一节把列表、字典、集合、元组放到一张选择表里。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import {TupleUnpackFigure, TupleVsListFigure} from '@site/src/components/PythonTupleFigures';
+
+<LessonMeta time="15 分钟" level="入门" prereq="2.1 列表" tools="REPL / 操作台" />
+
+<p className="lesson-lead">
+  想交换两个变量，不用临时变量：<code>a, b = b, a</code> 一行就成。这行背后的主角是元组（tuple）——
+  一种「打包好就不许改」的序列。看完这一节，你会知道什么时候该用它、什么时候该用列表。
+</p>
+
+## a, b = b, a 背后发生了什么
+
+右边的 `b, a` 先被打包成一个元组，再按位置解包给左边的两个名字：
+
+<figure className="pd-figure pd-figure-wide">
+  <TupleUnpackFigure />
+  <figcaption>
+    右边先成为 (2, 1) 这个元组，再按位置解包：第 0 个给 a，第 1 个给 b。想同时拆开多个值，都用这个写法。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+a, b = 1, 2
+a, b = b, a      # a=2, b=1
+
+t = 1, 2         # 不写括号也是元组
+t = (1, 2)       # 这两种写法是同一个东西
+t[0] = 9         # TypeError：元组不能改
+```
+
+**逗号才是元组的标志**，括号只是为了让表达式好看：
+
+```python
+(9)      # 只是数字 9，不是元组
+(9,)     # 只有一个元素的元组，这个逗号不能省
+(1, 2)   # 两个元素
+```
+
+## 元组和列表差在哪
+
+列表和元组都是有序序列：能下标、能切片、能 `len()`。区别在一个能改、一个不能改。
+
+<figure className="pd-figure pd-figure-wide">
+  <TupleVsListFigure />
+  <figcaption>
+    list 能改、不能当字典的键；tuple 不能改、能当字典的键，适合放「固定记录」和函数的多个返回值。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+| 场景 | 用谁 | 为什么 |
+| --- | --- | --- |
+| 要增删、原地改 | list | 可变 |
+| 一组固定不变的值（坐标、一行表格的字段） | tuple | 不可变，可当 dict 的键 |
+| 按名字查 | dict | 键 → 值 |
+| 去重、判断在不在 | set | 去重 + 常数时间 |
+| 只是顺序遍历 | list / tuple 都行 | 可迭代即可 |
+
+<Callout variant="insight" title="元组能当字典的键，列表为什么不能">
+  字典要按键做哈希、位置不能变。元组不可变、且元素都可哈希时就能当键；列表能随时改，哈希值就跟着变，于是不被允许。
+  用元组当键的常见写法：`d[tuple(row)] = 1`。
+</Callout>
+
+## 会用到的三件小事
+
+```python
+t = ('A', 1, True)
+t[0]        # 'A'
+t[1:]       # (1, True)
+len(t)      # 3
+
+name, score = ('Ada', 98)    # 解包
+print(score)                # 98
+
+def min_max(nums):
+    return min(nums), max(nums)   # 多返回值其实就是元组
+
+lo, hi = min_max([3, 1, 2])      # 自动拆开
+```
+
+- 元组可以拿 `tuple(list)` 从列表转过来，也可以 `list(tuple)` 转回去。
+- 判断空元组用 `if not t:`；多元素比较是逐位置比较的。
+- 元组不能 `sort`、没有 `append`——也不能算错：它本来就是只读的。
+
+<Quiz
+  questions={[
+    {
+      q: 't = (9) 和 t = (9,) 哪个是元组？',
+      options: ['(9) 是元组', '(9,) 是元组', '两个都是', '两个都不是'],
+      answer: 1,
+      explain: '逗号才是元组的标志；没有逗号的 (9) 只是加了括号的整数 9。',
+    },
+    {
+      q: 'd = {}；下面哪个可以用作 d 的键？',
+      options: ['[1, 2]', '(1, 2)', '{1, 2}', '{"a": 1}'],
+      answer: 1,
+      explain: '字典的键要不可变、可哈希：元组 (1, 2) 可以；列表、集合、字典都能变，不行。',
+    },
+    {
+      q: 'a, b = 1, 2；a, b = b, a 之后，b 是？',
+      options: ['1', '2', 'None', '报错'],
+      answer: 0,
+      explain: '右边先打包成元组 (2, 1)，再解包：a 得 2，b 得 1。',
+    },
+  ]}
+/>
+
+<p>回到 <Link to="/docs/courses/python/collections">第 2 章导览</Link>，或回 <Link to="/docs/courses/python">Python 编程导览</Link>。</p>

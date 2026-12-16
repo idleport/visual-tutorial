@@ -1,0 +1,114 @@
+/* 高等数学 第 8 章 09「全微分计算与形式不变性」的静态图样式 */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 文字 ---------- */
+.leadLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.panelTitle {
+  fill: var(--dsh-ink);
+  font-size: 13.5px;
+  font-weight: 750;
+}
+
+.caption {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.footNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.bigFormula {
+  fill: var(--dsh-ink);
+  font-size: 25px;
+  font-weight: 700;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.totalFormula {
+  fill: var(--dsh-ink);
+  font-size: 22px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.topFormula {
+  fill: var(--dsh-ink);
+  font-size: 19px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.smallFormula {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.markOk {
+  fill: var(--dsh-brand);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.centerNote {
+  fill: var(--dsh-brand);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* ---------- 框 ---------- */
+.cardX {
+  fill: color-mix(in srgb, var(--dsh-teal) 8%, var(--dsh-surface));
+  stroke: var(--dsh-teal);
+  stroke-width: 1.4;
+}
+
+.cardY {
+  fill: color-mix(in srgb, var(--dsh-brand) 8%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.4;
+}
+
+.totalBox {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.4;
+}
+
+.formulaBand {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.3;
+}
+
+.cardA {
+  fill: color-mix(in srgb, var(--dsh-teal) 8%, var(--dsh-surface));
+  stroke: var(--dsh-teal);
+  stroke-width: 1.4;
+}
+
+.cardB {
+  fill: color-mix(in srgb, var(--dsh-brand) 8%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.4;
+}

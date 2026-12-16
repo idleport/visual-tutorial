@@ -1,33 +1,67 @@
 ---
 title: 变量、数据类型与运算
-sidebar_label: 01 变量、数据类型与运算
+sidebar_label: 本章导览
 slug: /courses/python/basics
 sidebar_position: 1
-description: Python 第 1 章：变量与赋值、整数浮点字符串布尔、类型转换、运算符与优先级，内容待填充。
+description: Python 第 1 章导览：为什么先讲变量与对象，再讲数字、浮点、字符串、布尔与类型转换；六节怎么排、先读哪一节。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
+import {PythonChapterMapFigure} from '@site/src/components/PythonBasicsFigures';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="编程基础" tools="Python 3.12+" />
+<LessonMeta time="5 分钟" level="章节导览" prereq="会打开 Python 或 REPL" tools="先读后点" />
 
 <p className="lesson-lead">
-  这一章打地基：一个值怎么存进变量、有哪些内置类型、运算会得到什么。
-  看起来最简单，但「整数除法」「可变与不可变」这些坑都埋在第一章。
+  这一章只做三件事：给值起名字、认清值的类型、弄明白运算会得到什么。
+  看着是最简单的一章，但两个常被问到的怪现象都埋在这里——
+  改了 <code>a</code>，<code>b</code> 怎么还是原来的值？<code>0.1 + 0.2</code> 为什么不等于 <code>0.3</code>？
+  这一章拆成 6 节，把「名字」和「对象」分开看，这两个问题都不难。
 </p>
 
-## 本章要讲什么
+## 这一章为什么这么排
 
-- 变量是名字，赋值是贴标签：`a = 1` 之后 `b = a` 发生了什么
-- 内置类型：`int`、`float`、`str`、`bool`、`None` 各自的行为
-- 类型转换：`int('12')`、`str(3.0)`、`bool('')` 的边界情况
-- 运算符：`+ - * / // % **`、比较、布尔运算与短路
-- 整数除法 `/` 与 `//` 的区别，浮点误差 `0.1 + 0.2`
-- 不可变与可变：为什么字符串不能原地改
+一个程序从「一个值」开始。先弄清名字和对象是什么关系（1.1），再看数字怎么算（1.2）——`//` 与 `%` 的取整方向是第一个坑；
+接着是浮点误差（1.3）和字符串（1.4）：两者都跟「机器里怎么存」有关。布尔与 None 讲真值和短路（1.5），最后把各种类型的互相转换收到一起（1.6）。
 
-<Callout variant="insight" title="内容即将上线">
-  本章讲义、例题与练习正在整理，敬请期待。
+## 本章地图
+
+<figure className="pd-figure pd-figure-wide">
+  <PythonChapterMapFigure
+    items={[
+      {no: '1.1', title: '变量与对象：名字是标签'},
+      {no: '1.2', title: '数字与算术：// 与 %'},
+      {no: '1.3', title: '浮点误差：0.1 + 0.2 不是 0.3'},
+      {no: '1.4', title: '字符串：文本，改不了'},
+      {no: '1.5', title: '布尔值与 None'},
+      {no: '1.6', title: '类型转换：显式地换'},
+    ]}
+    caption="第 1 章：从「名字」走到「类型转换」，6 节一节一件事。"
+  />
+  <figcaption>
+    六节按「名字 → 数字 → 浮点 → 字符串 → 布尔 → 类型转换」排。先读 1.1，后面的都从它出发。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+| 节 | 主题 | 解决什么 | 状态 |
+| --- | --- | --- | --- |
+| 1.1 | <Link to="/docs/courses/python/variables">变量与对象：名字是标签</Link> | 变量名到底贴在哪？`a = a + 1` 改的是谁？ | **已上线** |
+| 1.2 | <Link to="/docs/courses/python/numbers">数字与算术</Link> | `//` `%` 在负数上怎么算？谁先算？ | **已上线** |
+| 1.3 | <Link to="/docs/courses/python/floats">浮点误差：0.1 + 0.2 不是 0.3</Link> | 为什么两个小数相加不等于 0.3？ | **已上线** |
+| 1.4 | <Link to="/docs/courses/python/strings">字符串：文本，改不了</Link> | 字符串怎么取、怎么改？ | **已上线** |
+| 1.5 | <Link to="/docs/courses/python/booleans">布尔值与 None</Link> | 什么算真？`and` / `or` 返回什么？ | **已上线** |
+| 1.6 | <Link to="/docs/courses/python/conversions">类型转换：显式地换</Link> | `int('12.5')` 为什么报错？`type` 与 `isinstance` 差在哪？ | **已上线** |
+
+## 怎么学
+
+1. **每节都在 REPL 里敲一遍**：这些结论看字不如自己敲，改几个数、看看输出怎么变。
+2. **顺序读**：1.1 的「名字是标签」是后面每一节的地基（别名、可变对象都会再回来）。
+3. **1.6 末尾有整章运行台和 6 道小测**：把这一章的内容一次试完。
+
+<Callout variant="insight" title="先看 1.1 再看别的">
+  1.1 说清了「变量名是贴在对象上的标签」。后面的 `//`、`0.1 + 0.2`、字符串、布尔，都会反复用到这个视角。
 </Callout>
 
-<p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>。</p>
+<p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>，或者直接开始 <Link to="/docs/courses/python/variables">1.1 变量与对象</Link>。</p>

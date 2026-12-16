@@ -2,7 +2,7 @@
 title: 函数的极限：从左右两侧靠近
 sidebar_label: 04 · 函数的极限
 slug: /function-limit
-description: 把数列的 n→∞ 换成 x→x₀：去心邻域、ε-δ 定义、左右极限与极限存在的充要条件。
+description: 一道「x²−1 除以 x−1 在 x→1 的极限」的填空题，引出去心邻域与 ε-δ 定义；再看 x→∞、左右极限与归结原则。
 sidebar_position: 4
 ---
 
@@ -11,36 +11,32 @@ import Callout from '@site/src/components/Callout';
 import Fold from '@site/src/components/Fold';
 import Quiz from '@site/src/components/Quiz';
 import EpsilonDeltaLab from '@site/src/components/EpsilonDeltaLab';
+import {EpsilonDeltaBandsFigure, LeftRightLimitFigure} from '@site/src/components/LimitsFigures';
 import Link from '@docusaurus/Link';
 
 <LessonMeta time="20 分钟" level="建立直觉 + 定义" prereq="数列极限、绝对值不等式" tools="拖动滑块" />
 
 <p className="lesson-lead">
-  数列只能「一项一项往后走」；函数可以「从左边靠、从右边靠、从很远的地方靠」。
-  这一讲把「靠近」的几种方式分清楚，再把数列极限的 ε-N 升级成函数的 <strong>ε-δ</strong>。
+  先做一道填空题：$\displaystyle\lim_{x\to1}\frac{x^2-1}{x-1}$ 等于几？有人张口就答 2，
+  又有人说「$x=1$ 分母是 0，没定义，所以没有极限」。这道题吵清楚，函数的极限就懂一半了。
 </p>
 
-## 先看一个「挖掉一点」的例子
+## x = 1 那里到底发生了什么
 
-设
-
-$$
-f(x)=\frac{x^2-1}{x-1}.
-$$
-
-在 $x=1$ 处，分母为 0，函数没有定义。但当 $x$ 靠近 1（但不等于 1）时，可以约分：
+$f(x)=\dfrac{x^2-1}{x-1}$ 在 $x=1$ 处分母为 0，没有定义。但当 $x$ 靠近 1（不等于 1）时，可以约分：
 
 $$
 f(x)=\frac{(x-1)(x+1)}{x-1}=x+1\qquad(x\ne 1).
 $$
 
-所以 $x$ 越靠近 1，$f(x)$ 越靠近 2。我们写
+所以 $x$ 越靠近 1，$f(x)$ 越靠近 2。写下来就是
 
 $$
-\lim_{x\to 1}\frac{x^2-1}{x-1}=2,
+\lim_{x\to 1}\frac{x^2-1}{x-1}=2.
 $$
 
-并特别强调：**这个极限与 $f(1)$ 有没有定义、等于多少，完全无关**。极限看的是「靠近的过程」，不是「到达那一点」。
+注意一句很关键的话：**这个极限与 $f(1)$ 有没有定义、等于多少，一点关系都没有**。
+极限看的是「靠近的过程」，不是「到达那一点」。这正是它和数列极限最像的地方——第 3 讲的 $n\to\infty$ 也不看哪一项真的等于 $L$。
 
 <Callout variant="define" title="x→x₀ 时的极限（ε-δ）">
   设函数 $f$ 在 $x_0$ 的某个**去心邻域**内有定义。如果存在常数 $A$，使得对任意 $\varepsilon>0$，都存在 $\delta>0$，当
@@ -57,14 +53,29 @@ $$
   $$
 </Callout>
 
-「去心」两个字很关键：$0<\vert x-x_0\vert$ 把 $x=x_0$ 本身排除在外。这就是为什么函数在 $x_0$ 处没定义，也照样可以有极限。
+「去心」两个字要划出来：$0<\vert x-x_0\vert$ 把 $x=x_0$ 本身拦在外面。这就是为什么函数在 $x_0$ 处没定义，也照样可以有极限。
 
-## 无限远：x→∞
+## 把 ε-δ 画成两条带子
 
-除了「靠近某一点」，还可以问「$x$ 越来越大时，$f(x)$ 靠近谁」。
+$\varepsilon$ 管的是「纵带里的函数值要离 $A$ 多近」，$\delta$ 管的是「横带里的 $x$ 要离 $x_0$ 多近」。
+
+<figure className="pd-figure pd-figure-wide">
+  <EpsilonDeltaBandsFigure />
+  <figcaption>
+    先划一条高 $2\varepsilon$ 的横带（围着 $A=3$），再裁一条宽 $2\delta$ 的竖带（围着 $x_0=1$）。
+    竖带里那段曲线，整段都掉在横带里。$\varepsilon=0.1$ 时取 $\delta=\varepsilon/2=0.05$ 就办到了。
+  </figcaption>
+</figure>
+
+读这图时看它的逻辑顺序：**你**给 $\varepsilon$（横带的高度），**我**去找 $\delta$（竖带的宽度）。
+横带再窄，我都得有本领把竖带收得够窄。这和数列那头的「你给 $\varepsilon$，我找 $N$」是同一种谈判。
+
+## 往远处走：x → ∞
+
+不止「靠近某一点」，还可以问：$x$ 越来越大时，$f(x)$ 靠近谁？
 
 - 若对任意 $\varepsilon>0$，存在 $X>0$，当 $\vert x\vert>X$ 时 $\vert f(x)-A\vert<\varepsilon$，就记 $\lim\limits_{x\to\infty}f(x)=A$。
-- 若只关心 $x$ 往正方向跑，写 $\lim\limits_{x\to+\infty}$；只往负方向跑，写 $\lim\limits_{x\to-\infty}$。
+- 只关心 $x$ 往正方向跑，写 $\lim\limits_{x\to+\infty}$；只往负方向跑，写 $\lim\limits_{x\to-\infty}$。
 
 例如
 
@@ -76,12 +87,12 @@ $$
 
 而 $\lim\limits_{x\to\infty}x$ 不存在（它跑向无穷，不是收敛到某个有限数）。
 
-## 左右极限
+## 左右两条路：得走到同一个地方
 
-$x$ 靠近 $x_0$ 有两条路：从左边（$x<x_0$）和从右边（$x>x_0$）。
+$x$ 靠近 $x_0$ 有两条路：从左边（$x<x_0$）或从右边（$x>x_0$）。
 
-- 左极限：$\lim\limits_{x\to x_0^-}f(x)$，只让 $x<x_0$ 靠近；
-- 右极限：$\lim\limits_{x\to x_0^+}f(x)$，只让 $x>x_0$ 靠近。
+- 左极限：$\lim\limits_{x\to x_0^-}f(x)$，只让 $x<x_0$ 的那一侧靠过来；
+- 右极限：$\lim\limits_{x\to x_0^+}f(x)$，只让 $x>x_0$ 的那一侧靠过来。
 
 **极限存在的充要条件**：
 
@@ -91,20 +102,29 @@ $$
 \lim_{x\to x_0^-}f(x)=\lim_{x\to x_0^+}f(x)=A.
 $$
 
-两个单侧极限都存在、并且相等，双侧极限才存在；只要有一个不存在，或者两个不相等，双侧极限就不存在。
+两边都存在并且相等，双侧极限才存在；一个缺席、或者两个不相等，就免谈。
+
+<figure className="pd-figure pd-figure-wide">
+  <LeftRightLimitFigure />
+  <figcaption>
+    $f(x)=\vert x\vert/x$：$x<0$ 时恒为 −1，$x>0$ 时恒为 1。左右极限各自有值，却不相等——
+    所以 $x\to0$ 的双侧极限不存在。
+  </figcaption>
+</figure>
 
 ### 三个标准例子
 
 **例 1**：$f(x)=\dfrac{\vert x\vert}{x}$ 在 $x=0$。
 
-- $x<0$ 时 $\vert x\vert=-x$，所以 $f(x)=-1$，左极限是 $-1$；
-- $x>0$ 时 $\vert x\vert=x$，所以 $f(x)=1$，右极限是 $1$。
+- $x<0$ 时 $\vert x\vert=-x$，$f(x)=-1$，左极限是 $-1$；
+- $x>0$ 时 $\vert x\vert=x$，$f(x)=1$，右极限是 $1$。
 
-左右不相等，所以 $\lim\limits_{x\to 0}\dfrac{\vert x\vert}{x}$ **不存在**。
+左右不等，所以 $\lim\limits_{x\to 0}\dfrac{\vert x\vert}{x}$ **不存在**。
 
 **例 2**：$f(x)=\dfrac1x$ 在 $x=0$。
 
-$x\to 0^+$ 时 $1/x\to+\infty$，$x\to 0^-$ 时 $1/x\to-\infty$。两个单侧都不收敛到有限数，所以双侧极限不存在（它不是「无穷大」，而是「不存在」）。
+$x\to 0^+$ 时 $1/x\to+\infty$，$x\to 0^-$ 时 $1/x\to-\infty$。两个单侧都不收敛到有限数，双侧极限不存在
+（它也不是「等于无穷大」，而是「不存在」）。
 
 **例 3**：分段函数
 
@@ -115,21 +135,24 @@ x+1, & x<1,\\
 \end{cases}
 $$
 
-在 $x=1$：左极限 $\lim\limits_{x\to1^-}(x+1)=2$，右极限 $\lim\limits_{x\to1^+}2x=2$，相等，所以 $\lim\limits_{x\to1}f(x)=2$。注意此时 $f(1)=2$，恰好接上了——这就是下一章要讲的「连续」。
+在 $x=1$：左极限 $\lim\limits_{x\to1^-}(x+1)=2$，右极限 $\lim\limits_{x\to1^+}2x=2$，相等，所以 $\lim\limits_{x\to1}f(x)=2$。
+这时 $f(1)=2$，恰好接上了——这就是下一讲要说的「连续」。
 
-## 三条常用性质
+## 三条性质，还有一条「归结原则」
 
 1. **唯一性**：极限存在则唯一。
 2. **局部有界性**：若 $\lim\limits_{x\to x_0}f(x)=A$，则存在去心邻域，使 $f$ 在其中**有界**。
 3. **保号性**：若 $A>0$，则在 $x_0$ 的某个去心邻域内 $f(x)>0$（更精确地 $f(x)>A/2$）。
 
-## 归结原则：用数列来研究函数
+还有一条把函数极限和数列极限拴在一起的**归结原则**：
 
-如果 $\lim\limits_{x\to x_0}f(x)=A$，那么对**任意**满足 $x_n\to x_0$ 且 $x_n\ne x_0$ 的数列，都有 $f(x_n)\to A$。
+若 $\lim\limits_{x\to x_0}f(x)=A$，那么对**任意**满足 $x_n\to x_0$ 且 $x_n\ne x_0$ 的数列，都有 $f(x_n)\to A$。
+反过来也成立：每个这样的数列都 $\to A$，函数极限就是 $A$。
 
-反过来也成立：如果对每个这样的数列都有 $f(x_n)\to A$，那么函数的极限就是 $A$。
+它常用来**证明极限不存在**：找两个都趋于 $x_0$ 的数列，让 $f(x_n)$ 趋于不同的值就够了。
+比如例 1：取 $x_n=1/n$ 和 $x_n=-1/n$，分别得到 $1$ 和 $-1$。
 
-这个原则常用来**证明极限不存在**：只要找到两个都趋于 $x_0$ 的数列，使 $f(x_n)$ 趋于不同的值，极限就不存在。比如例 1 里取 $x_n=1/n$ 和 $x_n=-1/n$，分别得到 $1$ 和 $-1$。
+## 动手：拖 ε，看 δ 怎么回应
 
 下面这个实验台把 $\varepsilon$ 与 $\delta$ 画成两条带子。拖 $\varepsilon$，看程序给出的 $\delta$ 怎样回应。
 
@@ -190,13 +213,12 @@ $$
   ]}
 />
 
-## 本讲小结
+## 收个尾
 
-- $x\to x_0$ 的极限用 $\varepsilon$-$\delta$ 定义，关键在**去心**：$0<\vert x-x_0\vert<\delta$。
-- $x\to\infty$ 用「$\vert x\vert>X$」定义；$\infty$ 与 $+\infty$ 要分清。
-- 双侧极限存在 ⟺ 左右极限都存在且相等。
-- 极限与 $f(x_0)$ 无关；连续才把两者绑在一起。
-- 归结原则：函数极限可以用数列极限来验证或否定。
+函数极限把数列那套「你报误差、我找界」搬过来，只是把「第 N 项之后」换成了「$x_0$ 旁边的一小圈」：
+$0<\vert x-x_0\vert<\delta$ 里，$x_0$ 自己是空掉的。$x$ 从左边靠近、从右边靠近要能走到同一个 $A$，极限才存在。
+
+下一讲开始算极限：极限和加减乘除能不能交换？0/0 这种「代不进去」的式子怎么处理？
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/limit-laws">

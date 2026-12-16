@@ -1,33 +1,51 @@
 ---
 title: 条件、循环与函数
-sidebar_label: 03 条件、循环与函数
+sidebar_label: 本章导览
 slug: /courses/python/control-flow
 sidebar_position: 3
-description: Python 第 3 章：if/elif/else、for 与 while、range、函数定义与参数、返回值与作用域，内容待填充。
+description: Python 第 3 章导览：条件判断、for 与 while 循环、函数定义与参数、返回值与作用域，分成 5 节，每节一件清楚的事。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
+import {PythonChapterMapFigure} from '@site/src/components/PythonBasicsFigures';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="第 1–2 章" tools="Python 3.12+" />
+<LessonMeta time="5 分钟" level="章节导览" prereq="第 1–2 章" tools="先读后点" />
 
 <p className="lesson-lead">
-  有了数据就要控制流程：按条件走不同分支、把一批数据跑一遍、把重复逻辑包成函数。
-  这一章结束，你就能写出几十行真正有用的脚本。
+  有了数据就要控制流程：按条件走不同分支、把一批数据跑一遍、把重复逻辑包成函数。这一章拆成 5 节，学完就能写出几十行真正有用的脚本。
 </p>
 
-## 本章要讲什么
+## 这一章怎么排
 
-- `if / elif / else`：条件表达式、真值判定（空列表、0、空串都是假）
-- `for` 循环与可迭代对象；`range(start, stop, step)` 的边界
-- `while` 循环、`break / continue`、`else` 子句
-- 函数：`def`、参数、默认值、关键字参数、`*args / **kwargs`
-- 返回值：没有 `return` 就返回 `None`；多返回值其实是元组
-- 作用域：局部、全局、`global` 什么时候不该用
+先学 if 立规矩（3.1），再让 for 与 while 把话重复说（3.2–3.3），最后把重复逻辑包进函数（3.4–3.5）。函数是第 4 章模块化的基础，第 2 章用到的推导式也会在这里得到解释。
 
-<Callout variant="insight" title="内容即将上线">
-  本章讲义、例题与练习正在整理，敬请期待。
+## 本章地图
+
+<figure className="pd-figure pd-figure-wide">
+  <PythonChapterMapFigure
+    items={[
+      {no: '3.1', title: '条件判断：if / elif / else'},
+      {no: '3.2', title: 'for 循环与 range'},
+      {no: '3.3', title: 'while 循环与循环控制'},
+      {no: '3.4', title: '函数基础：def、参数、返回值'},
+      {no: '3.5', title: '作用域与参数进阶'}
+    ]}
+    caption="本章 5 节，一节一件事。"
+  />
+</figure>
+
+| 节 | 主题 | 解决什么 | 状态 |
+| --- | --- | --- | --- |
+| 3.1 | <Link to="/docs/courses/python/conditions">条件判断：if / elif / else</Link> | 怎么按条件走不同分支？ | 待填充 |
+| 3.2 | <Link to="/docs/courses/python/for-loops">for 循环与 range</Link> | 怎么把一批数据逐个跑一遍？ | 待填充 |
+| 3.3 | <Link to="/docs/courses/python/while-loops">while 循环与循环控制</Link> | 不知道要跑几次时，怎么停下来？ | 待填充 |
+| 3.4 | <Link to="/docs/courses/python/functions">函数基础：def、参数、返回值</Link> | 怎么把一段逻辑包起来复用？ | 待填充 |
+| 3.5 | <Link to="/docs/courses/python/scope-and-args">作用域与参数进阶</Link> | 变量在哪能用？`*args` / `**kwargs` 是什么？ | 待填充 |
+
+<Callout variant="insight" title="内容陆续上线">
+  本章已建好分节目录，各节的正文与练习在陆续补上。
 </Callout>
 
 <p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>。</p>

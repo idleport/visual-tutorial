@@ -1,0 +1,297 @@
+/* Python 编程第 1 章「变量、数据类型与运算」的静态图样式 */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 文字 ---------- */
+.leadLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.panelTitle {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.rowLabel {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.footNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.noteLine {
+  fill: var(--dsh-ink-soft);
+  font-size: 11.5px;
+}
+
+.noteOk {
+  fill: var(--dsh-brand);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.noteWarn {
+  fill: color-mix(in srgb, var(--dsh-amber) 76%, var(--dsh-ink));
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.equation {
+  fill: var(--dsh-ink);
+  font-size: 12px;
+  font-weight: 650;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.hexLine {
+  fill: var(--dsh-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.edgeLabel {
+  fill: var(--dsh-muted);
+  font-size: 11px;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 面板与框 ---------- */
+.card {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line);
+  stroke-width: 1.2;
+}
+
+.nameBox {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.3;
+}
+
+.nameText {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 750;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.objBox {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.4;
+}
+
+.objNew {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.7;
+}
+
+.objText {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 750;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.edge {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.arrowHead {
+  fill: var(--dsh-line-strong);
+}
+
+/* ---------- 数轴 ---------- */
+.axis {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.6;
+}
+
+.tick {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.tickText {
+  fill: var(--dsh-muted);
+  font-size: 11px;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.tickHit {
+  fill: var(--dsh-brand);
+  font-size: 11.5px;
+  font-weight: 750;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.point {
+  fill: var(--dsh-amber);
+  stroke: var(--dsh-surface);
+  stroke-width: 1.4;
+}
+
+.pointLabel {
+  fill: var(--dsh-amber);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 二进制位 ---------- */
+.bitZero {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.bitOne {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1;
+}
+
+.bitText {
+  fill: var(--dsh-ink);
+  font-size: 12px;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.bitTextHot {
+  fill: var(--dsh-brand);
+  font-size: 12px;
+  font-weight: 800;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.sep {
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+/* ---------- 第 1 章拆节后新增的小图 ---------- */
+.nameOk {
+  fill: color-mix(in srgb, var(--dsh-brand) 10%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.3;
+}
+
+.nameBad {
+  fill: color-mix(in srgb, var(--dsh-amber) 10%, var(--dsh-surface));
+  stroke: var(--dsh-amber);
+  stroke-width: 1.3;
+}
+
+.okText {
+  fill: var(--dsh-brand);
+  font-size: 14px;
+  font-weight: 750;
+  text-anchor: middle;
+}
+
+.badText {
+  fill: var(--dsh-amber);
+  font-size: 14px;
+  font-weight: 750;
+  text-anchor: middle;
+}
+
+.nameWhy {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  text-anchor: middle;
+}
+
+.bigAnswer {
+  fill: var(--dsh-brand);
+  font-size: 30px;
+  font-weight: 800;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.truthTrue {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.2;
+}
+
+.truthFalse {
+  fill: color-mix(in srgb, var(--dsh-amber) 12%, var(--dsh-surface));
+  stroke: var(--dsh-amber);
+  stroke-width: 1.2;
+}
+
+.truthLabel {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.mapNo {
+  fill: var(--dsh-brand);
+  font-size: 13px;
+  font-weight: 750;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.mapTitle {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.valueText {
+  fill: var(--dsh-ink);
+  font-size: 20px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.formulaText {
+  fill: var(--dsh-ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.box {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.boxHot {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.6;
+}

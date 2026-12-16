@@ -46,7 +46,7 @@ export const modules: Module[] = [
     subtitle: '从函数极限到多元微积分',
     desc: '按整门高等数学的顺序补齐：从函数与极限、导数与微分，到积分、微分方程、级数与多元微积分（含全微分与多元复合函数求导）。',
     href: '/docs/',
-    count: 26,
+    count: 27,
     unit: '讲',
     accent: 'indigo',
     symbol: '∂',
@@ -130,7 +130,7 @@ export const modules: Module[] = [
     subtitle: '从语法到数据结构',
     desc: '从变量与类型起步，先把最常用的容器讲透：列表的下标与切片、字典的键值、集合的去重，最后拼成一个能跑的小项目。',
     href: '/docs/courses/python',
-    count: 5,
+    count: 17,
     unit: '讲',
     accent: 'sky',
     symbol: 'Py',
@@ -147,7 +147,7 @@ export type Chapter = {
   tag: '直觉' | '定义' | '几何' | '计算' | '进阶' | '概念' | '应用' | '自测' | '动手';
 };
 
-// 高等数学模块：偏导数 + 全微分 + 多元复合函数求导，共 15 讲
+// 高等数学模块：偏导数 + 全微分 + 多元复合函数求导，共 16 讲
 export const chapters: Chapter[] = [
   {
     no: '01',
@@ -215,6 +215,14 @@ export const chapters: Chapter[] = [
   },
   {
     no: '09',
+    title: '隐函数求导公式',
+    subtitle: '不解出 y，也能求 y′',
+    href: '/docs/implicit-function',
+    minutes: 18,
+    tag: '计算',
+  },
+  {
+    no: '10',
     title: '全微分计算与形式不变性',
     subtitle: '怎么写都对的漂亮性质',
     href: '/docs/total-computation',
@@ -222,7 +230,7 @@ export const chapters: Chapter[] = [
     tag: '计算',
   },
   {
-    no: '10',
+    no: '11',
     title: '近似与误差传播',
     subtitle: '偏导就是误差的灵敏度',
     href: '/docs/total-approx',
@@ -230,7 +238,7 @@ export const chapters: Chapter[] = [
     tag: '应用',
   },
   {
-    no: '11',
+    no: '12',
     title: '全微分专项自测',
     subtitle: '把坑排一遍，再做套题',
     href: '/docs/total-review',
@@ -238,7 +246,7 @@ export const chapters: Chapter[] = [
     tag: '自测',
   },
   {
-    no: '12',
+    no: '13',
     title: '梯度',
     subtitle: '把两个偏导装进一个箭头',
     href: '/docs/gradient',
@@ -246,7 +254,7 @@ export const chapters: Chapter[] = [
     tag: '应用',
   },
   {
-    no: '13',
+    no: '14',
     title: '应用',
     subtitle: '切平面、误差与极值',
     href: '/docs/applications',
@@ -254,7 +262,7 @@ export const chapters: Chapter[] = [
     tag: '应用',
   },
   {
-    no: '14',
+    no: '15',
     title: '易错点 & 自测',
     subtitle: '十个坑与一套综合题',
     href: '/docs/pitfalls',
@@ -262,7 +270,7 @@ export const chapters: Chapter[] = [
     tag: '自测',
   },
   {
-    no: '15',
+    no: '16',
     title: 'GeoGebra 工坊',
     subtitle: '自己切一刀',
     href: '/docs/lab',
@@ -823,7 +831,7 @@ export const catalogCourses: CatalogCourse[] = [
   {key: 'network', title: '计算机网络', subtitle: '数据怎样在网络上跑', href: '/docs/courses/network', group: 'systems', prereq: ['计算机组成原理'], status: 'coming-soon', desc: '分层模型、IP 与 TCP、HTTP、DNS 与路由。'},
   {key: 'database', title: '数据库', subtitle: '结构化地存取数据', href: '/docs/courses/database', group: 'systems', prereq: ['编程基础'], status: 'coming-soon', desc: '关系模型、SQL、索引、事务与设计范式。'},
   {key: 'postgresql', title: 'PostgreSQL', subtitle: '开源关系型数据库', href: '/docs/courses/postgresql', group: 'systems', prereq: ['数据库'], status: 'coming-soon', desc: '安装配置、SQL 实操、索引与事务，把 PostgreSQL 用起来。'},
-  {key: 'python', title: 'Python 编程', subtitle: '从语法到数据结构', href: '/docs/courses/python', group: 'programming', prereq: ['编程基础'], status: 'available', desc: '变量与类型、列表、字典与集合已上线；函数、模块与文件、异常与项目在陆续补齐。'},
+  {key: 'python', title: 'Python 编程', subtitle: '从语法到数据结构', href: '/docs/courses/python', group: 'programming', prereq: ['编程基础'], status: 'available', desc: '6 章分 28 节：第 1、2 章已上线，第 3–6 章分节目录已建、正文陆续补齐。'},
   {key: 'java', title: 'Java', subtitle: '面向对象的编程入门', href: '/docs/courses/java', group: 'programming', prereq: ['编程基础'], status: 'coming-soon', desc: '类与对象、继承与接口、集合与异常，打好面向对象的地基。'},
   {key: 'deep-learning', title: '深度学习', subtitle: '神经网络的原理与实践', href: '/docs/courses/deep-learning', group: 'data-ai', prereq: ['机器学习', '线性代数', '高等数学'], status: 'coming-soon', desc: '从感知机到 CNN、RNN，理解神经网络怎样从数据里学习。'},
   // 工具与工程化

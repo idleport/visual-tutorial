@@ -92,6 +92,24 @@ import {
   isSubset,
   subsetWitness,
   MEMBERSHIP_CASES,
+  CHAIN_STRUCTURES,
+  CHAIN_STRUCTURE_PATHS,
+  countChainPaths,
+  countChainInputs,
+  CHAIN_TWO_PATHS,
+  IMPLICIT_CIRCLE_DEMO,
+  implicitCircleSlope,
+  PY_DIV_CASES,
+  PY_FLOAT_DEMO,
+  pyFloorDiv,
+  pyFloorMod,
+  tenthBinaryBits,
+  pyFloatBits,
+  PY_PRECEDENCE_DEMO,
+  PY_STRING_DEMO,
+  PY_TRUTH_CASES,
+  PY_SHORT_CIRCUIT_DEMO,
+  pyTruthy,
 } from '../src/components/figuresData.ts';
 import {
   encodeFloat32,
@@ -101,6 +119,7 @@ import {
   multiplyByTwoBits,
   longDivisionOf10th,
 } from '../src/components/lab/floatMath.ts';
+import {firstN, deltaFor, bisectionStep} from '../src/components/lab/limitMath.ts';
 
 const errors = [];
 
@@ -734,6 +753,132 @@ if (SET_SURVEY_MAX !== SET_SURVEY_UNION) {
 }
 for (const bar of SET_SURVEY_BARS) {
   if (bar.n < 0 || bar.n > SET_SURVEY.total) fail(`容斥图：${bar.label} 的数值超出全班人数`);
+}
+
+// ---------- 高等数学 8-08：链式法则依赖树的路径数 ----------
+{
+  if (CHAIN_STRUCTURES.length !== 3) fail('链式结构：应有 3 种骨架');
+  const expect = [1, 2, 2];
+  CHAIN_STRUCTURE_PATHS.forEach((n, i) => {
+    const s = CHAIN_STRUCTURES[i];
+    if (n !== expect[i]) {
+      fail(`链式结构 ${s.name}：通到 ${s.target} 应有 ${expect[i]} 条路，countChainPaths 得 ${n}`);
+    }
+    if (countChainPaths(s.edges, 'z', s.target) !== n) {
+      fail(`链式结构 ${s.name}：图上的路径数与 countChainPaths 不一致`);
+    }
+  });
+  if (CHAIN_TWO_PATHS.length !== 2) fail('链式路径图：应正好两条路');
+  CHAIN_TWO_PATHS.forEach((p) => {
+    if (!p.path.includes(p.via)) fail(`链式路径图：路径 ${p.path} 里没提到 ${p.via}`);
+    if (!p.term.includes('∂f/∂' + p.via)) fail(`链式路径图：项 ${p.term} 与经 ${p.via} 的路对不上`);
+  });
+  // 记号判据图：每一层「输入个数」来自依赖图的出度，不是手写
+  if (countChainInputs(CHAIN_STRUCTURES[0].edges, 'z') !== 1) {
+    fail('链式记号图：z=u³ 这一层应只有 1 个输入');
+  }
+  if (countChainInputs(CHAIN_STRUCTURES[0].edges, 'u') !== 2) {
+    fail('链式记号图：u=x²+y 这一层应有 2 个输入');
+  }
+  if (countChainInputs(CHAIN_STRUCTURES[2].edges, 'z') !== 2) {
+    fail('链式记号图：z=f(x,y) 这一层应有 2 个输入');
+  }
+  if (countChainInputs(CHAIN_STRUCTURES[2].edges, 'x') !== 1) {
+    fail('链式记号图：x=x(t) 这一层应有 1 个输入');
+  }
+}
+
+// ---------- 高等数学 8-09：隐函数求导的圆上点 ----------
+{
+  const d = IMPLICIT_CIRCLE_DEMO;
+  if (Math.abs(d.x * d.x + d.y * d.y - 1) > 1e-12) fail('隐函数圆：示例点不在单位圆上');
+  if (Math.abs(implicitCircleSlope(d.x, d.y) - d.slope) > 1e-12) {
+    fail('隐函数圆：切线斜率应等于 −x/y');
+  }
+  if (Math.abs(d.slope + 3 / 4) > 1e-12) fail('隐函数圆：示例斜率应为 −3/4');
+}
+
+// ---------- 第 1 章 03–08：新静态图里算出来的数 ----------
+{
+  if (firstN((n) => 1 / n, 0, 0.1) !== 10) fail('数列带子：1/n 在 ε=0.1 下的 N 应为 10');
+  if (Math.abs(deltaFor('linear', 0.1) - 0.05) > 1e-12) fail('ε-δ 带子：2x+1 的 δ 应为 ε/2=0.05');
+  let a = 1;
+  let b = 2;
+  const f = (t) => t ** 3 - t - 1;
+  for (let i = 0; i < 4; i += 1) {
+    const st = bisectionStep(f, a, b);
+    a = st.a;
+    b = st.b;
+  }
+  if (a !== 1.3125 || b !== 1.375) fail(`二分区间：4 步后应为 [1.3125, 1.375]，得 [${a}, ${b}]`);
+}
+
+// ---------- Python 第 1 章：// % 与浮点位模式 ----------
+{
+  if (PY_DIV_CASES.length !== 2) fail('第 1 章：除法图应有 7÷2 与 −7÷2 两行');
+  for (const c of PY_DIV_CASES) {
+    if (c.q !== pyFloorDiv(c.a, c.b)) fail(`第 1 章：${c.aText}÷${c.b} 的 // 与 pyFloorDiv 不一致`);
+    if (c.r !== pyFloorMod(c.a, c.b)) fail(`第 1 章：${c.aText}%${c.b} 与 pyFloorMod 不一致`);
+    if (c.a !== c.b * c.q + c.r) {
+      fail(`第 1 章：${c.aText} 应满足 a = b*q + r，实际 ${c.b}×${c.q}+${c.r} ≠ ${c.a}`);
+    }
+  }
+  if (PY_DIV_CASES[0].q !== 3 || PY_DIV_CASES[0].r !== 1) fail('第 1 章：7 // 2 应为 3，7 % 2 应为 1');
+  if (PY_DIV_CASES[1].q !== -4 || PY_DIV_CASES[1].r !== 1) {
+    fail('第 1 章：−7 // 2 应为 −4（向下取整），−7 % 2 应为 1');
+  }
+  if (PY_DIV_CASES[0].exact !== 3.5 || PY_DIV_CASES[1].exact !== -3.5) {
+    fail('第 1 章：7/2 与 −7/2 的精确值应为 3.5 与 −3.5');
+  }
+
+  // 0.1 的二进制是 0.0001 1001 1001…：从第 4 位起每 4 位循环 1100
+  const bits = tenthBinaryBits(48);
+  if (bits.slice(0, 4) !== '0001') fail('第 1 章：0.1 的二进制前 4 位应为 0001');
+  if (bits.slice(3, 43) !== '1100'.repeat(10)) {
+    fail('第 1 章：0.1 的二进制应从第 4 位起按 1100 循环');
+  }
+
+  // IEEE-754 双精度位模式：0.1+0.2 与 0.3 只差最后一位
+  if (PY_FLOAT_DEMO.tenthHex !== '3fb999999999999a') fail('第 1 章：0.1 的双精度位模式应为 3fb999999999999a');
+  if (PY_FLOAT_DEMO.threeHex !== '3fd3333333333333') fail('第 1 章：0.3 的双精度位模式应为 3fd3333333333333');
+  if (PY_FLOAT_DEMO.sumHex !== '3fd3333333333334') {
+    fail('第 1 章：0.1+0.2 的双精度位模式应为 3fd3333333333334（比 0.3 大最后一位）');
+  }
+  if (PY_FLOAT_DEMO.sumEqualsThree) fail('第 1 章：0.1+0.2 不应等于 0.3');
+  if (PY_FLOAT_DEMO.sumText !== '0.30000000000000004') fail('第 1 章：0.1+0.2 的打印值应为 0.30000000000000004');
+  if (PY_FLOAT_DEMO.gap !== 5.551115123125783e-17) fail('第 1 章：0.1+0.2 与 0.3 的差应为 5.551115123125783e-17');
+  if (pyFloatBits(0.1) !== PY_FLOAT_DEMO.tenthHex) fail('第 1 章：pyFloatBits(0.1) 与数据不一致');
+
+  // 优先级图：2 ** 3 ** 2 右结合 = 512；-2 ** 2 = -4；(-2) ** 2 = 4
+  if (PY_PRECEDENCE_DEMO.rightAssoc !== 512) fail('第 1 章：2 ** 3 ** 2 应为 512');
+  if (PY_PRECEDENCE_DEMO.grouped !== PY_PRECEDENCE_DEMO.rightAssoc) fail('第 1 章：右结合应等于 2 ** (3 ** 2)');
+  if (PY_PRECEDENCE_DEMO.negPow !== -4) fail('第 1 章：-2 ** 2 应为 -4');
+  if (PY_PRECEDENCE_DEMO.negGrouped !== 4) fail('第 1 章：(-2) ** 2 应为 4');
+
+  // 切片图：hello[1:4] 是 ell，长度 5
+  if (PY_STRING_DEMO.picked !== 'ell') fail('第 1 章：hello[1:4] 应为 ell');
+  if (PY_STRING_DEMO.length !== 5) fail('第 1 章：hello 的长度应为 5');
+  if (PY_STRING_DEMO.stop - PY_STRING_DEMO.start !== PY_STRING_DEMO.picked.length) {
+    fail('第 1 章：切片的长度应等于 stop - start');
+  }
+
+  // 真值表：假 9 个、真 6 个
+  if (PY_TRUTH_CASES.length !== 15) fail('第 1 章：真值图应有 15 个样本');
+  if (PY_TRUTH_CASES.filter((c) => !c.truthy).length !== 9) fail('第 1 章：真值图应有 9 个假值');
+  if (PY_TRUTH_CASES.filter((c) => c.truthy).length !== 6) fail('第 1 章：真值图应有 6 个真值');
+  for (const c of PY_TRUTH_CASES) {
+    if (c.truthy !== pyTruthy(c.value)) fail(`第 1 章：真值图 ${c.label} 的 bool 值不一致`);
+  }
+  if (PY_TRUTH_CASES.find((c) => c.label === "'0'")?.truthy !== true) fail('第 1 章：bool(\'0\') 应为 True');
+  if (PY_TRUTH_CASES.find((c) => c.label === 'None')?.truthy !== false) fail('第 1 章：bool(None) 应为 False');
+
+  // 短路图
+  if (PY_SHORT_CIRCUIT_DEMO[0].left !== false || PY_SHORT_CIRCUIT_DEMO[0].result !== 'False，不报错') {
+    fail('第 1 章：x=0 时左边为假，短路图不该说右式会求值');
+  }
+  if (PY_SHORT_CIRCUIT_DEMO[1].left !== true || PY_SHORT_CIRCUIT_DEMO[1].x !== 2) {
+    fail('第 1 章：x=2 时左边为真，短路图应继续算右边');
+  }
 }
 
 if (errors.length > 0) {

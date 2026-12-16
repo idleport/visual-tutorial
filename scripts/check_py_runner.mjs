@@ -22,11 +22,14 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {PY_PRESETS} from '../src/components/pyPresets.ts';
+import {PY_PRESETS, PY_BASICS_PRESETS} from '../src/components/pyPresets.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MP_MODULE = path.join(ROOT, 'static/vendor/micropython/micropython.mjs');
 const MP_WASM = path.join(ROOT, 'static/vendor/micropython/micropython.wasm');
+
+/** 第 2 章与第 1 章的示例都跑：它们都是站点里真实展示的代码。 */
+const ALL_PRESETS = [...PY_PRESETS, ...PY_BASICS_PRESETS];
 
 const cases = [];
 function check(name, fn) {
@@ -48,7 +51,9 @@ function toLines(text) {
 
 check('示例清单非空且字段齐全', () => {
   assert.ok(Array.isArray(PY_PRESETS) && PY_PRESETS.length >= 3, '示例太少');
-  for (const preset of PY_PRESETS) {
+  assert.ok(Array.isArray(PY_BASICS_PRESETS) && PY_BASICS_PRESETS.length >= 3, '第 1 章示例太少');
+  assert.equal(new Set(ALL_PRESETS.map((p) => p.label)).size, ALL_PRESETS.length, '示例 label 有重复');
+  for (const preset of ALL_PRESETS) {
     assert.ok(preset.label && preset.label.length > 0, '示例缺少 label');
     assert.ok(preset.code && preset.code.length > 0, `示例「${preset.label}」缺少 code`);
     assert.ok(Array.isArray(preset.expect), `示例「${preset.label}」的 expect 必须是数组`);
@@ -87,7 +92,7 @@ try {
   console.error = realConsoleError;
 }
 
-for (const preset of PY_PRESETS) {
+for (const preset of ALL_PRESETS) {
   mpOut.length = 0;
   mpErr.length = 0;
   let raised = null;
@@ -122,7 +127,7 @@ if (!skipPython && python3.error) {
     message: '找不到 python3，无法与真 CPython 对比；装好 Python 3 再跑，或加 --no-python 跳过',
   });
 } else if (!skipPython) {
-  for (const preset of PY_PRESETS) {
+  for (const preset of ALL_PRESETS) {
     const run = spawnSync('python3', ['-c', preset.code], {encoding: 'utf8'});
     check(`CPython · ${preset.label} · 输出`, () => {
       assert.equal(run.error, undefined, String(run.error));

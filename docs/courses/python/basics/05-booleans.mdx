@@ -1,0 +1,64 @@
+---
+title: 布尔值与 None
+sidebar_label: 1.5 布尔值与 None
+slug: /courses/python/booleans
+sidebar_position: 5
+description: True/False 是 int 的子类；bool(x) 的真值规则、and/or 的短路和返回值；None 表示没有值，用 is None 判断。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+import {TruthinessFigure, ShortCircuitFigure} from '@site/src/components/PythonBasicsFigures';
+
+<LessonMeta time="12 分钟" level="入门" prereq="1.4 字符串" tools="REPL / 浏览器 Python" />
+
+<p className="lesson-lead">
+  比较运算的结果是 True / False。可 <code>bool()</code> 背的是什么规则？<code>and</code> / <code>or</code> 为什么返回的不一定是布尔值？这一节讲真值与短路。
+</p>
+
+## 真值：谁算 True，谁算 False
+
+比较运算、`in`、`is` 的结果是布尔值 `True` 或 `False`。有两个不太像常识的事实：
+
+- `True` 和 `False` 其实是 `int` 的子类：`True + True` 得 `2`，`True == 1` 为 `True`。能用，但别故意这么写。
+- `bool(x)` 看的是「真值」：`0`、`0.0`、`''`、`[]`、`{}`、`()`、`set()`、`None`、`False` 都是假，其他都是真。
+
+按真值判断时，最容易翻车的两个：
+
+```python
+bool('0')       # True：非空字符串，哪怕内容是个 0
+bool('False')   # True：同上
+```
+
+<figure className="pd-figure pd-figure-wide">
+  <TruthinessFigure />
+  <figcaption>
+    bool(x) 看的是「空不空、零不零」：红块是假，绿块是真。非空字符串 '0'、'False' 都是 True。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+`and`、`or`、`not` 是布尔运算，但 `and` / `or` 返回的**不一定是布尔值**，而是它们的操作数本身：
+
+```python
+0 or 'fallback'   # 'fallback'：左边为假，返回右边
+'' and 'never'    # ''：左边为假，直接返回它，右边不求值
+```
+
+它们会**短路**：`a and b` 里如果 `a` 为假，`b` 根本不执行；`a or b` 里如果 `a` 为真，`b` 也不执行。所以 `x != 0 and 10 / x > 1` 是安全的——当 `x` 是 0 时，除法的部分压根不会跑。默认值写法 `name = name or 'anonymous'` 也靠这个机制，前提是你确实想让空值被替换掉。
+
+<figure className="pd-figure pd-figure-wide">
+  <ShortCircuitFigure />
+  <figcaption>
+    短路：x = 0 时 `x != 0` 为假，`10 / x` 根本不求值，结果是 False 而不是报错。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+`None` 是「没有值」：函数不写 `return` 时返回它；列表的 `append` 这种「就地修改」的方法也返回 `None`（下一章细讲）。判断是不是 `None` 用 `is None` / `is not None`，这是 Python 社区的约定，也避免 `==` 在自定义对象上被重写。
+
+<Callout variant="tip" title="if x is None 和 if not x 不一样">
+  `not x` 在 `x` 是 0、空字符串、空列表时也为真。如果你的函数把「没有传」和「传了 0」当成两件事，就必须用 `x is None` 区分。
+</Callout>
+
+<p>下一节：<Link to="/docs/courses/python/conversions">1.6 类型转换</Link> · <Link to="/docs/courses/python/basics">第 1 章导览</Link></p>

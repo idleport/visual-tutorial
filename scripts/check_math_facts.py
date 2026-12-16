@@ -117,11 +117,18 @@ def _c07():
 chk("07-Q1/14-Q10", "xy/(x²+y²): 原点偏导=0 且沿 y=x 极限=1/2（不连续）", _c07)
 
 # --- 08 链式 ---
+chk("08-例0", "(x²+y)³: ∂z/∂x=6x(x²+y)²",
+    lambda: E(sp.diff((x**2+y)**3, x), 6*x*(x**2+y)**2))
 chk("08-Q2", "e^(x²+y²): ∂z/∂x=2x e^", lambda: E(sp.diff(sp.exp(x**2+y**2), x), 2*x*sp.exp(x**2+y**2)))
 chk("08-Q3/09-Q3", "z=u²+v,u=x+y,v=xy: ∂z/∂x=2x+3y",
     lambda: E(sp.expand(sp.diff((u**2+v).subs({u: x+y, v: x*y}), x)), 2*x+3*y))
 chk("08-例3全导", "z=x²+y²,x=cos t,y=sin t → dz/dt=0",
     lambda: E(sp.diff((sp.cos(sp.Symbol('t'))**2+sp.sin(sp.Symbol('t'))**2), sp.Symbol('t')), 0))
+
+# --- 09 隐函数求导 ---
+chk("09-隐-圆", "x²+y²=1: y′=−x/y", lambda: E(-sp.diff(x**2+y**2-1, x)/sp.diff(x**2+y**2-1, y), -x/y))
+chk("09-隐-球", "x²+y²+z²−4=0: ∂z/∂x=−x/z", lambda: E(-sp.diff(x**2+y**2+sp.Symbol('z')**2-4, x)/sp.diff(x**2+y**2+sp.Symbol('z')**2-4, sp.Symbol('z')), -x/sp.Symbol('z')))
+chk("09-隐-点", "圆上 (3/5,4/5): y′=−3/4", lambda: E((-x/y).subs({x: sp.Rational(3,5), y: sp.Rational(4,5)}), -sp.Rational(3,4)))
 
 # --- 09 全微分计算 ---
 chk("09-Q1", "z=x/y: dz=(y dx−x dy)/y²",
@@ -129,6 +136,9 @@ chk("09-Q1", "z=x/y: dz=(y dx−x dy)/y²",
 chk("09-四则", "d(u/v)=(v du−u dv)/v²",
     lambda: E(sp.diff(u/v, u)*sp.Symbol('du') + sp.diff(u/v, v)*sp.Symbol('dv'),
               (v*sp.Symbol('du')-u*sp.Symbol('dv'))/v**2))
+chk("09-例2-xy", "z=e^(xy): dz=y e^(xy) dx + x e^(xy) dy",
+    lambda: E(sp.diff(sp.exp(x*y), x)*dx + sp.diff(sp.exp(x*y), y)*dy,
+              y*sp.exp(x*y)*dx + x*sp.exp(x*y)*dy))
 
 # --- 10 近似/误差 ---
 chk("10-例", "0.08/15≈0.53%", lambda: AE(0.08/15, 0.005333, 1e-4))
@@ -231,6 +241,18 @@ def _c1_01_props():
 
 
 chk("ch1-01-四性质", "|sin x|≤1；1/(1/1000)=1000（无界）；sin(0.3+2π)=sin0.3；(−x)²=x²、(−x)³=−x³", _c1_01_props)
+
+
+def _c1_01_new_domain():
+    f = lambda t: sp.sqrt(2 - t) / (t - 1)
+    ok = lambda t: f(t).is_real is True
+    return ok(0) and ok(2) and not ok(1) and not ok(3)
+
+
+chk("ch1-01-新Q2", "√(2−x)/(x−1): 0 与 2 在定义域内，1 与 3 不在", _c1_01_new_domain)
+chk("ch1-01-新Q3", "f(a+1)=(a+1)²−2(a+1)=a²−1",
+    lambda: E(sp.expand((x + 1) ** 2 - 2 * (x + 1)), x ** 2 - 1))
+chk("ch1-01-新Q4", "分段 f=x+1 (x<1), x² (x≥1): f(1)=1（归右段）", lambda: 1 ** 2 == 1)
 chk("ch1-02", "log₂8=3, log_{1/2}4=−2, sin(π/6)=1/2, arcsin1=π/2, arctan1=π/4, 2⁻³=1/8, ln e=1",
     lambda: E(sp.log(8, 2), 3) and E(sp.log(4, sp.Rational(1, 2)), -2)
     and E(sp.sin(sp.pi/6), sp.Rational(1, 2)) and E(sp.asin(1), sp.pi/2)

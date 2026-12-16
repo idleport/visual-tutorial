@@ -1421,3 +1421,254 @@ export const SET_SURVEY_BARS: readonly SurveyBar[] = [
 
 /** 条形图最长的条：用来把像素宽度按比例分配 */
 export const SET_SURVEY_MAX = Math.max(...SET_SURVEY_BARS.map((bar) => bar.n));
+
+/* ==================================================================
+ * 高等数学 第 8 章 08「多元复合函数求导」的静态图数据
+ *
+ * 「有几条路径」不手写：给一张有向的依赖图（外层 → 内层），用 DFS 数出来。
+ * 图上那句「通到 x：2 条路」的数字来自 countChainPaths，check-figure-facts 断言同一份。
+ * ================================================================== */
+
+export type ChainStructureDef = {
+  key: string;
+  name: string;
+  /** 每条边 [从, 到]：外层节点 → 内层节点 */
+  edges: readonly (readonly [string, string])[];
+  /** 这一列要数的目标变量 */
+  target: string;
+};
+
+export const CHAIN_STRUCTURES: readonly ChainStructureDef[] = [
+  {
+    key: 'single',
+    name: '一个中间变量',
+    edges: [
+      ['z', 'u'],
+      ['u', 'x'],
+      ['u', 'y'],
+    ],
+    target: 'x',
+  },
+  {
+    key: 'double',
+    name: '两个中间变量',
+    edges: [
+      ['z', 'u'],
+      ['z', 'v'],
+      ['u', 'x'],
+      ['u', 'y'],
+      ['v', 'x'],
+      ['v', 'y'],
+    ],
+    target: 'x',
+  },
+  {
+    key: 'total',
+    name: '全导数',
+    edges: [
+      ['z', 'x'],
+      ['z', 'y'],
+      ['x', 't'],
+      ['y', 't'],
+    ],
+    target: 't',
+  },
+];
+
+/** 数一数从 from 走到 to 一共有多少条路径（有向无环图的 DFS）。 */
+export function countChainPaths(
+  edges: readonly (readonly [string, string])[],
+  from: string,
+  to: string,
+): number {
+  const out = new Map<string, string[]>();
+  for (const [a, b] of edges) {
+    if (!out.has(a)) out.set(a, []);
+    out.get(a)!.push(b);
+  }
+  let n = 0;
+  const walk = (node: string) => {
+    if (node === to) {
+      n += 1;
+      return;
+    }
+    for (const next of out.get(node) ?? []) walk(next);
+  };
+  walk(from);
+  return n;
+}
+
+/** 这一层的函数有几个输入：该节点在依赖图里往下连了几个不同的孩子。 */
+export function countChainInputs(
+  edges: readonly (readonly [string, string])[],
+  node: string,
+): number {
+  const next = new Set<string>();
+  for (const [a, b] of edges) {
+    if (a === node) next.add(b);
+  }
+  return next.size;
+}
+
+/** 三条骨架的路径数（图注里的「N 条路」必须是这里算出来的）。 */
+export const CHAIN_STRUCTURE_PATHS: readonly number[] = CHAIN_STRUCTURES.map((s) =>
+  countChainPaths(s.edges, 'z', s.target),
+);
+
+/** 08 图 2 用的两条路径：从 z 到 x，把每条路的边连乘写成一项。 */
+export const CHAIN_TWO_PATHS = [
+  {via: 'u', path: 'z → u → x', term: '∂f/∂u · ∂u/∂x'},
+  {via: 'v', path: 'z → v → x', term: '∂f/∂v · ∂v/∂x'},
+] as const;
+
+/* ==================================================================
+ * 高等数学 第 8 章 09「隐函数求导公式」的静态图数据
+ * 圆 x²+y²=1 上取勾股点 (3/5, 4/5)，切线斜率 y′ = −x/y = −3/4。
+ * 数字都是算出来的；check-figure-facts 断言「点在圆上 + 斜率对得上」。
+ * ================================================================== */
+
+export const IMPLICIT_CIRCLE_DEMO = {
+  x: 3 / 5,
+  y: 4 / 5,
+  slope: -3 / 4,
+  xLabel: '3/5',
+  yLabel: '4/5',
+  slopeLabel: '−3/4',
+} as const;
+
+/** 隐函数公式给出的圆上切线斜率：−x / y。 */
+export function implicitCircleSlope(x: number, y: number): number {
+  return -x / y;
+}
+
+/* ==================================================================
+ * Python 编程 第 1 章「变量、数据类型与运算」的静态图数据
+ *
+ * 图里的数字都必须算出来：
+ *   · // 与 % 用 floor 复算（Python 的 // 是向下取整，不是向零截断）；
+ *   · 0.1 的二进制展开用长除法算（1/10 在二进制里循环）；
+ *   · 浮点位的十六进制模式用 DataView 读真实的 64 位（JS 的 number
+ *     与 Python 的 float 同为 IEEE-754 双精度）。
+ * check-figure-facts 对同一份数据做断言。
+ * ================================================================== */
+
+/** Python 的 //：向下取整。 */
+export function pyFloorDiv(a: number, b: number): number {
+  return Math.floor(a / b);
+}
+
+/** Python 的 %：满足 a === b * (a // b) + (a % b) 的那个余数。 */
+export function pyFloorMod(a: number, b: number): number {
+  return a - b * pyFloorDiv(a, b);
+}
+
+export type PyDivCase = {
+  a: number;
+  b: number;
+  /** 显示用的被除数（负号用 U+2212，和正文一致） */
+  aText: string;
+  exact: number;
+  q: number;
+  r: number;
+};
+
+export const PY_DIV_CASES: readonly PyDivCase[] = [
+  {a: 7, b: 2, aText: '7', exact: 7 / 2, q: pyFloorDiv(7, 2), r: pyFloorMod(7, 2)},
+  {a: -7, b: 2, aText: '−7', exact: -7 / 2, q: pyFloorDiv(-7, 2), r: pyFloorMod(-7, 2)},
+];
+
+/** 十进制 1/10 的二进制展开（长除法，精确）。0.1 = 0.0001100110011… */
+export function tenthBinaryBits(numberOfBits: number): string {
+  let remainder = 1;
+  let bits = '';
+  for (let i = 0; i < numberOfBits; i += 1) {
+    remainder *= 2;
+    if (remainder >= 10) {
+      bits += '1';
+      remainder -= 10;
+    } else {
+      bits += '0';
+    }
+  }
+  return bits;
+}
+
+/** IEEE-754 双精度的 16 位十六进制模式（大端写出来，和 Python 的 float.hex() 对照习惯一致）。 */
+export function pyFloatBits(x: number): string {
+  const view = new DataView(new ArrayBuffer(8));
+  view.setFloat64(0, x);
+  let hex = '';
+  for (let i = 0; i < 8; i += 1) {
+    hex += view.getUint8(i).toString(16).padStart(2, '0');
+  }
+  return hex;
+}
+
+export const PY_FLOAT_DEMO = {
+  tenthBits: tenthBinaryBits(32),
+  tenthHex: pyFloatBits(0.1),
+  sumText: String(0.1 + 0.2),
+  threeText: String(0.3),
+  sumHex: pyFloatBits(0.1 + 0.2),
+  threeHex: pyFloatBits(0.3),
+  sumEqualsThree: 0.1 + 0.2 === 0.3,
+  gap: Math.abs(0.1 + 0.2 - 0.3),
+} as const;
+
+/** 第 1 章 1.2 优先级图：** 右结合，而一元负号比它低。 */
+export const PY_PRECEDENCE_DEMO = {
+  rightAssoc: 2 ** 3 ** 2,
+  grouped: 2 ** (3 ** 2),
+  negPow: -(2 ** 2),
+  negGrouped: (-2) ** 2,
+} as const;
+
+/** 第 1 章 1.4 字符串切片图：'hello'[1:4] === 'ell'。 */
+export const PY_STRING_DEMO = {
+  word: 'hello',
+  start: 1,
+  stop: 4,
+  picked: 'hello'.slice(1, 4),
+  length: 'hello'.length,
+} as const;
+
+/** 用 Python 的真值规则复算：0、空串、空容器、None、False 是假。 */
+export function pyTruthy(value: unknown): boolean {
+  if (value === null || value === undefined) return false;
+  if (typeof value === 'number') return value !== 0;
+  if (typeof value === 'string') return value.length > 0;
+  if (typeof value === 'boolean') return value;
+  if (Array.isArray(value)) return value.length > 0;
+  if (value instanceof Set) return value.size > 0;
+  if (typeof value === 'object') return Object.keys(value as object).length > 0;
+  return true;
+}
+
+const PY_TRUTH_INPUTS: readonly {label: string; value: unknown}[] = [
+  {label: '0', value: 0},
+  {label: '0.0', value: 0},
+  {label: "''", value: ''},
+  {label: '[]', value: []},
+  {label: '{}', value: {}},
+  {label: '()', value: []},
+  {label: 'set()', value: new Set()},
+  {label: 'None', value: null},
+  {label: 'False', value: false},
+  {label: '1', value: 1},
+  {label: "'0'", value: '0'},
+  {label: "[0]", value: [0]},
+  {label: "'False'", value: 'False'},
+  {label: "{'a': 1}", value: {a: 1}},
+  {label: '(0,)', value: [0]},
+];
+
+export const PY_TRUTH_CASES = PY_TRUTH_INPUTS.map((c) => ({
+  ...c,
+  truthy: pyTruthy(c.value),
+}));
+
+/** 第 1 章 1.5 短路图：x != 0 and 10 / x > 1 在 x=0 时右边根本不执行。 */
+export const PY_SHORT_CIRCUIT_DEMO = [
+  {x: 0, left: false, rightText: '不求值', result: 'False，不报错'},
+  {x: 2, left: true, rightText: '10 / 2 > 1 → True', result: 'True'},
+] as const;

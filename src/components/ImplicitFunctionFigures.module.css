@@ -1,0 +1,134 @@
+/* 高等数学 第 8 章 09「隐函数求导公式」的静态图样式（HTML + KaTeX） */
+
+.wrap {
+  margin: 0;
+}
+
+.lead {
+  margin: 0 0 0.7rem;
+  color: var(--dsh-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.footNote {
+  margin: 0.6rem 0 0;
+  color: var(--dsh-muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+/* ---------- 图 1：三步流程 ---------- */
+.flowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.stepCard {
+  flex: 1 1 200px;
+  min-width: 190px;
+  padding: 0.75rem 0.85rem 0.85rem;
+  border: 1px solid var(--dsh-line);
+  border-radius: 14px;
+  background: var(--dsh-surface-2);
+}
+
+.stepTitle {
+  color: var(--dsh-ink);
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.stepLine {
+  margin-top: 0.3rem;
+  color: var(--dsh-muted);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.stepFormula {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 1.08rem;
+}
+
+.arrow {
+  align-self: center;
+  color: var(--dsh-muted);
+  font-size: 1.2rem;
+}
+
+/* ---------- 图 2：两条公式并排 ---------- */
+.twoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.cardOne,
+.cardTwo {
+  padding: 0.85rem 0.95rem 0.95rem;
+  border-radius: 14px;
+}
+
+.cardOne {
+  border: 1.4px solid var(--dsh-teal);
+  background: color-mix(in srgb, var(--dsh-teal) 8%, var(--dsh-surface));
+}
+
+.cardTwo {
+  border: 1.4px solid var(--dsh-brand);
+  background: color-mix(in srgb, var(--dsh-brand) 8%, var(--dsh-surface));
+}
+
+.cardTitle {
+  color: var(--dsh-ink);
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.headFormula {
+  margin: 0.35rem 0 0.6rem;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.bigFormula {
+  margin: 0.5rem 0;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 1.12rem;
+}
+
+.cardNote {
+  margin-top: 0.45rem;
+  color: var(--dsh-muted);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.cardExample {
+  margin-top: 0.4rem;
+  color: var(--dsh-ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 640px) {
+  .twoCols {
+    grid-template-columns: 1fr;
+  }
+
+  .flowRow {
+    flex-direction: column;
+  }
+
+  .arrow {
+    transform: rotate(90deg);
+    align-self: center;
+  }
+}

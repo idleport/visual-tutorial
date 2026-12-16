@@ -1,0 +1,138 @@
+---
+title: 类型转换：显式地换
+sidebar_label: 1.6 类型转换
+slug: /courses/python/conversions
+sidebar_position: 6
+description: int()/float()/str()/bool() 的边界：int('12.5') 抛 ValueError、int(3.9) 向零截断、bool('0') 是 True；type 与 isinstance 怎么用。章末附运行台与全章小测。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import PyRunner from '@site/src/components/PyRunner';
+import {PY_BASICS_PRESETS} from '@site/src/components/pyPresets';
+import {ConversionFigure, TypeCheckFigure} from '@site/src/components/PythonBasicsFigures';
+
+<LessonMeta time="15 分钟" level="入门" prereq="1.5 布尔值与 None" tools="REPL / 浏览器 Python" />
+
+<p className="lesson-lead">
+  input() 拿到的永远是字符串。要数字就自己转：这一节把 int()、float()、str()、bool() 的边界和 type() / isinstance() 讲清，最后用运行台把全章试一遍。
+</p>
+
+## 转换的规矩：写出来，转不了就报错
+
+`input()` 拿到的永远是字符串，要数字得自己转。Python 不会在字符串和数字之间自动转换，所有转换都写出来。
+
+<figure className="pd-figure pd-figure-wide">
+  <ConversionFigure />
+  <figcaption>
+    常考的六个转换：int('12') 得 12，int('12.5') 抛 ValueError，int(3.9) 向零截断得 3，bool('0') 是 True。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+| 写法 | 结果 | 说明 |
+| --- | --- | --- |
+| `int('12')` | `12` | 只认整数的写法 |
+| `int(' 42 ')` | `42` | 前后的空格会忽略 |
+| `int('12.5')` | 抛 `ValueError` | 先 `float('12.5')` 再 `int()` |
+| `int(3.9)` | `3` | 向零截断，不是四舍五入 |
+| `int(-3.9)` | `-3` | |
+| `int('0x10', 16)` | `16` | 第二个参数是进制 |
+| `float('1e3')` | `1000.0` | |
+| `float('abc')` | 抛 `ValueError` | |
+| `str(3.0)` | `'3.0'` | |
+| `bool('')` | `False` | 空的为假 |
+| `bool('0')` | `True` | 非空就为真 |
+| `int(True)` | `1` | bool 是 int 的子类 |
+
+想确认一个值是什么类型，用 `type(x)`；想判断「是不是这类」，用 `isinstance(x, int)`，它会认子类，比如 `isinstance(True, int)` 为 `True`。要同时判断多种类型，可以传元组：`isinstance(x, (int, float))`。
+
+<figure className="pd-figure pd-figure-wide">
+  <TypeCheckFigure />
+  <figcaption>
+    type(3) 给出最具体的类；isinstance(True, int) 是 True，因为 bool 是 int 的子类。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+int 和 float 混着算，结果是 float：`7 + 2.0` 得 `9.0`，`7.0 // 2` 得 `3.0`。但 `//` 和 `%` 遇上有负号、遇上浮点，行为都值得当场试一遍。
+
+## 在浏览器里跑真的
+
+上面这些结论，看字不如自己敲。下面这个运行台里是真正的 Python（MicroPython 的 WebAssembly 版），代码可以改，改完点运行，报错也会原样显示 traceback。点几个示例按钮挨个看输出。
+
+<PyRunner
+  presets={PY_BASICS_PRESETS}
+  title="第 1 章：把这几件事挨个试一遍"
+  caption="改数字、换字符串、把 0.1 换成 0.2；故意写错一处，看看报错长什么样。"
+/>
+
+<Callout variant="tip" title="跑的是 MicroPython，不是 CPython">
+  页面里的解释器约 560 KB，第一次点「运行」才下载。它是 CPython 的子集：本讲用到的整数、浮点、字符串、布尔、类型转换都在，
+  但装不了第三方库，个别语法和 CPython 也有出入。要完全一致的体验，还是在本机装 CPython。
+</Callout>
+
+## 几个会踩的地方
+
+- `0.1 + 0.2 == 0.3` 是 `False`。比较浮点用 `math.isclose` 或写一个容差。
+- `-7 // 2` 是 `-4`：`//` 向下取整，不是砍掉小数部分。
+- `int('12.5')` 抛 `ValueError`；`int(2.9)` 是 `2`，不是 `3`。
+- `'1' + 1` 抛 `TypeError`，字符串和数字不会自动互转。
+- `s[0] = 'H'` 抛 `TypeError`，字符串不能原地改。
+- `bool('0')`、`bool('False')` 都是 `True`——非空字符串永远为真。
+- `round(2.5)` 得 `2`（银行家舍入），不是 `3`。
+- `is` 比的是「同一个对象」，比数值用 `==`。
+- `b = a` 对可变对象（下一章的列表、字典）是同一个对象的两个名字，改一个另一个也变。
+
+<Quiz
+  questions={[
+    {
+      q: 'a = 5，b = a，a = a + 1 之后，b 是？',
+      options: ['6', '5', '1', 'None'],
+      answer: 1,
+      explain: 'b = a 让两个名字指向同一个整数对象 5；a = a + 1 造出新对象 6 并让 a 改指它，b 没动。这就是「名字是标签，不是盒子」。',
+    },
+    {
+      q: '-7 // 2 等于？',
+      options: ['-3', '3', '-4', '-3.5'],
+      answer: 2,
+      explain: '-7 / 2 = -3.5，// 向下取整得到 -4；余数 -7 % 2 是 1，满足 -7 = 2 × (-4) + 1。',
+    },
+    {
+      q: '下面哪个写法会报错？',
+      options: ["int('12')", "int('12.5')", "float('12.5')", "int(12.5)"],
+      answer: 1,
+      explain: "int() 从字符串转换时只接受整数写法，'12.5' 会抛 ValueError；先 float('12.5') 再 int() 才行。int(12.5) 是数字转数字，截断成 12。",
+    },
+    {
+      q: "bool('0') 的值是？",
+      options: ['False', 'True', '报错', 'None'],
+      answer: 1,
+      explain: "bool() 对字符串看的是「空不空」：非空字符串为真，哪怕内容是 '0' 或 'False'。",
+    },
+    {
+      q: "s = 'abc'；执行 t = s.upper() 之后，下列说法正确的是？",
+      options: ["t 是 'ABC'，s 也变成了 'ABC'", "t 是 'ABC'，s 还是 'abc'", "s 变成 'ABC'，t 是 None", '直接报错'],
+      answer: 1,
+      explain: "字符串不可变，upper() 返回一个新字符串 'ABC' 给 t，原来的 s 还是 'abc'。要改只能 s = s.upper() 重新绑定。",
+    },
+    {
+      q: '-2 ** 2 等于？',
+      options: ['4', '-4', '0', '报错'],
+      answer: 1,
+      explain: '** 的优先级高于一元负号，所以先算 2 ** 2 得 4，再取负得 -4。想要 4 得写 (-2) ** 2。',
+    },
+  ]}
+/>
+
+## 收个尾
+
+把这一章的三句话带走：`=` 是把名字指向对象，不是往盒子里装值；运算的结果类型有讲究（`/` 是 float，`//` 向下取整）；数字和字符串都有各自的「不可变」脾气，想改只能换一个新的。
+
+下一章开始装「一堆值」：列表、字典、集合。那里会遇到这一章埋下的伏笔——别名和副本、可变对象，都会以更大的规模重演。
+
+<p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>，或者直接翻到 <Link to="/docs/courses/python/collections">第 2 章 列表、字典与集合</Link>。</p>
+
+<p>回到 <Link to="/docs/courses/python/basics">第 1 章导览</Link>，或直接翻到 <Link to="/docs/courses/python/collections">第 2 章 列表、字典与集合</Link>。</p>

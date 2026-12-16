@@ -2,7 +2,7 @@
 title: 数列极限：无限靠近到底是什么意思
 sidebar_label: 03 · 数列极限
 slug: /sequence-limit
-description: 从 1/n 的数值表出发，把「无限靠近」写成 ε-N 定义；再看收敛、发散、有界性与夹逼准则。
+description: 从「1/n 越来越接近 0」这句口头禅出发，把它换成一句能验证的 ε-N 约定：你报误差，我找 N。带图看 ε 带子、子列与夹逼准则。
 sidebar_position: 3
 ---
 
@@ -11,16 +11,17 @@ import Callout from '@site/src/components/Callout';
 import Fold from '@site/src/components/Fold';
 import Quiz from '@site/src/components/Quiz';
 import SequenceLimitLab from '@site/src/components/SequenceLimitLab';
+import {SequenceBandFigure, SubsequenceFigure} from '@site/src/components/LimitsFigures';
 import Link from '@docusaurus/Link';
 
 <LessonMeta time="18 分钟" level="建立直觉 + 定义" prereq="函数、绝对值、不等式" tools="拖动滑块" />
 
 <p className="lesson-lead">
-  极限是微积分的语言，而数列极限是它最干净的版本：没有连续变量，只有一个一个往后排的数。
-  这一讲只回答一个问题：<strong>说一个数列「趋于 L」，到底在说什么？</strong>
+  「$1/n$ 越来越接近 0」——这话人人会说。可它到底在说什么？$n$ 只能一个数一个数地取，你没法学它取到无穷大看一眼。
+  要把话说得能验证，得换一个约定：<strong>你报一个误差，我告诉你从第几项之后保证不超。</strong>
 </p>
 
-## 从 1/n 说起
+## 「越来越接近」没把话说满
 
 看这个数列：
 
@@ -28,19 +29,16 @@ $$
 1,\ \frac12,\ \frac13,\ \frac14,\ \dots,\ \frac1n,\ \dots
 $$
 
-把前几项列成表：
+列成表：
 
 | $n$ | 1 | 2 | 5 | 10 | 100 | 1000 |
 | --- | --- | --- | --- | --- | --- | --- |
 | $a_n=1/n$ | 1 | 0.5 | 0.2 | 0.1 | 0.01 | 0.001 |
 
-直观上，它「越来越接近 0」。但「越来越接近」是一句很模糊的话：
+一眼就知道它往 0 走。可「接近」不是能打勾的标准：0.1 算近吗？0.000001 呢？有人说「近到 $10^{-12}$」，你还能担保吗？
 
-- 接近 0.1 算不算近？
-- 接近 0.000001 呢？
-- 如果我说「必须近到 10⁻¹²」，你能保证从某一项之后都做到吗？
-
-数学要把「要多近有多近」变成一个可以检查的句子。办法是：**你先给出允许的误差，我再告诉你从第几项开始保证不超**。
+数学家干脆把话说满：**你要多近，先报一个误差 $\varepsilon$；我再给你一个界 $N$，担保 $n>N$ 之后项项误差都小于它。**
+这就是下面这个定义里「任意 $\varepsilon$，存在 $N$」的全部意思。
 
 <Callout variant="define" title="数列极限的 ε-N 定义">
   设 $\{a_n\}$ 是一个数列，$L$ 是一个常数。如果对**任意**给定的 $\varepsilon>0$，都**存在**一个正整数 $N$，使得当 $n>N$ 时，总有
@@ -54,71 +52,77 @@ $$
   如果不存在这样的 $L$，就说这个数列**发散**。
 </Callout>
 
-这个定义里，谁先谁后很重要：
+读的时候留意这个次序：
 
-1. **你**先给 $\varepsilon$（允许的误差）；
-2. **我**再给出 $N$（从第几项之后保证）；
-3. 从此以后（$n>N$），所有项都必须落在 $L$ 的 $\varepsilon$ 邻域里。
+1. **你**先给 $\varepsilon$（能接受的误差）；
+2. **我**再报 $N$（从第几项之后算起）；
+3. 从 $n>N$ 往后，每一项都得落进 $L$ 的 $\varepsilon$ 邻域里。
 
-$\varepsilon$ 越小，$N$ 通常越大。**$N$ 可以依赖 $\varepsilon$**，但不能依赖 $n$。
+$\varepsilon$ 越小，$N$ 通常越大。**$N$ 可以随 $\varepsilon$ 变**——但不许随 $n$ 变。
 
-## 几何图像：一条带子
+## 把 ε 带子画出来
 
-把 $L\pm\varepsilon$ 画成一条水平带子。定义说的是：
+把 $L\pm\varepsilon$ 涂成一条水平带子。定义说的就是：**不管带子收多窄，带子外头顶多剩前面有限个点**。
+这就是「极限只由足够靠后的项决定」的准确含义。
 
-> 不管你把带子收得多窄，从某一项开始，后面所有点都掉在这条带子里。
+<figure className="pd-figure pd-figure-wide">
+  <SequenceBandFigure />
+  <figcaption>
+    取 $\varepsilon=0.1$：在 $0\pm0.1$ 画一条带子。前 10 项还有掉在外面的（蓝点），
+    第 $N=10$ 项往后全部落进带内（绿点）。把 $\varepsilon$ 再收小，这跟界线就往右挪。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
 
-带子外面的点只能有**有限个**（最多前 $N$ 个）。这就是「极限只由足够靠后的项决定」的准确含义。
-
-## 例：证明 lim 1/n = 0
+## 拿 1/n 把 N 算出来
 
 要证：对任意 $\varepsilon>0$，存在 $N$，当 $n>N$ 时 $\left\vert\frac1n-0\right\vert<\varepsilon$。
 
-**找 N**：要让 $\frac1n<\varepsilon$，只需 $n>\frac1\varepsilon$。所以取
+**找 N**：要让 $\frac1n<\varepsilon$，只要 $n>\frac1\varepsilon$。于是取
 
 $$
 N=\left\lceil\frac1\varepsilon\right\rceil
 $$
 
-（不小于 $1/\varepsilon$ 的最小整数）。当 $n>N$ 时，
+（不小于 $1/\varepsilon$ 的最小整数）。当 $n>N$ 时，$\frac1n<\frac1N\le\varepsilon$，办到了。
 
-$$
-\frac1n<\frac1N\le\varepsilon,
-$$
-
-严格说 $n>N$ 给出 $1/n<1/N\le\varepsilon$，即 $1/n<\varepsilon$。证完。
-
-<Callout variant="insight" title="证明的套路">
-  ε-N 证明不是「算出极限」，而是「给定 ε，把 N 找出来」。找 N 的过程通常从不等式
-  $\vert a_n-L\vert<\varepsilon$ 反解出 $n>$ 某个东西，再取整。
+<Callout variant="insight" title="ε-N 证明不是「求出极限」">
+  它是「给定 ε，把 N 找出来」。找 N 的套路通常是从 $\vert a_n-L\vert<\varepsilon$ 反解出 $n>$ 某个东西，再向上取整。
 </Callout>
 
-## 收敛与发散
+## 不是每个数列都收敛
 
 - **收敛**：存在有限数 $L$，使 $\lim a_n=L$。
-- **发散**：不存在这样的 $L$。发散有两种常见样子：跑向无穷（$a_n=n$），或者在几个值之间来回跳（$a_n=(-1)^n$）。
+- **发散**：没有这样的 $L$。常见两种样子——往无穷跑（$a_n=n$），或在几个值之间来回跳（$a_n=(-1)^n$）。
 
-判断 $(-1)^n$ 发散，最方便的工具是**子列**：
+判断 $(-1)^n$ 发散最省事的工具是**子列**：
 
-- 取偶数项：$a_{2k}=1$，这个子列恒为 1，极限是 1；
-- 取奇数项：$a_{2k-1}=-1$，这个子列恒为 −1，极限是 −1。
+<figure className="pd-figure pd-figure-wide">
+  <SubsequenceFigure />
+  <figcaption>
+    $(-1)^n$ 在 1 与 −1 之间来回跳。偶数项永远在 1 这条线上，奇数项永远在 −1 这条线上；
+    两个子列各奔一个极限，原数列就没有极限。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
 
-如果整个数列收敛于 $L$，那么**任何**子列都必须收敛于同一个 $L$。现在两个子列极限不同，所以原数列不可能收敛。
+如果整个数列收敛于 $L$，那么**任何**子列都得收敛到同一个 $L$。现在一个子列恒为 1、一个恒为 −1，
+两个极限不同，所以原数列不可能收敛。
 
 <Callout variant="pitfall" title="「越来越接近」不等于「收敛」">
-  数列 $1,\ 0,\ 1,\ 0,\ 1,\ 0,\dots$ 的每一项都「接近」0 或 1，但它不收敛。
-  另一个常见误解是：$a_n=1+\frac1n$ 的每一项都大于 1，所以极限「应该大于 1」——错，极限等于 1，**极限不要求取到**。
+  数列 $1,0,1,0,\dots$ 每一项都「接近」0 或 1，它却不收敛。
+  另一个常见误解：$a_n=1+\frac1n$ 每项都大于 1，所以极限「应该大于 1」——错，极限等于 1，**极限不要求取到**。
 </Callout>
 
-## 三条常用性质
+## 三条随取随用的性质
 
-1. **唯一性**：收敛数列的极限只有一个。若同时有 $\lim a_n=L$ 和 $\lim a_n=M$，则 $L=M$。
-2. **有界性**：收敛数列一定有界。反过来不成立：$(-1)^n$ 有界，但发散。
-3. **保号性**：若 $\lim a_n=L>0$，那么从某一项起 $a_n>0$（更精确地，$a_n>L/2$）。极限为正，尾巴就为正。
+1. **唯一性**：收敛数列的极限只有一个。同时有 $\lim a_n=L$ 和 $\lim a_n=M$，则 $L=M$。
+2. **有界性**：收敛数列一定有界。反过来不成立：$(-1)^n$ 有界，却发散。
+3. **保号性**：若 $\lim a_n=L>0$，那么从某一项起 $a_n>0$（更细一点：$a_n>L/2$）。极限为正，尾巴就为正。
 
 ## 夹逼准则
 
-如果存在两个数列 $\{b_n\}$、$\{c_n\}$，满足
+若存在两个数列 $\{b_n\}$、$\{c_n\}$，满足
 
 $$
 b_n\le a_n\le c_n\quad(n\ge n_0),
@@ -134,11 +138,11 @@ $$
 -\frac1n\le \frac{\sin n}{n}\le \frac1n.
 $$
 
-左右两边的极限都是 0，由夹逼准则，中间的极限也是 0。这个例子后面还会用到：**有界量乘无穷小，还是无穷小**。
+左右两边都趋于 0，夹逼一下，中间的也趋于 0。这个例子后面还会用到：**有界量乘无穷小，还是无穷小**。
 
-## 动手实验：把 ε 调小
+## 动手：把 ε 调小
 
-下面这个实验台把点列和 $\varepsilon$ 带画在一起。选一个数列，拖动 ε，看「从第几项开始全部落入带内」。
+下面这个实验台把点列和 $\varepsilon$ 带画在一起。选一个数列、拖动 $\varepsilon$，看「从第几项起全落进带里」。
 
 <SequenceLimitLab />
 
@@ -186,12 +190,12 @@ $$
   ]}
 />
 
-## 本讲小结
+## 收个尾
 
-- 数列极限：**任意 ε>0，存在 N，n>N 时 $\vert a_n-L\vert<\varepsilon$**。
-- 几何上就是：再窄的带子，外面也只能剩有限个点。
-- 收敛 ⇒ 有界；有界不一定收敛。两个子列极限不同 ⇒ 发散。
-- 夹逼准则：被两条趋于同一极限的「夹板」夹住，极限就被定住了。
+「数列极限」说到底是一句谈判：你把误差 $\varepsilon$ 报出来，我把 $N$ 交到你手上——从那儿往后，一个都跑不掉。
+带子再窄都拦得住，才叫极限。收不拢的，就是发散：往无穷跑，或者两头跳。
+
+下一讲把 $n\to\infty$ 换成 $x\to x_0$：数列只能「一项项往后」，函数还能「从左右两边靠上来」。
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/function-limit">

@@ -1,32 +1,49 @@
 ---
 title: 综合小项目
-sidebar_label: 06 综合小项目
+sidebar_label: 本章导览
 slug: /courses/python/project
 sidebar_position: 6
-description: Python 第 6 章：把前五章拼成一个小工具——读文件、清洗数据、统计结果、写报告，附分步任务，内容待填充。
+description: Python 第 6 章导览：把前五章拼成一个小工具——项目拆解、读入与清洗、统计与报告、模块化与自测，分成 4 节。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
+import {PythonChapterMapFigure} from '@site/src/components/PythonBasicsFigures';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="第 1–5 章" tools="Python 3.12+" />
+<LessonMeta time="5 分钟" level="章节导览" prereq="第 1–2 章" tools="先读后点" />
 
 <p className="lesson-lead">
-  前五章是零件，这一章装一台机器：读一个文本文件，清洗、统计、输出报告。
-  不留占位函数，每一行都要能跑出结果。
+  前五章是零件，这一章装一台机器：读一个文本文件，清洗、统计、输出报告。不写占位函数，每一行都要能跑出结果。
 </p>
 
-## 本章要讲什么
+## 这一章怎么排
 
-- 项目拆解：读入 → 清洗 → 统计 → 格式化输出，四步各写一个函数
-- 用列表与字典组织中间结果，用集合去重
-- 处理坏数据：空行、缺字段、类型不对，分别怎么兜
-- 输出：纯文本报告与 CSV 两种格式
-- 收尾：把脚本拆成模块，加上 `__main__` 入口和简单自测
+按项目真实的推进顺序拆：先定拆解与数据约定（6.1），再读入清洗（6.2）、统计输出（6.3），最后把脚本模块化、加自测（6.4）。每一节都接着上一节的代码。
 
-<Callout variant="insight" title="内容即将上线">
-  本章讲义、例题与练习正在整理，敬请期待。
+## 本章地图
+
+<figure className="pd-figure pd-figure-wide">
+  <PythonChapterMapFigure
+    items={[
+      {no: '6.1', title: '项目拆解与数据约定'},
+      {no: '6.2', title: '读入与清洗'},
+      {no: '6.3', title: '统计与报告'},
+      {no: '6.4', title: '模块化、__main__ 与自测'}
+    ]}
+    caption="本章 4 节，一节一件事。"
+  />
+</figure>
+
+| 节 | 主题 | 解决什么 | 状态 |
+| --- | --- | --- | --- |
+| 6.1 | <Link to="/docs/courses/python/project-spec">项目拆解与数据约定</Link> | 这个项目要做哪四步？输入长什么样？ | 待填充 |
+| 6.2 | <Link to="/docs/courses/python/project-clean">读入与清洗</Link> | 文件怎么读？坏数据怎么兜？ | 待填充 |
+| 6.3 | <Link to="/docs/courses/python/project-report">统计与报告</Link> | 列表、字典、集合怎么一起用？ | 待填充 |
+| 6.4 | <Link to="/docs/courses/python/project-test">模块化、<code>__main__</code> 与自测</Link> | 怎么把脚本拆成一个能维护的小项目？ | 待填充 |
+
+<Callout variant="insight" title="内容陆续上线">
+  本章已建好分节目录，各节的正文与练习在陆续补上。
 </Callout>
 
 <p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>。</p>

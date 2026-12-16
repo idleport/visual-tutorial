@@ -1,0 +1,156 @@
+/* 高等数学 第 8 章 08「多元复合函数求导」的静态图样式 */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 文字 ---------- */
+.leadLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.panelTitle {
+  fill: var(--dsh-ink);
+  font-size: 13.5px;
+  font-weight: 750;
+}
+
+.subTitle {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.footNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.countText {
+  fill: var(--dsh-brand);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.nodeText {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.arrowLabel {
+  fill: var(--dsh-muted);
+  font-size: 14px;
+  text-anchor: middle;
+}
+
+.rowNo {
+  fill: var(--dsh-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: start;
+}
+
+.termText {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.formulaText {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.formulaNarrow {
+  fill: var(--dsh-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--dsh-mono, monospace);
+}
+
+/* ---------- 图 3：d 还是 ∂ 的判据 ---------- */
+.noteLine {
+  fill: var(--dsh-ink);
+  font-size: 11.5px;
+}
+
+.dMark {
+  fill: var(--dsh-brand);
+  font-weight: 700;
+}
+
+.pMark {
+  fill: var(--dsh-amber);
+  font-weight: 700;
+}
+
+.ruleBand {
+  fill: var(--dsh-brand-soft);
+  stroke: var(--dsh-brand);
+  stroke-width: 1.2;
+}
+
+.bannerTitle {
+  fill: var(--dsh-ink);
+  font-size: 12.5px;
+  font-weight: 750;
+}
+
+.bannerText {
+  fill: var(--dsh-ink);
+  font-size: 11.5px;
+}
+
+/* ---------- 框与节点 ---------- */
+.card {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line);
+  stroke-width: 1.2;
+}
+
+.rowCard {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line);
+  stroke-width: 1.2;
+}
+
+.node {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.4;
+}
+
+.nodeTarget {
+  fill: color-mix(in srgb, var(--dsh-brand) 14%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.8;
+}
+
+.termBox {
+  fill: color-mix(in srgb, var(--dsh-brand) 8%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.3;
+}
+
+/* ---------- 边 ---------- */
+.edge {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.5;
+}

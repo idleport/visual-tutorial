@@ -66,3 +66,71 @@ print(nums[3])`,
     raises: 'IndexError',
   },
 ];
+
+/**
+ * 第 1 章「变量、数据类型与运算」的示例。
+ *
+ * 和 PY_PRESETS 一样受 `pnpm verify:python` 双端校验（MicroPython + CPython）。
+ * 单独一组，是为了让第 1 章的讲义不必展示第 2 章的列表片段。
+ */
+export const PY_BASICS_PRESETS: PyPreset[] = [
+  {
+    label: '名字是标签，不是盒子',
+    code: `a = 1
+b = a        # b 也指向 1
+a = a + 1    # 先算出新对象 2，再把 a 改指过去
+print('a =', a)
+print('b =', b)`,
+    expect: ['a = 2', 'b = 1'],
+  },
+  {
+    label: '/ 与 // 与 %',
+    code: `print(7 / 2)
+print(7 // 2)
+print(7 % 2)
+print(-7 // 2)
+print(-7 % 2)
+print(divmod(7, 2))`,
+    expect: ['3.5', '3', '1', '-4', '1', '(3, 1)'],
+  },
+  {
+    label: '0.1 + 0.2 不等于 0.3',
+    code: `print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+print(abs(0.1 + 0.2 - 0.3))`,
+    expect: ['0.30000000000000004', 'False', '5.551115123125783e-17'],
+  },
+  {
+    label: '字符串不能原地改',
+    code: `s = 'hello'
+try:
+    s[0] = 'H'
+except TypeError:
+    print('TypeError：字符串不能改')
+print(s.upper())
+print(s)`,
+    expect: ['TypeError：字符串不能改', 'HELLO', 'hello'],
+  },
+  {
+    label: '布尔值与空值',
+    code: `print(bool(''), bool('0'), bool(0), bool(0.0))
+print(0 or 'fallback')
+print('' and 'never')
+print(True + True)`,
+    expect: ['False True False False', 'fallback', '', '2'],
+  },
+  {
+    label: '优先级与结合方向',
+    code: `print(-2 ** 2)
+print(2 ** 3 ** 2)
+print((2 ** 3) ** 2)
+print(2 ** -1)`,
+    expect: ['-4', '512', '64', '0.5'],
+  },
+  {
+    label: '故意踩坑：int("12.5")',
+    code: `print(int('12.5'))`,
+    expect: [],
+    raises: 'ValueError',
+  },
+];

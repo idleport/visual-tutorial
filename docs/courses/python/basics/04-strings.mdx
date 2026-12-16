@@ -1,0 +1,74 @@
+---
+title: 字符串：文本，改不了
+sidebar_label: 1.4 字符串
+slug: /courses/python/strings
+sidebar_position: 4
+description: 字符串的引号、转义、f-string、下标与切片、常用方法；它是不可变对象——想改只能造一个新的字符串。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Link from '@docusaurus/Link';
+import {MutabilityFigure, StringSliceFigure} from '@site/src/components/PythonBasicsFigures';
+
+<LessonMeta time="15 分钟" level="入门" prereq="1.3 浮点误差" tools="REPL / 浏览器 Python" />
+
+<p className="lesson-lead">
+  文本在 Python 里是 <code>str</code>。这一节过一遍它的写法、下标切片和常用方法；记住一句话：字符串改不了，想变只能造新的。
+</p>
+
+## 字符串的字面量、下标和方法
+
+`str` 是一段文本。单引号、双引号都行，三引号可以跨行；反斜杠转义（`'\n'` 是换行），`r'...'` 表示原始字符串（里面的反斜杠不当转义），`f'...'` 是 f-string，可以把变量直接插进去：
+
+```python
+name = 'Ada'
+print(f'你好，{name}！')   # 你好，Ada！
+```
+
+字符串的下标和切片和列表一样：从 0 开始数，切片**停在你说的下标之前**（列表那一章会细讲）：
+
+```python
+s = 'hello'
+s[0]     # 'h'
+s[-1]    # 'o'
+s[1:4]   # 'ell'，取下标 1、2、3
+```
+
+<figure className="pd-figure pd-figure-wide">
+  <StringSliceFigure />
+  <figcaption>
+    字符串的下标和切片：hello 的 5 个字符各有下标，s[1:4] 取到下标 1、2、3，停在下标 4 之前。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+拼接用 `+`，重复用 `*`，长度用 `len()`。要注意 `'1' + 1` 会抛 `TypeError`——字符串和数字之间，Python 不会替你猜。
+
+字符串的方法很多，常用的就这些：
+
+```python
+'  Hello  '.strip()        # 'Hello'
+'Hello'.lower()            # 'hello'
+'hello'.replace('l', 'L')  # 'heLLo'
+'a,b,c'.split(',')         # ['a', 'b', 'c']，得到列表，下一章细讲
+```
+
+它们有一个共同点：**都返回一个新字符串，不会改动原来那个**。字符串是不可变的，想改就只能造一个新的。
+
+<figure className="pd-figure pd-figure-wide">
+  <MutabilityFigure />
+  <figcaption>
+    列表执行 <code>a[0] = 'J'</code> 后还是同一个对象，内容就地变了；字符串执行 <code>s[0] = 'J'</code> 会报 TypeError，
+    只能 <code>s = s.replace(...)</code> 造出一个新串、再把名字 s 指过去。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+s = 'hello'
+s[0] = 'H'          # TypeError: 'str' object does not support item assignment
+s = 'H' + s[1:]     # 要改，就造一个新字符串再让 s 指过去
+```
+
+那个 `s += '!'` 看起来像原地改，其实也是重新绑定：它等价于 `s = s + '!'`，旧字符串没动。可变与不可变，是下一章列表和字典要反复用到的分工。
+
+<p>下一节：<Link to="/docs/courses/python/booleans">1.5 布尔值与 None</Link> · <Link to="/docs/courses/python/basics">第 1 章导览</Link></p>

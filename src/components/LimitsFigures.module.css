@@ -1,0 +1,156 @@
+/* 第 1 章「极限与连续」03–08 的静态解释图样式 */
+
+.wrap {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 文字 ---------- */
+.leadLabel {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.footNote {
+  fill: var(--dsh-muted);
+  font-size: 11.5px;
+}
+
+.bandLabel {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+}
+
+.markerLabel {
+  fill: var(--dsh-brand);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.tickLabel {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+}
+
+.guideLabel {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+}
+
+/* ---------- 线 ---------- */
+.axis {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+.guide {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.bandEdge {
+  stroke: var(--dsh-teal);
+  stroke-width: 1.3;
+  stroke-dasharray: 5 4;
+}
+
+.marker {
+  stroke: var(--dsh-brand);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.jumpLine {
+  fill: none;
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.2;
+}
+
+/* ---------- 填充 ---------- */
+.band {
+  fill: color-mix(in srgb, var(--dsh-teal) 14%, transparent);
+}
+
+.dotIn {
+  fill: var(--dsh-brand);
+}
+
+.dotOut {
+  fill: var(--dsh-teal);
+}
+
+/* ---------- 04 的色块与曲线 ---------- */
+.epsBand {
+  fill: color-mix(in srgb, var(--dsh-amber) 16%, transparent);
+}
+
+.deltaBand {
+  fill: color-mix(in srgb, var(--dsh-brand) 12%, transparent);
+}
+
+.deltaEdge {
+  stroke: var(--dsh-brand);
+  stroke-width: 1.3;
+  stroke-dasharray: 5 4;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--dsh-ink);
+  stroke-width: 2;
+}
+
+.hole {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-ink);
+  stroke-width: 2;
+}
+
+/* ---------- 05 的两块卡片 ---------- */
+.cardOk {
+  fill: color-mix(in srgb, var(--dsh-brand) 8%, var(--dsh-surface));
+  stroke: var(--dsh-brand);
+  stroke-width: 1.4;
+}
+
+.cardBad {
+  fill: color-mix(in srgb, var(--dsh-x) 8%, var(--dsh-surface));
+  stroke: var(--dsh-x);
+  stroke-width: 1.4;
+}
+
+.cardTitle {
+  fill: var(--dsh-ink);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.cardLine {
+  fill: var(--dsh-ink);
+  font-size: 14px;
+  font-family: var(--dsh-mono, monospace);
+}
+
+.cardNote {
+  fill: var(--dsh-muted);
+  font-size: 11px;
+}
+
+/* ---------- 07 的卡片 + 步卡 ---------- */
+.stepCard {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line);
+  stroke-width: 1.2;
+}
+
+.stepTitle {
+  fill: var(--dsh-ink);
+  font-size: 13.5px;
+  font-weight: 750;
+}

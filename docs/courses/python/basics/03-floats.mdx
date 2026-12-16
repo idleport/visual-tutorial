@@ -1,0 +1,68 @@
+---
+title: 浮点误差：0.1 + 0.2 不是 0.3
+sidebar_label: 1.3 浮点误差
+slug: /courses/python/floats
+sidebar_position: 3
+description: 0.1 的二进制展开循环、双精度只存 53 位；为什么 0.1 + 0.2 得 0.30000000000000004，比较浮点应该用 math.isclose 或 Decimal。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Fold from '@site/src/components/Fold';
+import Link from '@docusaurus/Link';
+import {FloatBinaryFigure, FloatCompareFigure} from '@site/src/components/PythonBasicsFigures';
+
+<LessonMeta time="15 分钟" level="入门" prereq="1.2 数字与算术" tools="REPL / 浏览器 Python" />
+
+<p className="lesson-lead">
+  0.1 + 0.2 == 0.3 在 Python 里是 False。这不是 bug：1/10 在二进制里除不尽，存进 64 位的是最接近的近似值。这一节看它到底长什么样。
+</p>
+
+## 为什么 0.1 + 0.2 不是 0.3
+
+计算机里的 float 是二进制科学计数法。十进制里 `1/10` 除不尽，二进制里也除不尽：它的二进制展开是 `0.0001100110011...`，从第 4 位起、`1100` 循环出现。而双精度只有 53 位有效数字，后面那些位只能舍掉，存进去的是一个**最接近的近似值**。
+
+<figure className="pd-figure pd-figure-wide">
+  <FloatBinaryFigure />
+  <figcaption>
+    0.1 在二进制里循环；双精度只存最接近的 53 位。0.1 + 0.2 与 0.3 的 64 位模式只在最后一位不同，所以用 == 比较时得到 False。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+0.1 + 0.2             # 0.30000000000000004
+0.3                   # 0.3
+0.1 + 0.2 == 0.3      # False
+abs(0.1 + 0.2 - 0.3)  # 5.551115123125783e-17
+```
+
+差的这 `5.55e-17` 在 0.3 面前小得肉眼看不出来，但机器分得清。所以比较浮点数时，别用 `==`，换成「差得够小就算相等」：
+
+```python
+import math
+math.isclose(0.1 + 0.2, 0.3)        # True，默认相对容差 1e-09
+abs(0.1 + 0.2 - 0.3) < 1e-9         # True，自己写容差也行
+```
+
+要算钱这种不能有误差的东西，用 `decimal` 模块的 `Decimal`（它按十进制算）：
+
+```python
+from decimal import Decimal
+Decimal('0.1') + Decimal('0.2') == Decimal('0.3')   # True
+```
+
+<Fold summary="为什么 print(0.1 + 0.2) 打出的是 0.30000000000000004，而不是更长的乱码？">
+  Python 打印 float 时会选「能唯一还原这个值的最短十进制写法」，所以你看不到 53 位有效数字的全貌，只看到刚好够用的那几位。
+  想看更多位可以写 `format(0.1, '.20f')`；想看它在二进制里长什么样，用 `0.1.hex()` 或 `0.1.as_integer_ratio()`。
+  这不是精度问题「修好了」，只是打印时帮你截短了。
+</Fold>
+
+<figure className="pd-figure pd-figure-wide">
+  <FloatCompareFigure />
+  <figcaption>
+    比较 0.1 + 0.2 和 0.3：`==` 得 False，`math.isclose` 得 True，Decimal 也能精确算成 True。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+<p>下一节：<Link to="/docs/courses/python/strings">1.4 字符串</Link> · <Link to="/docs/courses/python/basics">第 1 章导览</Link></p>

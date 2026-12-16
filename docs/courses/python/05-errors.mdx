@@ -1,32 +1,49 @@
 ---
 title: 异常处理与调试
-sidebar_label: 05 异常处理与调试
+sidebar_label: 本章导览
 slug: /courses/python/errors
 sidebar_position: 5
-description: Python 第 5 章：异常传播、try/except/else/finally、常见异常类型、raise 与断言、断点与 print 调试，内容待填充。
+description: Python 第 5 章导览：异常是什么、try/except/else/finally 怎么用、raise 与 assert、读 traceback 与 pdb 调试，分成 4 节。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
+import {PythonChapterMapFigure} from '@site/src/components/PythonBasicsFigures';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="第 3–4 章" tools="Python 3.12+、pdb" />
+<LessonMeta time="5 分钟" level="章节导览" prereq="第 1–2 章" tools="先读后点" />
 
 <p className="lesson-lead">
-  程序出错不可怕，可怕的是不知道错在哪。这一章讲异常是怎么传上来的、
-  该在哪里接住、以及怎么用最少的工具把 bug 定位出来。
+  程序出错不可怕，可怕的是不知道错在哪。这一章 4 节：异常是怎么传上来的、该在哪里接住、怎么用最少的工具把 bug 定位出来。
 </p>
 
-## 本章要讲什么
+## 这一章怎么排
 
-- 异常是什么：`IndexError`、`KeyError`、`ValueError`、`TypeError` 的典型触发
-- `try / except / else / finally` 四段各管什么
-- 捕获要具体：`except Exception:` 吞掉一切为什么危险
-- `raise` 重抛与自定义异常；`assert` 只用于内部不变量
-- 调试手段：`print` 打点、`breakpoint()`、`pdb` 常用命令、读 traceback 的顺序
+先看清异常本身（5.1），再学 try 家族怎么接（5.2）；最后是把错抛给别人（5.3）和用 traceback / print / pdb 找问题（5.4）。
 
-<Callout variant="insight" title="内容即将上线">
-  本章讲义、例题与练习正在整理，敬请期待。
+## 本章地图
+
+<figure className="pd-figure pd-figure-wide">
+  <PythonChapterMapFigure
+    items={[
+      {no: '5.1', title: '异常与 traceback'},
+      {no: '5.2', title: 'try / except / else / finally'},
+      {no: '5.3', title: 'raise、自定义异常与 assert'},
+      {no: '5.4', title: '调试：print 与 pdb'}
+    ]}
+    caption="本章 4 节，一节一件事。"
+  />
+</figure>
+
+| 节 | 主题 | 解决什么 | 状态 |
+| --- | --- | --- | --- |
+| 5.1 | <Link to="/docs/courses/python/exceptions">异常与 traceback</Link> | 报错信息怎么读？异常从哪里来？ | 待填充 |
+| 5.2 | <Link to="/docs/courses/python/try-except">try / except / else / finally</Link> | 什么时候接、接什么、接完怎么办？ | 待填充 |
+| 5.3 | <Link to="/docs/courses/python/raise">raise、自定义异常与 assert</Link> | 怎么主动报错、怎么定义自己的异常？ | 待填充 |
+| 5.4 | <Link to="/docs/courses/python/debugging">调试：print 与 pdb</Link> | 断点、单步、看变量：怎么找 bug？ | 待填充 |
+
+<Callout variant="insight" title="内容陆续上线">
+  本章已建好分节目录，各节的正文与练习在陆续补上。
 </Callout>
 
 <p>回到 <Link to="/docs/courses/python">Python 编程导览</Link>。</p>

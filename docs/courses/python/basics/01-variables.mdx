@@ -1,0 +1,82 @@
+---
+title: 变量与对象：名字是标签
+sidebar_label: 1.1 变量与对象
+slug: /courses/python/variables
+sidebar_position: 1
+description: 从 a = 1、b = a、a = a + 1 之后 b 还是 1 的怪现象出发：变量名是贴在对象上的标签，不是装值的盒子；顺带讲 == 与 is、名字的规矩。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Link from '@docusaurus/Link';
+import {NameBindingFigure, NameRulesFigure} from '@site/src/components/PythonBasicsFigures';
+
+<LessonMeta time="12 分钟" level="入门" prereq="第 1 章导览" tools="REPL / 浏览器 Python" />
+
+<p className="lesson-lead">
+  先看一个让人愣一下的输出：<code>a = 1; b = a; a = a + 1</code> 之后，<code>b</code> 怎么还是 1？把「名字」和「对象」分开看，这件事就不难了。
+</p>
+
+## 先敲两行，看看哪里不对劲
+
+打开 Python（命令行里敲 `python3`，或者在下面的运行台里），试这几句：
+
+```python
+>>> a = 1
+>>> b = a
+>>> a = a + 1
+>>> b
+1
+>>> 0.1 + 0.2 == 0.3
+False
+```
+
+输出里有两个让人停下来想一想的地方：`b` 明明是从 `a` 来的，`a` 加了 1，`b` 却还是 1；两个小数相加，机器却说不等于 `0.3`。
+这两个现象各有各的解释，但根子都在同一对概念上：**名字在指什么，值在机器里怎么放**。往下读之前，先自己猜一猜为什么。
+
+## 变量名是标签，不是盒子
+
+很多语言入门书把变量画成一个盒子，值装在里面，赋值就是往里放东西。Python 更适合换一种画法：对象住在内存里，**变量名只是一张贴在对象上的标签**。
+
+`x = 10` 是一个两步的动作：先算出右边，得到一个整数对象 `10`；再让名字 `x` 指向它。`y = x` 没有复制任何东西，只是又贴了一张标签 `y`，指向同一个对象。
+
+<figure className="pd-figure pd-figure-wide">
+  <NameBindingFigure />
+  <figcaption>
+    三步：<code>a = 1</code> 让 a 指向 1；<code>b = a</code> 让 b 也指向同一个 1；<code>a = a + 1</code> 先算出新对象 2，再把 a 改指向它。
+    b 之所以还是 1，是因为从头到尾都没人动过它指着的那个对象。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+```python
+x = 10
+y = x        # y 也指向同一个整数对象
+y = y + 1    # 10 + 1 先算出新对象 11，再让 y 改指向它
+print(x, y)  # 10 11
+```
+
+`+` 从来不会修改旧对象，它每次都是造一个新的，再把名字挪过去。这就是为什么 `a = a + 1` 之后 `b` 完全不受影响——它们开头共享的那个对象 1 还好好待在那儿。
+
+<Callout variant="insight" title="两个名字，一个对象">
+  想知道两个名字是不是真的指向同一处，可以用 `is`：
+  ```python
+  a = 3
+  b = a
+  a is b   # True，同一个对象
+  ```
+  `==` 比较的是「值相不相等」，`is` 比较的是「是不是同一个对象」。日常判等用 `==`；只有明确要判断同一性时（最常见的是 `x is None`）才用 `is`。
+  别拿 `is` 去比数字：两个相等的整数到底是不是同一个对象，是解释器的实现细节，不该写进你的程序里。
+</Callout>
+
+名字的规矩不多：由字母、数字、下划线组成，不能以数字开头，区分大小写；`if`、`for`、`None` 这类关键字不能拿来当名字。惯例是用小写字母加下划线，例如 `total_score`。
+
+<figure className="pd-figure pd-figure-wide">
+  <NameRulesFigure />
+  <figcaption>
+    名字的规矩：字母、数字、下划线，不能数字开头；区分大小写；if 这类关键字不能当名字。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+<p>下一节：<Link to="/docs/courses/python/numbers">1.2 数字与算术</Link> · <Link to="/docs/courses/python/basics">第 1 章导览</Link></p>

@@ -90,7 +90,7 @@ const mathSidebar: SidebarsConfig['math'] = [
         type: 'category',
         label: '④ 复合函数求导与全微分计算',
         collapsed: true,
-        items: ['partial-derivatives/chain-rule', 'partial-derivatives/total-computation'],
+        items: ['partial-derivatives/chain-rule', 'partial-derivatives/implicit-function', 'partial-derivatives/total-computation'],
       },
       {
         type: 'category',
@@ -360,10 +360,23 @@ const discreteMathSidebar: SidebarsConfig['discrete-math'] = [
   'courses/discrete-math/graph',
 ];
 
-// Python 编程：第 2 章已拆出小节（2.1 列表、2.2 字典、2.3 集合），其余章暂为单页。
+// Python 编程：6 章统一为「本章导览 + 分节」的 category 结构（章导览一条 + 各节若干）。
 const pythonSidebar: SidebarsConfig['python'] = [
   {type: 'doc', id: 'courses/python', label: '教程导览'},
-  {type: 'doc', id: 'courses/python/basics', label: '第 1 章 · 变量、数据类型与运算'},
+  {
+    type: 'category',
+    label: '第 1 章 · 变量、数据类型与运算',
+    collapsed: true,
+    items: [
+      {type: 'doc', id: 'courses/python/basics', label: '本章导览'},
+      'courses/python/basics/variables',
+      'courses/python/basics/numbers',
+      'courses/python/basics/floats',
+      'courses/python/basics/strings',
+      'courses/python/basics/booleans',
+      'courses/python/basics/conversions',
+    ],
+  },
   {
     type: 'category',
     label: '第 2 章 · 列表、字典与集合',
@@ -373,12 +386,59 @@ const pythonSidebar: SidebarsConfig['python'] = [
       'courses/python/collections/lists',
       'courses/python/collections/dict',
       'courses/python/collections/set',
+      'courses/python/collections/tuples',
     ],
   },
-  {type: 'doc', id: 'courses/python/control-flow', label: '第 3 章 · 条件、循环与函数'},
-  {type: 'doc', id: 'courses/python/modules-files', label: '第 4 章 · 模块、包与文件读写'},
-  {type: 'doc', id: 'courses/python/errors', label: '第 5 章 · 异常处理与调试'},
-  {type: 'doc', id: 'courses/python/project', label: '第 6 章 · 综合小项目'},
+  {
+    type: 'category',
+    label: '第 3 章 · 条件、循环与函数',
+    collapsed: true,
+    items: [
+      {type: 'doc', id: 'courses/python/control-flow', label: '本章导览'},
+      'courses/python/control-flow/conditions',
+      'courses/python/control-flow/for-loops',
+      'courses/python/control-flow/while-loops',
+      'courses/python/control-flow/functions',
+      'courses/python/control-flow/scope-and-args',
+    ],
+  },
+  {
+    type: 'category',
+    label: '第 4 章 · 模块、包与文件读写',
+    collapsed: true,
+    items: [
+      {type: 'doc', id: 'courses/python/modules-files', label: '本章导览'},
+      'courses/python/modules-files/imports',
+      'courses/python/modules-files/venv',
+      'courses/python/modules-files/paths',
+      'courses/python/modules-files/files',
+      'courses/python/modules-files/stdlib',
+    ],
+  },
+  {
+    type: 'category',
+    label: '第 5 章 · 异常处理与调试',
+    collapsed: true,
+    items: [
+      {type: 'doc', id: 'courses/python/errors', label: '本章导览'},
+      'courses/python/errors/exceptions',
+      'courses/python/errors/try-except',
+      'courses/python/errors/raise',
+      'courses/python/errors/debugging',
+    ],
+  },
+  {
+    type: 'category',
+    label: '第 6 章 · 综合小项目',
+    collapsed: true,
+    items: [
+      {type: 'doc', id: 'courses/python/project', label: '本章导览'},
+      'courses/python/project/project-spec',
+      'courses/python/project/project-clean',
+      'courses/python/project/project-report',
+      'courses/python/project/project-test',
+    ],
+  },
 ];
 
 // 线性代数：导览 + 8 章（章是单页，后续拆小节时再把章改成 category）。

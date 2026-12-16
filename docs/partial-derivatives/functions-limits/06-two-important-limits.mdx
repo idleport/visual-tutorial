@@ -2,7 +2,7 @@
 title: 两个重要极限：sin x/x 与自然常数 e
 sidebar_label: 06 · 两个重要极限
 slug: /two-important-limits
-description: 第一个重要极限 sin x/x → 1（弧度制下的夹逼），第二个重要极限 (1+1/x)ˣ → e，以及它们的推广与常见变形。
+description: 用计算器按出来的两个「整」数：sin x/x → 1 与 (1+1/x)^x → e。前者用单位圆里的三块面积夹出来，后者靠单调有界；它们的推广与常见变形。
 sidebar_position: 6
 ---
 
@@ -12,17 +12,17 @@ import Fold from '@site/src/components/Fold';
 import Quiz from '@site/src/components/Quiz';
 import TwoLimitsLab from '@site/src/components/TwoLimitsLab';
 import UnitCircleSqueeze from '@site/src/components/UnitCircleSqueeze';
+import {ETrendFigure} from '@site/src/components/LimitsFigures';
 import Link from '@docusaurus/Link';
 
 <LessonMeta time="18 分钟" level="公式 + 计算" prereq="三角函数的图像、极限运算法则" tools="切换 + 滑块" />
 
 <p className="lesson-lead">
-  有两个极限，几乎每一本微积分教材都会单独给它们一节：
-  $\sin x/x\to1$ 与 $(1+1/x)^x\to e$。
-  它们一个定义了三角函数的导数，一个定义了自然常数 $e$。这一讲把它们的来路、推广和常见变形一次讲清。
+  拿计算器按两下：$\sin0.01/0.01\approx0.99998$，$(1+1{,}000)^{1000}\approx2.7169$。
+  这两个数各奔一个「整」数：$1$ 和 $e$。几乎每本微积分都会把它们单列一节——因为一个是三角函数的求导地基，一个是自然常数的出身。
 </p>
 
-## 第一个重要极限：sin x / x → 1
+## 第一个：sin x / x 撞上 0，却等于 1
 
 $$
 \lim_{x\to0}\frac{\sin x}{x}=1.
@@ -32,11 +32,11 @@ $$
 
 1. $x=0$ 时 $\sin x/x$ 没有定义（分母为 0），但极限照样可以存在；
 2. $x$ 必须用**弧度制**。用角度制，这个极限会变成 $\pi/180$，不再等于 1；
-3. 它描述的是「$x$ 很小时，$\sin x$ 与 $x$ 几乎一样」。
+3. 它说的是「$x$ 很小时，$\sin x$ 与 $x$ 几乎一样」。
 
-### 几何证明的思路
+### 为什么等于 1：单位圆里的三块面积
 
-在单位圆里，设圆心角 $x\in\left(0,\dfrac{\pi}{2}\right)$。比较三块面积：
+在单位圆里，设圆心角 $x\in\left(0,\dfrac{\pi}{2}\right)$。比较三块面积：三角形 $OAB$、扇形 $OAB$、三角形 $OAC$。
 
 <figure className="pd-figure">
   <UnitCircleSqueeze />
@@ -45,9 +45,11 @@ $$
   </figcaption>
 </figure>
 
-- 三角形 $OAB$ 的面积：$\dfrac12\sin x$；
-- 扇形 $OAB$ 的面积：$\dfrac12 x$；
-- 三角形 $OAC$ 的面积：$\dfrac12\tan x$。
+三块面积分别是：
+
+- 三角形 $OAB$：$\dfrac12\sin x$；
+- 扇形 $OAB$：$\dfrac12 x$；
+- 三角形 $OAC$：$\dfrac12\tan x$。
 
 于是
 
@@ -55,7 +57,7 @@ $$
 \sin x<x<\tan x.
 $$
 
-两边同除以 $\sin x$（正数，不等号方向不变）：
+同除以 $\sin x$（正数，不等号方向不变）：
 
 $$
 1<\frac{x}{\sin x}<\frac{1}{\cos x}
@@ -63,14 +65,15 @@ $$
 \cos x<\frac{\sin x}{x}<1.
 $$
 
-当 $x\to0^+$ 时 $\cos x\to1$，左右两边都趋于 1，由夹逼准则得 $\dfrac{\sin x}{x}\to1$。$x<0$ 时利用 $\sin x/x$ 是偶函数，结论相同。
+当 $x\to0^+$ 时 $\cos x\to1$，左右夹逼，中间的 $\dfrac{\sin x}{x}\to1$。
+$x<0$ 时 $\sin x/x$ 是偶函数，结论一样。
 
 <Callout variant="insight" title="为什么它这么重要？">
-  因为它把「弧长」和「弦长」在无穷小尺度上等同起来：$\sin x\sim x$。
-  有了它，$(\sin x)'=\cos x$ 才能推出来；没有它，整个三角函数的求导都无从谈起。
+  它把「弧长」和「弦长」在无穷小的尺度上等同了：$\sin x\sim x$。
+  有了它，$(\sin x)'=\cos x$ 才推得出来；没有它，三角函数的求导就无从谈起。
 </Callout>
 
-### 推广与例题
+### 推广与正反用
 
 把 $x$ 换成 $ax$（$a\ne0$）：
 
@@ -96,34 +99,44 @@ $$
 =\frac12.
 $$
 
-这里用了半角公式 $1-\cos x=2\sin^2\dfrac x2$，再把 $\dfrac{\sin(x/2)}{x/2}$ 整体看成第一个重要极限。
+这里用了半角公式 $1-\cos x=2\sin^2\dfrac x2$，再把 $\dfrac{\sin(x/2)}{x/2}$ 整个看成第一个重要极限。
 
-## 第二个重要极限：自然常数 e
+## 第二个：那个被叫做 e 的极限
 
 $$
 \lim_{x\to\infty}\left(1+\frac1x\right)^x=e,
 $$
 
-其中 $e\approx2.718281828$。数列版本同样成立：
+其中 $e\approx2.718281828$。数列版同样成立：
 
 $$
 \lim_{n\to\infty}\left(1+\frac1n\right)^n=e.
 $$
 
-这个极限的严格证明要用「单调有界准则」：数列 $\left(1+\frac1n\right)^n$ 单调递增且有上界，所以收敛；它的极限就**定义**为 $e$。
+这个极限的严格证明要用「单调有界准则」：数列 $\left(1+\frac1n\right)^n$ 单调递增、又有上界，所以收敛；它的极限就**定义**为 $e$。
+
+<figure className="pd-figure pd-figure-wide">
+  <ETrendFigure />
+  <figcaption>
+    把 $(1+1/n)^n$ 一列数排出来：$n=1$ 时是 2，一路往上，越走越贴近那条水平线 $e\approx2.71828$——
+    单调递增、有上界，所以极限存在。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
 
 ### 为什么不是 1？
 
-底数 $1+\frac1x\to1$，指数 $x\to\infty$，看起来像「$1$ 的无穷次方」，很容易误以为答案是 1。但底数一直在**大于 1** 的位置，指数又越来越大，两者在「拔河」：
+底数 $1+\frac1x\to1$，指数 $x\to\infty$，看着像「1 的无穷次方」，很容易答 1。
+可底数始终**大于 1**，指数又越涨越高，两者在拔河：
 
 - 底数想往 1 靠（拉低结果）；
 - 指数想放大（抬高结果）。
 
-最后的结果是两者平衡在 $e\approx2.718$。这类 $\frac00$、$\frac\infty\infty$、$1^\infty$ 的式子都叫**未定式**，不能直接代。
+最后平衡在 $e\approx2.718$。这类 $\frac00$、$\frac\infty\infty$、$1^\infty$ 的式子都叫**未定式**，不能直接代。
 
-### 推广与例题
+### 推广与变形
 
-把 $x$ 换成 $\frac1t$，或者把 $1$ 换成 $a$，可以得到一组常用变形（$x\to\infty$）：
+把 $x$ 换成 $\frac1t$，或把 1 换成 $a$，就有一组常用变形（$x\to\infty$）：
 
 $$
 \left(1+\frac ax\right)^x\to e^a,
@@ -163,7 +176,7 @@ $$
   但 $\left(1+\frac1x\right)^{x^2}$ 就发散了——指数和括号里的无穷小必须「配平」。
 </Callout>
 
-## 动手实验：看它怎样贴近
+## 动手：看它怎样贴近
 
 下面这个实验台把两个极限放在两个标签页里。拖动 x，看数值表最后一列「与目标的差」怎样趋近 0。
 
@@ -208,13 +221,12 @@ $$
   ]}
 />
 
-## 本讲小结
+## 收个尾
 
-- $\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$，前提是**弧度制**；几何上由 $\sin x<x<\tan x$ 夹逼得到。
-- $\lim\limits_{x\to\infty}\left(1+\dfrac1x\right)^x=e$，数列版本 $\left(1+\frac1n\right)^n\to e$。
-- 推广：$\left(1+\frac ax\right)^x\to e^a$，$\left(1-\frac1x\right)^x\to e^{-1}$。
-- 第二个极限的关键是「括号里的无穷小与指数互为倒数」；$1^\infty$ 是未定式，不能直接得 1。
+两个极限，一个来自「圆弧和直线的长度差」，一个来自「1 的无穷次方」的拔河。
+它们重要不只是因为考得勤——一个撑着三角函数的求导，一个把 $e$ 这个常数立住了。
 
+下一讲讲连续：极限存在只是「靠近时靠近谁」；连续还多要求一句——那一点的函数值要正好接上。
 
 <div className="pd-next">
   <Link className="pd-next-link" to="/docs/continuity">

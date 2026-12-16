@@ -1,0 +1,167 @@
+---
+title: 隐函数求导：不解出 y，也能求 y′
+sidebar_label: 09 · 隐函数求导公式
+slug: /implicit-function
+description: 圆 x²+y²=1 上一点的切线，不必先解出 y：把方程当作 F(x,y)=0，两边对 x 求导，y′ 就出来了。本讲把隐函数求导公式从链式法则推一遍，给出 F(x,y)=0 与 F(x,y,z)=0 两条公式和它们的适用条件。
+sidebar_position: 10
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import {ImplicitFlowFigure, ImplicitFormulaFigure} from '@site/src/components/ImplicitFunctionFigures';
+
+<LessonMeta time="18 分钟" level="计算 + 应用" prereq="多元复合函数求导法则" tools="纸笔" />
+
+<p className="lesson-lead">
+  求圆 $x^2+y^2=1$ 上一点的切线斜率，最直白的办法是先解出 $y=\pm\sqrt{1-x^2}$，再去求导。
+  可根号求导啰嗦，还得先挑上半圆还是下半圆。这一讲换条路——<strong>不解 $y$，照样求 $y'$</strong>。
+</p>
+
+## 从圆上的一点开始
+
+圆 $x^2+y^2=1$ 没有写成 $y=$ 什么。可它照样把 $y$ 和 $x$ 绑在一起：给一个圆上的 $x$，符合条件的 $y$ 就定了。
+
+那就把 $y$ 当成 $x$ 的函数 $y(x)$，对方程两边一起关于 $x$ 求导。注意 $y^2$ 是复合出来的：$x$ 变一下，$y$ 跟着变，所以它的导数是 $2y\cdot y'$，不是 $2y$：
+
+$$
+\frac{d}{dx}(x^2+y^2)=2x+2y\,y'=0
+\quad\Longrightarrow\quad
+y'=-\frac{x}{y}.
+$$
+
+在圆上的点 $(3/5,\,4/5)$ 处，$y'=-3/4$。$y$ 可是一点都没解。
+
+<Callout variant="define" title="隐函数：没写成 y = f(x)，照样是函数">
+  方程 $F(x,y)=0$ 在某个点附近把 $y$ 唯一地定成了 $x$ 的函数，我们就说它**隐式**地定了一个隐函数。
+  它没写成 $y=f(x)$ 的显式样子，但 $y$ 确实跟着 $x$ 变——所以求导时只管把 $y$ 当作 $y(x)$。
+</Callout>
+
+## 公式怎么来的：三步
+
+把上面这个动作一般化。设 $F(x,y)=0$ 在某点附近定出 $y=y(x)$，两边对 $x$ 求导。
+$F$ 有两个位置要管：第一格是 $x$ 本身，第二格是 $y(x)$。按链式法则，两边求导得
+
+$$
+\frac{d}{dx}F(x,y(x))=F_x+F_y\,y'=0,
+$$
+
+移项，解出 $y'$：
+
+$$
+\frac{dy}{dx}=-\frac{F_x}{F_y}.
+$$
+
+<figure className="pd-figure pd-figure-wide">
+  <ImplicitFlowFigure />
+  <figcaption>
+    三步走：把方程摆成 $F=0$ 的样子 → 两边对 $x$ 求导（把 $y$ 当成 $y(x)$）→ 解出 $y'$。
+    中间那步才是关键：$\frac{d}{dx}F(x,y(x))$ 里，$y$ 会带出一个 $F_y\,y'$。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+<Callout variant="pitfall" title="两个最容易写错的地方">
+  **分母是 $F_y$**——对「被当作因变量」的那个字母求的偏导；上面是 $F_x$。
+  **负号别丢**——它来自移项。记法：写下 $F_x$、$F_y$，然后「因变量的偏导当家（分母）、另一个当分子、前面添个负号」。
+</Callout>
+
+## 三个变量时，一样办
+
+方程里有三个字母 $F(x,y,z)=0$ 时，它定的是 $z=z(x,y)$。这次要问两个偏导。
+
+对 $x$ 求偏导：把 $y$ 当常数、$z$ 当 $x$ 的函数，于是 $F_x+F_z\,z_x=0$，所以
+
+$$
+\frac{\partial z}{\partial x}=-\frac{F_x}{F_z},\qquad
+\frac{\partial z}{\partial y}=-\frac{F_y}{F_z}.
+$$
+
+<figure className="pd-figure pd-figure-wide">
+  <ImplicitFormulaFigure />
+  <figcaption>
+    两条公式并排看：<code>F(x, y) = 0</code> 定 $y(x)$，<code>F(x, y, z) = 0</code> 定 $z(x, y)$。
+    不管几个字母，分母永远是「被当作因变量」那个字母的偏导。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+## 一道具体的题
+
+设 $z=z(x,y)$ 由 $x^2+y^2+z^2=4$ 确定，求 $\dfrac{\partial z}{\partial x}$ 与 $\dfrac{\partial z}{\partial y}$。
+
+取 $F=x^2+y^2+z^2-4$。三个偏导是 $F_x=2x$、$F_y=2y$、$F_z=2z$。代入公式：
+
+$$
+\frac{\partial z}{\partial x}=-\frac{2x}{2z}=-\frac{x}{z},\qquad
+\frac{\partial z}{\partial y}=-\frac{2y}{2z}=-\frac{y}{z}.
+$$
+
+在点 $(1,1,\sqrt2)$（它是球面上的点）处，$\dfrac{\partial z}{\partial x}=-\dfrac{1}{\sqrt2}$。
+
+## 什么时候不能这么用
+
+<Fold summary="隐函数存在定理（简单版）说了什么？">
+  如果 $F$ 在点附近有连续的偏导数、$F$ 在该点等于 0，并且 $F_y\ne0$，
+  那么该点附近 $F(x,y)=0$ 就唯一确定了 $y=y(x)$，公式 $y'=-F_x/F_y$ 成立。
+  $F_y=0$ 就是警报：公式要把 0 放到分母上，算不动了。
+</Fold>
+
+反过来看一个：$F(x,y)=y^3-x=0$ 在原点，$F_y=3y^2$ 在原点等于 0。这方程其实定出了 $y=\sqrt[3]{x}$，
+可它在 $x=0$ 处根本没有导数（切线竖直了）。公式给出 $-\dfrac{F_x}{F_y}=-\dfrac{-1}{0}$，也卡住了。
+不是公式错了，是前提不满足。
+
+也可以换个写法看同一件事：因为 $F(x,y)=0$ 在曲线上恒成立，两边微分得
+$dF=F_x\,dx+F_y\,dy=0$，移项就是 $\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}$。和上面是同一条公式。
+
+<Quiz
+  questions={[
+    {
+      q: "设 $F(x,y)=x^2+y^2-1=0$ 确定 $y=y(x)$，则 $dy/dx$ 等于？",
+      options: ['$-x/y$', '$x/y$', '$-y/x$', '$2x+2y$'],
+      answer: 0,
+      explain: '$F_x=2x$，$F_y=2y$，所以 $dy/dx=-F_x/F_y=-2x/(2y)=-x/y$。',
+    },
+    {
+      q: "设 $z=z(x,y)$ 由 $F(x,y,z)=0$ 确定，则 $\\partial z/\\partial x$ 等于？",
+      options: ['$-F_x/F_z$', '$-F_x/F_y$', '$-F_z/F_x$', '$F_x/F_z$'],
+      answer: 0,
+      explain: '对 x 求偏导时 y 当常数、z 当 x 的函数：$F_x+F_z z_x=0$ → $z_x=-F_x/F_z$。分母是「因变量 z」的偏导。',
+    },
+    {
+      q: '隐函数求导公式 $dy/dx=-F_x/F_y$ 的分母是哪个偏导？',
+      options: ['对 x 的偏导 $F_x$', '对被看作因变量的 y 的偏导 $F_y$', '两者的和', '任意一个都行'],
+      answer: 1,
+      explain: '分母归「被当作因变量」的那个字母——这里是 y，所以是 $F_y$。',
+    },
+    {
+      q: "设 $F(x,y)=y^3-x=0$ 在原点处 $F_y=0$。这说明了什么？",
+      options: ['y 恒等于 0', '隐函数存在定理的条件不满足，那个公式未必适用', 'y 不存在', '$F_x$ 也一定等于 0'],
+      answer: 1,
+      explain: '$F_y=0$ 时公式要把 0 放到分母。这个例子里 $y=\\sqrt[3]{x}$ 在 $x=0$ 处确实没有导数——前提不满足了。',
+    },
+    {
+      q: '圆 $x^2+y^2=1$ 上一点 $(3/5,4/5)$ 处，切线斜率 $y′$ 是多少？',
+      options: ['$-3/4$', '$3/4$', '$-4/3$', '$4/3$'],
+      answer: 0,
+      explain: '$y′=-x/y=-(3/5)/(4/5)=-3/4$。',
+    },
+  ]}
+/>
+
+## 收个尾
+
+隐函数求导说白了就是：**别把 $y$ 解出来**，把它当成 $x$ 的函数，两边求导，再解出 $y'$。
+公式 $-\dfrac{F_x}{F_y}$ 不用背——现推一遍，$F_x+F_y y'=0$，两行就出来。
+
+下一讲换一个入口：从全微分 $dz$ 出发，把链式法则再走一遍，还会碰上一个「怎么写都对」的性质。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/total-computation">
+    <span className="pd-next-kicker">下一讲 · 10</span>
+    <span className="pd-next-title">全微分计算与形式不变性</span>
+    <span className="pd-next-desc">用 $dz=\frac{\partial f}{\partial u}\,du+\frac{\partial f}{\partial v}\,dv$ 再走一遍链式法则，体会「怎么写都对」。</span>
+  </Link>
+</div>
