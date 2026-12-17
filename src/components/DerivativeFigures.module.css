@@ -1,0 +1,51 @@
+/* 高等数学 第 2 章 2.1「导数的概念」的静态图样式 */
+
+.wrap { margin: 0; }
+.svg { display: block; width: 100%; height: auto; }
+
+.leadLabel { fill: var(--dsh-muted); font-size: 11.5px; }
+.panelTitle { fill: var(--dsh-ink); font-size: 13px; font-weight: 750; }
+.footNote { fill: var(--dsh-muted); font-size: 11.5px; }
+.noteOk { fill: var(--dsh-brand); font-size: 11.5px; font-weight: 700; }
+.noteWarn { fill: color-mix(in srgb, var(--dsh-amber) 76%, var(--dsh-ink)); font-size: 11.5px; font-weight: 650; }
+.smallNote { fill: var(--dsh-muted); font-size: 11px; }
+
+.card { fill: var(--dsh-surface-2); stroke: var(--dsh-line); stroke-width: 1.2; }
+
+.axis { stroke: var(--dsh-line-strong); stroke-width: 1.4; }
+.curve { fill: none; stroke: var(--dsh-brand); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.guide { stroke: var(--dsh-line-strong); stroke-width: 1.1; }
+.tangent { stroke: var(--dsh-teal); stroke-width: 1.7; stroke-linecap: round; }
+.secant { stroke: var(--dsh-x); stroke-width: 2.1; stroke-linecap: round; }
+.pointA { fill: var(--dsh-surface); stroke: var(--dsh-x); stroke-width: 2.2; }
+.pointB { fill: var(--dsh-surface); stroke: var(--dsh-x); stroke-width: 2.2; }
+.pointHot { fill: var(--dsh-surface); stroke: var(--dsh-x); stroke-width: 2.2; }
+.nodeLabel { fill: var(--dsh-ink); font-size: 12.5px; font-weight: 700; }
+.measure { fill: var(--dsh-muted); font-size: 11.5px; }
+
+.sideTitle { fill: var(--dsh-ink); font-size: 13px; font-weight: 750; }
+.sideHead { fill: var(--dsh-muted); font-size: 10.5px; }
+.sideLine { fill: var(--dsh-ink); font-size: 12px; font-family: var(--dsh-mono, monospace); }
+.sideAnswer { fill: var(--dsh-brand); font-size: 18px; font-weight: 800; font-family: var(--dsh-mono, monospace); }
+.sideNote { fill: var(--dsh-muted); font-size: 10.5px; }
+
+.mapNo { fill: var(--dsh-brand); font-size: 13px; font-weight: 750; font-family: var(--dsh-mono, monospace); }
+.mapTitle { fill: var(--dsh-ink); font-size: 13px; font-weight: 650; }
+
+/* ---------- 2.1 补图：定义三步 / 三种不可导 ---------- */
+.stepTitle { fill: var(--dsh-ink); font-size: 14px; font-weight: 750; }
+.stepFormula { fill: var(--dsh-ink); font-size: 13.5px; font-weight: 600; font-family: var(--dsh-mono, monospace); }
+.stepNote { fill: var(--dsh-muted); font-size: 11px; }
+.stepAnswer { fill: var(--dsh-brand); font-size: 26px; font-weight: 800; font-family: var(--dsh-mono, monospace); }
+.arrowBig { fill: var(--dsh-muted); font-size: 26px; text-anchor: middle; }
+
+/* ---------- 2.1 开头：汽车仪表盘 ---------- */
+.dialArc { fill: none; stroke: var(--dsh-line-strong); stroke-width: 8; stroke-linecap: round; }
+.dialTick { stroke: var(--dsh-muted); stroke-width: 1.6; }
+.dialNum { fill: var(--dsh-muted); font-size: 10.5px; text-anchor: middle; font-family: var(--dsh-mono, monospace); }
+.dialNeedle { stroke: var(--dsh-x); stroke-width: 3; stroke-linecap: round; }
+.dialCenter { fill: var(--dsh-x); }
+.dialReadout { fill: var(--dsh-ink); font-size: 30px; font-weight: 800; font-family: var(--dsh-mono, monospace); }
+.dialUnit { fill: var(--dsh-muted); font-size: 12px; }
+.dialBar { fill: color-mix(in srgb, var(--dsh-brand) 55%, var(--dsh-surface)); }
+.noteLine { fill: var(--dsh-ink-soft); font-size: 11.5px; }

@@ -1,0 +1,111 @@
+.lab {
+  margin-top: 1.25rem;
+}
+
+.controlLabel {
+  align-self: center;
+  font-size: 0.86rem;
+  color: var(--dsh-muted);
+}
+
+.hintInline {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--dsh-muted);
+}
+
+.readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0.8rem 0 0.7rem;
+}
+
+.readBox {
+  border: 1px solid var(--dsh-line);
+  border-radius: 10px;
+  background: var(--dsh-surface-2);
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.readLabel {
+  font-size: 0.75rem;
+  color: var(--dsh-muted);
+  line-height: 1.4;
+}
+
+.readNum {
+  font-size: 1.3rem;
+  font-family: var(--dsh-mono, monospace);
+  color: var(--dsh-ink);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.2rem;
+}
+
+.plotBg {
+  fill: var(--dsh-surface-2);
+  stroke: var(--dsh-line);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.3;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--dsh-brand);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guide {
+  stroke: var(--dsh-line-strong);
+  stroke-width: 1.1;
+}
+
+.tangent {
+  stroke: var(--dsh-teal);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.secant {
+  stroke: var(--dsh-x);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+.pointA,
+.pointB {
+  fill: var(--dsh-surface);
+  stroke: var(--dsh-x);
+  stroke-width: 2.2;
+}
+
+.pointLabel {
+  fill: var(--dsh-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.graphNote {
+  fill: var(--dsh-muted);
+  font-size: 10.5px;
+}
+
+.note {
+  margin: 0.4rem 0 0;
+  font-size: 0.86rem;
+  color: var(--dsh-ink-soft);
+}

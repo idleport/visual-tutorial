@@ -691,6 +691,62 @@ chk("dm-2.1-有序对相等", "(a,b)=(c,d) 当且仅当分量分别相等；A×B
     and {('1', 'a')} != {(p, q) for p in ['a'] for q in [1]}
     and sorted([(p, q) for p in [1, 2] for q in ['a']]) != sorted([(p, q) for p in ['a'] for q in [1, 2]]))
 
+# ===================== 离散数学 2.3 · 函数与映射 =====================
+
+
+def _is_function(pairs, A, B):
+    """每个 a∈A 恰好出现一次作为第一分量，且像都落在 B 里。"""
+    imgs = {a: [] for a in A}
+    for a, b in pairs:
+        if a in imgs and b in B and b not in imgs[a]:
+            imgs[a].append(b)
+    return all(len(imgs[a]) == 1 for a in A), imgs
+
+
+def _image(pairs, S, B):
+    return [b for b in B if any(a in S and img == b for a, img in pairs)]
+
+
+def _preimage(pairs, T, A):
+    return [a for a in A if any(x == a and y in T for x, y in pairs)]
+
+
+_DM_A = ['1', '2', '3', '4']
+_DM_B = ['a', 'b', 'c', 'd']
+_DM_F = [('1', 'a'), ('2', 'b'), ('3', 'a'), ('4', 'c')]
+
+chk("dm-2.3-函数判定", "f(1)=a, f(2)=b, f(3)=a, f(4)=c 是函数；多值/缺像的变体不是函数",
+    lambda: _is_function(_DM_F, _DM_A, _DM_B)[0]
+    and not _is_function(_DM_F + [('1', 'b')], _DM_A, _DM_B)[0]
+    and not _is_function([p for p in _DM_F if p[0] != '4'], _DM_A, _DM_B)[0])
+chk("dm-2.3-值域", "f(A) = {a, b, c}；范围 4 个输入，陪域 4 个元素，值域少一个 d；像 ⊆ 陪域",
+    lambda: _image(_DM_F, _DM_A, _DM_B) == ['a', 'b', 'c']
+    and set(_image(_DM_F, _DM_A, _DM_B)).issubset(set(_DM_B))
+    and 'd' not in _image(_DM_F, _DM_A, _DM_B))
+chk("dm-2.3-像", "f({1,3}) = {a}",
+    lambda: _image(_DM_F, ['1', '3'], _DM_B) == ['a'])
+chk("dm-2.3-原像", "f⁻¹({a,b}) = {1,2,3}；f⁻¹({d}) = ∅",
+    lambda: _preimage(_DM_F, ['a', 'b'], _DM_A) == ['1', '2', '3']
+    and _preimage(_DM_F, ['d'], _DM_A) == [])
+chk("dm-2.3-像与原像伴随", "f(S) ⊆ T ⟺ S ⊆ f⁻¹(T)（小域小陪域穷举）",
+    lambda: all(
+        (set(_image(f, S, ['a', 'b'])) <= set(T)) == (set(S) <= set(_preimage(f, T, ['1', '2'])))
+        for f in (
+            [('1', 'a'), ('2', 'a')], [('1', 'a'), ('2', 'b')],
+            [('1', 'a'), ('2', 'a')], [('1', 'b'), ('2', 'b')],
+        )
+        for S in _powerset(['1', '2'])
+        for T in (_powerset(['a', 'b'])[1:])
+    ))
+chk("dm-2.3-函数个数", "从 m 元集到 n 元集共有 n^m 个函数（m,n = 0..3 穷举）",
+    lambda: all(
+        sum(1 for _ in __import__('itertools').product(range(n), repeat=m)) == n ** m
+        for m in range(4) for n in range(1, 4)
+    ))
+chk("dm-2.3-复合", "g(f(1))=p, g(f(2))=p, g(f(3))=q；复合结果仍是 A→C 的函数",
+    lambda: (lambda f, g: [g[f[x]] for x in ('1', '2', '3')] == ['p', 'p', 'q'])(
+        {'1': 'x', '2': 'x', '3': 'y'}, {'x': 'p', 'y': 'q'}))
+
 # ===================== Python 编程 2.1 · 列表 =====================
 
 PY_A = ['A', 'B', 'C', 'D', 'E']

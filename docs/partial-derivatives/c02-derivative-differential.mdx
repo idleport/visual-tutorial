@@ -1,34 +1,60 @@
 ---
 title: 导数与微分
-sidebar_label: 第 2 章 · 导数与微分
+sidebar_label: 本章导览
 slug: /derivative-differential
 sidebar_position: 3
-description: 高等数学第 2 章：导数的定义与几何意义、求导法则、高阶导数、微分与线性近似，内容待填充。
+description: 高等数学第 2 章导览：第 1 章把极限讲完，这一章把极限用在「变化率」上。4 节：导数的概念、求导法则、高阶导数、微分与线性近似。2.1 已上线。
 ---
 
 import LessonMeta from '@site/src/components/LessonMeta';
 import Callout from '@site/src/components/Callout';
 import Link from '@docusaurus/Link';
+import {DerivativeChapterMapFigure} from '@site/src/components/DerivativeFigures';
 
-<LessonMeta time="规划中" level="内容待填充" prereq="函数与极限" tools="待定" />
+<LessonMeta time="5 分钟" level="章节导览" prereq="函数与极限" tools="先读后点" />
 
 <p className="lesson-lead">
   这一章把「变化有多快」变成可以计算的工具——导数，以及它的搭档微分。
+  上一章的极限是语言，这一章开始用它说话：先给导数一个定义，再练一套算式。
 </p>
 
-## 本章要讲什么
+## 这一章怎么排
 
-- 导数的定义与几何意义（切线斜率）
-- 求导法则：四则、复合、反函数、隐函数
-- 高阶导数
-- 微分与线性近似
+**2.1 导数的概念** 从平均速度出发，把「瞬时速度」写成差商的极限，得到 $f'(x_0)=\lim\limits_{\Delta x\to0}\dfrac{\Delta y}{\Delta x}$；随后看它的几何意义（切线斜率）和「可导 ⇒ 连续」。
 
-<Callout variant="insight" title="为什么学这章">
-  导数是一元微积分的核心；后面偏导数、梯度，都是它在多元情形下的推广。
+有了定义之后，**2.2 求导法则** 把每一次都回到定义的动作变成公式（四则、复合、反函数、隐函数）；**2.3 高阶导数** 接着对导数再求导；**2.4 微分与线性近似** 把导数装进「一小段内的线性替代」这套语言里，也是后面多元全微分的伏笔。
+
+## 本章地图
+
+<figure className="pd-figure pd-figure-wide">
+  <DerivativeChapterMapFigure
+    items={[
+      {no: '2.1', title: '导数的概念', state: '已上线'},
+      {no: '2.2', title: '求导法则', state: '待填充'},
+      {no: '2.3', title: '高阶导数', state: '待填充'},
+      {no: '2.4', title: '微分与线性近似', state: '待填充'},
+    ]}
+  />
+</figure>
+
+| 节 | 主题 | 解决什么 | 状态 |
+| --- | --- | --- | --- |
+| 2.1 | <Link to="/docs/derivative-definition">导数的概念：从平均速度到瞬时速度</Link> | 导数到底是什么？它和切线斜率什么关系？ | **已上线** |
+| 2.2 | <Link to="/docs/derivative-rules">求导法则：四则、复合、反函数与隐函数</Link> | 不回到定义，导数怎么快速算？ | 待填充 |
+| 2.3 | <Link to="/docs/higher-derivatives">高阶导数</Link> | 导数再求导：怎么记、表示什么？ | 待填充 |
+| 2.4 | <Link to="/docs/differential">微分与线性近似</Link> | $dy$ 和 $\Delta y$ 差在哪？线性近似怎么用？ | 待填充 |
+
+## 先拿准一句话
+
+<Callout variant="define" title="这一章的一根主线">
+  导数 = 差商的极限 = 切线斜率；「可导 ⇒ 连续」，反过来不成立。
+  2.1 把这句话说清，后面三节都是它的展开。
 </Callout>
 
-<Callout variant="insight" title="内容即将上线">
-  本章讲义正在整理，敬请期待。
-</Callout>
+## 怎么学
 
-<p>回到 <Link to="/docs/">高等数学导览</Link>。</p>
+1. **先读 2.1**：弄清 $\Delta y/\Delta x$ 和 $f'(x_0)$ 分别是什么，再学求导公式，才知道公式从哪来。
+2. **每节都自己做一遍**：先合上书算，再和例子对；求导是算出来的，不是看出来的。
+3. **画图**：切线、割线的图要能在脑海里自己画出来，后面高阶导数、微分的几何意义才不抽象。
+
+<p>回到 <Link to="/docs/">高等数学导览</Link>，或直接开始 <Link to="/docs/derivative-definition">2.1 导数的概念</Link>。</p>

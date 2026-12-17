@@ -1,0 +1,264 @@
+---
+title: 导数的概念：从平均速度到瞬时速度
+sidebar_label: 2.1 导数的概念
+slug: /derivative-definition
+sidebar_position: 1
+description: 从一段 2 秒内的平均速度出发，把「瞬时速度」写成差商的极限，得到导数的定义；再讲几何意义（切线斜率）、记号、可导与连续的关系，配割线—切线图、割线实验台和 5 道小测。
+---
+
+import LessonMeta from '@site/src/components/LessonMeta';
+import Callout from '@site/src/components/Callout';
+import Fold from '@site/src/components/Fold';
+import Quiz from '@site/src/components/Quiz';
+import Link from '@docusaurus/Link';
+import DerivativeSlopeLab from '@site/src/components/DerivativeSlopeLab';
+import {SpeedometerFigure, SecantTangentFigure, ContinuousDifferentiableFigure, DefinitionStepsFigure, NonDifferentiableCasesFigure} from '@site/src/components/DerivativeFigures';
+
+<LessonMeta time="25 分钟" level="概念 + 几何" prereq="函数与极限" tools="拖动滑块" />
+
+<p className="lesson-lead">
+  汽车仪表盘上的「瞬时速度」到底测的是哪一段？如果你只知道位移 $s(t)$，怎么说出 $t=2$ 那一刹那的速度？
+  平均速度＝路程 ÷ 时间，算的是「一段时间」；「一瞬间」的时间差是 0——0 不能做除数。
+  把这段时间差缩到越来越小，看平均速度趋向哪个数：这就是导数。
+</p>
+
+<figure className="pd-figure pd-figure-wide">
+  <SpeedometerFigure />
+  <figcaption>
+    仪表盘只给你 60 km/h 这个读数；它不说是「哪一段」的平均速度。右边把它拆开：h 越小，平均速度越接近 4 m/s。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+## 先算一算：2 秒附近的平均速度
+
+一辆车从静止起步，位移（米）和时间的平方成正比：$s(t)=t^2$。
+问它在 $t=2$ 秒时的速度。先算从 2 秒到 2+h 秒这段的平均速度：
+
+$$
+\frac{s(2+h)-s(2)}{h}
+=\frac{(2+h)^2-2^2}{h}
+=\frac{4h+h^2}{h}
+=4+h.
+$$
+
+$h$ 越小，平均速度越接近 4：
+
+| 时间间隔 h | 0.1 | 0.01 | 0.001 | 0.0001 |
+| --- | --- | --- | --- | --- |
+| 平均速度 4+h | 4.1 | 4.01 | 4.001 | 4.0001 |
+
+$h$ 不能等于 0（那时式子变成 0/0，没有意义）。但我们可以问：**当 $h$ 越来越接近 0 时，$4+h$ 趋向哪个数？** 答案是 4。
+这个「不在 h=0 那点取值的极限」，就写成 $t=2$ 时的瞬时速度：$v(2)=4\ \text{m/s}$。
+把它一般化，就是这一节的主角。
+
+## 导数的定义
+
+设函数 $y=f(x)$ 在点 $x_0$ 的某个邻域里有定义。让 $x$ 从 $x_0$ 走到 $x_0+\Delta x$，记
+
+$$
+\Delta y=f(x_0+\Delta x)-f(x_0)
+$$
+
+为函数的增量，$\Delta x$ 为自变量的增量（可以正也可以负，但不为 0）。比值
+
+$$
+\frac{\Delta y}{\Delta x}=\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}
+$$
+
+叫作差商，它是区间上「平均的变化率」。
+
+<Callout variant="define" title="导数的定义">
+  如果当 $\Delta x\to 0$ 时，差商 $\dfrac{\Delta y}{\Delta x}$ 的极限存在，就称函数 $f$ 在 $x_0$ 处**可导**，并把这个极限叫作 $f$ 在 $x_0$ 处的导数，记作
+  $$
+  f'(x_0)=\lim_{\Delta x\to 0}\frac{\Delta y}{\Delta x}
+  =\lim_{\Delta x\to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}.
+  $$
+  如果这个极限不存在，就说 $f$ 在 $x_0$ 处不可导。
+</Callout>
+
+注意定义里的两件事：
+
+- **差商**是两个增量的比；**导数**是差商的极限。先写下差商，再令 $\Delta x\to0$，顺序不能反（也别直接把 $\Delta x=0$ 代进去）。
+- 导数是**点上的性质**：$x_0$ 说得动才有导数，换个点 $x_1$ 要重新算。如果 $f$ 在区间里每一点都可导，就得到一个新的函数 $f'(x)$，称为**导函数**，简称导数。
+
+另一个常见写法是把增量写成 $h$：$f'(x_0)=\lim_{h\to0}\dfrac{f(x_0+h)-f(x_0)}{h}$。$h$ 和 $\Delta x$ 是同一个东西的两个名字。
+
+## 几何意义：切线斜率
+
+差商 $\Delta y/\Delta x$ 是两点 $A(x_0,f(x_0))$、$B(x_0+\Delta x,f(x_0+\Delta x))$ 连线的斜率：**割线的斜率**。
+当 $\Delta x\to0$ 时，$B$ 沿曲线滑向 $A$，割线绕 $A$ 转动，极限位置就是曲线在 $A$ 处的**切线**。于是
+
+$$
+k_{\text{切}}=f'(x_0).
+$$
+
+<figure className="pd-figure pd-figure-wide">
+  <SecantTangentFigure />
+  <figcaption>
+    在 $y=x^2$ 上取 $x_0=1$：割线 AB 的斜率是 3；h 缩到 0.01 时差商是 2.01，越来越贴近切线斜率 $f'(1)=2$。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+切线的点斜式方程也就有了：
+
+$$
+y-f(x_0)=f'(x_0)(x-x_0).
+$$
+
+<Callout variant="insight" title="切线不是「只碰一下」的线">
+  「和曲线只有一个交点」不是切线的定义——$y=\sin x$ 的切线可能和曲线交很多次。切线的正确定义是**割线的极限位置**，它的斜率是 $f'(x_0)$。
+</Callout>
+
+## 用定义求导数
+
+求 $f'(x_0)$ 的步骤只有三步：① 写 $\Delta y$ → ② 算 $\Delta y/\Delta x$ → ③ 令 $\Delta x\to0$。
+
+<figure className="pd-figure pd-figure-wide">
+  <DefinitionStepsFigure />
+  <figcaption>
+    用定义求导的三步：写增量 → 算差商 → 取极限。以 $f(x)=x^2$、$x_0=3$ 为例，三步走到 $f'(3)=6$。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+**例 1**　$f(x)=x^2$ 在任意 $x$ 处：
+
+$$
+\frac{f(x+h)-f(x)}{h}
+=\frac{x^2+2xh+h^2-x^2}{h}
+=2x+h\xrightarrow{h\to0}2x.
+$$
+
+所以 $(x^2)'=2x$，$f'(3)=6$。上面那个 $x=1$ 的切线斜率正是 $f'(1)=2$。
+
+**例 2**　$f(x)=\dfrac1x$（$x\ne0$）：
+
+$$
+\frac{1/(x+h)-1/x}{h}
+=\frac{x-(x+h)}{h\,x(x+h)}
+=-\frac1{x(x+h)}
+\xrightarrow{h\to0}-\frac1{x^2}.
+$$
+
+**例 3**　$f(x)=x$：差商 $\dfrac{(x+h)-x}{h}=1$，所以 $f'(x)=1$。常数的导数 $C'=0$ 也同理。
+
+<Fold summary="为什么 (1/x)′ = −1/x²？把上面那行重新读一遍">
+  先通分：$\frac1{x+h}-\frac1x=\frac{x-(x+h)}{x(x+h)}=-\frac{h}{x(x+h)}$；
+  再除以 $h$ 得 $-\frac1{x(x+h)}$；$h\to0$ 时分母变成 $x^2$。所以是 $-1/x^2$。
+  注意 $x=0$ 不在定义域里，那里谈不上导不导数。
+</Fold>
+
+## 三个记号，说的是同一件事
+
+| 记号 | 读法 | 意义 |
+| --- | --- | --- |
+| $f'(x_0)$ | f 撇 x₀ | 一个数：$x_0$ 处的导数值 |
+| $f'(x)$ | f 撇 x | 一个函数：把每点的导数收集起来 |
+| $y'$、$\dfrac{dy}{dx}$、$\left.\dfrac{df}{dx}\right\vert_{x=x_0}$ | 导数 | 同一个导数的不同写法 |
+
+$\dfrac{dy}{dx}$ 要读成「y 对 x 的导数」这个整体符号，**不是** $\Delta y$ 除以 $\Delta x$ 的分数（分式感等你学了微分才会看清）。$\dfrac{dy}{dx}$ 里的 $d$ 也不是一个可以先乘过去约掉的字母。
+
+还要注意 $f'(x_0)$ 和 $f(x_0)$ 是两回事：$f(x_0)$ 是函数值（一个高度），$f'(x_0)$ 是切线斜率。同样，$f'(x_0)$ 不是「对 $f(x_0)$ 这个数求导」——对常数求导是 0，毫无关系。
+
+## 可导与连续：一个是另一个的必要条件
+
+先看下面两张图：左边有尖角，右边是抛物线。
+
+<figure className="pd-figure pd-figure-wide">
+  <ContinuousDifferentiableFigure />
+  <figcaption>
+    左：$y=|x|$ 在 0 连续，但左差商 −1、右差商 +1，推不出同一个极限，所以不可导。
+    右：$y=x^2$ 在 0 的左右差商都趋于 0，所以可导，$f'(0)=0$。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+结论是：
+
+- **可导 ⇒ 连续**。若 $f'(x_0)$ 存在，则 $\Delta y=\dfrac{\Delta y}{\Delta x}\,\Delta x\to f'(x_0)\cdot 0=0$，也就是 $x\to x_0$ 时 $f(x)\to f(x_0)$。
+- **连续 ⇏ 可导**。$f(x)=|x|$ 在 0 连续，但
+
+$$
+\lim_{h\to0^+}\frac{|h|-0}{h}=1,\qquad
+\lim_{h\to0^-}\frac{|h|-0}{h}=-1,
+$$
+
+左右两边不等，极限不存在。所以它连续但不可导。
+
+用 $|x|$ 这个例子记住：**尖角**是「连续但不可导」的典型。原因就是差商从左右两边奔向不同的数。
+（反过来也有「可导但不连续」？没有——上面已证可导必连续。）
+
+<figure className="pd-figure pd-figure-wide">
+  <NonDifferentiableCasesFigure />
+  <figcaption>
+    连续但不可导的三种典型：尖点（$y=|x|$）、断点（符号函数）、竖直切线（$y=\sqrt[3]{x}$）。
+      <span className="pd-figure-hint">（图较宽，可左右滑动看全）</span>
+  </figcaption>
+</figure>
+
+## 动手：拖动 h 看割线转成切线
+
+<DerivativeSlopeLab />
+
+把 h 从 1 一点点拉到 0.001，盯住「割线斜率」和「切线斜率」两格数字：差商的值 $2x_0+h$ 越来越接近 $2x_0$。
+再换几个 $x_0$，斜率也跟着变——这就是 $f'(x)=2x$ 这个导函数。
+
+## 几个会踩的地方
+
+- 用定义求导时，**先写差商再取极限**；不能一开始把 $h$ 当 0 代入（得到 0/0）。
+- $f'(x_0)$ 是**一个数**；$f'(x)$ 是**一个函数**。$f'(x_0)$ 不是把 $x_0$ 直接代进 $f$。
+- $f'(x_0)\ne0$ 时，切线斜率非零；切线方程要用点斜式 $y-f(x_0)=f'(x_0)(x-x_0)$。
+- 可导必连续，连续不一定可导。判断分段函数在分界点的导数，要分别算左、右差商的极限。
+- 导数存在要求左、右差商的极限**都存在且相等**；只有一个（单侧导数）不够。
+- $f'(x_0)$ 存在 ⇒ $f$ 在 $x_0$ 连续；但 $f$ 在 $x_0$ 连续 ⇏ 导数存在（$|x|$）。
+
+<Quiz
+  questions={[
+    {
+      q: 'f(x)=x² 在 x=3 处的导数 f′(3) 是？',
+      options: ['3', '6', '9', '2x'],
+      answer: 1,
+      explain: '差商 ((3+h)²−3²)/h = 6+h → 6。导函数是 2x，把 x=3 代入得 6。',
+    },
+    {
+      q: 'f(x)=1/x 的导数 f′(1) 是？',
+      options: ['1', '-1', '0', '不存在'],
+      answer: 1,
+      explain: 'f′(x)=−1/x²，代入 x=1 得 −1。用定义：差商 (−1)/(1·(1+h)) → −1。',
+    },
+    {
+      q: '关于 f(x)=|x| 在 x=0，下面哪一句对？',
+      options: ['连续且可导', '连续但不可导', '可导但不连续', '不连续也不可导'],
+      answer: 1,
+      explain: '|x| 在 0 显然连续；但 h>0 时差商 1，h<0 时差商 −1，左右极限不同，所以不可导。',
+    },
+    {
+      q: '下面哪个命题一定成立？',
+      options: ['连续 ⇒ 可导', '可导 ⇒ 连续', '可导 ⇔ 连续', '以上都不对'],
+      answer: 1,
+      explain: '可导 ⇒ 连续：Δy=(Δy/Δx)·Δx→f′(x₀)·0=0。反过来不成立，|x| 就是反例。',
+    },
+    {
+      q: 'f(x)=x² 在 x=1 处的切线方程是？',
+      options: ['y=2x−1', 'y=2x+1', 'y=x−1', 'y=2x'],
+      answer: 0,
+      explain: 'f(1)=1，f′(1)=2。点斜式 y−1=2(x−1) 化简得 y=2x−1。',
+    },
+  ]}
+/>
+
+## 收个尾
+
+这一节只做了一件事：把「平均变化率」的底数从 0 变成「趋近于 0」，得到导数。
+三个关键词分得清就够：**差商**（Δy/Δx，割线斜率）→ **导数**（差商的极限，切线斜率）→ **导函数**（把每点的导数收集起来）。
+下一节把「用定义求导」升级成公式：四则、复合、反函数与隐函数的求导法则。
+
+<div className="pd-next">
+  <Link className="pd-next-link" to="/docs/derivative-rules">
+    <span className="pd-next-kicker">下一节 · 2.2</span>
+    <span className="pd-next-title">求导法则：四则、复合、反函数与隐函数</span>
+    <span className="pd-next-desc">不用每次回到定义：把求导变成一套能按部就班用的公式。</span>
+  </Link>
+</div>

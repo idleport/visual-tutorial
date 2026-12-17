@@ -120,6 +120,30 @@ import {
   longDivisionOf10th,
 } from '../src/components/lab/floatMath.ts';
 import {firstN, deltaFor, bisectionStep} from '../src/components/lab/limitMath.ts';
+import {
+  secantSlopeSquare,
+  derivativeSquare,
+  absLeftQuotient,
+  absRightQuotient,
+  secantSlopeReciprocal,
+  derivativeReciprocal,
+  H_SAMPLE,
+  H_SAMPLE_VALUES,
+} from '../src/components/lab/derivativeMath.ts';
+import {
+  MAP_DOMAIN,
+  MAP_CODOMAIN,
+  MAP_GOOD,
+  MAP_MULTI,
+  MAP_MISSING,
+  MAP_COMPOSE,
+  analyzeMapping,
+  imageOf,
+  preimageOf,
+  preimageMap,
+  countFunctions,
+  allFunctions,
+} from '../src/components/lab/functionMap.ts';
 
 const errors = [];
 
@@ -813,6 +837,33 @@ for (const bar of SET_SURVEY_BARS) {
   if (a !== 1.3125 || b !== 1.375) fail(`二分区间：4 步后应为 [1.3125, 1.375]，得 [${a}, ${b}]`);
 }
 
+// ---------- 高数第 2 章 2.1：差商 → 导数 ----------
+{
+  if (H_SAMPLE.length !== 4) fail('2.1 割线图：h 样本应为 4 个');
+  const expected = [3, 2.5, 2.1, 2.01];
+  H_SAMPLE.forEach((h, i) => {
+    if (Math.abs(H_SAMPLE_VALUES[i] - expected[i]) > 1e-12) {
+      fail(`2.1 割线图：h=${h} 的差商应为 ${expected[i]}，得 ${H_SAMPLE_VALUES[i]}`);
+    }
+    if (Math.abs(secantSlopeSquare(1, h) - (2 + h)) > 1e-12) {
+      fail(`2.1 割线图：x0=1 的差商 2+h 与 secantSlopeSquare 不一致（h=${h}）`);
+    }
+    if (!(secantSlopeSquare(1, h) > derivativeSquare(1))) {
+      fail(`2.1 割线图：h>0 时差不该小于切线斜率（h=${h}）`);
+    }
+  });
+  if (derivativeSquare(3) !== 6) fail('2.1：f(x)=x² 的 f′(3) 应为 6');
+  if (Math.abs(secantSlopeSquare(3, 0.1) - 6.1) > 1e-12) fail('2.1 定义三步图：h=0.1 的差商应为 6.1');
+  if (Math.abs(secantSlopeSquare(3, 0.01) - 6.01) > 1e-12) fail('2.1 定义三步图：h=0.01 的差商应为 6.01');
+  if (absLeftQuotient() !== -1 || absRightQuotient() !== 1) {
+    fail('2.1：|x| 在 0 的左右差商应为 −1 与 +1');
+  }
+  if (Math.abs(secantSlopeReciprocal(1, 1e-4) - derivativeReciprocal(1)) > 1e-3) {
+    fail('2.1：1/x 在 1 的差商应趋于 −1');
+  }
+  if (Math.abs(derivativeReciprocal(1) + 1) > 1e-12) fail('2.1：(1/x)′ 在 1 应为 −1');
+}
+
 // ---------- Python 第 1 章：// % 与浮点位模式 ----------
 {
   if (PY_DIV_CASES.length !== 2) fail('第 1 章：除法图应有 7÷2 与 −7÷2 两行');
@@ -878,6 +929,66 @@ for (const bar of SET_SURVEY_BARS) {
   }
   if (PY_SHORT_CIRCUIT_DEMO[1].left !== true || PY_SHORT_CIRCUIT_DEMO[1].x !== 2) {
     fail('第 1 章：x=2 时左边为真，短路图应继续算右边');
+  }
+}
+
+// ---------- 离散数学 2.3：函数与映射 ----------
+{
+  const good = analyzeMapping(MAP_GOOD, MAP_DOMAIN, MAP_CODOMAIN);
+  if (!good.isFunction) fail('2.3：MAP_GOOD 应当是函数');
+  if (good.multi.length !== 0 || good.missing.length !== 0) {
+    fail('2.3：MAP_GOOD 不应有漏定义或多值的输入');
+  }
+  if (good.range.join(',') !== 'a,b,c') fail(`2.3：MAP_GOOD 的值域应为 a,b,c，得 ${good.range.join(',')}`);
+
+  const multi = analyzeMapping(MAP_MULTI, MAP_DOMAIN, MAP_CODOMAIN);
+  if (multi.isFunction) fail('2.3：MAP_MULTI 一对多，不应算函数');
+  if (multi.multi.join(',') !== '1') fail(`2.3：MAP_MULTI 的多值输入应为 1，得 ${multi.multi.join(',')}`);
+  if (multi.missing.length !== 0) fail('2.3：MAP_MULTI 不该有缺像输入');
+
+  const missing = analyzeMapping(MAP_MISSING, MAP_DOMAIN, MAP_CODOMAIN);
+  if (missing.isFunction) fail('2.3：MAP_MISSING 漏了 4，不应算函数');
+  if (missing.missing.join(',') !== '4') fail(`2.3：MAP_MISSING 的缺像输入应为 4，得 ${missing.missing.join(',')}`);
+  if (missing.multi.length !== 0) fail('2.3：MAP_MISSING 不该有多值输入');
+
+  if (imageOf(MAP_GOOD, ['1', '3'], MAP_CODOMAIN).join(',') !== 'a') {
+    fail('2.3：f({1,3}) 应为 {a}');
+  }
+  if (imageOf(MAP_GOOD, MAP_DOMAIN, MAP_CODOMAIN).join(',') !== good.range.join(',')) {
+    fail('2.3：f(A) 应等于值域 range');
+  }
+  if (preimageOf(MAP_GOOD, ['a', 'b'], MAP_DOMAIN).join(',') !== '1,2,3') {
+    fail('2.3：f⁻¹({a,b}) 应为 {1,2,3}');
+  }
+  if (preimageOf(MAP_GOOD, ['d'], MAP_DOMAIN).length !== 0) {
+    fail('2.3：f⁻¹({d}) 应为空集');
+  }
+  const pmap = preimageMap(MAP_GOOD, MAP_DOMAIN, MAP_CODOMAIN);
+  if (pmap.get('a')?.join(',') !== '1,3' || pmap.get('b')?.join(',') !== '2') {
+    fail('2.3：单元素原像 f⁻¹(a)={1,3}、f⁻¹(b)={2} 不成立');
+  }
+
+  // 函数个数 n^m：穷举与公式互相核对
+  for (const [m, n] of [[3, 2], [4, 2], [3, 3], [4, 4]]) {
+    const all = allFunctions(MAP_DOMAIN.slice(0, m), MAP_CODOMAIN.slice(0, n));
+    if (all.length !== countFunctions(m, n)) {
+      fail(`2.3：${m}→${n} 个函数应有 ${countFunctions(m, n)} 个，枚举得 ${all.length}`);
+    }
+    if (!all.every((fn) => analyzeMapping(fn, MAP_DOMAIN.slice(0, m), MAP_CODOMAIN.slice(0, n)).isFunction)) {
+      fail(`2.3：${m}→${n} 的枚举里出现了不是函数的关系`);
+    }
+  }
+  if (countFunctions(3, 3) !== 27) fail('2.3：3 元集到 3 元集应有 27 个函数');
+
+  // 复合：g∘f
+  const expected = [['1', 'p'], ['2', 'p'], ['3', 'q']];
+  if (JSON.stringify(MAP_COMPOSE.composed) !== JSON.stringify(expected)) {
+    fail('2.3：复合 g∘f 应为 1↦p, 2↦p, 3↦q');
+  }
+  for (const [x, y] of MAP_COMPOSE.composed) {
+    const mid = MAP_COMPOSE.f.find(([fx]) => fx === x)?.[1];
+    const out = MAP_COMPOSE.g.find(([gy]) => gy === mid)?.[1];
+    if (y !== out) fail(`2.3：复合在 x=${x} 处不对：g(f(${x})) 应为 ${out}`);
   }
 }
 
